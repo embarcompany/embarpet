@@ -30,10 +30,10 @@
   border-radius: 999px;
   background: rgba(232, 249, 247, 0.85);
   color: var(--ep-teal);
-  font-size: 10px;
-  font-weight: 850;
+  font-size: 11px;
+  font-weight: 700;
   letter-spacing: 0.04em;
-  text-transform: uppercase;
+  text-transform:none;
   line-height: 1;
   width: max-content;
 }
@@ -48,8 +48,6 @@
    -------------------------------------------------------------------------- */
 .ep-about-centered-hero {
   background: var(--ep-gradient-idv);
-  background-size: 135% 135%;
-  animation: ep-hero-gradient-drift 26s ease-in-out infinite alternate;
   color: var(--ep-teal);
   position: relative;
   overflow: hidden;
@@ -95,12 +93,12 @@
 
 .ep-about-hero-metric strong {
   font-size: 13px;
-  font-weight: 900;
+  font-weight: 700;
   color: var(--ep-teal);
 }
 
 .ep-about-hero-metric small {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   color: var(--ep-muted);
   line-height: 1.2;
@@ -147,9 +145,9 @@
   text-decoration: none;
   border-radius: 999px;
   padding: 12px 24px;
-  font-size: 13.5px;
-  font-weight: 750;
-  transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  font-size: 14px;
+  font-weight: 700;
+  transition:0.22s cubic-bezier(0.2, 0.8, 0.2, 1);transition-property:color,background-color,border-color,opacity,transform;
 }
 
 .ep-about-centered-hero__actions .ep-button--outline:hover,
@@ -219,7 +217,7 @@
 }
 
 .ep-about-split-origin__photo-frame:hover .ep-about-split-origin__photo {
-  transform: scale(1.02);
+  transform:none;
 }
 
 .ep-about-split-origin__content-wrap {
@@ -265,7 +263,7 @@
 
 .ep-about-split-origin__lead strong {
   color: #ffffff;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .ep-about-split-origin__text-body {
@@ -290,7 +288,7 @@
 
 .ep-about-split-origin__text strong {
   color: #ffffff;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 /* --------------------------------------------------------------------------
@@ -334,7 +332,7 @@
 }
 
 .ep-about-pillar-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   background: rgba(255, 255, 255, 0.08);
 }
 
@@ -355,9 +353,9 @@
 }
 
 .ep-about-pillar-card__label {
-  font-size: 10px;
-  font-weight: 850;
-  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform:none;
   letter-spacing: 0.06em;
   color: var(--ep-turq);
   margin-bottom: 6px;
@@ -365,7 +363,7 @@
 
 .ep-about-pillar-card h3 {
   font-size: 18px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.03em;
   color: #ffffff;
   margin: 0 0 10px;
@@ -373,7 +371,7 @@
 }
 
 .ep-about-pillar-card p {
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.6;
   color: rgba(255, 255, 255, 0.8);
   margin: 0;
@@ -392,7 +390,7 @@
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 1.45;
   color: rgba(255, 255, 255, 0.85);
 }
@@ -516,10 +514,10 @@
   display: grid;
   place-items: center;
   font-size: 13px;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--ep-teal);
-  transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition:0.25s cubic-bezier(0.2, 0.8, 0.2, 1);transition-property:color,background-color,border-color,opacity,transform;
 }
 
 .ep-about-timeline-item.is-passed .ep-about-timeline-item__node,
@@ -537,7 +535,7 @@
   border: 1px solid rgba(0, 73, 77, 0.1);
   border-radius: 18px;
   padding: 22px 24px;
-  transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition:0.25s cubic-bezier(0.2, 0.8, 0.2, 1);transition-property:color,background-color,border-color,opacity,transform;
 }
 
 .ep-about-timeline-item:hover .ep-about-timeline-item__card,
@@ -563,7 +561,7 @@
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  transition: all 0.25s ease;
+  transition:0.25s ease;transition-property:color,background-color,border-color,opacity,transform;
 }
 
 .ep-about-timeline-item:hover .ep-about-timeline-item__card-icon,
@@ -574,9 +572,9 @@
 
 .ep-about-timeline-item__eyebrow {
   display: block;
-  font-size: 10px;
-  font-weight: 850;
-  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform:none;
   letter-spacing: 0.06em;
   color: var(--ep-turq-deep);
   margin-bottom: 2px;
@@ -584,7 +582,7 @@
 
 .ep-about-timeline-item__title {
   font-size: 16px;
-  font-weight: 850;
+  font-weight: 700;
   letter-spacing: -0.03em;
   color: var(--ep-teal);
   margin: 0 0 2px;
@@ -593,14 +591,14 @@
 
 .ep-about-timeline-item__subtitle {
   font-size: 12px;
-  font-weight: 650;
+  font-weight: 600;
   color: var(--ep-turq-deep);
   margin: 0;
   line-height: 1.4;
 }
 
 .ep-about-timeline-item__copy {
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.6;
   color: var(--ep-muted);
   margin: 8px 0 0;
@@ -676,7 +674,7 @@
 
 .ep-about-split-authority__lead strong {
   color: #ffffff;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .ep-about-split-authority__map-half {
@@ -726,7 +724,7 @@
 }
 
 .ep-about-split-authority__photo-frame:hover .ep-about-split-authority__photo {
-  transform: scale(1.02);
+  transform:none;
 }
 
 /* --------------------------------------------------------------------------
@@ -742,7 +740,7 @@
   line-height: 1.6;
   margin: 18px auto 8px;
   max-width: 640px;
-  font-weight: 500;
+  font-weight:400;
 }
 
 .ep-about-final-manifesto-quote strong {
@@ -850,3 +848,9 @@
     line-height: 1.12;
   }
 }
+
+/* Polimento (unslop): mesma escala do resto do site. */
+.ep-about-main :is(p,small,strong,b,span,li,label,a,button,h3,h4):not(:is(h1,h2) *) { letter-spacing:0 !important; }
+.ep-about-main strong { font-weight:700; }
+.ep-about-main .ep-final-fly-in h2 { font-size:clamp(28px,calc(1.8vw + 16px),46px) !important; line-height:1.08 !important; }
+.ep-about-main .ep-case-carousel__heading h2 { font-size:clamp(26px,8vw,32px) !important; }

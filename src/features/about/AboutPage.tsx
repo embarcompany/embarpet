@@ -121,49 +121,49 @@ const methodologyStepsData = [
   {
     number: "01",
     icon: Compass,
-    title: "Diagnóstico & Mapeamento da Rota",
+    title: "Diagnóstico e mapeamento da rota",
     subtitle: "Análise estratégica de perfil e destino",
     copy: "Avaliamos a rota, a raça e as exigências oficiais para desenhar o plano ideal e antecipar qualquer necessidade com antecedência.",
   },
   {
     number: "02",
     icon: Clock,
-    title: "Planejamento Cronológico de Prazos",
+    title: "Planejamento cronológico de prazos",
     subtitle: "Sincronia e previsibilidade em cada etapa",
     copy: "Estruturamos todas as datas e prazos em um cronograma claro e sem imprevistos, respeitando o tempo de cada processo.",
   },
   {
     number: "03",
     icon: Stethoscope,
-    title: "Orientação Clínica & Bem-Estar",
+    title: "Orientação clínica e bem-estar",
     subtitle: "Saúde e preparação tranquila",
     copy: "Orientamos veterinários de confiança para padronizar laudos e atestados, garantindo total conformidade sanitária.",
   },
   {
     number: "04",
     icon: Plane,
-    title: "Reserva Aérea & Rota Otimizada",
+    title: "Reserva aérea e rota otimizada",
     subtitle: "Conexões seguras e menor tempo de viagem",
     copy: "Intermediação formal com companhias aéreas internacionais, priorizando itinerários confortáveis e conexões climatizadas.",
   },
   {
     number: "05",
     icon: Luggage,
-    title: "Ambientação & Caixa de Transporte",
+    title: "Ambientação e caixa de transporte",
     subtitle: "Conforto e adequação biométrica",
     copy: "Dimensionamento correto da caixa nos padrões internacionais e orientação de adaptação positiva para o pet viajar calmo.",
   },
   {
     number: "06",
     icon: ShieldCheck,
-    title: "Presença & Acompanhamento na Base GRU",
+    title: "Presença e acompanhamento na base GRU",
     subtitle: "Suporte físico no maior aeroporto do país",
     copy: "Nossa equipe de solo acompanha os procedimentos de fiscalização e acolhimento presencial na base de Guarulhos.",
   },
   {
     number: "07",
     icon: HeartHandshake,
-    title: "Voo Assistido & Reencontro no Destino",
+    title: "Voo assistido e reencontro no destino",
     subtitle: "Tranquilidade até o primeiro abraço",
     copy: "Acompanhamento em tempo real durante todo o trajeto, com suporte contínuo até a família se abraçar no novo país.",
   },
@@ -310,7 +310,7 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
           <div className="ep-container ep-about-centered-hero__container">
             <h1 className="ep-title-xl ep-about-centered-hero__title">
               Mais do que transportar animais.{" "}
-              <span className="ep-hero-highlight">Conectamos famílias pelo mundo.</span>
+              <span className="ep-hero-highlight">Conectamos famílias pelo mundo</span>
             </h1>
 
             <p className="ep-about-centered-hero__copy">
@@ -319,7 +319,7 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
 
             <div className="ep-about-centered-hero__actions">
               <button type="button" className="ep-button ep-button--primary" onClick={() => openAnalysis()}>
-                Iniciar análise da viagem <ArrowRight size={16} aria-hidden="true" />
+                Começar minha análise <ArrowRight size={16} aria-hidden="true" />
               </button>
               <a href="#origem" className="ep-button ep-button--outline">
                 Conhecer nossa história <ArrowDown size={15} aria-hidden="true" />
@@ -352,10 +352,10 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
             {/* Right Column: Editorial Storytelling Content with Turquoise Background */}
             <div className="ep-about-split-origin__content-wrap">
               <div className="ep-about-split-origin__content">
-                <span className="ep-eyebrow ep-eyebrow--dark">A Fundação · 2018</span>
+                <span className="ep-eyebrow ep-eyebrow--dark">A fundação · 2018</span>
                 
                 <h2 className="ep-title-lg ep-about-split-origin__title">
-                  Onde o amor aos animais encontrou a <em>coragem de transformar a aviação.</em>
+                  Onde o amor aos animais encontrou a coragem de transformar a aviação
                 </h2>
 
                 <div className="ep-about-split-origin__text-body">
@@ -382,9 +382,9 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
         <section className="ep-about-pillars-section" id="pilares">
           <div className="ep-container">
             <div className="ep-about-pillars-header">
-              <span className="ep-eyebrow">Identidade & Princípios</span>
+              <span className="ep-eyebrow">Identidade e princípios</span>
               <h2 className="ep-title-lg" style={{ color: "#ffffff", marginTop: "12px" }}>
-                O que guia cada decisão na <em>Embarpet.</em>
+                O que guia cada decisão na Embarpet
               </h2>
               <p className="ep-copy" style={{ color: "rgba(255, 255, 255, 0.82)" }}>
                 Nossos valores não são apenas palavras em uma parede. São as diretrizes inegociáveis que garantem o bem-estar do seu pet do primeiro contato ao desembarque.
@@ -397,8 +397,8 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
                 <div className="ep-about-pillar-card__icon">
                   <Heart size={24} />
                 </div>
-                <span className="ep-about-pillar-card__label">Propósito Inegociável</span>
-                <h3>Manter famílias unidas em qualquer lugar do mundo.</h3>
+                <span className="ep-about-pillar-card__label">Propósito inegociável</span>
+                <h3>Manter famílias unidas em qualquer lugar do mundo</h3>
                 <p>
                   Garantir que nenhuma mudança de país signifique deixar para trás quem você ama, conduzindo cada jornada com respeito, carinho e responsabilidade.
                 </p>
@@ -409,8 +409,8 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
                 <div className="ep-about-pillar-card__icon">
                   <Target size={24} />
                 </div>
-                <span className="ep-about-pillar-card__label">Nossa Missão</span>
-                <h3>Transformar burocracia em um caminho seguro e previsível.</h3>
+                <span className="ep-about-pillar-card__label">Nossa missão</span>
+                <h3>Transformar burocracia em um caminho seguro e previsível</h3>
                 <p>
                   Oferecer clareza, rigor técnico e acolhimento humano para que viajar com pets seja uma experiência tranquila para toda a família.
                 </p>
@@ -421,8 +421,8 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
                 <div className="ep-about-pillar-card__icon">
                   <Eye size={24} />
                 </div>
-                <span className="ep-about-pillar-card__label">Nossa Visão</span>
-                <h3>Ser a maior autoridade global em acolhimento e logística pet.</h3>
+                <span className="ep-about-pillar-card__label">Nossa visão</span>
+                <h3>Ser a maior autoridade global em acolhimento e logística pet</h3>
                 <p>
                   Elevar continuamente os padrões de segurança e conforto na aviação internacional para transporte de animais vivos.
                 </p>
@@ -433,7 +433,7 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
                 <div className="ep-about-pillar-card__icon">
                   <Award size={24} />
                 </div>
-                <span className="ep-about-pillar-card__label">Nossos Valores</span>
+                <span className="ep-about-pillar-card__label">Nossos valores</span>
                 <ul className="ep-about-pillar-values-list">
                   <li><CheckCircle2 size={14} /> <span><strong>Bem-estar animal:</strong> Prioridade zero em qualquer decisão.</span></li>
                   <li><CheckCircle2 size={14} /> <span><strong>Rigor técnico:</strong> Conformidade absoluta com órgãos oficiais.</span></li>
@@ -453,7 +453,7 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
             <div className="ep-about-methodology-header">
               <span className="ep-eyebrow">Metodologia Embarpet</span>
               <h2 className="ep-title-lg">
-                Do diagnóstico inicial ao <em>abraço no destino.</em>
+                Do diagnóstico inicial ao abraço no destino
               </h2>
               <p className="ep-copy">
                 Conheça a jornada completa que conecta inteligência de rota, controle de prazos e acompanhamento presencial para uma viagem sem imprevistos.
@@ -465,7 +465,7 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
 
             <div className="ep-about-methodology-footer">
               <button type="button" className="ep-button ep-button--primary" onClick={() => openAnalysis()}>
-                Planejar a viagem do meu pet <ArrowRight size={16} aria-hidden="true" />
+                Começar minha análise <ArrowRight size={16} aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -480,10 +480,10 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
             <div className="ep-about-split-authority__col-left">
               <div className="ep-about-split-authority__text-half">
                 <div className="ep-about-split-authority__text-inner">
-                  <span className="ep-eyebrow ep-eyebrow--dark">Base Operacional & Liderança</span>
+                  <span className="ep-eyebrow ep-eyebrow--dark">Base operacional e liderança</span>
 
                   <h2 className="ep-title-lg ep-about-split-authority__title">
-                    Estrutura própria, base operacional e <em>liderança internacional.</em>
+                    Estrutura própria, base operacional e liderança internacional
                   </h2>
 
                   <p className="ep-copy ep-about-split-authority__lead">
@@ -546,13 +546,13 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
               “Documentos atravessam fronteiras. Aviões atravessam oceanos. Mas aquilo que realmente levamos de um lugar para outro é muito maior: <strong>histórias, vínculos e famílias.</strong>”
             </p>
             <h2 className="mt-2 text-5xl font-bold leading-tight text-white md:text-7xl">
-              O destino pode mudar. <em style={{ color: "var(--ep-lime)", fontStyle: "normal" }}>A família vai junto.</em>
+              O destino pode mudar. <em style={{ color: "var(--ep-lime)", fontStyle: "normal" }}>A família vai junto</em>
             </h2>
             <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-white/75">
               Conte o destino e os dados do seu pet. Nossa equipe começa a desenhar o plano de viagem de vocês hoje mesmo.
             </p>
             <button type="button" onClick={() => openAnalysis()} className="ep-button ep-button--primary mt-8">
-              Iniciar análise da viagem
+              Começar minha análise
             </button>
           </div>
         </ScrollFlyIn>
@@ -562,7 +562,7 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
         minimal
         logoSrc="/logo-embarpet-dark.png"
         note="Especialistas em transporte aéreo internacional de animais — Grupo Embarcompany."
-        brandCta={{ label: "Falar sobre a viagem", href: "#planejar" }}
+        brandCta={{ label: "Começar minha análise", href: "#planejar" }}
         quickLinks={[]}
         onAnalysisClick={() => openAnalysis()}
         groups={[
