@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ChevronRight, CircleAlert, ClipboardCheck, Crown, HeartHandshake, ShieldCheck, Star } from "lucide-react";
+import { ChevronRight, CircleAlert, Crown, HeartHandshake, ShieldCheck } from "lucide-react";
 import { AdaptiveHeader } from "../../components/ui/navigation";
 import { SiteFooter } from "../../components/ui/footer";
 import { AnalysisButton } from "../../components/ui/buttons";
@@ -28,7 +28,7 @@ export default function PetLuxoPage({ isLp = false }: { isLp?: boolean }) {
   ];
 
   return <>
-    <AdaptiveHeader logoSrc="/brand/embarpet_full_logo_word-white_support-cyan_tagline-cyan.svg" overlay isLp={isLp} sections={pageNavigation} ctaLabel="Saiba mais sobre o PetLuxo" onCtaClick={() => startPlanning("header")} />
+    <AdaptiveHeader logoSrc="/brand/embarpet_full_logo_word-white_support-cyan_tagline-cyan.svg" overlay isLp={isLp} sections={pageNavigation} ctaLabel="Avaliar meu caso" onCtaClick={() => startPlanning("header")} />
     <main className="ep-petluxo-page">
       <section className="ep-petluxo-hero" id="planejar">
         <div className="ep-container ep-petluxo-hero__grid">
@@ -36,7 +36,7 @@ export default function PetLuxoPage({ isLp = false }: { isLp?: boolean }) {
             <p className="ep-eyebrow">{petLuxoContent.hero.eyebrow}</p>
             <h1 className="ep-title-xl">{petLuxoContent.hero.titleLead} <em>{petLuxoContent.hero.titleHighlight}</em></h1>
             <p className="ep-copy">{petLuxoContent.hero.copy}</p>
-            <AnalysisButton className="ep-ds-button--luxury" size="lg" onClick={() => startPlanning("hero")}>Saiba mais sobre o PetLuxo</AnalysisButton>
+            <AnalysisButton className="ep-ds-button--luxury" size="lg" onClick={() => startPlanning("hero")}>Avaliar meu caso</AnalysisButton>
             <ul className="ep-petluxo-hero__facts">{petLuxoContent.hero.heroFacts.map((fact) => <li key={fact}><ShieldCheck size={14} aria-hidden="true" />{fact}</li>)}</ul>
           </div>
           <div className="ep-petluxo-hero__media">
@@ -64,33 +64,33 @@ export default function PetLuxoPage({ isLp = false }: { isLp?: boolean }) {
       </div></section>
 
       <section className="ep-section"><div className="ep-container">
-        <div><p className="ep-eyebrow">Experiência comprovada</p><h2 className="ep-title-lg">Decisões mais seguras começam com <em>quem vive a operação.</em></h2></div>
+        <div><p className="ep-eyebrow">Experiência comprovada</p><h2 className="ep-title-lg">Decisões mais seguras começam com quem vive a operação</h2></div>
         <div className="ep-petluxo-authority__grid">
           <div><strong>+2.000</strong><span>embarques realizados</span></div>
-          <div><ClipboardCheck size={20} color="#e7c16d" aria-hidden="true" /><strong>4,9</strong><span aria-label="Avaliação 4,9 no Google"><Star size={11} fill="currentColor" color="#e7c16d" /></span></div>
-          <div><img src="/logo-ipata.png" alt="IPATA" /><span>Membro IPATA e IATA</span></div>
+          <div><strong>4,9</strong><span>avaliação no Google</span></div>
+          <div><span className="ep-petluxo-authority__logos"><img src="/logo-ipata.png" alt="IPATA" /><img src="/logo-iata.png" alt="IATA" /></span><span>Membro IPATA e IATA</span></div>
         </div>
       </div></section>
 
       <section className="ep-section"><div className="ep-container">
-        <div><p className="ep-eyebrow">Jornadas acompanhadas de perto</p><h2 className="ep-title-lg">Presença real, do início ao <em>encontro.</em></h2></div>
+        <div><p className="ep-eyebrow">Jornadas acompanhadas de perto</p><h2 className="ep-title-lg">Presença real, do início ao encontro</h2></div>
         <div className="ep-petluxo-cases__grid">{petLuxoContent.cases.map((item) => <figure key={item.image}><img src={item.image} alt={item.alt} loading="lazy" /><figcaption>{item.label}</figcaption></figure>)}</div>
       </div></section>
 
       <section className="ep-section ep-petluxo-faq"><div className="ep-container ep-petluxo-faq__grid">
-        <div><p className="ep-eyebrow">Dúvidas sobre o PetLuxo</p><h2 className="ep-title-lg">Respostas antes de <em>decidir.</em></h2></div>
+        <div><p className="ep-eyebrow">Dúvidas sobre o PetLuxo</p><h2 className="ep-title-lg">Respostas antes de decidir</h2></div>
         <div>{petLuxoContent.faqs.map(([question, answer]) => <details key={question}><summary>{question}<ChevronRight aria-hidden="true" /></summary><p>{answer}</p></details>)}</div>
       </div></section>
 
       <section className="ep-petluxo-final"><div className="ep-container ep-petluxo-final__inner">
         <p className="ep-eyebrow">Próximo passo</p>
-        <h2 className="ep-title-lg">Conte a sua rota. A elegibilidade do PetLuxo <em>começa pela análise.</em></h2>
+        <h2 className="ep-title-lg">Conte a sua rota. A elegibilidade do PetLuxo <em>começa pela análise</em></h2>
         <p className="ep-copy">Em poucos passos, reunimos as informações que ajudam a avaliar se o PetLuxo faz sentido para o seu pet e a sua viagem.</p>
-        <AnalysisButton className="ep-ds-button--luxury" size="lg" onClick={() => startPlanning("final_cta")}>Começar minha análise</AnalysisButton>
+        <AnalysisButton className="ep-ds-button--luxury" size="lg" onClick={() => startPlanning("final_cta")}>Avaliar meu caso</AnalysisButton>
       </div></section>
     </main>
     <AnalysisModal open={analysisOpen} onClose={() => setAnalysisOpen(false)} initialRoute={analysisRoute} analyticsSource={analysisSource} />
-    <SiteFooter minimal logoSrc="/logo-embarpet-dark.png" note="Acompanhamento dedicado para a viagem internacional do seu pet." brandCta={{ label: "Falar sobre a viagem", href: "#planejar" }} quickLinks={[]} onAnalysisClick={() => startPlanning("footer")} groups={[
+    <SiteFooter minimal logoSrc="/logo-embarpet-dark.png" note="Acompanhamento dedicado para a viagem internacional do seu pet." brandCta={{ label: "Avaliar meu caso", href: "#planejar" }} quickLinks={[]} onAnalysisClick={() => startPlanning("footer")} groups={[
       { title: "Planeje a viagem", links: [{ label: "Como funciona", href: "/#como-funciona" },{ label: "Modalidades", href: "/#modalidades" },{ label: "Destinos", href: "/destinos/estados-unidos" }] },
       { title: "Conteúdo", links: [{ label: "Histórias reais", href: "/#historias" },{ label: "Perguntas frequentes", href: "/#faq" }] },
       { title: "Embarpet", links: [{ label: "Sobre nós", href: "/sobre" },{ label: "Fale com a equipe", href: "#planejar" }] },
