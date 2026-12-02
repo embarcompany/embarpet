@@ -3026,7 +3026,8 @@ main > .ep-home-faq {
 /* Polimento (unslop): títulos de seção sempre abaixo do h1, tracking só nos títulos grandes, sem loops decorativos. */
 .ep-home-main h1 { letter-spacing:-.04em!important; }
 .ep-home-main h2 { font-size:clamp(28px,calc(2.2vw + 18px),46px)!important; line-height:1.08!important; letter-spacing:-.035em!important; }
-.ep-home-main .ep-final-fly-in h2 { font-size:clamp(32px,calc(3vw + 18px),52px)!important; }
+.ep-home-main .ep-final-fly-in h2 { font-size:clamp(30px,calc(2.2vw + 18px),52px)!important; }
+@media (max-width:900px) { .ep-home-press__feature { grid-template-columns:minmax(0,1fr)!important; }.ep-home-press__video { width:100%!important; min-width:0!important; } }
 .ep-home-main h3 { letter-spacing:-.015em!important; }
 .ep-home-main :is(p,small,strong,b,span,li,label,a,button):not(:is(h1,h2,h3) *) { letter-spacing:0!important; }
 .ep-home-main .ep-eyebrow { font-size:12px!important; font-weight:600!important; }

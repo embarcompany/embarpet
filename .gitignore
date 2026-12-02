@@ -11,5 +11,4 @@ brand-audit-preview-*.png
 /data/
 /outputs/
 skills-lock.json
-
-
+.ui-check/
