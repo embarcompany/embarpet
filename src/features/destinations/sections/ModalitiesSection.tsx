@@ -9,7 +9,7 @@ const modalities = [
 
 export function ModalitiesSection({ onStartPlanning }: { onStartPlanning: (modality: string) => void }) {
   return <section className="ep-home-modalities" id="modalidades" aria-labelledby="modalities-title"><div className="ep-container">
-    <div className="ep-home-modalities__intro"><div><p className="ep-eyebrow">Modalidades de embarque</p><h2 className="ep-title-lg" id="modalities-title">Entenda como seu pet pode <em>viajar de avião.</em></h2></div><p className="ep-copy">Cabine, bagagem acompanhada, compartimento de cargas e suporte emocional funcionam de maneiras diferentes. Conheça cada modalidade antes de avaliarmos qual pode fazer sentido para o seu pet, a sua rota e a sua família.</p></div>
+    <div className="ep-home-modalities__intro"><div><p className="ep-eyebrow">Modalidades de embarque</p><h2 className="ep-title-lg" id="modalities-title">Entenda como seu pet pode viajar de avião</h2></div><p className="ep-copy">Cabine, bagagem acompanhada, compartimento de cargas e suporte emocional funcionam de maneiras diferentes. Conheça cada modalidade antes de avaliarmos qual pode fazer sentido para o seu pet, a sua rota e a sua família.</p></div>
     <ModalityRail items={[...modalities]} onItemAction={onStartPlanning} />
   </div></section>;
 }

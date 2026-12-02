@@ -68,7 +68,7 @@ export const unitedStatesDestination: DestinationLandingContent = {
   methodArrivalCopy: "A Embarpet coordena cada etapa da viagem para que o seu pet chegue aos Estados Unidos com você.",
   footerNote: "Planejamento individual para a viagem do seu pet aos Estados Unidos.",
   servicesHeading: "Nossos serviços para a",
-  servicesHeadingHighlight: "viagem internacional do seu pet.",
+  servicesHeadingHighlight: "viagem internacional do seu pet",
   servicesIntro: "Do CVI à caixa de transporte, cada serviço é definido conforme seu pet, sua rota e as exigências do destino.",
   services: [
     { icon: "plane", title: "Embarque internacional", copy: "Planejamento da rota, companhia, modalidade, reservas e operação no aeroporto." },
@@ -85,7 +85,7 @@ export const unitedStatesDestination: DestinationLandingContent = {
   ],
   context: {
     title: "O lugar onde sua família vai viver",
-    titleHighlight: "também faz parte do plano.",
+    titleHighlight: "também faz parte do plano",
     intro: "Uma viagem para os Estados Unidos não é uma rota genérica.",
     introHighlight: "O destino final ajuda a definir como o seu pet chega com você.",
     cards: [
@@ -116,7 +116,7 @@ export const portugalDestination: DestinationLandingContent = {
   methodArrivalCopy: "A Embarpet planeja e coordena cada etapa para que o seu pet desembarque com tranquilidade e segurança em Portugal.",
   footerNote: "Planejamento individual para a viagem do seu pet a Portugal.",
   servicesHeading: "Nossos serviços para a",
-  servicesHeadingHighlight: "viagem do seu pet para Portugal.",
+  servicesHeadingHighlight: "viagem do seu pet para Portugal",
   servicesIntro: "Da sorologia de raiva ao CVI e caixa de transporte, organizamos cada detalhe da entrada na União Europeia.",
   services: [
     { icon: "plane", title: "Embarque internacional", copy: "Planejamento da rota aérea, reservas com a companhia e suporte no aeroporto de origem." },
@@ -133,7 +133,7 @@ export const portugalDestination: DestinationLandingContent = {
   ],
   context: {
     title: "As cidades e regiões de Portugal",
-    titleHighlight: "com logística sob medida.",
+    titleHighlight: "com logística sob medida",
     intro: "A entrada em Portugal exige planejamento rigoroso de rota e aeroporto de chegada.",
     introHighlight: "Conectamos sua origem no Brasil ao destino final português.",
     cards: [
@@ -164,7 +164,7 @@ export const spainDestination: DestinationLandingContent = {
   methodArrivalCopy: "A Embarpet cuida de toda a jornada técnica e documental para o desembarque seguro do seu pet na Espanha.",
   footerNote: "Planejamento individual para a viagem do seu pet à Espanha.",
   servicesHeading: "Nossos serviços para a",
-  servicesHeadingHighlight: "viagem do seu pet para a Espanha.",
+  servicesHeadingHighlight: "viagem do seu pet para a Espanha",
   servicesIntro: "Da preparação veterinária ao desembarque em Madrid, Barcelona ou outras províncias espanholas.",
   services: [
     { icon: "plane", title: "Embarque internacional", copy: "Seleção da rota e da companhia aérea com melhor política pet para a Espanha." },
@@ -181,7 +181,7 @@ export const spainDestination: DestinationLandingContent = {
   ],
   context: {
     title: "Principais rotas e regiões",
-    titleHighlight: "na Espanha.",
+    titleHighlight: "na Espanha",
     intro: "Madrid, Barcelona e outras províncias contam com exigências específicas de inspeção veterinária aeroportuária.",
     introHighlight: "Estruturamos o trajeto mais confortável para o seu companheiro.",
     cards: [
@@ -212,7 +212,7 @@ export const italyDestination: DestinationLandingContent = {
   methodArrivalCopy: "A Embarpet planeja a melhor rota e cuida de todas as exigências sanitárias para seu pet chegar bem à Itália.",
   footerNote: "Planejamento individual para a viagem do seu pet à Itália.",
   servicesHeading: "Nossos serviços para a",
-  servicesHeadingHighlight: "viagem do seu pet para a Itália.",
+  servicesHeadingHighlight: "viagem do seu pet para a Itália",
   servicesIntro: "Cuidamos de cada etapa burocrática e operacional para que a entrada do seu pet na Itália seja tranquila.",
   services: [
     { icon: "plane", title: "Embarque internacional", copy: "Análise de voos diretos e conexões com foco no conforto térmico e operacional do pet." },
@@ -229,7 +229,7 @@ export const italyDestination: DestinationLandingContent = {
   ],
   context: {
     title: "Rotas e destinos italianos",
-    titleHighlight: "para a sua nova jornada.",
+    titleHighlight: "para a sua nova jornada",
     intro: "Do norte ao sul da Itália, planejamos a logística ideal de chegada e acolhimento.",
     introHighlight: "Conforto e segurança para seu pet em cada etapa.",
     cards: [
@@ -260,7 +260,7 @@ export const argentinaDestination: DestinationLandingContent = {
   methodArrivalCopy: "A Embarpet orienta e coordena o transporte aéreo do seu pet para a Argentina com agilidade e total conformidade.",
   footerNote: "Planejamento individual para a viagem do seu pet à Argentina.",
   servicesHeading: "Nossos serviços para a",
-  servicesHeadingHighlight: "viagem do seu pet para a Argentina.",
+  servicesHeadingHighlight: "viagem do seu pet para a Argentina",
   servicesIntro: "Processo simplificado pelas normas do Mercosul, com planejamento ágil e suporte completo.",
   services: [
     { icon: "plane", title: "Embarque internacional", copy: "Rotas diretas para Buenos Aires e outras cidades argentinas com tempos de voo reduzidos." },
@@ -277,7 +277,7 @@ export const argentinaDestination: DestinationLandingContent = {
   ],
   context: {
     title: "Destinos e rotas",
-    titleHighlight: "na Argentina.",
+    titleHighlight: "na Argentina",
     intro: "Com voos curtos e regras integradas pelo Mercosul, viajar com seu pet para a Argentina é um processo seguro e ágil.",
     introHighlight: "Planejamos cada detalhe do embarque.",
     cards: [
@@ -308,7 +308,7 @@ export const uruguayDestination: DestinationLandingContent = {
   methodArrivalCopy: "A Embarpet coordena o planejamento e a documentação para a viagem do seu pet ao Uruguai com tranquilidade.",
   footerNote: "Planejamento individual para a viagem do seu pet ao Uruguai.",
   servicesHeading: "Nossos serviços para a",
-  servicesHeadingHighlight: "viagem do seu pet para o Uruguai.",
+  servicesHeadingHighlight: "viagem do seu pet para o Uruguai",
   servicesIntro: "Documentação Mercosul, CVI e logística aérea para cães e gatos chegarem com segurança ao território uruguaio.",
   services: [
     { icon: "plane", title: "Embarque aéreo internacional", copy: "Voos rápidos conectando capitais brasileiras a Montevidéu." },
@@ -325,7 +325,7 @@ export const uruguayDestination: DestinationLandingContent = {
   ],
   context: {
     title: "Cidades e regiões",
-    titleHighlight: "no Uruguai.",
+    titleHighlight: "no Uruguai",
     intro: "Proximidade geográfica e regras unificadas facilitam a transição da sua família para o Uruguai.",
     introHighlight: "Organizamos a chegada do seu companheiro.",
     cards: [
@@ -356,7 +356,7 @@ export const paraguayDestination: DestinationLandingContent = {
   methodArrivalCopy: "A Embarpet planeja cada etapa documental e de transporte para a chegada segura do seu pet ao Paraguai.",
   footerNote: "Planejamento individual para a viagem do seu pet ao Paraguai.",
   servicesHeading: "Nossos serviços para a",
-  servicesHeadingHighlight: "viagem do seu pet para o Paraguai.",
+  servicesHeadingHighlight: "viagem do seu pet para o Paraguai",
   servicesIntro: "Do CVI às normas do Senacsa, cuidamos de toda a operação para uma viagem sem imprevistos.",
   services: [
     { icon: "plane", title: "Embarque internacional", copy: "Voos regulares para Assunção com tempo reduzido de viagem." },
@@ -373,7 +373,7 @@ export const paraguayDestination: DestinationLandingContent = {
   ],
   context: {
     title: "Rotas e cidades",
-    titleHighlight: "no Paraguai.",
+    titleHighlight: "no Paraguai",
     intro: "Conectamos sua cidade de origem no Brasil ao Paraguai com segurança e agilidade.",
     introHighlight: "Transporte planejado para o bem-estar do seu pet.",
     cards: [

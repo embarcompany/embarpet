@@ -105,7 +105,7 @@ function BagagemDecisionMap({ onStartPlanning }: { onStartPlanning: (placement: 
     <div className="ep-container ep-modality-fit__grid">
       <div className="ep-modality-fit__content">
         <p className="ep-eyebrow">Mapa da decisão</p>
-        <h2 className="ep-title-lg">A modalidade certa nasce quando <em>rota, caixa e prazo</em> se encaixam.</h2>
+        <h2 className="ep-title-lg">A modalidade certa nasce quando rota, caixa e prazo se encaixam</h2>
         <p className="ep-copy">Bagagem acompanhada pode ser uma excelente alternativa, mas ela não é decidida só pelo desejo de ir no mesmo voo. Primeiro, a gente entende o contexto para reduzir improviso no aeroporto.</p>
         <AnalysisButton onClick={() => onStartPlanning("decision_map")}>Ver se serve para minha rota</AnalysisButton>
       </div>
@@ -189,7 +189,7 @@ export function ModalityPage({ modality, isLp = false }: { modality: ModalityCon
       <section className="ep-section ep-modality-introduction" id="entenda"><div className="ep-container ep-modality-introduction__grid">
         <div className="ep-modality-introduction__content">
           <p className="ep-eyebrow">Entenda esta modalidade</p>
-          <h2 className="ep-title-lg">{modality.whatTitle} <em>{modality.whatTitleHighlight}</em></h2>
+          <h2 className="ep-title-lg">{modality.whatTitle} {modality.whatTitleHighlight}</h2>
           <ul className="ep-modality-introduction__cards">{modality.whatCards.map((card, index) => { const CardIcon = whatCardIcons[index]; return <li key={card.title}><CardIcon aria-hidden="true" /><div><h3>{card.title}</h3><p>{card.copy}</p></div></li>; })}</ul>
         </div>
         <div className="ep-modality-introduction__media"><img src={modality.whatImage} alt={modality.whatImageAlt} loading="lazy" /></div>
@@ -198,7 +198,7 @@ export function ModalityPage({ modality, isLp = false }: { modality: ModalityCon
       <RiskSection />
 
       <section className="ep-section ep-modality-reassurance">
-        <div className="ep-container ep-modality-reassurance__heading"><p className="ep-eyebrow">O que muda com uma boa análise</p><h2 className="ep-title-lg">{storytelling.reassuranceTitle} <em>{storytelling.reassuranceTitleHighlight}</em></h2><p className="ep-copy">{storytelling.reassuranceCopy}</p></div>
+        <div className="ep-container ep-modality-reassurance__heading"><p className="ep-eyebrow">O que muda com uma boa análise</p><h2 className="ep-title-lg">{storytelling.reassuranceTitle} {storytelling.reassuranceTitleHighlight}</h2><p className="ep-copy">{storytelling.reassuranceCopy}</p></div>
         <div className="ep-container">
           <ReassuranceTimeline points={storytelling.reassurancePoints} />
         </div>
@@ -206,12 +206,12 @@ export function ModalityPage({ modality, isLp = false }: { modality: ModalityCon
       </section>
 
       <section className="ep-section ep-modality-process" id="processo"><div className="ep-container">
-        <div className="ep-modality-section-heading"><p className="ep-eyebrow">Do primeiro contato ao embarque</p><h2 className="ep-title-lg">Cada etapa existe para dar <em>clareza à decisão.</em></h2></div>
+        <div className="ep-modality-section-heading"><p className="ep-eyebrow">Do primeiro contato ao embarque</p><h2 className="ep-title-lg">Cada etapa existe para dar clareza à decisão</h2></div>
         <ol className="ep-modality-steps">{modality.howItWorks.map((step, index) => { const StepIcon = modalityStepIcons[index]; return <li key={step.number}><div className="ep-modality-steps__icon-wrap"><span aria-hidden="true">{step.number}</span><StepIcon className="ep-modality-steps__icon" aria-hidden="true" /></div><div><h3>{step.title}</h3><p>{step.copy}</p></div></li>; })}</ol>
       </div></section>
 
       <section className="ep-section ep-modality-decision">
-        <div className="ep-container ep-modality-decision__heading"><p className="ep-eyebrow">Quando ela pode fazer sentido</p><h2 className="ep-title-lg">{modality.decisionTitle} <em>{modality.decisionTitleHighlight}</em></h2></div>
+        <div className="ep-container ep-modality-decision__heading"><p className="ep-eyebrow">Quando ela pode fazer sentido</p><h2 className="ep-title-lg">{modality.decisionTitle} {modality.decisionTitleHighlight}</h2></div>
         <div className="ep-container">
           <ul className="ep-modality-decision__points">{modality.decisionPoints.map((point, index) => { const PointIcon = decisionIcons[index]; return <li key={point.title}><PointIcon aria-hidden="true" /><h3>{point.title}</h3><p>{point.copy}</p></li>; })}</ul>
         </div>
@@ -233,12 +233,12 @@ export function ModalityPage({ modality, isLp = false }: { modality: ModalityCon
         <div className="ep-container ep-modality-faq__grid">
           <div>
             <p className="ep-eyebrow">Dúvidas sobre {modality.label.toLocaleLowerCase("pt-BR")}</p>
-            <h2 className="ep-title-lg">Respostas antes de <em>decidir.</em></h2>
+            <h2 className="ep-title-lg">Respostas antes de decidir</h2>
             <div className="ep-modality-faq__support">
               <MessageCircleQuestion aria-hidden="true" />
               <h3>Ainda com dúvidas?</h3>
               <p>Fale direto com a Maya pelo WhatsApp e tire suas dúvidas sobre {modality.label.toLocaleLowerCase("pt-BR")} antes de decidir.</p>
-              <AnalysisButton onClick={() => startPlanning("whatsapp")}>Falar com a Maya</AnalysisButton>
+              <AnalysisButton onClick={() => startPlanning("whatsapp")}>Falar com a equipe</AnalysisButton>
             </div>
           </div>
           <FaqAccordion faqs={modality.faqs} />

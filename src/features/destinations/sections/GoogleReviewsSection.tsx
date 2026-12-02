@@ -37,13 +37,13 @@ export function GoogleReviewsSection({ onStartPlanning }: { onStartPlanning: () 
   return <section className="ep-us-google-reviews" aria-labelledby="google-reviews-title">
     <div className="ep-container ep-us-google-reviews__heading">
       <p className="ep-us-kicker ep-us-google-reviews__trust"><span><img src="/logo-google.svg" alt="Google" /><strong>4,9</strong> Nota no Google</span></p>
-      <h2 id="google-reviews-title">Mais de 400 avaliações <em>positivas.</em></h2>
+      <h2 id="google-reviews-title">Mais de 400 avaliações positivas</h2>
       <p>Relatos reais de famílias que confiaram a viagem internacional dos seus pets à Embarpet.</p>
     </div>
     <div className="ep-us-google-reviews__tracks" aria-label="Avaliações de clientes no Google">
       <ReviewTrack reviews={googleReviews.slice(0, 3)} />
       <ReviewTrack reviews={googleReviews.slice(3)} reverse />
     </div>
-    <div className="ep-us-google-reviews__cta"><AnalysisButton onClick={onStartPlanning}>Quero planejar a viagem do meu pet</AnalysisButton></div>
+    <div className="ep-us-google-reviews__cta"><AnalysisButton onClick={onStartPlanning}>Começar minha análise</AnalysisButton></div>
   </section>;
 }
