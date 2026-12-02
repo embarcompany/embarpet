@@ -65,7 +65,7 @@ button,input,select,textarea { font:inherit; }
 
 .ep-container { width:min(var(--ep-content),calc(100% - 64px)); margin-inline:auto; }
 .ep-section { padding-block:var(--ep-section-space); }
-.ep-eyebrow { margin:0; color:var(--ep-turq-deep); font-size:var(--ep-font-size-xs); font-weight:var(--ep-weight-semibold); letter-spacing:.06em; line-height:1; text-transform:uppercase; }
+.ep-eyebrow { margin:0; color:var(--ep-turq-deep); font-size:var(--ep-font-size-xs); font-weight:var(--ep-weight-semibold); letter-spacing:0; line-height:1; text-transform:none; }
 .ep-title-xl,.ep-title-lg,.ep-title-md,.ep-title-sm { margin:var(--ep-space-2) 0 0; letter-spacing:var(--ep-tracking-title); line-height:var(--ep-leading-title); }
 .ep-title-xl { font-size:var(--ep-font-size-h1); font-weight:var(--ep-weight-semibold); line-height:var(--ep-leading-tight); text-wrap:balance; }
 .ep-title-lg { font-size:var(--ep-font-size-h2); font-weight:var(--ep-weight-semibold); text-wrap:balance; }

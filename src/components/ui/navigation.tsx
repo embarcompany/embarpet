@@ -687,8 +687,8 @@ export function AdaptiveHeader({ logoSrc, isLp, sections, ctaLabel, onCtaClick, 
   activeLabel?: string;
 }) {
   return isLp
-    ? <SiteHeader logoSrc={logoSrc} overlay={overlay} items={sections} cta={{ label: ctaLabel, href: "#planejar" }} showMobileJourney={false} mobileCtaLabel="Começar análise" onCtaClick={onCtaClick} />
-    : <SiteHeader logoSrc={logoSrc} overlay={overlay} activeLabel={activeLabel} mobileCtaLabel="Começar análise" onCtaClick={onCtaClick} />;
+    ? <SiteHeader logoSrc={logoSrc} overlay={overlay} items={sections} cta={{ label: ctaLabel, href: "#planejar" }} showMobileJourney={false} mobileCtaLabel="Começar minha análise" onCtaClick={onCtaClick} />
+    : <SiteHeader logoSrc={logoSrc} overlay={overlay} activeLabel={activeLabel} mobileCtaLabel="Começar minha análise" onCtaClick={onCtaClick} />;
 }
 
 export function Breadcrumbs({ items }: { items: Array<{ label: string; href?: string }> }) {

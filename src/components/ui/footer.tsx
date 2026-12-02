@@ -88,7 +88,7 @@ export function SiteFooter({ logoSrc, groups = defaultFooterGroups, note = "Tran
 }
 
 const defaultQuickLinks: FooterQuickLink[] = [
-  { label: "Começar uma análise", description: "Conte a rota do seu pet", href: "#analise", icon: MessageCircle },
+  { label: "Começar minha análise", description: "Conte a rota do seu pet", href: "#analise", icon: MessageCircle },
   { label: "Ver destinos atendidos", description: "Planeje a rota com contexto", href: "/destinos/estados-unidos", icon: MapPinned },
   { label: "Tirar dúvidas da viagem", description: "Informações antes do embarque", href: "#faq", icon: ShieldCheck },
 ];
