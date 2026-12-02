@@ -38,7 +38,8 @@ export function App({ initialLocale = "pt-BR", initialPath = "/", initialSearch 
     <LocaleProvider locale={locale}>
       <SmoothScroll />
       {page}
-      <WhatsAppFloat />
+      {/* No obrigado o único próximo passo é o botão do WhatsApp da página; o flutuante competiria com ele. */}
+      {route === "/obrigado" ? null : <WhatsAppFloat />}
     </LocaleProvider>
   );
 }

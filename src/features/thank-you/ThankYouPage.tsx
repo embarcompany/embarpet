@@ -36,10 +36,10 @@ export default function ThankYouPage() {
     openWhatsApp(DEFAULT_EMBARPET_WHATSAPP, whatsappMessage);
   };
   return <main className="ep-thank-you-page">
-    <header className="ep-thank-you-page__header"><a href={path("/")} aria-label={text.backHome}><img src="/logo-embarpet-dark.png" alt="Embarpet" /></a></header>
+    <header className="ep-thank-you-page__header"><a href={path("/")} aria-label={text.backHome}><img src="/logo-embarpet-light.png" alt="Embarpet" /></a></header>
     <section className="ep-thank-you-hero"><div className="ep-thank-you-hero__copy">
       <span className="ep-thank-you-hero__eyebrow"><CheckCircle2 size={16} aria-hidden="true" />{text.thankYouKicker}</span>
-      <h1>{text.thankYouTitle} <em>{destination}.</em></h1><p>{text.thankYouCopy}</p>
+      <h1>{text.thankYouTitle} <em>{destination}</em></h1><p>{text.thankYouCopy}</p>
       <div className="ep-thank-you-hero__step"><span>{text.thankYouStep}</span><b>{text.thankYouAction}</b></div>
       <a className="ep-thank-you-whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer" onClick={continueToWhatsApp}><MessageCircle size={22} aria-hidden="true" /><span>{text.whatsapp}<small>{text.whatsappHint}</small></span><ArrowRight size={19} aria-hidden="true" /></a>
       <p className="ep-thank-you-hero__security"><ShieldCheck size={15} aria-hidden="true" />{text.whatsappOfficial}</p>
