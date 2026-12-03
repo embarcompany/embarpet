@@ -106,7 +106,6 @@
 .ep-modality-faq__item.is-open .ep-modality-faq__answer-wrap{ grid-template-rows:1fr; }
 .ep-modality-faq__answer-inner{ overflow:hidden; }
 .ep-modality-faq__answer-inner p{ max-width:62ch; margin:0; padding:0 18px 20px; color:var(--ep-muted); font-size:14px; line-height:1.55; }
-.ep-modality-cutout{ display:none; pointer-events:none; user-select:none; }
 /* Cada modalidade usa a mesma base,mas não a mesma distribuição. */
 .ep-modality-page--compartimento-de-cargas .ep-modality-hero__content{ max-width:600px; }
 .ep-modality-page--compartimento-de-cargas .ep-modality-hero__content .ep-title-xl{ max-width:24ch; font-size:clamp(36px,3.4vw,54px); }
@@ -135,7 +134,6 @@
 .ep-modality-page--bagagem-acompanhada .ep-modality-faq__grid{ grid-template-columns:minmax(0,.76fr) minmax(420px,1.24fr); gap:clamp(42px,7vw,110px); }
 .ep-modality-page--bagagem-acompanhada .ep-modality-faq .ep-title-lg{ max-width:10ch; font-size:clamp(38px,3.8vw,60px); }
 .ep-modality-page--bagagem-acompanhada .ep-modality-faq__question{ min-height:86px; padding:0 22px; font-size:17px; }
-.ep-modality-page--bagagem-acompanhada .ep-modality-cutout--passport{ display:block; position:absolute; z-index:0; right:-3%; bottom:-20%; width:clamp(340px,34vw,570px); max-height:610px; object-fit:contain; object-position:right bottom; filter:drop-shadow(0 28px 30px rgba(0,0,0,.24)); }
 @media (max-width:900px) {.ep-modality-hero__grid,.ep-modality-introduction__grid,.ep-modality-faq__grid{ grid-template-columns:1fr; }
 .ep-modality-hero{ height:auto; }
 .ep-modality-hero__grid{ height:auto; }
@@ -157,8 +155,6 @@
 .ep-modality-fit__cards article:nth-child(n):hover{ transform:translateY(-2px); }
 .ep-modality-page--bagagem-acompanhada .ep-modality-steps li:nth-child(n){ transform:none; }
 .ep-modality-page--bagagem-acompanhada .ep-modality-steps li:nth-child(n):hover{ transform:translateY(-2px); }
-.ep-modality-page--bagagem-acompanhada .ep-modality-cutout--passport{ opacity:.26; right:-12%; width:min(78vw,430px); }
-.ep-modality-page--bagagem-acompanhada .ep-modality-cutout--passport{ opacity:.26; right:-12%; width:min(78vw,430px); }
 }
 
 @media (max-width:600px) {.ep-modality-page{ padding-top:0; }

@@ -24,7 +24,7 @@ const WIDTHS = args.widths ? String(args.widths).split(",").map(Number) : [320, 
 // Loops que comunicam algo (atendimento ao vivo, conteúdo rolando) e podem ficar.
 const ALLOWED_LOOPS = new Set(["ep-whatsapp-pulse", "ep-wa-bubble-dot", "ep-us-reviews-scroll"]);
 // Áreas que se movem sozinhas (faixas e carrosséis) ficam fora da comparação de layout.
-const MOVING = ".ep-embarkation-marquee, .ep-case-carousel__track, .ep-case-canvas, [class*='reviews'], video, iframe, .ep-whatsapp-float";
+const MOVING = ".ep-embarkation-marquee, .ep-case-carousel__track, .ep-case-canvas, [class*='pagination'], [class*='reviews'], video, iframe, .ep-whatsapp-float";
 
 function loadPlaywright() {
   const tryFrom = (base) => { try { return createRequire(join(base, "noop.js"))("playwright"); } catch { return null; } };

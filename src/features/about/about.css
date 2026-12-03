@@ -64,51 +64,6 @@
   margin: 0 auto;
 }
 
-.ep-about-centered-hero__top {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-bottom: 24px;
-}
-
-.ep-about-centered-hero__proof {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.ep-about-hero-metric {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 14px;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(0, 157, 172, 0.2);
-  border-radius: 999px;
-}
-
-.ep-about-hero-metric strong {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--ep-teal);
-}
-
-.ep-about-hero-metric small {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--ep-muted);
-  line-height: 1.2;
-}
-
-.ep-about-hero-metric img {
-  height: 16px;
-  width: auto;
-}
-
 .ep-about-centered-hero__title {
   margin: 0 0 20px;
   max-width: 820px;
@@ -838,10 +793,6 @@
 @media (max-width: 640px) {
   .ep-about-centered-hero {
     padding-top: 100px;
-  }
-  .ep-about-hero-metric {
-    font-size: 11px;
-    padding: 4px 10px;
   }
   .ep-about-centered-hero__title {
     font-size: clamp(30px, 8.6vw, 40px);
