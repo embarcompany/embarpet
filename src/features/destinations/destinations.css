@@ -2,7 +2,7 @@
 .ep-destination-lp > .ep-home-modalities { order:initial; }
 .ep-destination-lp > .ep-home-luxury { order:initial; }
 .ep-destination-lp .ep-home-modalities__intro .ep-eyebrow { font-size:11px!important; font-weight:700!important; }
-.ep-destination-lp .ep-home-modalities__intro .ep-eyebrow::after { display:none!important; content:none!important; }
+.ep-destination-lp .ep-home-modalities__intro .ep-eyebrow::after { display:none; content:none; }
 .ep-us-section-cta { display:flex; margin-top:26px; }
 .ep-us-hero { overflow:hidden; padding:clamp(56px,7vw,108px) 0; background:linear-gradient(120deg,#effbf8 0%,#edf9f7 54%,#def2ed 100%); }
 .ep-us-hero__grid { display:grid; grid-template-columns:minmax(0,0.92fr) minmax(440px,1.18fr); align-items:center; gap:clamp(28px,4vw,56px); }

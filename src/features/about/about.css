@@ -768,8 +768,8 @@
   }
   .ep-about-timeline-item__card {
     width: calc(100% - 48px);
-    margin-left: 48px !important;
-    margin-right: 0 !important;
+    margin-left:48px;
+    margin-right:0;
     padding: 14px 16px;
   }
   .ep-about-timeline-item__card-head {
