@@ -26,7 +26,14 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "../../lib/utils";
-import { languageOptions, localizePath, useLocale } from "../../i18n/locale";
+import { contentLocale, languageOptions, localizePath, useLocale, type ContentLocale } from "../../i18n/locale";
+
+const navCopy: Record<ContentLocale, { searchLanguage: string; noLanguage: string; openMenu: string; mainNav: string; breadcrumb: string; logoTitle: string }> = {
+  "pt-BR": { searchLanguage: "Buscar idioma", noLanguage: "Nenhum idioma encontrado.", openMenu: "Abrir menu", mainNav: "Navegação principal", breadcrumb: "Você está em", logoTitle: "Embarpet — Transporte Aéreo Internacional de Pets" },
+  en: { searchLanguage: "Search language", noLanguage: "No language found.", openMenu: "Open menu", mainNav: "Main navigation", breadcrumb: "Breadcrumb", logoTitle: "Embarpet — International Pet Air Transport" },
+  es: { searchLanguage: "Buscar idioma", noLanguage: "No se encontró ningún idioma.", openMenu: "Abrir menú", mainNav: "Navegación principal", breadcrumb: "Estás en", logoTitle: "Embarpet — Transporte aéreo internacional de mascotas" },
+  ja: { searchLanguage: "言語を検索", noLanguage: "該当する言語がありません。", openMenu: "メニューを開く", mainNav: "メインナビゲーション", breadcrumb: "現在の位置", logoTitle: "Embarpet — ペットの国際航空輸送" },
+};
 import { countryFlagSvg } from "../../lib/country-flag";
 
 export type NavigationLink = {
@@ -68,6 +75,7 @@ export function extractBadges(item?: { badge?: string; badges?: string[] } | nul
 
 export function LanguageSelector({ compact = false }: { compact?: boolean }) {
   const { locale, text } = useLocale();
+  const nav = navCopy[contentLocale(locale)];
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -122,8 +130,8 @@ export function LanguageSelector({ compact = false }: { compact?: boolean }) {
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Buscar idioma"
-              aria-label="Buscar idioma"
+              placeholder={nav.searchLanguage}
+              aria-label={nav.searchLanguage}
             />
           </label>
           <div className="ep-language-selector__list" role="listbox" aria-label={text.language}>
@@ -142,7 +150,7 @@ export function LanguageSelector({ compact = false }: { compact?: boolean }) {
                 {locale === option.code ? <Check size={14} aria-hidden="true" /> : null}
               </a>
             ))}
-            {filteredOptions.length === 0 ? <p>Nenhum idioma encontrado.</p> : null}
+            {filteredOptions.length === 0 ? <p>{nav.noLanguage}</p> : null}
           </div>
         </div>
       ) : null}
@@ -173,7 +181,8 @@ export function SiteHeader({
   mobileCtaLabel?: string;
   onCtaClick?: () => void;
 }) {
-  const { text, path } = useLocale();
+  const { locale, text, path } = useLocale();
+  const nav = navCopy[contentLocale(locale)];
   const [open, setOpen] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileAccordion, setMobileAccordion] = useState<string | null>(null);
@@ -342,10 +351,10 @@ export function SiteHeader({
     <>
       <a className="ep-skip-link" href="#conteudo" onClick={skipToContent}>{text.skipToContent}</a>
       <header className={cn("ep-site-header", overlay && "ep-site-header--overlay", !showMobileJourney && "ep-site-header--compact-mobile")}>
-        <nav className="ep-site-nav ep-container" aria-label="Main navigation">
+        <nav className="ep-site-nav ep-container" aria-label={nav.mainNav}>
           {/* Left: Logo + Desktop Menu */}
           <div className="ep-site-nav__left">
-            <a className="ep-site-logo" href={path("/")} title="Embarpet — Transporte Aéreo Internacional de Pets">
+            <a className="ep-site-logo" href={path("/")} title={nav.logoTitle}>
               <img src={logoSrc} alt="Embarpet" />
             </a>
 
@@ -554,7 +563,7 @@ export function SiteHeader({
             <button
               className="ep-nav-mobile-toggle"
               type="button"
-              aria-label={mobileOpen ? text.close : "Abrir menu"}
+              aria-label={mobileOpen ? text.close : nav.openMenu}
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((value) => !value)}
             >
@@ -660,7 +669,7 @@ export function SiteHeader({
               {/* Bottom Actions in Drawer */}
               <div className="ep-mobile-menu__bottom">
                 <button type="button" className="ep-button ep-button--primary ep-mobile-menu__cta-btn" onClick={openPrimaryCta}>
-                  <span>Iniciar Análise da Viagem</span>
+                  <span>{resolvedCta.label}</span>
                   <ArrowRight size={16} />
                 </button>
               </div>
