@@ -12,3 +12,4 @@ brand-audit-preview-*.png
 /outputs/
 skills-lock.json
 .ui-check/
+.claude/worktrees/
