@@ -83,11 +83,7 @@ export function DestinationPage({ destination, isLp = false }: { destination: De
       <FinalCtaSection onStartPlanning={() => startPlanning("final_cta")} />
     </main>
     <AnalysisModal open={analysisOpen} onClose={() => setAnalysisOpen(false)} initialRoute={analysisRoute} analyticsSource={analysisSource} />
-    <SiteFooter minimal logoSrc="/logo-embarpet-dark.png" note={destination.footerNote} brandCta={{ label: "Começar minha análise", href: "#planejar" }} quickLinks={[]} onAnalysisClick={() => startPlanning("footer")} groups={[
-      { title: "Sua viagem", links: [{ label: "Começar minha análise", href: "#planejar" }, { label: "Como ajudamos", href: "#plano" }] },
-      { title: "Embarpet", links: [{ label: "Por que a Embarpet", href: "#autoridade" }, { label: "Falar sobre meu pet", href: "#planejar" }] },
-      { title: "Dúvidas", links: [{ label: "Perguntas frequentes", href: "#faq" }, { label: "Voltar ao início", href: "#planejar" }] },
-    ]} showLanguageLink={false} />
+    <SiteFooter onAnalysisClick={() => startPlanning("footer")} />
   </>;
 }
 

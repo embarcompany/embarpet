@@ -16,7 +16,6 @@ export type DestinationLandingContent = {
     introHighlight: string;
   };
   methodArrivalCopy: string;
-  footerNote: string;
   servicesHeading: string;
   servicesHeadingHighlight: string;
   servicesIntro: string;
@@ -66,7 +65,6 @@ export const unitedStatesDestination: DestinationLandingContent = {
     introHighlight: "Conte sobre seu pet e a sua viagem.",
   },
   methodArrivalCopy: "A Embarpet coordena cada etapa da viagem para que o seu pet chegue aos Estados Unidos com você.",
-  footerNote: "Planejamento individual para a viagem do seu pet aos Estados Unidos.",
   servicesHeading: "Nossos serviços para a",
   servicesHeadingHighlight: "viagem internacional do seu pet",
   servicesIntro: "Do CVI à caixa de transporte, cada serviço é definido conforme seu pet, sua rota e as exigências do destino.",
@@ -89,9 +87,9 @@ export const unitedStatesDestination: DestinationLandingContent = {
     intro: "Uma viagem para os Estados Unidos não é uma rota genérica.",
     introHighlight: "O destino final ajuda a definir como o seu pet chega com você.",
     cards: [
-      { place: "Flórida", label: "Rota muito procurada", image: "https://images.unsplash.com/photo-1661135650005-943711eef1e7?auto=format&fit=crop&w=1400&q=85", imageAlt: "Arquitetura tropical e palmeiras em Miami, Flórida", copy: "Muitas famílias brasileiras escolhem a Flórida para começar uma nova fase perto de quem amam.", route: "A rota é lida de acordo com o aeroporto, o período e o perfil do seu pet.", tone: "sun" },
-      { place: "Nova York e Nordeste", label: "Conexões importam", image: "https://images.unsplash.com/photo-1629570772056-6344e30d3592?auto=format&fit=crop&w=1400&q=85", imageAlt: "Skyline de Manhattan visto da água", copy: "Quando a família chega ao Nordeste, cada trecho da viagem precisa fazer sentido até o destino final.", route: "Origem, conexão e operação são avaliadas juntas antes de decidir.", tone: "city" },
-      { place: "Califórnia e Costa Oeste", label: "Uma jornada mais longa", image: "https://images.unsplash.com/photo-1446038236174-69712e24d137?auto=format&fit=crop&w=1400&q=85", imageAlt: "Falésias e Oceano Pacífico na costa da Califórnia", copy: "Para chegar mais longe com o seu pet, o planejamento começa antes de definir o dia do voo.", route: "A viagem é construída olhando a rota completa, não apenas a passagem.", tone: "coast" },
+      { place: "Flórida", label: "Rota muito procurada", image: "/destinos/florida.webp", imageAlt: "Arquitetura tropical e palmeiras em Miami, Flórida", copy: "Muitas famílias brasileiras escolhem a Flórida para começar uma nova fase perto de quem amam.", route: "A rota é lida de acordo com o aeroporto, o período e o perfil do seu pet.", tone: "sun" },
+      { place: "Nova York e Nordeste", label: "Conexões importam", image: "/destinos/nova-york-e-nordeste.webp", imageAlt: "Skyline de Manhattan visto da água", copy: "Quando a família chega ao Nordeste, cada trecho da viagem precisa fazer sentido até o destino final.", route: "Origem, conexão e operação são avaliadas juntas antes de decidir.", tone: "city" },
+      { place: "Califórnia e Costa Oeste", label: "Uma jornada mais longa", image: "/destinos/california-e-costa-oeste.webp", imageAlt: "Falésias e Oceano Pacífico na costa da Califórnia", copy: "Para chegar mais longe com o seu pet, o planejamento começa antes de definir o dia do voo.", route: "A viagem é construída olhando a rota completa, não apenas a passagem.", tone: "coast" },
     ],
   },
 };
@@ -114,7 +112,6 @@ export const portugalDestination: DestinationLandingContent = {
     introHighlight: "Conte sobre seu pet e a sua viagem.",
   },
   methodArrivalCopy: "A Embarpet planeja e coordena cada etapa para que o seu pet desembarque com tranquilidade e segurança em Portugal.",
-  footerNote: "Planejamento individual para a viagem do seu pet a Portugal.",
   servicesHeading: "Nossos serviços para a",
   servicesHeadingHighlight: "viagem do seu pet para Portugal",
   servicesIntro: "Da sorologia de raiva ao CVI e caixa de transporte, organizamos cada detalhe da entrada na União Europeia.",
@@ -137,9 +134,9 @@ export const portugalDestination: DestinationLandingContent = {
     intro: "A entrada em Portugal exige planejamento rigoroso de rota e aeroporto de chegada.",
     introHighlight: "Conectamos sua origem no Brasil ao destino final português.",
     cards: [
-      { place: "Lisboa e Região Central", label: "Porta de entrada principal", image: "https://images.unsplash.com/photo-1509840841025-9088ba78a826?auto=format&fit=crop&w=1400&q=85", imageAlt: "Vista panorâmica dos telhados e rio Tejo em Lisboa", copy: "Principal hub aéreo com voos diretos de várias capitais brasileiras e posto de inspeção veterinária no aeroporto Humberto Delgado (LIS).", route: "Análise de voos diretos para minimizar o tempo de deslocamento do seu pet.", tone: "city" },
-      { place: "Porto e Norte", label: "Conexão e conforto", image: "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=1400&q=85", imageAlt: "Ponte Dom Luís I e rio Douro no Porto", copy: "Excelente opção para famílias que vão residir no norte do país, com desembarque estruturado no aeroporto Francisco Sá Carneiro (OPO).", route: "Operação desenhada considerando a rota direta ou conexão otimizada.", tone: "sun" },
-      { place: "Algarve e Ilhas", label: "Rotas integradas", image: "https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?auto=format&fit=crop&w=1400&q=85", imageAlt: "Falésias douradas e mar azul no litoral do Algarve", copy: "Para o sul ou regiões insulares (Madeira e Açores), planejamos a recepção e conexão aérea ou terrestre com total acolhimento.", route: "Planejamento estendido até a entrega na porta da sua nova residência.", tone: "coast" },
+      { place: "Lisboa e Região Central", label: "Porta de entrada principal", image: "/destinos/lisboa-e-regiao-central.webp", imageAlt: "Vista panorâmica dos telhados e rio Tejo em Lisboa", copy: "Principal hub aéreo com voos diretos de várias capitais brasileiras e posto de inspeção veterinária no aeroporto Humberto Delgado (LIS).", route: "Análise de voos diretos para minimizar o tempo de deslocamento do seu pet.", tone: "city" },
+      { place: "Porto e Norte", label: "Conexão e conforto", image: "/destinos/porto-e-norte.webp", imageAlt: "Ponte Dom Luís I e rio Douro no Porto", copy: "Excelente opção para famílias que vão residir no norte do país, com desembarque estruturado no aeroporto Francisco Sá Carneiro (OPO).", route: "Operação desenhada considerando a rota direta ou conexão otimizada.", tone: "sun" },
+      { place: "Algarve e Ilhas", label: "Rotas integradas", image: "/destinos/algarve-e-ilhas.webp", imageAlt: "Falésias douradas e mar azul no litoral do Algarve", copy: "Para o sul ou regiões insulares (Madeira e Açores), planejamos a recepção e conexão aérea ou terrestre com total acolhimento.", route: "Planejamento estendido até a entrega na porta da sua nova residência.", tone: "coast" },
     ],
   },
 };
@@ -162,7 +159,6 @@ export const spainDestination: DestinationLandingContent = {
     introHighlight: "Conte sobre seu pet e a sua viagem.",
   },
   methodArrivalCopy: "A Embarpet cuida de toda a jornada técnica e documental para o desembarque seguro do seu pet na Espanha.",
-  footerNote: "Planejamento individual para a viagem do seu pet à Espanha.",
   servicesHeading: "Nossos serviços para a",
   servicesHeadingHighlight: "viagem do seu pet para a Espanha",
   servicesIntro: "Da preparação veterinária ao desembarque em Madrid, Barcelona ou outras províncias espanholas.",
@@ -185,9 +181,9 @@ export const spainDestination: DestinationLandingContent = {
     intro: "Madrid, Barcelona e outras províncias contam com exigências específicas de inspeção veterinária aeroportuária.",
     introHighlight: "Estruturamos o trajeto mais confortável para o seu companheiro.",
     cards: [
-      { place: "Madrid e Centro", label: "Hub principal", image: "https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&w=1400&q=85", imageAlt: "Palácio de Cibeles e praça iluminada em Madrid", copy: "O aeroporto de Madrid-Barajas (MAD) é a principal porta de entrada com voos diretos e posto alfandegário de controle veterinário (PIF).", route: "Rotas diretas que facilitam o desembaraço rápido na chegada.", tone: "city" },
-      { place: "Barcelona e Catalunha", label: "Litoral mediterrâneo", image: "https://images.unsplash.com/photo-1583422409516-2895a77efded?auto=format&fit=crop&w=1400&q=85", imageAlt: "Parque Güell com vista de Barcelona e mar", copy: "Conexões estruturadas para o aeroporto El Prat (BCN) ou transfer rodoviário a partir de Madrid com total acompanhamento.", route: "Planejamento logístico adaptado ao destino final na Catalunha.", tone: "sun" },
-      { place: "Valência e Andaluzia", label: "Sul e Levante", image: "https://images.unsplash.com/photo-1568084680786-a84f91d1153c?auto=format&fit=crop&w=1400&q=85", imageAlt: "Arquitetura histórica e praças em Sevilha, Andaluzia", copy: "Atendimento coordenado para cidades como Sevilha, Málaga e Valência, assegurando bem-estar após o voo internacional.", route: "Conexão de voos internos ou transporte terrestre dedicado.", tone: "coast" },
+      { place: "Madrid e Centro", label: "Hub principal", image: "/destinos/madrid-e-centro.webp", imageAlt: "Palácio de Cibeles e praça iluminada em Madrid", copy: "O aeroporto de Madrid-Barajas (MAD) é a principal porta de entrada com voos diretos e posto alfandegário de controle veterinário (PIF).", route: "Rotas diretas que facilitam o desembaraço rápido na chegada.", tone: "city" },
+      { place: "Barcelona e Catalunha", label: "Litoral mediterrâneo", image: "/destinos/barcelona-e-catalunha.webp", imageAlt: "Parque Güell com vista de Barcelona e mar", copy: "Conexões estruturadas para o aeroporto El Prat (BCN) ou transfer rodoviário a partir de Madrid com total acompanhamento.", route: "Planejamento logístico adaptado ao destino final na Catalunha.", tone: "sun" },
+      { place: "Valência e Andaluzia", label: "Sul e Levante", image: "/destinos/valencia-e-andaluzia.webp", imageAlt: "Arquitetura histórica e praças em Sevilha, Andaluzia", copy: "Atendimento coordenado para cidades como Sevilha, Málaga e Valência, assegurando bem-estar após o voo internacional.", route: "Conexão de voos internos ou transporte terrestre dedicado.", tone: "coast" },
     ],
   },
 };
@@ -210,7 +206,6 @@ export const italyDestination: DestinationLandingContent = {
     introHighlight: "Conte sobre seu pet e a sua viagem.",
   },
   methodArrivalCopy: "A Embarpet planeja a melhor rota e cuida de todas as exigências sanitárias para seu pet chegar bem à Itália.",
-  footerNote: "Planejamento individual para a viagem do seu pet à Itália.",
   servicesHeading: "Nossos serviços para a",
   servicesHeadingHighlight: "viagem do seu pet para a Itália",
   servicesIntro: "Cuidamos de cada etapa burocrática e operacional para que a entrada do seu pet na Itália seja tranquila.",
@@ -233,9 +228,9 @@ export const italyDestination: DestinationLandingContent = {
     intro: "Do norte ao sul da Itália, planejamos a logística ideal de chegada e acolhimento.",
     introHighlight: "Conforto e segurança para seu pet em cada etapa.",
     cards: [
-      { place: "Roma e Região Central", label: "Conexão internacional", image: "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1400&q=85", imageAlt: "Coliseu e paisagem histórica de Roma ao entardecer", copy: "O aeroporto Leonardo da Vinci / Fiumicino (FCO) conta com voos diretos e posto veterinário de fronteira para recepção.", route: "Rotas diretas que reduzem o estresse da viagem internacional.", tone: "city" },
-      { place: "Milão e Norte", label: "Centro econômico", image: "https://images.unsplash.com/photo-1513581166391-887a96ddeafd?auto=format&fit=crop&w=1400&q=85", imageAlt: "Duomo de Milão e arquitetura clássica italiana", copy: "O aeroporto de Malpensa (MXP) oferece ampla malha de conexões para quem vai residir na Lombardia, Piemonte ou Vêneto.", route: "Desembarque ágil e planejamento de conexão terrestre na Itália.", tone: "sun" },
-      { place: "Sul da Itália e Ilhas", label: "Mediterrâneo", image: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1400&q=85", imageAlt: "Costa Amalfitana com casas coloridas e mar azul", copy: "Para destinos no sul ou nas ilhas (Sicília e Sardenha), desenhamos conexões com intervalos seguros para descanso do animal.", route: "Acompanhamento contínuo até a chegada à sua nova casa.", tone: "coast" },
+      { place: "Roma e Região Central", label: "Conexão internacional", image: "/destinos/roma-e-regiao-central.webp", imageAlt: "Coliseu e paisagem histórica de Roma ao entardecer", copy: "O aeroporto Leonardo da Vinci / Fiumicino (FCO) conta com voos diretos e posto veterinário de fronteira para recepção.", route: "Rotas diretas que reduzem o estresse da viagem internacional.", tone: "city" },
+      { place: "Milão e Norte", label: "Centro econômico", image: "/destinos/milao-e-norte.webp", imageAlt: "Duomo de Milão e arquitetura clássica italiana", copy: "O aeroporto de Malpensa (MXP) oferece ampla malha de conexões para quem vai residir na Lombardia, Piemonte ou Vêneto.", route: "Desembarque ágil e planejamento de conexão terrestre na Itália.", tone: "sun" },
+      { place: "Sul da Itália e Ilhas", label: "Mediterrâneo", image: "/destinos/sul-da-italia-e-ilhas.webp", imageAlt: "Costa Amalfitana com casas coloridas e mar azul", copy: "Para destinos no sul ou nas ilhas (Sicília e Sardenha), desenhamos conexões com intervalos seguros para descanso do animal.", route: "Acompanhamento contínuo até a chegada à sua nova casa.", tone: "coast" },
     ],
   },
 };
@@ -258,7 +253,6 @@ export const argentinaDestination: DestinationLandingContent = {
     introHighlight: "Conte sobre seu pet e a sua viagem.",
   },
   methodArrivalCopy: "A Embarpet orienta e coordena o transporte aéreo do seu pet para a Argentina com agilidade e total conformidade.",
-  footerNote: "Planejamento individual para a viagem do seu pet à Argentina.",
   servicesHeading: "Nossos serviços para a",
   servicesHeadingHighlight: "viagem do seu pet para a Argentina",
   servicesIntro: "Processo simplificado pelas normas do Mercosul, com planejamento ágil e suporte completo.",
@@ -281,9 +275,9 @@ export const argentinaDestination: DestinationLandingContent = {
     intro: "Com voos curtos e regras integradas pelo Mercosul, viajar com seu pet para a Argentina é um processo seguro e ágil.",
     introHighlight: "Planejamos cada detalhe do embarque.",
     cards: [
-      { place: "Buenos Aires e Grande Buenos Aires", label: "Capital e arredores", image: "https://images.unsplash.com/photo-1589909202802-8f4aadce1849?auto=format&fit=crop&w=1400&q=85", imageAlt: "Obelisco e Avenida 9 de Julho em Buenos Aires", copy: "Entrada pelos aeroportos de Ezeiza (EZE) ou Aeroparque (AEP), com múltiplas opções de voos diretos diários saindo do Brasil.", route: "Voos rápidos de 3 horas com desembarque simples e acolhedor.", tone: "city" },
-      { place: "Córdoba e Região Central", label: "Interior argentino", image: "https://images.unsplash.com/photo-1612294037637-ec328d0e075e?auto=format&fit=crop&w=1400&q=85", imageAlt: "Serras e paisagem natural de Córdoba, Argentina", copy: "Atendimento para cidades universitárias e polos do interior, conectando voos com segurança e conforto térmico.", route: "Rotas diretas ou conexões curtas para minimizar o manuseio.", tone: "sun" },
-      { place: "Mendoza e Patagônia", label: "Regiões sul e andina", image: "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1400&q=85", imageAlt: "Montanhas dos Andes com neve e vinhedos em Mendoza", copy: "Planejamento especial para rotas com variações climáticas, garantindo que o pet viaje protegido contra o frio ou calor.", route: "Cuidados térmicos e caixas preparadas para a altitude e clima.", tone: "coast" },
+      { place: "Buenos Aires e Grande Buenos Aires", label: "Capital e arredores", image: "/destinos/buenos-aires-e-grande-buenos-aires.webp", imageAlt: "Obelisco e Avenida 9 de Julho em Buenos Aires", copy: "Entrada pelos aeroportos de Ezeiza (EZE) ou Aeroparque (AEP), com múltiplas opções de voos diretos diários saindo do Brasil.", route: "Voos rápidos de 3 horas com desembarque simples e acolhedor.", tone: "city" },
+      { place: "Córdoba e Região Central", label: "Interior argentino", image: "/destinos/cordoba-e-regiao-central.webp", imageAlt: "Serras e paisagem natural de Córdoba, Argentina", copy: "Atendimento para cidades universitárias e polos do interior, conectando voos com segurança e conforto térmico.", route: "Rotas diretas ou conexões curtas para minimizar o manuseio.", tone: "sun" },
+      { place: "Mendoza e Patagônia", label: "Regiões sul e andina", image: "/destinos/mendoza-e-patagonia.webp", imageAlt: "Montanhas dos Andes com neve e vinhedos em Mendoza", copy: "Planejamento especial para rotas com variações climáticas, garantindo que o pet viaje protegido contra o frio ou calor.", route: "Cuidados térmicos e caixas preparadas para a altitude e clima.", tone: "coast" },
     ],
   },
 };
@@ -306,7 +300,6 @@ export const uruguayDestination: DestinationLandingContent = {
     introHighlight: "Conte sobre seu pet e a sua viagem.",
   },
   methodArrivalCopy: "A Embarpet coordena o planejamento e a documentação para a viagem do seu pet ao Uruguai com tranquilidade.",
-  footerNote: "Planejamento individual para a viagem do seu pet ao Uruguai.",
   servicesHeading: "Nossos serviços para a",
   servicesHeadingHighlight: "viagem do seu pet para o Uruguai",
   servicesIntro: "Documentação Mercosul, CVI e logística aérea para cães e gatos chegarem com segurança ao território uruguaio.",
@@ -329,9 +322,9 @@ export const uruguayDestination: DestinationLandingContent = {
     intro: "Proximidade geográfica e regras unificadas facilitam a transição da sua família para o Uruguai.",
     introHighlight: "Organizamos a chegada do seu companheiro.",
     cards: [
-      { place: "Montevidéu e Região Metropolitana", label: "Capital uruguaia", image: "https://images.unsplash.com/photo-1599839575945-a9e5af0c3fa5?auto=format&fit=crop&w=1400&q=85", imageAlt: "Rambla de Montevidéu e costa ao pôr do sol", copy: "Desembarque no moderno aeroporto internacional de Carrasco (MVD), com inspeção sanitária eficiente e rápida liberação.", route: "Rotas aéreas diretas com média de 2h30 de voo saindo de São Paulo.", tone: "city" },
-      { place: "Punta del Este e Maldonado", label: "Litoral leste", image: "https://images.unsplash.com/photo-1596484552834-6a58f850e0a1?auto=format&fit=crop&w=1400&q=85", imageAlt: "Praia e arquitetura litorânea em Punta del Este", copy: "Destino muito procurado por famílias brasileiras, com conexões sazonais ou transfer terrestre confortável a partir de Montevidéu.", route: "Logística integrada até a porta da residência no litoral.", tone: "sun" },
-      { place: "Colônia e Interior", label: "Região histórica e oeste", image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=85", imageAlt: "Ruas históricas de pedra em Colonia del Sacramento", copy: "Planejamento logístico para regiões fluviais ou do interior do país, com foco no bem-estar durante todo o trajeto.", route: "Planejamento sob medida para viagens terrestres e fluviais complementares.", tone: "coast" },
+      { place: "Montevidéu e Região Metropolitana", label: "Capital uruguaia", image: "/destinos/montevideu-e-regiao-metropolitana.webp", imageAlt: "Rambla de Montevidéu e costa ao pôr do sol", copy: "Desembarque no moderno aeroporto internacional de Carrasco (MVD), com inspeção sanitária eficiente e rápida liberação.", route: "Rotas aéreas diretas com média de 2h30 de voo saindo de São Paulo.", tone: "city" },
+      { place: "Punta del Este e Maldonado", label: "Litoral leste", image: "/destinos/punta-del-este-e-maldonado.webp", imageAlt: "Praia e arquitetura litorânea em Punta del Este", copy: "Destino muito procurado por famílias brasileiras, com conexões sazonais ou transfer terrestre confortável a partir de Montevidéu.", route: "Logística integrada até a porta da residência no litoral.", tone: "sun" },
+      { place: "Colônia e Interior", label: "Região histórica e oeste", image: "/destinos/colonia-e-interior.webp", imageAlt: "Ruas históricas de pedra em Colonia del Sacramento", copy: "Planejamento logístico para regiões fluviais ou do interior do país, com foco no bem-estar durante todo o trajeto.", route: "Planejamento sob medida para viagens terrestres e fluviais complementares.", tone: "coast" },
     ],
   },
 };
@@ -354,7 +347,6 @@ export const paraguayDestination: DestinationLandingContent = {
     introHighlight: "Conte sobre seu pet e a sua viagem.",
   },
   methodArrivalCopy: "A Embarpet planeja cada etapa documental e de transporte para a chegada segura do seu pet ao Paraguai.",
-  footerNote: "Planejamento individual para a viagem do seu pet ao Paraguai.",
   servicesHeading: "Nossos serviços para a",
   servicesHeadingHighlight: "viagem do seu pet para o Paraguai",
   servicesIntro: "Do CVI às normas do Senacsa, cuidamos de toda a operação para uma viagem sem imprevistos.",
@@ -377,9 +369,9 @@ export const paraguayDestination: DestinationLandingContent = {
     intro: "Conectamos sua cidade de origem no Brasil ao Paraguai com segurança e agilidade.",
     introHighlight: "Transporte planejado para o bem-estar do seu pet.",
     cards: [
-      { place: "Assunção e Grande Assunção", label: "Capital", image: "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=1400&q=85", imageAlt: "Vista urbana de Assunção, Paraguai", copy: "Chegada pelo aeroporto internacional Silvio Pettirossi (ASU), com suporte operacional para liberação aduaneira ágil.", route: "Voos curtos com conexões diretas a partir de São Paulo e Curitiba.", tone: "city" },
-      { place: "Ciudad del Este e Tríplice Fronteira", label: "Região de fronteira", image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1400&q=85", imageAlt: "Ponte da Amizade e trânsito fronteiriço", copy: "Logística especializada para a região de fronteira, alinhando transporte aéreo e transfer terrestre com toda a documentação legal.", route: "Planejamento para trânsito terrestre ou conexões pelo aeroporto Guaraní (AGT).", tone: "sun" },
-      { place: "Encarnación e Interior", label: "Sul e polos agrícolas", image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=85", imageAlt: "Paisagens rurais e campos verdes no interior do Paraguai", copy: "Atendimento estendido para famílias e profissionais que se mudam para o interior e polos produtivos do Paraguai.", route: "Acompanhamento logístico completo até o destino final.", tone: "coast" },
+      { place: "Assunção e Grande Assunção", label: "Capital", image: "/destinos/assuncao-e-grande-assuncao.webp", imageAlt: "Vista urbana de Assunção, Paraguai", copy: "Chegada pelo aeroporto internacional Silvio Pettirossi (ASU), com suporte operacional para liberação aduaneira ágil.", route: "Voos curtos com conexões diretas a partir de São Paulo e Curitiba.", tone: "city" },
+      { place: "Ciudad del Este e Tríplice Fronteira", label: "Região de fronteira", image: "/destinos/ciudad-del-este-e-triplice-fronteira.webp", imageAlt: "Ponte da Amizade e trânsito fronteiriço", copy: "Logística especializada para a região de fronteira, alinhando transporte aéreo e transfer terrestre com toda a documentação legal.", route: "Planejamento para trânsito terrestre ou conexões pelo aeroporto Guaraní (AGT).", tone: "sun" },
+      { place: "Encarnación e Interior", label: "Sul e polos agrícolas", image: "/destinos/encarnacion-e-interior.webp", imageAlt: "Paisagens rurais e campos verdes no interior do Paraguai", copy: "Atendimento estendido para famílias e profissionais que se mudam para o interior e polos produtivos do Paraguai.", route: "Acompanhamento logístico completo até o destino final.", tone: "coast" },
     ],
   },
 };

@@ -134,6 +134,9 @@ const localeFallback: Record<Locale, keyof typeof translatedCopy> = {
   fr: "en", it: "en", de: "en", nl: "en", zh: "en", ko: "en", ar: "en", ru: "en",
 };
 const getCopy = (locale: Locale): Copy => translatedCopy[localeFallback[locale]];
+/** Idiomas com conteúdo próprio nas páginas internas; os demais caem no inglês (pt-PT no pt-BR). */
+export type ContentLocale = keyof typeof translatedCopy;
+export const contentLocale = (locale: Locale): ContentLocale => localeFallback[locale];
 type LocaleContextValue = { locale: Locale; text: Copy; path: (path?: string) => string; setLocale: (locale: Locale) => void };
 const LocaleContext = createContext<LocaleContextValue | null>(null);
 
