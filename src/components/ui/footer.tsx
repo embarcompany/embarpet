@@ -88,7 +88,7 @@ export function SiteFooter({ onAnalysisClick }: { onAnalysisClick?: () => void }
         </div>
         <div className="ep-footer-bottom">
           <span>© {new Date().getFullYear()} Embarpet · {copy.rights}</span>
-          <span className="ep-footer-credit">Criado por <a href="https://igormarin.com.br" target="_blank" rel="noopener noreferrer">Igor Marin Santos</a> · Rastreado por <a href="https://montuan.com.br" target="_blank" rel="noopener noreferrer">Fernando Montuan</a></span>
+          <span className="ep-footer-credit">Criado por <a href="https://igormarin.io" target="_blank" rel="noopener noreferrer">Igor Marin Santos</a> · Rastreado por <a href="https://montuan.com.br" target="_blank" rel="noopener noreferrer">Fernando Montuan</a></span>
         </div>
       </div>
     </footer>
