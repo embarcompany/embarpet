@@ -745,3 +745,23 @@ main[tabindex="-1"]:focus { outline:none; }
   .ep-footer-nav { grid-template-columns:1fr 1fr; row-gap:28px; }
   .ep-footer-bottom { flex-direction:column; padding-bottom:88px; }
 }
+
+/* CTA antes do rodapé: o mesmo em todas as páginas. Faixa clara, cartão arredondado e o pet recortado saindo do topo do cartão. */
+.ep-prefooter-cta { padding:clamp(56px,7vw,104px) 0 clamp(48px,6vw,88px); background:var(--ep-soft); }
+.ep-prefooter-cta__card { position:relative; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); align-items:center; min-height:340px; padding:clamp(32px,5vw,64px); border-radius:28px; background:linear-gradient(135deg,#bfeee9 0%,#d9efc4 100%); }
+.ep-prefooter-cta__content { position:relative; z-index:1; max-width:520px; }
+.ep-prefooter-cta__content h2 { margin:0; color:var(--ep-teal); font-size:clamp(28px,calc(2vw + 16px),44px); font-weight:600; letter-spacing:-.02em; line-height:1.12; text-wrap:balance; }
+.ep-prefooter-cta__content h2 em { color:var(--ep-turq-deep); font-style:italic; font-weight:600; }
+.ep-prefooter-cta__content p { max-width:440px; margin:16px 0 28px; color:var(--ep-ink); font-size:16px; line-height:1.6; }
+.ep-prefooter-cta__button { display:inline-flex; min-height:52px; align-items:center; gap:10px; padding:0 26px; border:0; border-radius:999px; background:var(--ep-teal); color:#fff; font:inherit; font-size:16px; font-weight:600; cursor:pointer; transition:background-color .18s ease, transform .18s ease; }
+.ep-prefooter-cta__button:hover { background:#032f34; transform:translateY(-1px); }
+.ep-prefooter-cta__button:focus-visible { outline:3px solid var(--ep-turq-deep); outline-offset:3px; }
+.ep-prefooter-cta__visual { position:relative; align-self:stretch; }
+.ep-prefooter-cta__visual::before { position:absolute; right:6%; bottom:-10%; width:min(380px,90%); aspect-ratio:1; border-radius:50%; background:rgba(255,255,255,.45); content:""; }
+.ep-prefooter-cta__visual img { position:absolute; right:0; bottom:calc(-1 * clamp(32px,5vw,64px)); width:min(440px,112%); height:auto; filter:drop-shadow(0 18px 28px rgba(5,67,74,.18)); }
+@media (max-width:760px) {
+  .ep-prefooter-cta__card { grid-template-columns:1fr; min-height:0; padding-bottom:0; overflow:hidden; text-align:left; }
+  .ep-prefooter-cta__visual { height:260px; margin-top:12px; }
+  .ep-prefooter-cta__visual::before { right:50%; bottom:-30px; width:260px; transform:translateX(50%); }
+  .ep-prefooter-cta__visual img { right:50%; bottom:0; width:280px; transform:translateX(50%); }
+}

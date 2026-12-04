@@ -17,7 +17,7 @@ import {
   Stethoscope,
   Target,
 } from "lucide-react";
-import { ScrollFlyIn } from "../../components/ui/hero-section-3";
+import { PreFooterCta } from "../../components/ui/pre-footer-cta";
 import { CaseDragCards } from "../../components/ui/case-drag-cards";
 import { AdaptiveHeader } from "../../components/ui/navigation";
 import { SiteFooter } from "../../components/ui/footer";
@@ -504,27 +504,7 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
         {/* ==================================================================
             9. FINAL IMPACT & CTA: ScrollFlyIn (O destino pode mudar. A família vai junto.)
             ================================================================== */}
-        <ScrollFlyIn className="ep-final-fly-in" imageUrl="/embarpet-cta-plane-top.webp" imageAlt={content.final.imageAlt}>
-          <div className="mx-auto max-w-3xl px-4 text-center">
-            <div className="ep-final-impact" aria-label={content.final.impactAriaLabel}>
-              <span className="ep-final-impact__avatars" aria-hidden="true"><i /><i /><i /><i /></span>
-              <strong>{content.final.impactCount}</strong>
-              <small>{content.final.impactLine1}<br />{content.final.impactLine2}</small>
-            </div>
-            <p className="ep-about-final-manifesto-quote">
-              {content.final.quoteBefore}<strong>{content.final.quoteStrong}</strong>{content.final.quoteAfter}
-            </p>
-            <h2 className="mt-2 text-5xl font-bold leading-tight text-white md:text-7xl">
-              {content.final.title.lead}<em style={{ color: "var(--ep-lime)", fontStyle: "normal" }}>{content.final.title.em}</em>
-            </h2>
-            <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-white/75">
-              {content.final.copy}
-            </p>
-            <button type="button" onClick={() => openAnalysis()} className="ep-button ep-button--primary mt-8">
-              {content.final.cta}
-            </button>
-          </div>
-        </ScrollFlyIn>
+        <PreFooterCta onStart={() => openAnalysis()} />
       </main>
 
       <SiteFooter onAnalysisClick={() => openAnalysis()} />
