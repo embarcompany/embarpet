@@ -19,6 +19,9 @@ const ROUTES = (args.routes ? String(args.routes).split(",") : [
   ...["estados-unidos", "portugal", "espanha", "italia", "argentina", "uruguai", "paraguai"].map((s) => `/destinos/${s}`),
   ...["viagem-na-cabine", "bagagem-acompanhada", "compartimento-de-cargas", "suporte-emocional"].map((s) => `/modalidades/${s}`),
   "/viajar", "/obrigado",
+  // Uma amostra das versões traduzidas: textos mais longos (en/es) ou sem espaços (ja) quebram layout de outro jeito.
+  "/en/sobre", "/es/pet-luxo", "/ja/sobre", "/en/destinos/portugal", "/es/destinos/argentina", "/ja/destinos/estados-unidos",
+  "/en/modalidades/compartimento-de-cargas", "/ja/modalidades/viagem-na-cabine",
 ]);
 const WIDTHS = args.widths ? String(args.widths).split(",").map(Number) : [320, 390, 768, 1024, 1440];
 // Loops que comunicam algo (atendimento ao vivo, conteúdo rolando) e podem ficar.
