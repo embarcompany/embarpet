@@ -21,6 +21,68 @@ export type ModalityContent = {
   faqs: Array<{ question: string; answer: string }>;
   seo: { title: string; description: string };
 };
+export type ModalityStorytelling = {
+  reassuranceTitle: string;
+  reassuranceTitleHighlight: string;
+  reassuranceCopy: string;
+  reassurancePoints: string[];
+};
+
+/** Textos fixos da página de modalidade (fora do conteúdo editorial de cada slug). */
+export type ModalityPageCopy = {
+  /** Separador entre título e destaque: espaço em idiomas latinos, vazio em japonês. */
+  titleGap: string;
+  nav: { authority: string; process: string; faq: string };
+  analysisCta: string;
+  understandCta: string;
+  understandEyebrow: string;
+  reassuranceEyebrow: string;
+  processEyebrow: string;
+  processTitle: string;
+  decisionEyebrow: string;
+  faqEyebrow: (label: string) => string;
+  faqTitle: string;
+  faqSupportTitle: string;
+  faqSupportCopy: (label: string) => string;
+  whatsappCta: string;
+  decisionMap: {
+    eyebrow: string;
+    title: string;
+    copy: string;
+    cta: string;
+    cards: [{ title: string; copy: string }, { title: string; copy: string }, { title: string; copy: string }, { title: string; copy: string }];
+  };
+};
+
+export const modalityPageCopyPtBr: ModalityPageCopy = {
+  titleGap: " ",
+  nav: { authority: "Por que a Embarpet", process: "Como funciona", faq: "Dúvidas" },
+  analysisCta: "Começar minha análise",
+  understandCta: "Entender modalidade",
+  understandEyebrow: "Entenda esta modalidade",
+  reassuranceEyebrow: "O que muda com uma boa análise",
+  processEyebrow: "Do primeiro contato ao embarque",
+  processTitle: "Cada etapa existe para dar clareza à decisão",
+  decisionEyebrow: "Quando ela pode fazer sentido",
+  faqEyebrow: (label) => `Dúvidas sobre ${label.toLocaleLowerCase("pt-BR")}`,
+  faqTitle: "Respostas antes de decidir",
+  faqSupportTitle: "Ainda com dúvidas?",
+  faqSupportCopy: (label) => `Fale direto com a Maya pelo WhatsApp e tire suas dúvidas sobre ${label.toLocaleLowerCase("pt-BR")} antes de decidir.`,
+  whatsappCta: "Falar com a equipe",
+  decisionMap: {
+    eyebrow: "Mapa da decisão",
+    title: "A modalidade certa nasce quando rota, caixa e prazo se encaixam",
+    copy: "Bagagem acompanhada pode ser uma excelente alternativa, mas ela não é decidida só pelo desejo de ir no mesmo voo. Primeiro, a gente entende o contexto para reduzir improviso no aeroporto.",
+    cta: "Ver se serve para minha rota",
+    cards: [
+      { title: "Tutor e pet no mesmo roteiro", copy: "A família segue no voo e a operação do pet precisa conversar com esse itinerário." },
+      { title: "Caixa validada antes da reserva", copy: "Medidas, ventilação e padrão aceito pela companhia entram na decisão." },
+      { title: "Companhia e rota compatíveis", copy: "Nem toda rota aceita a mesma modalidade, conexão ou prazo operacional." },
+      { title: "Documentação dentro do tempo certo", copy: "O cronograma evita que exigências apareçam só perto do embarque." },
+    ],
+  },
+};
+
 const sharedFaqs = [
   {
     question: "Como saber qual modalidade é adequada para meu pet?",
@@ -90,12 +152,7 @@ export const modalityContent: Record<ModalitySlug, ModalityContent> = {
 
 /** Conteúdo de tensão e resolução: evita uma LP técnica demais e faz cada
  * modalidade responder à dúvida que a família realmente traz para a conversa. */
-export const modalityStorytelling: Record<ModalitySlug, {
-  reassuranceTitle: string;
-  reassuranceTitleHighlight: string;
-  reassuranceCopy: string;
-  reassurancePoints: string[];
-}> = {
+export const modalityStorytelling: Record<ModalitySlug, ModalityStorytelling> = {
   "viagem-na-cabine": {
     reassuranceTitle: "Cada critério é conferido",
     reassuranceTitleHighlight: "antes de prometer a cabine",
