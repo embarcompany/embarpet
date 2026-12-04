@@ -549,7 +549,7 @@ export function SiteHeader({
           <div className="ep-site-nav__mobile-controls">
             {showLanguage ? <LanguageSelector compact /> : null}
             <button className="ep-nav-mobile-cta" type="button" onClick={openPrimaryCta}>
-              <span>{mobileCtaLabel ?? (resolvedCta.label === text.analyze ? "Analisar viagem" : resolvedCta.label)}</span>
+              <span>{mobileCtaLabel ?? resolvedCta.label}</span>
             </button>
             <button
               className="ep-nav-mobile-toggle"
@@ -687,8 +687,8 @@ export function AdaptiveHeader({ logoSrc, isLp, sections, ctaLabel, onCtaClick, 
   activeLabel?: string;
 }) {
   return isLp
-    ? <SiteHeader logoSrc={logoSrc} overlay={overlay} items={sections} cta={{ label: ctaLabel, href: "#planejar" }} showMobileJourney={false} mobileCtaLabel="Começar minha análise" onCtaClick={onCtaClick} />
-    : <SiteHeader logoSrc={logoSrc} overlay={overlay} activeLabel={activeLabel} mobileCtaLabel="Começar minha análise" onCtaClick={onCtaClick} />;
+    ? <SiteHeader logoSrc={logoSrc} overlay={overlay} items={sections} cta={{ label: ctaLabel, href: "#planejar" }} showMobileJourney={false} mobileCtaLabel={ctaLabel} onCtaClick={onCtaClick} />
+    : <SiteHeader logoSrc={logoSrc} overlay={overlay} activeLabel={activeLabel} cta={{ label: ctaLabel, href: "#planejar" }} mobileCtaLabel={ctaLabel} onCtaClick={onCtaClick} />;
 }
 
 export function Breadcrumbs({ items }: { items: Array<{ label: string; href?: string }> }) {
