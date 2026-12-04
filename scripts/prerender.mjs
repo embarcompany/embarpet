@@ -1,5 +1,5 @@
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const root = resolve(import.meta.dirname, "..");
@@ -28,39 +28,67 @@ const pages = {
   "pet-luxo": { path: "/pet-luxo", lang: "pt-BR", title: "PetLuxo | Acompanhamento Dedicado para a Viagem do seu Pet | Embarpet", description: "Conheça o PetLuxo: um consultor especializado acompanha o seu pet do planejamento até o encontro com a família, em cada marco da viagem internacional." },
 };
 
-const { render } = await import(pathToFileURL(resolve(serverOutput, "entry-server.js")).href);
+const { render, pageSeo } = await import(pathToFileURL(resolve(serverOutput, "entry-server.js")).href);
 const template = await readFile(templatePath, "utf8");
 // Rotas só do cliente (/viajar, /obrigado…) não têm HTML próprio. Hidratar o HTML da home nelas
 // mostrava a home até o JS carregar; com #root vazio, o main.tsx monta a página com createRoot.
 await writeFile(resolve(dist, "app-shell.html"), template, "utf8");
-const localePages = Object.entries(pages).filter(([key]) => ["pt-BR", "en", "es", "ja"].includes(key));
-const alternateLinks = `${localePages.map(([locale, page]) => `<link rel="alternate" hreflang="${locale}" href="${siteUrl}${page.path}" />`).join("\n    ")}\n    <link rel="alternate" hreflang="x-default" href="${siteUrl}/" />`;
 const ogLocales = { "pt-BR": "pt_BR", en: "en_US", es: "es_ES", ja: "ja_JP" };
+const translatedLocales = ["en", "es", "ja"];
 
-// hreflang só vale entre traduções da mesma página; as rotas só em português não têm equivalentes.
-function renderPage(locale, page, hasTranslations) {
-  const renderedRoot = `<div id="root">${render(locale, page.path)}</div>`;
+// Cada página em português ganha a versão /en, /es e /ja. As homes já vêm prontas no mapa acima;
+// as internas pegam título e descrição do conteúdo traduzido de cada feature (pageSeo).
+const all = [];
+for (const [key, page] of Object.entries(pages)) {
+  if (translatedLocales.includes(key)) continue;
+  const bare = page.path;
+  all.push({ ...page, bare, lang: "pt-BR" });
+  for (const lang of translatedLocales) {
+    const seo = bare === "/" ? pages[lang] : pageSeo?.(lang, bare);
+    if (!seo?.title) continue; // página ainda sem tradução: fica só em português
+    const localized = bare === "/" ? seo : { path: `/${lang}${bare}`, ...seo };
+    all.push({ ...localized, bare, lang });
+  }
+}
+
+const escapeAttr = (value) => value.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+const alternatesFor = (bare) => {
+  const versions = all.filter((page) => page.bare === bare);
+  const ptBR = versions.find((page) => page.lang === "pt-BR");
+  return [...versions.map((page) => `<link rel="alternate" hreflang="${page.lang}" href="${siteUrl}${page.path}" />`), `<link rel="alternate" hreflang="x-default" href="${siteUrl}${ptBR.path}" />`].join("\n    ");
+};
+
+function renderPage(page) {
+  const renderedRoot = `<div id="root">${render(page.lang, page.path)}</div>`;
   if (!template.includes('<div id="root"></div>')) throw new Error("Could not find the application root for prerendering.");
+  const title = escapeAttr(page.title);
+  const description = escapeAttr(page.description);
   return template
     .replace('<div id="root"></div>', renderedRoot)
     .replace(/<html lang="[^"]+">/, `<html lang="${page.lang}">`)
-    .replace(/<title>[^<]*<\/title>/, `<title>${page.title}</title>`)
-    .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${page.description}" />`)
+    .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
+    .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${description}" />`)
     .replace(/<meta name="robots" content="[^"]*"\s*\/>/, `<meta name="robots" content="${page.robots ?? "index,follow"}" />`)
     .replace(/<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${siteUrl}${page.path}" />`)
-    .replace(/<meta property="og:title" content="[^"]*"\s*\/>/, `<meta property="og:title" content="${page.title}" />`)
-    .replace(/<meta property="og:description" content="[^"]*"\s*\/>/, `<meta property="og:description" content="${page.description}" />`)
+    .replace(/<meta property="og:title" content="[^"]*"\s*\/>/, `<meta property="og:title" content="${title}" />`)
+    .replace(/<meta property="og:description" content="[^"]*"\s*\/>/, `<meta property="og:description" content="${description}" />`)
     .replace(/<meta property="og:url" content="[^"]*"\s*\/>/, `<meta property="og:url" content="${siteUrl}${page.path}" />`)
     .replace(/<meta property="og:locale" content="[^"]*"\s*\/>/, `<meta property="og:locale" content="${ogLocales[page.lang]}" />`)
-    .replace("</head>", hasTranslations ? `    ${alternateLinks}\n  </head>` : "</head>");
+    .replace("</head>", `    ${alternatesFor(page.bare)}\n  </head>`);
 }
 
-for (const [locale, page] of Object.entries(pages)) {
-  const renderLocale = page.path.startsWith("/destinos/") || page.path.startsWith("/modalidades/") || page.path.startsWith("/sobre") || page.path.startsWith("/pet-luxo") ? "pt-BR" : locale;
-  const isRoot = locale === "pt-BR";
-  const destination = isRoot ? templatePath : resolve(dist, locale, "index.html");
-  if (!isRoot) await mkdir(resolve(dist, locale), { recursive: true });
-  await writeFile(destination, renderPage(renderLocale, page, localePages.some(([key]) => key === locale)), "utf8");
+for (const page of all) {
+  const destination = page.path === "/" ? templatePath : resolve(dist, page.path.replace(/^\/|\/$/g, ""), "index.html");
+  await mkdir(dirname(destination), { recursive: true });
+  await writeFile(destination, renderPage(page), "utf8");
 }
+
+const priority = (page) => (page.bare === "/" ? (page.lang === "pt-BR" ? "1.0" : "0.8") : page.lang === "pt-BR" ? "0.9" : "0.7");
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${all.map((page) => `  <url><loc>${siteUrl}${page.path}</loc>${all.filter((other) => other.bare === page.bare).map((other) => `<xhtml:link rel="alternate" hreflang="${other.lang}" href="${siteUrl}${other.path}"/>`).join("")}<changefreq>${page.bare === "/" ? "weekly" : "monthly"}</changefreq><priority>${priority(page)}</priority></url>`).join("\n")}
+</urlset>
+`;
+await writeFile(resolve(dist, "sitemap.xml"), sitemap, "utf8");
 
 await rm(serverOutput, { recursive: true, force: true });

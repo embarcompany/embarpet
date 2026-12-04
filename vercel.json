@@ -65,6 +65,18 @@
     { "source": "/ja/viajar", "destination": "/app-shell.html" },
     { "source": "/en/obrigado", "destination": "/app-shell.html" },
     { "source": "/es/obrigado", "destination": "/app-shell.html" },
-    { "source": "/ja/obrigado", "destination": "/app-shell.html" }
+    { "source": "/ja/obrigado", "destination": "/app-shell.html" },
+    { "source": "/en/modalidades/(.*)", "destination": "/app-shell.html" },
+    { "source": "/en/sobre", "destination": "/app-shell.html" },
+    { "source": "/en/quem-somos", "destination": "/en/sobre/index.html" },
+    { "source": "/en/pet-luxo", "destination": "/app-shell.html" },
+    { "source": "/es/modalidades/(.*)", "destination": "/app-shell.html" },
+    { "source": "/es/sobre", "destination": "/app-shell.html" },
+    { "source": "/es/quem-somos", "destination": "/es/sobre/index.html" },
+    { "source": "/es/pet-luxo", "destination": "/app-shell.html" },
+    { "source": "/ja/modalidades/(.*)", "destination": "/app-shell.html" },
+    { "source": "/ja/sobre", "destination": "/app-shell.html" },
+    { "source": "/ja/quem-somos", "destination": "/ja/sobre/index.html" },
+    { "source": "/ja/pet-luxo", "destination": "/app-shell.html" }
   ]
 }
