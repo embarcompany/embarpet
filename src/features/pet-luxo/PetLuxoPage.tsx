@@ -5,7 +5,8 @@ import { SiteFooter } from "../../components/ui/footer";
 import { AnalysisButton } from "../../components/ui/buttons";
 import { AnalysisModal, type AnalysisRouteContext } from "../../components/ui/analysis-modal";
 import { setPageMetadata } from "../../lib/seo";
-import { petLuxoContent } from "./pet-luxo-content";
+import { contentLocale, useLocale } from "../../i18n/locale";
+import { petLuxoContent, petLuxoSeo, petLuxoUi } from "./pet-luxo-content";
 
 const eligibilityIcons = [Crown, HeartHandshake, ShieldCheck];
 
@@ -13,8 +14,14 @@ export default function PetLuxoPage({ isLp = false }: { isLp?: boolean }) {
   const [analysisOpen, setAnalysisOpen] = useState(false);
   const [analysisSource, setAnalysisSource] = useState("pet_luxo_hero");
   const analysisRoute: AnalysisRouteContext = {};
+  const { locale, path } = useLocale();
+  const lang = contentLocale(locale);
+  const content = petLuxoContent[lang];
+  const ui = petLuxoUi[lang];
+  const seo = petLuxoSeo[lang];
+  const canonicalPath = path("/pet-luxo");
 
-  useEffect(() => setPageMetadata({ title: petLuxoContent.seo.title, description: petLuxoContent.seo.description, canonicalPath: "/pet-luxo" }), []);
+  useEffect(() => setPageMetadata({ title: seo.title, description: seo.description, canonicalPath }), [seo, canonicalPath]);
 
   const startPlanning = (placement = "hero") => {
     setAnalysisSource(`pet_luxo_${placement}`);
@@ -22,25 +29,25 @@ export default function PetLuxoPage({ isLp = false }: { isLp?: boolean }) {
   };
 
   const pageNavigation = [
-    { label: "Por que delegar com um consultor", href: "#dor" },
-    { label: "Como funciona", href: "#processo" },
-    { label: "Elegibilidade", href: "#elegibilidade" },
+    { label: ui.pageNavigation.why, href: "#dor" },
+    { label: ui.pageNavigation.how, href: "#processo" },
+    { label: ui.pageNavigation.eligibility, href: "#elegibilidade" },
   ];
 
   return <>
-    <AdaptiveHeader logoSrc="/brand/embarpet_full_logo_word-white_support-cyan_tagline-cyan.svg" overlay isLp={isLp} sections={pageNavigation} ctaLabel="Avaliar meu caso" onCtaClick={() => startPlanning("header")} />
+    <AdaptiveHeader logoSrc="/brand/embarpet_full_logo_word-white_support-cyan_tagline-cyan.svg" overlay isLp={isLp} sections={pageNavigation} ctaLabel={ui.cta} onCtaClick={() => startPlanning("header")} />
     <main className="ep-petluxo-page">
       <section className="ep-petluxo-hero" id="planejar">
         <div className="ep-container ep-petluxo-hero__grid">
           <div className="ep-petluxo-hero__content">
-            <p className="ep-eyebrow">{petLuxoContent.hero.eyebrow}</p>
-            <h1 className="ep-title-xl">{petLuxoContent.hero.titleLead} <em>{petLuxoContent.hero.titleHighlight}</em></h1>
-            <p className="ep-copy">{petLuxoContent.hero.copy}</p>
-            <AnalysisButton className="ep-ds-button--luxury" size="lg" onClick={() => startPlanning("hero")}>Avaliar meu caso</AnalysisButton>
-            <ul className="ep-petluxo-hero__facts">{petLuxoContent.hero.heroFacts.map((fact) => <li key={fact}><ShieldCheck size={14} aria-hidden="true" />{fact}</li>)}</ul>
+            <p className="ep-eyebrow">{content.hero.eyebrow}</p>
+            <h1 className="ep-title-xl">{content.hero.titleLead} <em>{content.hero.titleHighlight}</em></h1>
+            <p className="ep-copy">{content.hero.copy}</p>
+            <AnalysisButton className="ep-ds-button--luxury" size="lg" onClick={() => startPlanning("hero")}>{ui.cta}</AnalysisButton>
+            <ul className="ep-petluxo-hero__facts">{content.hero.heroFacts.map((fact) => <li key={fact}><ShieldCheck size={14} aria-hidden="true" />{fact}</li>)}</ul>
           </div>
           <div className="ep-petluxo-hero__media">
-            <video poster="/embarpet-pet-luxo-real.jpeg" aria-label="Consultora Embarpet acompanhando pets no aeroporto" autoPlay loop muted playsInline preload="metadata">
+            <video poster="/embarpet-pet-luxo-real.jpeg" aria-label={ui.heroVideoLabel} autoPlay loop muted playsInline preload="metadata">
               <source src="/embarpet-petluxo-preview-5s.webm" type="video/webm" />
               <source src="/embarpet-petluxo-preview-5s.mp4" type="video/mp4" />
             </video>
@@ -49,44 +56,44 @@ export default function PetLuxoPage({ isLp = false }: { isLp?: boolean }) {
       </section>
 
       <section className="ep-section ep-petluxo-pain" id="dor"><div className="ep-container ep-petluxo-pain__grid">
-        <div><p className="ep-eyebrow">{petLuxoContent.pain.eyebrow}</p><h2 className="ep-title-lg">{petLuxoContent.pain.title}</h2><p className="ep-copy">{petLuxoContent.pain.copy}</p></div>
-        <ul>{petLuxoContent.pain.points.map((point) => <li key={point}><CircleAlert aria-hidden="true" /><span>{point}</span></li>)}</ul>
+        <div><p className="ep-eyebrow">{content.pain.eyebrow}</p><h2 className="ep-title-lg">{content.pain.title}</h2><p className="ep-copy">{content.pain.copy}</p></div>
+        <ul>{content.pain.points.map((point) => <li key={point}><CircleAlert aria-hidden="true" /><span>{point}</span></li>)}</ul>
       </div></section>
 
       <section className="ep-section ep-petluxo-process" id="processo"><div className="ep-container">
-        <div><p className="ep-eyebrow">{petLuxoContent.process.eyebrow}</p><h2 className="ep-title-lg">{petLuxoContent.process.title}</h2><p className="ep-copy">{petLuxoContent.process.copy}</p></div>
-        <ol className="ep-petluxo-process__steps">{petLuxoContent.process.steps.map((step) => <li key={step.number}><span>{step.number}</span><h3>{step.title}</h3><p>{step.copy}</p></li>)}</ol>
+        <div><p className="ep-eyebrow">{content.process.eyebrow}</p><h2 className="ep-title-lg">{content.process.title}</h2><p className="ep-copy">{content.process.copy}</p></div>
+        <ol className="ep-petluxo-process__steps">{content.process.steps.map((step) => <li key={step.number}><span>{step.number}</span><h3>{step.title}</h3><p>{step.copy}</p></li>)}</ol>
       </div></section>
 
       <section className="ep-section ep-petluxo-eligibility" id="elegibilidade"><div className="ep-container ep-petluxo-eligibility__grid">
-        <div><p className="ep-eyebrow">{petLuxoContent.eligibility.eyebrow}</p><h2 className="ep-title-lg">{petLuxoContent.eligibility.title}</h2><p className="ep-copy">{petLuxoContent.eligibility.copy}</p><AnalysisButton className="ep-ds-button--luxury" size="lg" onClick={() => startPlanning("eligibility")}>Avaliar meu caso</AnalysisButton></div>
-        <ul>{petLuxoContent.eligibility.points.map((point, index) => { const PointIcon = eligibilityIcons[index]; return <li key={point}><PointIcon aria-hidden="true" /><span>{point}</span></li>; })}</ul>
+        <div><p className="ep-eyebrow">{content.eligibility.eyebrow}</p><h2 className="ep-title-lg">{content.eligibility.title}</h2><p className="ep-copy">{content.eligibility.copy}</p><AnalysisButton className="ep-ds-button--luxury" size="lg" onClick={() => startPlanning("eligibility")}>{ui.cta}</AnalysisButton></div>
+        <ul>{content.eligibility.points.map((point, index) => { const PointIcon = eligibilityIcons[index]; return <li key={point}><PointIcon aria-hidden="true" /><span>{point}</span></li>; })}</ul>
       </div></section>
 
       <section className="ep-section"><div className="ep-container">
-        <div><p className="ep-eyebrow">Experiência comprovada</p><h2 className="ep-title-lg">Decisões mais seguras começam com quem vive a operação</h2></div>
+        <div><p className="ep-eyebrow">{ui.authority.eyebrow}</p><h2 className="ep-title-lg">{ui.authority.title}</h2></div>
         <div className="ep-petluxo-authority__grid">
-          <div><strong>+2.000</strong><span>embarques realizados</span></div>
-          <div><strong>4,9</strong><span>avaliação no Google</span></div>
-          <div><span className="ep-petluxo-authority__logos"><img src="/logo-ipata-white.png" alt="IPATA" /><img src="/logo-iata-white.png" alt="IATA" /></span><span>Membro IPATA e IATA</span></div>
+          <div><strong>{ui.authority.tripsValue}</strong><span>{ui.authority.tripsLabel}</span></div>
+          <div><strong>{ui.authority.ratingValue}</strong><span>{ui.authority.ratingLabel}</span></div>
+          <div><span className="ep-petluxo-authority__logos"><img src="/logo-ipata-white.png" alt="IPATA" /><img src="/logo-iata-white.png" alt="IATA" /></span><span>{ui.authority.membership}</span></div>
         </div>
       </div></section>
 
       <section className="ep-section"><div className="ep-container">
-        <div><p className="ep-eyebrow">Jornadas acompanhadas de perto</p><h2 className="ep-title-lg">Presença real, do início ao encontro</h2></div>
-        <div className="ep-petluxo-cases__grid">{petLuxoContent.cases.map((item) => <figure key={item.image}><img src={item.image} alt={item.alt} loading="lazy" /><figcaption>{item.label}</figcaption></figure>)}</div>
+        <div><p className="ep-eyebrow">{ui.casesSection.eyebrow}</p><h2 className="ep-title-lg">{ui.casesSection.title}</h2></div>
+        <div className="ep-petluxo-cases__grid">{content.cases.map((item) => <figure key={item.image}><img src={item.image} alt={item.alt} loading="lazy" /><figcaption>{item.label}</figcaption></figure>)}</div>
       </div></section>
 
       <section className="ep-section ep-petluxo-faq"><div className="ep-container ep-petluxo-faq__grid">
-        <div><p className="ep-eyebrow">Dúvidas sobre o PetLuxo</p><h2 className="ep-title-lg">Respostas antes de decidir</h2></div>
-        <div>{petLuxoContent.faqs.map(([question, answer]) => <details key={question}><summary>{question}<ChevronRight aria-hidden="true" /></summary><p>{answer}</p></details>)}</div>
+        <div><p className="ep-eyebrow">{ui.faqSection.eyebrow}</p><h2 className="ep-title-lg">{ui.faqSection.title}</h2></div>
+        <div>{content.faqs.map(([question, answer]) => <details key={question}><summary>{question}<ChevronRight aria-hidden="true" /></summary><p>{answer}</p></details>)}</div>
       </div></section>
 
       <section className="ep-petluxo-final"><div className="ep-container ep-petluxo-final__inner">
-        <p className="ep-eyebrow">Próximo passo</p>
-        <h2 className="ep-title-lg">Conte a sua rota. A elegibilidade do PetLuxo <em>começa pela análise</em></h2>
-        <p className="ep-copy">Em poucos passos, reunimos as informações que ajudam a avaliar se o PetLuxo faz sentido para o seu pet e a sua viagem.</p>
-        <AnalysisButton className="ep-ds-button--luxury" size="lg" onClick={() => startPlanning("final_cta")}>Avaliar meu caso</AnalysisButton>
+        <p className="ep-eyebrow">{ui.final.eyebrow}</p>
+        <h2 className="ep-title-lg">{ui.final.titleLead} <em>{ui.final.titleHighlight}</em></h2>
+        <p className="ep-copy">{ui.final.copy}</p>
+        <AnalysisButton className="ep-ds-button--luxury" size="lg" onClick={() => startPlanning("final_cta")}>{ui.cta}</AnalysisButton>
       </div></section>
     </main>
     <AnalysisModal open={analysisOpen} onClose={() => setAnalysisOpen(false)} initialRoute={analysisRoute} analyticsSource={analysisSource} />
