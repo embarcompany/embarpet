@@ -90,6 +90,7 @@ export function WhatsAppFloat({
   const [nudgePhase, setNudgePhase] = useState<"hidden" | "typing" | "message">("hidden");
   const [personaRevealed, setPersonaRevealed] = useState(false);
   const [chatModalOpen, setChatModalOpen] = useState(false);
+  const [tucked, setTucked] = useState(false);
   const triggerWrapRef = useRef<HTMLSpanElement>(null);
   const [activeRoute, setActiveRoute] = useState<{ origin?: string; destination?: string; period?: string }>({
     origin: context.origin,
@@ -193,6 +194,27 @@ export function WhatsAppFloat({
     };
   }, []);
 
+  // No celular o botão cobre cards e bandeiras: recolhe enquanto a pessoa rola para baixo, volta ao subir ou parar.
+  useEffect(() => {
+    const mobile = window.matchMedia("(max-width:620px)");
+    let lastY = window.scrollY;
+    let idleTimer: ReturnType<typeof setTimeout> | undefined;
+    const onScroll = () => {
+      if (!mobile.matches) return;
+      const y = window.scrollY;
+      if (y > lastY + 4) setTucked(true);
+      else if (y < lastY - 4) setTucked(false);
+      lastY = y;
+      if (idleTimer) clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => setTucked(false), 1200);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (idleTimer) clearTimeout(idleTimer);
+    };
+  }, []);
+
   const handleStart = () => {
     trackConversionEvent("whatsapp_clicked", {
       source: "floating_balloon",
@@ -231,7 +253,7 @@ export function WhatsAppFloat({
 
   return (
     <>
-      <aside className="ep-whatsapp-float" aria-label="Atendimento pelo WhatsApp">
+      <aside className={`ep-whatsapp-float${tucked && nudgePhase === "hidden" ? " is-tucked" : ""}`} aria-label="Atendimento pelo WhatsApp">
         {nudgePhase !== "hidden" && !chatModalOpen ? (
           <div
             className={`ep-whatsapp-balloon ${nudgePhase === "typing" ? "ep-whatsapp-balloon--typing" : "ep-whatsapp-balloon--message"}`}

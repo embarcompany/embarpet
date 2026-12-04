@@ -114,11 +114,13 @@ export type HomeContent = {
     items: Array<{ question: string; answer: string }>;
   };
   finalCta: {
-    imageAlt: string;
     titleBefore: string;
     titleEm: string;
     titleAfter: string;
     copy: string;
+    proof: string;
+    whatsappLead: string;
+    whatsappLink: string;
   };
 };
 
@@ -253,11 +255,13 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
       ],
     },
     finalCta: {
-      imageAlt: "Avião Embarpet cruzando a tela",
-      titleBefore: "Vamos começar a desenhar a ",
-      titleEm: "viagem do seu pet?",
+      titleBefore: "A dúvida que sobrou, a gente responde ",
+      titleEm: "olhando o caso do seu pet.",
       titleAfter: "",
-      copy: "Conte o destino e os dados do seu pet. Com isso, nossa equipe começa a analisar o processo da viagem.",
+      copy: "Conte origem, destino e o perfil do seu pet. Nossa equipe avalia documentos, prazos e a melhor forma de embarque antes de qualquer decisão.",
+      proof: "+2.000 embarques realizados · Membro IATA e IPATA",
+      whatsappLead: "Prefere conversar antes?",
+      whatsappLink: "Falar com a equipe no WhatsApp",
     },
   },
 
@@ -391,11 +395,13 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
       ],
     },
     finalCta: {
-      imageAlt: "Embarpet plane crossing the screen",
-      titleBefore: "Shall we start planning ",
-      titleEm: "your pet’s trip?",
+      titleBefore: "Still have a question? We answer it ",
+      titleEm: "by looking at your pet’s case.",
       titleAfter: "",
-      copy: "Tell us the destination and a few details about your pet. Our team will then start reviewing the travel process.",
+      copy: "Tell us the origin, destination and your pet’s profile. Our team reviews documents, timelines and the best way to fly before any decision.",
+      proof: "2,000+ trips completed · IATA and IPATA member",
+      whatsappLead: "Prefer to talk first?",
+      whatsappLink: "Chat with the team on WhatsApp",
     },
   },
 
@@ -529,11 +535,13 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
       ],
     },
     finalCta: {
-      imageAlt: "Avión de Embarpet cruzando la pantalla",
-      titleBefore: "¿Empezamos a planificar ",
-      titleEm: "el viaje de tu mascota?",
+      titleBefore: "¿Te quedó alguna duda? La respondemos ",
+      titleEm: "mirando el caso de tu mascota.",
       titleAfter: "",
-      copy: "Cuéntanos el destino y los datos de tu mascota. Con eso, nuestro equipo empieza a analizar el proceso del viaje.",
+      copy: "Cuéntanos origen, destino y el perfil de tu mascota. Nuestro equipo evalúa documentos, plazos y la mejor forma de embarque antes de cualquier decisión.",
+      proof: "+2.000 embarques realizados · Miembro de IATA e IPATA",
+      whatsappLead: "¿Prefieres conversar antes?",
+      whatsappLink: "Hablar con el equipo por WhatsApp",
     },
   },
 
@@ -667,11 +675,13 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
       ],
     },
     finalCta: {
-      imageAlt: "画面を横切るEmbarpetの飛行機",
       titleBefore: "",
-      titleEm: "ペットの渡航",
-      titleAfter: "の計画を始めませんか？",
-      copy: "渡航先とペットの情報をお知らせください。チームが渡航の手続きの確認を始めます。",
+      titleEm: "ペットのケース",
+      titleAfter: "を見ながら、残った疑問にお答えします。",
+      copy: "出発地、渡航先、ペットのプロフィールをお知らせください。チームが書類、スケジュール、最適な搭乗方法を確認してからご提案します。",
+      proof: "2,000件以上の渡航実績 · IATA・IPATA会員",
+      whatsappLead: "先に相談したいですか？",
+      whatsappLink: "WhatsAppでチームに相談する",
     },
   },
 };

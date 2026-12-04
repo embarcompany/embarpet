@@ -1,6 +1,8 @@
 :root {
   --ep-turq:#00d1e2;
   --ep-turq-deep:#009dac;
+  /* Turquesa para texto pequeno sobre fundo claro: #009dac fica em 3,3:1; este passa 4,5:1 até sobre o gradiente do topo. */
+  --ep-turq-text:#007a86;
   --ep-nav-background:#009dac;
   --ep-nav-action:#fff;
   --ep-teal:#05434a;

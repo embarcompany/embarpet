@@ -899,7 +899,7 @@ export function DiagnosticFlow({
               <small>Sua rota</small>
               <b className="ep-flow-summary__route">
                 <CountryFlag code={route.originCode} name={route.origin} />
-                {route.origin} <i>→</i>
+                {route.origin} <i><ArrowRight size={14} aria-hidden="true" /><span className="sr-only">→</span></i>
                 <CountryFlag
                   code={route.destinationCode}
                   name={route.destination}
@@ -1043,7 +1043,7 @@ export function DiagnosticFlow({
             Sua viagem está pronta <em>para análise.</em>
           </h2>
           <p className="ep-flow-intro">
-            {route.origin} → {route.destination} · {pets.length}{" "}
+            {route.origin} <ArrowRight className="ep-inline-arrow" size={14} aria-hidden="true" /><span className="sr-only">→</span> {route.destination} · {pets.length}{" "}
             {pets.length === 1 ? "pet" : "pets"}
           </p>
           <button type="button" className="ep-button ep-button--primary">
@@ -1083,7 +1083,7 @@ function RoutePreview({
               <CountryFlag code={originCode} name={origin} />
               {origin || "Origem"}
             </span>
-            <i>→</i>
+            <i><ArrowRight size={14} aria-hidden="true" /><span className="sr-only">→</span></i>
             <span title={destination}>
               <CountryFlag code={destinationCode} name={destination} />
               {destination || "Destino"}

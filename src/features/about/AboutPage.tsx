@@ -17,7 +17,6 @@ import {
   Stethoscope,
   Target,
 } from "lucide-react";
-import { PreFooterCta } from "../../components/ui/pre-footer-cta";
 import { CaseDragCards } from "../../components/ui/case-drag-cards";
 import { AdaptiveHeader } from "../../components/ui/navigation";
 import { SiteFooter } from "../../components/ui/footer";
@@ -500,11 +499,6 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
             cases={aboutCases.map((item) => ({ ...item, ...content.cases[item.id] }))}
           />
         </section>
-
-        {/* ==================================================================
-            9. FINAL IMPACT & CTA: ScrollFlyIn (O destino pode mudar. A família vai junto.)
-            ================================================================== */}
-        <PreFooterCta onStart={() => openAnalysis()} />
       </main>
 
       <SiteFooter onAnalysisClick={() => openAnalysis()} />

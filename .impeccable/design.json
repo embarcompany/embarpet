@@ -1,0 +1,504 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T18:18:38.707998+00:00",
+  "title": "Design System: Embarpet",
+  "extensions": {
+    "colorMeta": {
+      "turquesa-acao": {
+        "role": "primary",
+        "displayName": "Turquesa de Ação",
+        "canonical": "#00d1e2",
+        "tonalRamp": [
+          "#003438",
+          "#005e66",
+          "#00929e",
+          "#00d1e2",
+          "#4cdfeb",
+          "#8ceaf2",
+          "#bff4f8",
+          "#e6fafc"
+        ]
+      },
+      "turquesa-acao-hover": {
+        "role": "primary",
+        "displayName": "Turquesa de Ação (hover)",
+        "canonical": "#38dce7",
+        "tonalRamp": [
+          "#0e373a",
+          "#196368",
+          "#279aa2",
+          "#38dce7",
+          "#74e6ee",
+          "#a5eff4",
+          "#cdf6f9",
+          "#ebfcfd"
+        ]
+      },
+      "turquesa-profundo": {
+        "role": "primary",
+        "displayName": "Turquesa Profundo",
+        "canonical": "#009dac",
+        "tonalRamp": [
+          "#00272b",
+          "#00474d",
+          "#006e78",
+          "#009dac",
+          "#4cbac5",
+          "#8cd3da",
+          "#bfe6ea",
+          "#e6f5f7"
+        ]
+      },
+      "turquesa-texto": {
+        "role": "primary",
+        "displayName": "Turquesa de Texto",
+        "canonical": "#007a86",
+        "tonalRamp": [
+          "#001e22",
+          "#00373c",
+          "#00555e",
+          "#007a86",
+          "#4ca2aa",
+          "#8cc3c9",
+          "#bfdee1",
+          "#e6f2f3"
+        ]
+      },
+      "petroleo": {
+        "role": "primary",
+        "displayName": "Petróleo Profundo",
+        "canonical": "#05434a",
+        "tonalRamp": [
+          "#011112",
+          "#021e21",
+          "#042f34",
+          "#05434a",
+          "#507b80",
+          "#8eaaae",
+          "#c0d0d2",
+          "#e6eced"
+        ]
+      },
+      "petroleo-suave": {
+        "role": "primary",
+        "displayName": "Petróleo Suave",
+        "canonical": "#0b5b62",
+        "tonalRamp": [
+          "#031718",
+          "#05292c",
+          "#084045",
+          "#0b5b62",
+          "#548c91",
+          "#91b5b8",
+          "#c2d6d8",
+          "#e7efef"
+        ]
+      },
+      "lima": {
+        "role": "secondary",
+        "displayName": "Lima Suave",
+        "canonical": "#c6d783",
+        "tonalRamp": [
+          "#323621",
+          "#59613b",
+          "#8b965c",
+          "#c6d783",
+          "#d7e3a8",
+          "#e5edc7",
+          "#f1f5e0",
+          "#f9fbf3"
+        ]
+      },
+      "aqua-idv": {
+        "role": "secondary",
+        "displayName": "Aqua Institucional",
+        "canonical": "#e4faf7",
+        "tonalRamp": [
+          "#393e3e",
+          "#67706f",
+          "#a0afad",
+          "#e4faf7",
+          "#ecfcf9",
+          "#f3fdfb",
+          "#f8fefd",
+          "#fcfefe"
+        ]
+      },
+      "lima-idv": {
+        "role": "secondary",
+        "displayName": "Lima Institucional",
+        "canonical": "#eff6d7",
+        "tonalRamp": [
+          "#3c3e36",
+          "#6c6f61",
+          "#a7ac96",
+          "#eff6d7",
+          "#f4f9e3",
+          "#f8fbed",
+          "#fbfdf5",
+          "#fdfefb"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#193f43",
+        "tonalRamp": [
+          "#061011",
+          "#0b1c1e",
+          "#122c2f",
+          "#193f43",
+          "#5e797b",
+          "#98a9aa",
+          "#c6cfd0",
+          "#e8ecec"
+        ]
+      },
+      "texto-suave": {
+        "role": "neutral",
+        "displayName": "Texto Suave",
+        "canonical": "#4f7073",
+        "tonalRamp": [
+          "#141c1d",
+          "#243234",
+          "#374e50",
+          "#4f7073",
+          "#849b9d",
+          "#b0bfc0",
+          "#d3dbdc",
+          "#edf1f1"
+        ]
+      },
+      "linha": {
+        "role": "neutral",
+        "displayName": "Linha",
+        "canonical": "#d8e8e5",
+        "tonalRamp": [
+          "#363a39",
+          "#616867",
+          "#97a2a0",
+          "#d8e8e5",
+          "#e4efed",
+          "#edf5f3",
+          "#f5f9f8",
+          "#fbfdfc"
+        ]
+      },
+      "pagina": {
+        "role": "neutral",
+        "displayName": "Página",
+        "canonical": "#f7fbfb",
+        "tonalRamp": [
+          "#3e3f3f",
+          "#6f7171",
+          "#adb0b0",
+          "#f7fbfb",
+          "#f9fcfc",
+          "#fbfdfd",
+          "#fdfefe",
+          "#feffff"
+        ]
+      },
+      "superficie-suave": {
+        "role": "neutral",
+        "displayName": "Superfície Suave",
+        "canonical": "#f4faf8",
+        "tonalRamp": [
+          "#3d3e3e",
+          "#6e7070",
+          "#abafae",
+          "#f4faf8",
+          "#f7fcfa",
+          "#fafdfc",
+          "#fcfefd",
+          "#fefefe"
+        ]
+      },
+      "papel": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#404040",
+          "#737373",
+          "#b2b2b2",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff"
+        ]
+      },
+      "sucesso": {
+        "role": "neutral",
+        "displayName": "Sucesso",
+        "canonical": "#197a54",
+        "tonalRamp": [
+          "#061e15",
+          "#0b3726",
+          "#12553b",
+          "#197a54",
+          "#5ea287",
+          "#98c3b2",
+          "#c6ded4",
+          "#e8f2ee"
+        ]
+      },
+      "perigo": {
+        "role": "neutral",
+        "displayName": "Perigo",
+        "canonical": "#b43333",
+        "tonalRamp": [
+          "#2d0d0d",
+          "#511717",
+          "#7e2424",
+          "#b43333",
+          "#ca7070",
+          "#dda3a3",
+          "#eccccc",
+          "#f8ebeb"
+        ]
+      },
+      "dourado-petluxo": {
+        "role": "tertiary",
+        "displayName": "Dourado PetLuxo",
+        "canonical": "#f3d28e",
+        "tonalRamp": [
+          "#3d3424",
+          "#6d5e40",
+          "#aa9363",
+          "#f3d28e",
+          "#f7e0b0",
+          "#faebcc",
+          "#fcf4e3",
+          "#fefaf4"
+        ]
+      },
+      "noite-petluxo": {
+        "role": "tertiary",
+        "displayName": "Noite PetLuxo",
+        "canonical": "#101813",
+        "tonalRamp": [
+          "#040605",
+          "#070b09",
+          "#0b110d",
+          "#101813",
+          "#585d5a",
+          "#939795",
+          "#c3c5c4",
+          "#e7e8e7"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Só o H1 do topo de cada página."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Título de cada seção."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Títulos de cards grandes e blocos."
+      },
+      "title-sm": {
+        "displayName": "Title Small",
+        "purpose": "Títulos de cards de modalidade, passos e listas."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Subtítulo do topo."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Parágrafos, até 62ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Selos-pílula e microtextos de prova."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Texto de botões (11, 13 ou 15px conforme o tamanho)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "focus-ring",
+        "value": "0 0 0 3px rgba(0,209,226,.3)",
+        "purpose": "Anel de foco de botões e campos."
+      },
+      {
+        "name": "float-whisper",
+        "value": "0 7px 18px rgba(5,67,74,.08)",
+        "purpose": "Exceção rara em cards flutuantes da home. Não usar em card novo."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-ep",
+        "value": "cubic-bezier(.22,.74,.24,1)",
+        "purpose": "Deslocamento de setas e núcleos dos botões."
+      },
+      {
+        "name": "duration-arrow",
+        "value": "460ms",
+        "purpose": "Expansão do link interno e dos botões de interface."
+      },
+      {
+        "name": "duration-state",
+        "value": "240ms ease",
+        "purpose": "Troca de cor, borda e fundo em hover."
+      },
+      {
+        "name": "plane-cross",
+        "value": "1s linear",
+        "purpose": "Avião cruzando o botão de análise no clique."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "600px"
+      },
+      {
+        "name": "container",
+        "value": "700px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão de análise",
+      "kind": "button",
+      "refersTo": "button-analysis",
+      "description": "Conversão: abrir ou retomar o diagnóstico. Único botão com avião.",
+      "html": "<button class=\"ds-btn-analysis\">Começar minha análise</button>",
+      "css": ".ds-btn-analysis{display:inline-flex;align-items:center;min-height:54px;padding:0 23px;border:1px solid rgba(0,67,74,.08);border-radius:999px;background:#00d1e2;color:#05434a;font:700 15px/1 Montserrat,Arial,sans-serif;cursor:pointer;transition:background-color .24s ease,border-color .24s ease,box-shadow .24s ease}.ds-btn-analysis:hover{background:#38dce7;border-color:rgba(0,67,74,.16)}.ds-btn-analysis:focus-visible{outline:0;box-shadow:0 0 0 3px rgba(0,209,226,.3)}"
+    },
+    {
+      "name": "Link interno",
+      "kind": "button",
+      "refersTo": "button-internal",
+      "description": "Navegação para conteúdo do site: cápsula com núcleo de seta.",
+      "html": "<a class=\"ds-btn-internal\" href=\"#\"><span>Conheça nossa história</span><span class=\"ds-btn-internal__arrow\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></span></a>",
+      "css": ".ds-btn-internal{display:inline-flex;align-items:center;min-height:46px;padding:5px 5px 5px 16px;border:1px solid rgba(5,67,74,.28);border-radius:999px;background:transparent;color:#05434a;font:700 13px/1 Montserrat,Arial,sans-serif;text-decoration:none;transition:background-color .24s ease,border-color .24s ease}.ds-btn-internal__arrow{display:grid;place-items:center;width:34px;height:34px;margin-left:10px;border-radius:50%;background:#05434a;color:#fff;transition:margin-left 460ms cubic-bezier(.22,.74,.24,1)}.ds-btn-internal:hover,.ds-btn-internal:focus-visible{border-color:#05434a;background:rgba(0,157,172,.07);outline:0}.ds-btn-internal:hover .ds-btn-internal__arrow,.ds-btn-internal:focus-visible .ds-btn-internal__arrow{margin-left:24px}"
+    },
+    {
+      "name": "Botão de interface primário",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ações de fluxo: continuar, ver resumo.",
+      "html": "<button class=\"ds-btn-primary\">Continuar</button>",
+      "css": ".ds-btn-primary{min-height:46px;min-width:108px;padding:0 18px;border:1px solid transparent;border-radius:999px;background:#05434a;color:#fff;font:700 13px/1 Montserrat,Arial,sans-serif;cursor:pointer;transition:background-color .24s ease}.ds-btn-primary:hover{background:#0b5b62}.ds-btn-primary:focus-visible{outline:0;box-shadow:0 0 0 3px rgba(0,209,226,.3)}"
+    },
+    {
+      "name": "Botão de interface secundário",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Ação alternativa dentro de um fluxo: voltar, cancelar.",
+      "html": "<button class=\"ds-btn-secondary\">Voltar</button>",
+      "css": ".ds-btn-secondary{min-height:46px;min-width:108px;padding:0 18px;border:1px solid rgba(5,67,74,.3);border-radius:999px;background:#fff;color:#05434a;font:700 13px/1 Montserrat,Arial,sans-serif;cursor:pointer;transition:background-color .24s ease,border-color .24s ease}.ds-btn-secondary:hover{border-color:#05434a;background:#f4faf8}.ds-btn-secondary:focus-visible{outline:0;box-shadow:0 0 0 3px rgba(0,209,226,.3)}"
+    },
+    {
+      "name": "Campo de país",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Campo do início do diagnóstico: rótulo pequeno e valor digitado.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field__label\">Para qual país seu pet vai?</span><input class=\"ds-field__input\" placeholder=\"Digite um país\"></label>",
+      "css": ".ds-field{display:grid;gap:4px;padding:12px 15px;border:1px solid rgba(0,73,77,.12);border-radius:12px;background:rgba(255,255,255,.76);font-family:Montserrat,Arial,sans-serif;transition:border-color .2s ease,box-shadow .2s ease}.ds-field:focus-within{border-color:#00d1e2;box-shadow:0 0 0 3px rgba(0,209,226,.3)}.ds-field__label{color:#05434a;font-size:12px;font-weight:700}.ds-field__input{border:0;background:transparent;color:#05434a;font:400 16px/1.5 Montserrat,Arial,sans-serif;outline:0}.ds-field__input::placeholder{color:#4f7073}"
+    },
+    {
+      "name": "Selo de seção",
+      "kind": "chip",
+      "refersTo": "eyebrow-pill",
+      "description": "Pílula acima do título da seção.",
+      "html": "<span class=\"ds-eyebrow\">A decisão começa pela rota</span>",
+      "css": ".ds-eyebrow{display:inline-block;padding:5px 12px;border:1px solid rgba(0,157,172,.2);border-radius:999px;background:rgba(232,249,247,.72);color:#05434a;font:600 12px/1 Montserrat,Arial,sans-serif}"
+    },
+    {
+      "name": "Card de modalidade",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Card com foto real no topo, título e texto.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card__media\"></div><div class=\"ds-card__body\"><h3 class=\"ds-card__title\">Viagem na cabine</h3><p class=\"ds-card__copy\">Seu pet viaja com você dentro da cabine, numa bolsa aprovada pela companhia.</p></div></article>",
+      "css": ".ds-card{max-width:280px;overflow:hidden;border:1px solid #d8e8e5;border-radius:10px;background:#fff;font-family:Montserrat,Arial,sans-serif}.ds-card__media{height:140px;background:linear-gradient(135deg,#e4faf7,#eff6d7)}.ds-card__body{padding:18px}.ds-card__title{margin:0;color:#193f43;font-size:18px;font-weight:700;letter-spacing:-.015em}.ds-card__copy{margin:8px 0 0;color:#4f7073;font-size:14px;line-height:1.55}"
+    },
+    {
+      "name": "Opção de destino",
+      "kind": "custom",
+      "refersTo": "destination-option",
+      "description": "Item do seletor de destino com bandeira circular e seta.",
+      "html": "<button class=\"ds-dest\"><span class=\"ds-dest__flag\"></span><span>Portugal</span><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-dest{display:flex;align-items:center;gap:12px;width:240px;padding:15px 17px;border:1px solid rgba(0,73,77,.15);border-radius:14px;background:rgba(255,255,255,.86);color:#05434a;font:700 14px/1.5 Montserrat,Arial,sans-serif;cursor:pointer;transition:border-color .2s ease,background-color .2s ease}.ds-dest svg{margin-left:auto;color:#009dac}.ds-dest:hover{border-color:#009dac;background:#fff}.ds-dest:focus-visible{outline:0;box-shadow:0 0 0 3px rgba(0,209,226,.3)}.ds-dest__flag{width:28px;height:28px;border-radius:50%;background:linear-gradient(90deg,#046a38 40%,#da291c 40%)}"
+    },
+    {
+      "name": "Cabeçalho",
+      "kind": "nav",
+      "refersTo": "site-header",
+      "description": "Cabeçalho fixo em Turquesa Profundo com links e botão de análise.",
+      "html": "<nav class=\"ds-nav\"><strong class=\"ds-nav__logo\">EMBARPET</strong><a href=\"#\">Destinos</a><a href=\"#\">Modalidades</a><a href=\"#\">Sobre Nós</a><a class=\"ds-nav__cta\" href=\"#\">Começar minha análise</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:28px;height:73px;padding:0 24px;background:#009dac;font-family:Montserrat,Arial,sans-serif}.ds-nav__logo{color:#fff}.ds-nav a{color:#fff;font-size:14px;font-weight:600;text-decoration:none}.ds-nav a:hover{text-decoration:underline;text-underline-offset:4px}.ds-nav .ds-nav__cta{margin-left:auto;padding:12px 18px;border-radius:999px;background:#fff;color:#05434a;font-weight:700;text-decoration:none}"
+    }
+  ],
+  "narrative": {
+    "northStar": "O Plano de Voo",
+    "overview": "**Creative North Star: \"O Plano de Voo\"**\n\nTodo o site é um itinerário. A pessoa chega com uma viagem incerta e sai com uma rota: origem, destino, prazo e próximos passos. Cada seção é um trecho desse plano e responde a uma única pergunta antes de passar para a próxima. O avião só aparece no botão de conversão, como o sinal de \"decolar a análise\". Todo o resto do sistema é calmo, claro e preciso, para que esse sinal se destaque.\n\nA atmosfera é clara e arejada: fundo quase branco esverdeado, superfícies em papel com bordas finas, sem sombras. A autoridade vem do petróleo profundo nos títulos e a ação vem do turquesa vivo. As fotos são sempre reais (pets em cabine, caixas de transporte, aeroporto, equipe, clientes) e carregam a emoção. A interface não precisa de ornamento para isso.\n\nOs componentes são **precisos e acolhedores**: cápsulas totalmente arredondadas, cards com raio suave e borda de 1px, movimento curto que comunica intenção (a seta que avança, o avião que cruza o botão) e sempre respeita `prefers-reduced-motion`. O PetLuxo é a única exceção de cor: uma submarca premium em preto e dourado, de propósito.",
+    "keyCharacteristics": [
+      "Uma fonte só (Montserrat), títulos sempre em 700 com tracking negativo.",
+      "Petróleo para autoridade, turquesa para ação, lima como faixa de respiro.",
+      "Superfícies planas: borda fina em vez de sombra.",
+      "Botões sempre em cápsula (999px), com famílias separadas por intenção.",
+      "Fotografia real em todo lugar onde há emoção ou prova."
+    ],
+    "rules": [
+      {
+        "name": "The One Plane Rule (Regra do Avião Único)",
+        "body": "O turquesa com avião é exclusivo da conversão. Só um botão de análise dominante por contexto visual.",
+        "section": "colors"
+      },
+      {
+        "name": "The Golden Fence Rule (Regra da Cerca Dourada)",
+        "body": "Dourado e preto vivem só dentro do PetLuxo. Fora dele, nunca.",
+        "section": "colors"
+      },
+      {
+        "name": "The Color Highlight Rule (Regra do Destaque em Cor)",
+        "body": "Destaque dentro de título é só cor de texto (Turquesa de Texto ou lima sobre escuro). Nunca marca-texto, fundo ou sublinhado.",
+        "section": "typography"
+      },
+      {
+        "name": "The Single Weight Rule (Regra do Peso Único)",
+        "body": "Todo título, de H1 a H6, usa peso 700. `strong` dentro de título herda o peso.",
+        "section": "typography"
+      },
+      {
+        "name": "The Border-Not-Shadow Rule (Regra da Borda no Lugar da Sombra)",
+        "body": "Card novo ganha borda de 1px na cor Linha, não sombra. Se precisar se destacar, muda o fundo, não a elevação.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** usar Turquesa de Ação só no botão de análise e em foco ou estado ativo.",
+      "**Do** escrever títulos em Montserrat 700 com tracking negativo e destacar a parte final em Turquesa de Texto.",
+      "**Do** usar Turquesa de Texto, nunca Turquesa Profundo, para qualquer texto turquesa sobre fundo claro.",
+      "**Do** separar superfícies com borda de 1px na cor Linha e mudança de fundo.",
+      "**Do** usar fotos reais com papel narrativo (rota, operação, equipe, prova) e alt específico.",
+      "**Do** manter todo botão em cápsula (999px) e escolher a família pela intenção: análise, link interno, interface, voltar ou ícone.",
+      "**Do** respeitar `prefers-reduced-motion`: sem avião, sem deslocamento, texto sempre visível.",
+      "**Do** usar a escala de espaçamento (4 a 104px) e os ritmos semânticos entre selo, título, texto e botão."
+    ],
+    "donts": [
+      "**Don't** usar sombra para criar hierarquia, nem em card novo.",
+      "**Don't** criar gradiente decorativo. O único gradiente é o institucional (aqua-idv para lima-idv).",
+      "**Don't** usar SVG decorativo, mascote ou ilustração sem função. SVG é para ícones e logos oficiais.",
+      "**Don't** escrever a seta como texto (\"→\"). Use o núcleo de seta do link interno ou um ícone.",
+      "**Don't** levar dourado ou preto do PetLuxo para fora da submarca.",
+      "**Don't** usar marca-texto ou fundo colorido atrás de palavra de título.",
+      "**Don't** recriar botão no CSS de uma seção. Se surgir um caso novo, estenda as famílias existentes.",
+      "**Don't** bloquear um botão com `disabled` por falta de dados. O clique valida e aponta o campo."
+    ]
+  }
+}

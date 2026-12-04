@@ -13,7 +13,6 @@ import { WhatsappSupportSection } from "../destinations/sections/WhatsappSupport
 import { ComparisonSection } from "../destinations/sections/ComparisonSection";
 import { EmbarkationMosaicSection } from "../destinations/sections/EmbarkationMosaicSection";
 import { PetLuxoSection } from "../../components/ui/pet-luxo-section";
-import { FinalCtaSection } from "../destinations/sections/FinalCtaSection";
 import { contentLocale, useLocale } from "../../i18n/locale";
 import type { ModalityContent, ModalityPageCopy } from "./modality-content";
 import { localizedModalityContent, localizedModalityStorytelling, modalityPageCopy, modalitySeo } from "./modality-i18n";
@@ -254,8 +253,6 @@ export function ModalityPage({ modality: baseModality, isLp = false }: { modalit
       <PetLuxoSection />
 
       <WhatsappSupportSection onStartPlanning={() => startPlanning("whatsapp")} />
-
-      <FinalCtaSection onStartPlanning={() => startPlanning("final_cta")} />
     </main>
     <AnalysisModal open={analysisOpen} onClose={() => setAnalysisOpen(false)} initialRoute={analysisRoute} analyticsSource={analysisSource} />
     <SiteFooter onAnalysisClick={() => startPlanning("footer")} />

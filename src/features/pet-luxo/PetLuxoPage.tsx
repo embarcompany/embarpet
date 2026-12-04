@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { PreFooterCta } from "../../components/ui/pre-footer-cta";
 import { ChevronRight, CircleAlert, Crown, HeartHandshake, ShieldCheck } from "lucide-react";
 import { AdaptiveHeader } from "../../components/ui/navigation";
 import { SiteFooter } from "../../components/ui/footer";
@@ -89,8 +88,6 @@ export default function PetLuxoPage({ isLp = false }: { isLp?: boolean }) {
         <div><p className="ep-eyebrow">{ui.faqSection.eyebrow}</p><h2 className="ep-title-lg">{ui.faqSection.title}</h2></div>
         <div>{content.faqs.map(([question, answer]) => <details key={question}><summary>{question}<ChevronRight aria-hidden="true" /></summary><p>{answer}</p></details>)}</div>
       </div></section>
-
-      <PreFooterCta onStart={() => startPlanning("final_cta")} />
     </main>
     <AnalysisModal open={analysisOpen} onClose={() => setAnalysisOpen(false)} initialRoute={analysisRoute} analyticsSource={analysisSource} />
     <SiteFooter onAnalysisClick={() => startPlanning("footer")} />
