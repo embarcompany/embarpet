@@ -18,11 +18,11 @@ function ReviewCard({ review }: { review: Review }) {
   const { reviews } = useDestinationUi();
   return <article className="ep-us-google-reviews__card">
     <div className="ep-us-google-reviews__card-head">
-      <img src="/logo-google.svg" alt="Google" />
+      <img src="/logo-google.svg" alt="Google" loading="lazy" decoding="async" />
       <span aria-label={reviews.starsAria}>{Array.from({ length: 5 }, (_, index) => <Star key={index} size={12} fill="currentColor" aria-hidden="true" />)}</span>
     </div>
     <p>“{review.quote}”</p>
-    <strong><img src={review.avatar} alt="" /> <span>{review.name}<small>{reviews.source}</small></span></strong>
+    <strong><img src={review.avatar} alt="" loading="lazy" decoding="async" /> <span>{review.name}<small>{reviews.source}</small></span></strong>
   </article>;
 }
 
@@ -44,7 +44,7 @@ export function GoogleReviewsSection({ onStartPlanning }: { onStartPlanning: () 
   const googleReviews = reviewers.map((reviewer, index) => ({ ...reviewer, quote: reviews.quotes[index] }));
   return <section className="ep-us-google-reviews" aria-labelledby="google-reviews-title">
     <div className="ep-container ep-us-google-reviews__heading">
-      <p className="ep-us-kicker ep-us-google-reviews__trust"><span><img src="/logo-google.svg" alt="Google" /><strong>{ui.ratingValue}</strong> {ui.ratingLabel}</span></p>
+      <p className="ep-us-kicker ep-us-google-reviews__trust"><span><img src="/logo-google.svg" alt="Google" loading="lazy" decoding="async" /><strong>{ui.ratingValue}</strong> {ui.ratingLabel}</span></p>
       <h2 id="google-reviews-title">{reviews.title}</h2>
       <p>{reviews.intro}</p>
     </div>

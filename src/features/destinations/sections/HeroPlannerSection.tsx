@@ -42,7 +42,7 @@ export function HeroPlannerSection({
         <p className="ep-us-hero__intro">{destination.hero.intro}{ui.space}<strong>{destination.hero.introHighlight}</strong></p>
       </div>
       <div className="ep-us-hero__planner-wrap">
-        <img className="ep-us-planner__pet-documents" src="/embarpet-pet-documentos-formulario.png" alt={hero.petDocumentsAlt} />
+        <img className="ep-us-planner__pet-documents" src="/embarpet-pet-documentos-formulario.webp" width="720" height="450" alt={hero.petDocumentsAlt} fetchPriority="high" decoding="async" />
         <div className="ep-us-hero__planner">
           <div className="ep-us-planner__heading"><div><h2>{hero.plannerTitle}</h2></div></div>
           <div className="ep-us-planner__route">
