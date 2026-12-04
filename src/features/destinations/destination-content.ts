@@ -1,14 +1,19 @@
 export type DestinationFaq = readonly [question: string, answer: string];
 
+export const destinationSlugs = ["estados-unidos", "portugal", "espanha", "italia", "argentina", "uruguai", "paraguai"] as const;
+export type DestinationSlug = typeof destinationSlugs[number];
+
 export type DestinationLandingContent = {
-  slug: string;
+  slug: DestinationSlug;
   analyticsKey: string;
   country: string;
-  /** Nome do país já com a preposição correta, ex.: "dos Estados Unidos", "da Espanha". */
+  /**
+   * Forma do país usada no alt da bandeira (ver `flagAlt` em destination-ui):
+   * pt-BR "dos Estados Unidos", en "the United States", es "Estados Unidos", ja "アメリカ合衆国".
+   */
   countryOf: string;
   countryCode: string;
   flag: string;
-  meta: { title: string; description: string };
   hero: {
     titleLead: string;
     titleHighlight: string;
@@ -43,6 +48,20 @@ export type DestinationLandingContent = {
   };
 };
 
+type ServiceItem = DestinationLandingContent["services"][number];
+type ContextCard = DestinationLandingContent["context"]["cards"][number];
+
+/**
+ * Texto traduzível de uma LP de destino (en/es/ja). Campos estruturais (slug, bandeira,
+ * ícones, imagens, tons) vêm sempre do objeto pt-BR; serviços e cards são casados por posição.
+ */
+export type DestinationCopy = Omit<DestinationLandingContent, "slug" | "analyticsKey" | "countryCode" | "flag" | "services" | "context"> & {
+  services: readonly Pick<ServiceItem, "title" | "copy">[];
+  context: Omit<DestinationLandingContent["context"], "cards"> & {
+    cards: readonly Pick<ContextCard, "place" | "label" | "imageAlt" | "copy" | "route">[];
+  };
+};
+
 /**
  * Fonte única de conteúdo de cada LP de destino.
  * 7 países prioritários alinhados com o mega menu e rotas dedicadas.
@@ -54,10 +73,6 @@ export const unitedStatesDestination: DestinationLandingContent = {
   countryOf: "dos Estados Unidos",
   countryCode: "US",
   flag: "/flags/us.svg",
-  meta: {
-    title: "Transporte Internacional de Pets para os Estados Unidos | Embarpet",
-    description: "Planeje o transporte internacional do seu pet para os Estados Unidos com análise de rota, documentação, CVI e operação de embarque.",
-  },
   hero: {
     titleLead: "Leve seu pet para os",
     titleHighlight: "Estados Unidos",
@@ -101,10 +116,6 @@ export const portugalDestination: DestinationLandingContent = {
   countryOf: "de Portugal",
   countryCode: "PT",
   flag: "/flags/pt.svg",
-  meta: {
-    title: "Transporte Internacional de Pets para Portugal | Embarpet",
-    description: "Planeje o transporte internacional do seu pet para Portugal com análise de rota, microchip ISO, vacina antirrábica, sorologia e CVI.",
-  },
   hero: {
     titleLead: "Leve seu pet para",
     titleHighlight: "Portugal",
@@ -148,10 +159,6 @@ export const spainDestination: DestinationLandingContent = {
   countryOf: "da Espanha",
   countryCode: "ES",
   flag: "/flags/es.svg",
-  meta: {
-    title: "Transporte Internacional de Pets para a Espanha | Embarpet",
-    description: "Planeje a viagem do seu pet para a Espanha com análise de requisitos da União Europeia, sorologia de raiva, CVI e coordenação de voo.",
-  },
   hero: {
     titleLead: "Leve seu pet para a",
     titleHighlight: "Espanha",
@@ -195,10 +202,6 @@ export const italyDestination: DestinationLandingContent = {
   countryOf: "da Itália",
   countryCode: "IT",
   flag: "/flags/it.svg",
-  meta: {
-    title: "Transporte Internacional de Pets para a Itália | Embarpet",
-    description: "Planeje o transporte do seu pet para a Itália com análise de rota, requisitos sanitários da União Europeia, sorologia e CVI.",
-  },
   hero: {
     titleLead: "Leve seu pet para a",
     titleHighlight: "Itália",
@@ -242,10 +245,6 @@ export const argentinaDestination: DestinationLandingContent = {
   countryOf: "da Argentina",
   countryCode: "AR",
   flag: "/flags/ar.svg",
-  meta: {
-    title: "Transporte Internacional de Pets para a Argentina | Embarpet",
-    description: "Planeje a viagem do seu pet para a Argentina com regras Senasa / Mercosul, vacinação, atestado de saúde e CVI.",
-  },
   hero: {
     titleLead: "Leve seu pet para a",
     titleHighlight: "Argentina",
@@ -289,10 +288,6 @@ export const uruguayDestination: DestinationLandingContent = {
   countryOf: "do Uruguai",
   countryCode: "UY",
   flag: "/flags/uy.svg",
-  meta: {
-    title: "Transporte Internacional de Pets para o Uruguai | Embarpet",
-    description: "Planeje a viagem do seu pet para o Uruguai com análise de normas sanitárias MGAP, vacinas, CVI e logística de transporte.",
-  },
   hero: {
     titleLead: "Leve seu pet para o",
     titleHighlight: "Uruguai",
@@ -336,10 +331,6 @@ export const paraguayDestination: DestinationLandingContent = {
   countryOf: "do Paraguai",
   countryCode: "PY",
   flag: "/flags/py.svg",
-  meta: {
-    title: "Transporte Internacional de Pets para o Paraguai | Embarpet",
-    description: "Planeje o transporte internacional do seu pet para o Paraguai com suporte em documentação Mercosul, CVI e análise de rota.",
-  },
   hero: {
     titleLead: "Leve seu pet para o",
     titleHighlight: "Paraguai",
