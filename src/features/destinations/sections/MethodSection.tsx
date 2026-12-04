@@ -1,13 +1,15 @@
 import { Route, ShieldCheck, UsersRound } from "lucide-react";
 import { AnalysisButton } from "../../../components/ui/buttons";
 import type { DestinationLandingContent } from "../destination-content";
+import { useDestinationUi } from "../destination-ui";
 
-const steps = [
-  { icon: UsersRound, title: "Você fala sobre seu pet", copy: "Destino, período e informações básicas já mostram por onde começar." },
-  { icon: Route, title: "Nós avaliamos a viagem", copy: "Rota, exigências e operação são lidas juntas antes de qualquer decisão." },
-  { icon: ShieldCheck, title: "Seu pet embarca com segurança" },
-];
+const stepIcons = [UsersRound, Route, ShieldCheck] as const;
 
 export function MethodSection({ destination, onStartPlanning }: { destination: DestinationLandingContent; onStartPlanning: () => void }) {
-  return <section className="ep-us-method" id="plano"><div className="ep-container"><div className="ep-us-section-heading"><p className="ep-us-kicker">Como a Embarpet ajuda</p><h2>Você cuida do seu pet.<br />Nós cuidamos da operação</h2><p>Em vez de deixar você sozinho diante de informações soltas, transformamos a viagem do seu pet em <strong>próximos passos que fazem sentido para a rota.</strong></p></div><ol className="ep-us-steps">{steps.map(({ icon: Icon, title, copy }, index) => <li key={title}><span>0{index + 1}</span><Icon size={25} aria-hidden="true" /><h3>{title}</h3><p>{copy ?? destination.methodArrivalCopy}</p></li>)}</ol><div className="ep-us-method__cta"><AnalysisButton onClick={onStartPlanning}>Começar minha análise</AnalysisButton></div></div></section>;
+  const ui = useDestinationUi();
+  const { method } = ui;
+  return <section className="ep-us-method" id="plano"><div className="ep-container"><div className="ep-us-section-heading"><p className="ep-us-kicker">{method.kicker}</p><h2>{method.title}</h2><p>{method.body}</p></div><ol className="ep-us-steps">{method.steps.map((step, index) => {
+    const Icon = stepIcons[index];
+    return <li key={step.title}><span>0{index + 1}</span><Icon size={25} aria-hidden="true" /><h3>{step.title}</h3><p>{"copy" in step ? step.copy : destination.methodArrivalCopy}</p></li>;
+  })}</ol><div className="ep-us-method__cta"><AnalysisButton onClick={onStartPlanning}>{ui.analysisCta}</AnalysisButton></div></div></section>;
 }

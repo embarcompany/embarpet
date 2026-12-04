@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { SiteFooter } from "../../components/ui/footer";
 import { AdaptiveHeader } from "../../components/ui/navigation";
 import { setPageMetadata } from "../../lib/seo";
-import { AnalysisButton } from "../../components/ui/buttons";
+import { contentLocale, useLocale } from "../../i18n/locale";
 import { AnalysisModal, type AnalysisRouteContext } from "../../components/ui/analysis-modal";
 import { openWhatsAppModal } from "../../components/ui/whatsapp-float";
 import { AiWarningSection } from "./sections/AiWarningSection";
@@ -21,20 +21,33 @@ import { ServicesSection } from "./sections/ServicesSection";
 import { ModalitiesSection } from "./sections/ModalitiesSection";
 import { PetLuxoSection } from "../../components/ui/pet-luxo-section";
 import { unitedStatesDestination, type DestinationLandingContent } from "./destination-content";
+import { getLocalizedDestination } from "./destination-i18n";
+import { destinationSeo } from "./destination-seo";
+import { destinationUi } from "./destination-ui";
 
-export function DestinationPage({ destination, isLp = false }: { destination: DestinationLandingContent; isLp?: boolean }) {
+/**
+ * `destination` é sempre o objeto pt-BR vindo de getDestinationLanding (App.tsx); o conteúdo exibido
+ * é resolvido aqui pelo idioma da rota. Dados enviados ao funil (nomes de país, período, analytics) seguem em pt-BR.
+ */
+export function DestinationPage({ destination: baseDestination, isLp = false }: { destination: DestinationLandingContent; isLp?: boolean }) {
+  const { locale, path } = useLocale();
+  const language = contentLocale(locale);
+  const destination = getLocalizedDestination(baseDestination.slug, language) ?? baseDestination;
+  const ui = destinationUi[language];
+  const seo = destinationSeo[language][baseDestination.slug];
   const [period, setPeriod] = useState("");
   const [routeInverted, setRouteInverted] = useState(false);
   const [heroVisible, setHeroVisible] = useState(true);
   const [analysisOpen, setAnalysisOpen] = useState(false);
-  const [analysisSource, setAnalysisSource] = useState(`destination_${destination.analyticsKey}_hero`);
+  const [analysisSource, setAnalysisSource] = useState(`destination_${baseDestination.analyticsKey}_hero`);
   const heroRef = useRef<HTMLElement>(null);
 
+  const canonicalPath = path(`/destinos/${baseDestination.slug}`);
   useEffect(() => setPageMetadata({
-    title: destination.meta.title,
-    description: destination.meta.description,
-    canonicalPath: `/destinos/${destination.slug}`,
-  }), [destination]);
+    title: seo.title,
+    description: seo.description,
+    canonicalPath,
+  }), [seo, canonicalPath]);
 
   useEffect(() => {
     const hero = heroRef.current;
@@ -45,9 +58,9 @@ export function DestinationPage({ destination, isLp = false }: { destination: De
   }, []);
 
   const analysisRoute: AnalysisRouteContext = routeInverted
-    ? { origin: destination.country, destination: "Brasil", originCode: destination.countryCode, destinationCode: "BR", period }
-    : { origin: "Brasil", destination: destination.country, originCode: "BR", destinationCode: destination.countryCode, period };
-  const source = (placement: string) => `destination_${destination.analyticsKey}_${placement}`;
+    ? { origin: baseDestination.country, destination: "Brasil", originCode: baseDestination.countryCode, destinationCode: "BR", period }
+    : { origin: "Brasil", destination: baseDestination.country, originCode: "BR", destinationCode: baseDestination.countryCode, period };
+  const source = (placement: string) => `destination_${baseDestination.analyticsKey}_${placement}`;
   const startPlanning = (placement = "hero") => {
     setAnalysisSource(source(placement));
     if (placement === "whatsapp") {
@@ -58,13 +71,13 @@ export function DestinationPage({ destination, isLp = false }: { destination: De
   };
 
   const pageNavigation = [
-    { label: "Por que a Embarpet", href: "#autoridade" },
-    { label: "Como ajudamos", href: "#plano" },
-    { label: "Histórias", href: "#historias" },
+    { label: ui.nav.authority, href: "#autoridade" },
+    { label: ui.nav.method, href: "#plano" },
+    { label: ui.nav.stories, href: "#historias" },
   ];
 
   return <>
-    <AdaptiveHeader logoSrc="/brand/embarpet_full_logo_word-white_support-cyan_tagline-cyan.svg" isLp={isLp} sections={pageNavigation} ctaLabel="Começar minha análise" onCtaClick={() => startPlanning("header")} />
+    <AdaptiveHeader logoSrc="/brand/embarpet_full_logo_word-white_support-cyan_tagline-cyan.svg" isLp={isLp} sections={pageNavigation} ctaLabel={ui.analysisCta} onCtaClick={() => startPlanning("header")} />
     <main className="ep-destination-lp">
       <HeroPlannerSection destination={destination} period={period} routeInverted={routeInverted} heroVisible={heroVisible} heroRef={heroRef} onPeriodChange={setPeriod} onToggleRoute={() => setRouteInverted((current) => !current)} onEditDestination={() => startPlanning("route_edit")} onStartPlanning={() => startPlanning()} />
       <AuthoritySection onStartPlanning={() => startPlanning("authority")} />

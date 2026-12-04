@@ -1,18 +1,11 @@
 import { useEffect, useRef } from "react";
 import { CheckCircle2, X } from "lucide-react";
 import { AnalysisButton } from "../../../components/ui/buttons";
-
-const comparisonRows = [
-  ["Entender o que a rota pede", "Informações soltas e difíceis de confirmar", "Análise personalizada da viagem"],
-  ["Organizar documentos e prazos", "Risco de deixar algo importante passar", "Checklist e orientação por etapa"],
-  ["Escolher uma operação compatível", "Decisão sem leitura da rota completa", "Rota, pet e operação avaliados juntos"],
-  ["Preparar o seu pet para o dia do voo", "Orientações genéricas, sem olhar para a viagem", "Orientações adequadas ao seu caso"],
-  ["Acompanhar cada etapa", "Dúvidas e mudanças resolvidas por conta própria", "Equipe especialista ao seu lado"],
-  ["Ajustar o plano quando algo muda", "Imprevistos tratados sem apoio especializado", "Suporte para reorganizar os próximos passos"],
-  ["Chegar ao embarque com segurança", "Preocupação até o último momento", "Planejamento para o pet embarcar com você"],
-];
+import { useDestinationUi } from "../destination-ui";
 
 export function ComparisonSection({ onStartPlanning }: { onStartPlanning: () => void }) {
+  const ui = useDestinationUi();
+  const { comparison } = ui;
   const tableRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -78,5 +71,5 @@ export function ComparisonSection({ onStartPlanning }: { onStartPlanning: () => 
     };
   }, []);
 
-  return <section className="ep-us-comparison"><div className="ep-container"><div className="ep-us-comparison__heading"><p className="ep-us-kicker">Planejamento com suporte</p><h2>Por que planejar com a Embarpet?</h2></div><div ref={tableRef} className="ep-us-comparison__table" role="table" aria-label="Comparação entre fazer a viagem sozinho e contar com a Embarpet"><div className="ep-us-comparison__row ep-us-comparison__row--head" role="row"><b role="columnheader">O que a viagem do seu pet exige</b><b role="columnheader"><span className="ep-us-comparison__alone-heading">Fazer sozinho</span></b><b role="columnheader">Com a Embarpet</b></div>{comparisonRows.map(([need, alone, withUs]) => <div className="ep-us-comparison__row" role="row" key={need}><b role="cell">{need}</b><span role="cell"><X size={15} aria-hidden="true" />{alone}</span><span role="cell"><CheckCircle2 size={15} aria-hidden="true" />{withUs}</span></div>)}</div><div className="ep-us-comparison__cta"><AnalysisButton onClick={onStartPlanning}>Começar minha análise</AnalysisButton></div></div></section>;
+  return <section className="ep-us-comparison"><div className="ep-container"><div className="ep-us-comparison__heading"><p className="ep-us-kicker">{comparison.kicker}</p><h2>{comparison.title}</h2></div><div ref={tableRef} className="ep-us-comparison__table" role="table" aria-label={comparison.tableAria}><div className="ep-us-comparison__row ep-us-comparison__row--head" role="row"><b role="columnheader">{comparison.headNeed}</b><b role="columnheader"><span className="ep-us-comparison__alone-heading">{comparison.headAlone}</span></b><b role="columnheader">{comparison.headWithUs}</b></div>{comparison.rows.map(([need, alone, withUs]) => <div className="ep-us-comparison__row" role="row" key={need}><b role="cell">{need}</b><span role="cell"><X size={15} aria-hidden="true" />{alone}</span><span role="cell"><CheckCircle2 size={15} aria-hidden="true" />{withUs}</span></div>)}</div><div className="ep-us-comparison__cta"><AnalysisButton onClick={onStartPlanning}>{ui.analysisCta}</AnalysisButton></div></div></section>;
 }
