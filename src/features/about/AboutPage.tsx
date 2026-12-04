@@ -17,26 +17,28 @@ import {
   Stethoscope,
   Target,
 } from "lucide-react";
-import { ScrollFlyIn } from "../../components/ui/hero-section-3";
+import { PreFooterCta } from "../../components/ui/pre-footer-cta";
 import { CaseDragCards } from "../../components/ui/case-drag-cards";
 import { AdaptiveHeader } from "../../components/ui/navigation";
 import { SiteFooter } from "../../components/ui/footer";
 import { AnalysisModal } from "../../components/ui/analysis-modal";
 import { setPageMetadata } from "../../lib/seo";
 import { openWhatsAppModal } from "../../components/ui/whatsapp-float";
+import { useLocale } from "../../i18n/locale";
+import { aboutContent, aboutContentLocale, aboutSeo, type AboutCaseId, type AboutContent } from "./about-content";
 
 const embarkationGallery = [
-  { src: "/embarpet-marquee-airport-crate.webp", alt: "Pet e caixa de transporte prontos para o embarque", destination: "Canadá" },
-  { src: "/embarpet-marquee-road-trip.webp", alt: "Pet em deslocamento para o aeroporto", destination: "Portugal" },
-  { src: "/embarpet-marquee-cockatiel.webp", alt: "Ave em transporte especializado", destination: "Espanha" },
-  { src: "/embarpet-marquee-carrier-car.webp", alt: "Pet em caixa de transporte durante o deslocamento", destination: "França" },
-  { src: "/embarpet-marquee-window-flight.webp", alt: "Pet contemplando a vista pela janela do avião", destination: "Itália" },
-  { src: "/embarpet-marquee-cabin-pomeranian.webp", alt: "Pet viajando confortavelmente na cabine", destination: "Argentina" },
-  { src: "/embarpet-marquee-cabin-dog.webp", alt: "Cão viajando dentro da cabine do avião", destination: "Uruguai" },
-  { src: "/embarpet-viagem-cabine.jpg", alt: "Pet em contexto de viagem na cabine", destination: "Estados Unidos" },
+  "/embarpet-marquee-airport-crate.webp",
+  "/embarpet-marquee-road-trip.webp",
+  "/embarpet-marquee-cockatiel.webp",
+  "/embarpet-marquee-carrier-car.webp",
+  "/embarpet-marquee-window-flight.webp",
+  "/embarpet-marquee-cabin-pomeranian.webp",
+  "/embarpet-marquee-cabin-dog.webp",
+  "/embarpet-viagem-cabine.jpg",
 ];
 
-function EmbarkationMarquee() {
+function EmbarkationMarquee({ content }: { content: AboutContent["marquee"] }) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const rails = [0, 1];
@@ -100,16 +102,19 @@ function EmbarkationMarquee() {
   }, []);
 
   return (
-    <section className="ep-embarkation-marquee" aria-label="Galeria de embarques internacionais de pets" ref={viewportRef}>
+    <section className="ep-embarkation-marquee" aria-label={content.ariaLabel} ref={viewportRef}>
       <div className="ep-embarkation-marquee__track" ref={trackRef}>
         {rails.map((railIndex) => (
           <div key={railIndex} className="ep-embarkation-marquee__rail" aria-hidden={railIndex === 1}>
-            {embarkationGallery.map(({ src, alt, destination }, itemIndex) => (
+            {embarkationGallery.map((src, itemIndex) => {
+              const { alt, destination } = content.items[itemIndex];
+              return (
               <figure key={`${railIndex}-${itemIndex}`} className="ep-embarkation-marquee__item">
                 <img src={src} alt={alt} loading="lazy" />
                 <figcaption><span>{destination}</span></figcaption>
               </figure>
-            ))}
+              );
+            })}
           </div>
         ))}
       </div>
@@ -117,59 +122,24 @@ function EmbarkationMarquee() {
   );
 }
 
-const methodologyStepsData = [
-  {
-    number: "01",
-    icon: Compass,
-    title: "Diagnóstico & Mapeamento da Rota",
-    subtitle: "Análise estratégica de perfil e destino",
-    copy: "Avaliamos a rota, a raça e as exigências oficiais para desenhar o plano ideal e antecipar qualquer necessidade com antecedência.",
-  },
-  {
-    number: "02",
-    icon: Clock,
-    title: "Planejamento Cronológico de Prazos",
-    subtitle: "Sincronia e previsibilidade em cada etapa",
-    copy: "Estruturamos todas as datas e prazos em um cronograma claro e sem imprevistos, respeitando o tempo de cada processo.",
-  },
-  {
-    number: "03",
-    icon: Stethoscope,
-    title: "Orientação Clínica & Bem-Estar",
-    subtitle: "Saúde e preparação tranquila",
-    copy: "Orientamos veterinários de confiança para padronizar laudos e atestados, garantindo total conformidade sanitária.",
-  },
-  {
-    number: "04",
-    icon: Plane,
-    title: "Reserva Aérea & Rota Otimizada",
-    subtitle: "Conexões seguras e menor tempo de viagem",
-    copy: "Intermediação formal com companhias aéreas internacionais, priorizando itinerários confortáveis e conexões climatizadas.",
-  },
-  {
-    number: "05",
-    icon: Luggage,
-    title: "Ambientação & Caixa de Transporte",
-    subtitle: "Conforto e adequação biométrica",
-    copy: "Dimensionamento correto da caixa nos padrões internacionais e orientação de adaptação positiva para o pet viajar calmo.",
-  },
-  {
-    number: "06",
-    icon: ShieldCheck,
-    title: "Presença & Acompanhamento na Base GRU",
-    subtitle: "Suporte físico no maior aeroporto do país",
-    copy: "Nossa equipe de solo acompanha os procedimentos de fiscalização e acolhimento presencial na base de Guarulhos.",
-  },
-  {
-    number: "07",
-    icon: HeartHandshake,
-    title: "Voo Assistido & Reencontro no Destino",
-    subtitle: "Tranquilidade até o primeiro abraço",
-    copy: "Acompanhamento em tempo real durante todo o trajeto, com suporte contínuo até a família se abraçar no novo país.",
-  },
+const methodologySteps = [
+  { number: "01", icon: Compass },
+  { number: "02", icon: Clock },
+  { number: "03", icon: Stethoscope },
+  { number: "04", icon: Plane },
+  { number: "05", icon: Luggage },
+  { number: "06", icon: ShieldCheck },
+  { number: "07", icon: HeartHandshake },
 ];
 
-function CenteredMethodologyTimeline({ onOpenAnalysis }: { onOpenAnalysis: () => void }) {
+const aboutCases: Array<{ id: AboutCaseId; title: string; instagramHandle: string; instagramUrl: string; imageSrc: string; videoSrc?: string; previewWebmSrc?: string; fullVideoSrc?: string }> = [
+  { id: "leandro-hassum", title: "Leandro Hassum", instagramHandle: "@leandrohassum", instagramUrl: "https://www.instagram.com/leandrohassum/", imageSrc: "/case-leandro-hassum.jpeg" },
+  { id: "talles-magno", title: "Talles Magno", instagramHandle: "@talles_magno", instagramUrl: "https://www.instagram.com/talles_magno/", imageSrc: "/case-talles-magno.jpg" },
+  { id: "renato-paiva", title: "Renato Paiva", instagramHandle: "@renatopaiva009", instagramUrl: "https://www.instagram.com/renatopaiva009/", imageSrc: "/case-renato-paiva.jpeg" },
+  { id: "kiliquinha", title: "Kiliquinha", instagramHandle: "@kiliquinha", instagramUrl: "https://www.instagram.com/kiliquinha/", imageSrc: "/embarpet-service-management.webp", videoSrc: "/case-kiliquinha-preview-5s.mp4", previewWebmSrc: "/case-kiliquinha-preview-5s.webm", fullVideoSrc: "/case-kiliquinha.mp4" },
+];
+
+function CenteredMethodologyTimeline({ content }: { content: AboutContent["methodology"] }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [progressHeight, setProgressHeight] = useState(0);
   const [activeStep, setActiveStep] = useState(0);
@@ -222,9 +192,10 @@ function CenteredMethodologyTimeline({ onOpenAnalysis }: { onOpenAnalysis: () =>
       </div>
 
       <div className="ep-about-centered-timeline__steps">
-        {methodologyStepsData.map((step, idx) => {
+        {methodologySteps.map((step, idx) => {
           const Icon = step.icon;
-          const isPassed = (progressHeight / 100) * methodologyStepsData.length >= idx + 0.35;
+          const { title, subtitle, copy } = content.steps[idx];
+          const isPassed = (progressHeight / 100) * methodologySteps.length >= idx + 0.35;
           const isCurrent = activeStep === idx;
           const isEven = idx % 2 === 0;
 
@@ -248,12 +219,12 @@ function CenteredMethodologyTimeline({ onOpenAnalysis }: { onOpenAnalysis: () =>
                     <Icon size={18} strokeWidth={2.2} />
                   </div>
                   <div>
-                    <span className="ep-about-timeline-item__eyebrow">Etapa {step.number}</span>
-                    <h3 className="ep-about-timeline-item__title">{step.title}</h3>
-                    <p className="ep-about-timeline-item__subtitle">{step.subtitle}</p>
+                    <span className="ep-about-timeline-item__eyebrow">{content.stepLabel} {step.number}</span>
+                    <h3 className="ep-about-timeline-item__title">{title}</h3>
+                    <p className="ep-about-timeline-item__subtitle">{subtitle}</p>
                   </div>
                 </div>
-                <p className="ep-about-timeline-item__copy">{step.copy}</p>
+                <p className="ep-about-timeline-item__copy">{copy}</p>
               </div>
             </div>
           );
@@ -266,21 +237,24 @@ function CenteredMethodologyTimeline({ onOpenAnalysis }: { onOpenAnalysis: () =>
 export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
   const [analysisOpen, setAnalysisOpen] = useState(false);
   const [analysisRoute, setAnalysisRoute] = useState<{ origin?: string; destination?: string }>({});
+  const { locale, path } = useLocale();
+  const contentKey = aboutContentLocale(locale);
+  const content = aboutContent[contentKey];
+  const seo = aboutSeo[contentKey];
 
   useEffect(() => {
     setPageMetadata({
-      title: "Nossa História & Propósito | Embarpet — Transporte Aéreo Internacional de Pets",
-      description:
-        "Conheça a história da Embarpet: fundada em 2018 por Daiane Sarmento e Thamires Felix para transformar a complexidade de viajar com pets em um plano seguro. O destino pode mudar. A família vai junto.",
-      canonicalPath: isLp ? "/sobre-lp" : "/sobre",
+      title: seo.title,
+      description: seo.description,
+      canonicalPath: path(isLp ? "/sobre-lp" : "/sobre"),
       robots: isLp ? "noindex,nofollow" : "index,follow",
     });
-  }, [isLp]);
+  }, [isLp, seo, path]);
 
   const pageNavigation = [
-    { label: "Nossa história", href: "#origem" },
-    { label: "Como atuamos", href: "#metodologia" },
-    { label: "Casos reais", href: "#historias" },
+    { label: content.pageNavigation.story, href: "#origem" },
+    { label: content.pageNavigation.method, href: "#metodologia" },
+    { label: content.pageNavigation.cases, href: "#historias" },
   ];
 
   const openAnalysis = (route = {}) => {
@@ -301,29 +275,29 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
         analyticsSource="about_modal"
       />
 
-      <AdaptiveHeader overlay logoSrc="/brand/embarpet_full_logo_word-white_support-cyan_tagline-cyan.svg" activeLabel="Sobre" isLp={isLp} sections={pageNavigation} ctaLabel="Começar minha análise" onCtaClick={() => openAnalysis()} />
+      <AdaptiveHeader overlay logoSrc="/brand/embarpet_full_logo_word-white_support-cyan_tagline-cyan.svg" activeLabel={content.navActiveLabel} isLp={isLp} sections={pageNavigation} ctaLabel={content.headerCta} onCtaClick={() => openAnalysis()} />
 
       <main className="ep-about-main">
         {/* ==================================================================
             1. HERO: 100% Centralizada, Institucional e Sem Imagem Lateral
             ================================================================== */}
-        <section className="ep-about-centered-hero" aria-label="Apresentação institucional da Embarpet">
+        <section className="ep-about-centered-hero" aria-label={content.hero.ariaLabel}>
           <div className="ep-container ep-about-centered-hero__container">
             <h1 className="ep-title-xl ep-about-centered-hero__title">
-              Mais do que transportar animais.{" "}
-              <span className="ep-hero-highlight">Conectamos famílias pelo mundo.</span>
+              {content.hero.titleLead}{content.hero.titleSeparator}
+              <span className="ep-hero-highlight">{content.hero.titleHighlight}</span>
             </h1>
 
             <p className="ep-about-centered-hero__copy">
-              Segurança veterinária e logística aérea internacional para o seu pet viajar em paz ao seu lado.
+              {content.hero.copy}
             </p>
 
             <div className="ep-about-centered-hero__actions">
               <button type="button" className="ep-button ep-button--primary" onClick={() => openAnalysis()}>
-                Iniciar análise da viagem <ArrowRight size={16} aria-hidden="true" />
+                {content.hero.primaryCta} <ArrowRight size={16} aria-hidden="true" />
               </button>
               <a href="#origem" className="ep-button ep-button--outline">
-                Conhecer nossa história <ArrowDown size={15} aria-hidden="true" />
+                {content.hero.secondaryCta} <ArrowDown size={15} aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -332,7 +306,7 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
         {/* ==================================================================
             2. EMBARKATION MARQUEE: Galeria contínua de embarques reais
             ================================================================== */}
-        <EmbarkationMarquee />
+        <EmbarkationMarquee content={content.marquee} />
 
         {/* ==================================================================
             3. A FUNDAÇÃO (2018): Split Screen Divididona (Foto 100% Largura Esquerda x Conteúdo Direita)
@@ -344,7 +318,7 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
               <div className="ep-about-split-origin__photo-frame">
                 <img
                   src="/embarpet-fundacao-2018.jpg"
-                  alt="Thamires Felix, Daiane Sarmento e cão no estúdio de TV na fundação da Embarpet"
+                  alt={content.origin.photoAlt}
                   className="ep-about-split-origin__photo"
                 />
               </div>
@@ -353,23 +327,23 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
             {/* Right Column: Editorial Storytelling Content with Turquoise Background */}
             <div className="ep-about-split-origin__content-wrap">
               <div className="ep-about-split-origin__content">
-                <span className="ep-eyebrow ep-eyebrow--dark">A Fundação · 2018</span>
+                <span className="ep-eyebrow ep-eyebrow--dark">{content.origin.eyebrow}</span>
                 
                 <h2 className="ep-title-lg ep-about-split-origin__title">
-                  Onde o amor aos animais encontrou a <em>coragem de transformar a aviação.</em>
+                  {content.origin.title.lead}{content.origin.title.em}
                 </h2>
 
                 <div className="ep-about-split-origin__text-body">
                   <p className="ep-copy ep-about-split-origin__lead">
-                    Fundada por <strong>Daiane Sarmento e Thamires Felix</strong>, a Embarpet nasceu com a missão de eliminar o medo e a incerteza das viagens internacionais com animais, unindo rigor veterinário e acolhimento humano em cada detalhe.
+                    {content.origin.leadBefore}<strong>{content.origin.leadStrong}</strong>{content.origin.leadAfter}
                   </p>
 
                   <p className="ep-copy ep-about-split-origin__text">
-                    A jornada começou em 2018 com um ponto de partida simples e desafiador: um capital inicial de apenas R$ 4.000 e um foco obsessivo em segurança e bem-estar. Desde o primeiro dia, um princípio inegociável norteou cada etapa: <em>“A vida de um animal não aceita margem de erro.”</em>
+                    {content.origin.journeyBefore}<em>{content.origin.journeyQuote}</em>
                   </p>
 
                   <p className="ep-copy ep-about-split-origin__text">
-                    Essa determinação transformou um propósito genuíno na maior estrutura especializada em logística aérea pet do país. Hoje, com uma equipe de mais de 30 especialistas, base operacional física e liderança nacional consolidada, a Embarpet oferece a tranquilidade necessária para que toda a família viaje unida.
+                    {content.origin.today}
                   </p>
                 </div>
               </div>
@@ -383,12 +357,12 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
         <section className="ep-about-pillars-section" id="pilares">
           <div className="ep-container">
             <div className="ep-about-pillars-header">
-              <span className="ep-eyebrow">Identidade & Princípios</span>
+              <span className="ep-eyebrow">{content.pillars.eyebrow}</span>
               <h2 className="ep-title-lg" style={{ color: "#ffffff", marginTop: "12px" }}>
-                O que guia cada decisão na <em>Embarpet.</em>
+                {content.pillars.title.lead}{content.pillars.title.em}
               </h2>
               <p className="ep-copy" style={{ color: "rgba(255, 255, 255, 0.82)" }}>
-                Nossos valores não são apenas palavras em uma parede. São as diretrizes inegociáveis que garantem o bem-estar do seu pet do primeiro contato ao desembarque.
+                {content.pillars.intro}
               </p>
             </div>
 
@@ -398,10 +372,10 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
                 <div className="ep-about-pillar-card__icon">
                   <Heart size={24} />
                 </div>
-                <span className="ep-about-pillar-card__label">Propósito Inegociável</span>
-                <h3>Manter famílias unidas em qualquer lugar do mundo.</h3>
+                <span className="ep-about-pillar-card__label">{content.pillars.purpose.label}</span>
+                <h3>{content.pillars.purpose.title}</h3>
                 <p>
-                  Garantir que nenhuma mudança de país signifique deixar para trás quem você ama, conduzindo cada jornada com respeito, carinho e responsabilidade.
+                  {content.pillars.purpose.copy}
                 </p>
               </div>
 
@@ -410,10 +384,10 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
                 <div className="ep-about-pillar-card__icon">
                   <Target size={24} />
                 </div>
-                <span className="ep-about-pillar-card__label">Nossa Missão</span>
-                <h3>Transformar burocracia em um caminho seguro e previsível.</h3>
+                <span className="ep-about-pillar-card__label">{content.pillars.mission.label}</span>
+                <h3>{content.pillars.mission.title}</h3>
                 <p>
-                  Oferecer clareza, rigor técnico e acolhimento humano para que viajar com pets seja uma experiência tranquila para toda a família.
+                  {content.pillars.mission.copy}
                 </p>
               </div>
 
@@ -422,10 +396,10 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
                 <div className="ep-about-pillar-card__icon">
                   <Eye size={24} />
                 </div>
-                <span className="ep-about-pillar-card__label">Nossa Visão</span>
-                <h3>Ser a maior autoridade global em acolhimento e logística pet.</h3>
+                <span className="ep-about-pillar-card__label">{content.pillars.vision.label}</span>
+                <h3>{content.pillars.vision.title}</h3>
                 <p>
-                  Elevar continuamente os padrões de segurança e conforto na aviação internacional para transporte de animais vivos.
+                  {content.pillars.vision.copy}
                 </p>
               </div>
 
@@ -434,12 +408,11 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
                 <div className="ep-about-pillar-card__icon">
                   <Award size={24} />
                 </div>
-                <span className="ep-about-pillar-card__label">Nossos Valores</span>
+                <span className="ep-about-pillar-card__label">{content.pillars.valuesLabel}</span>
                 <ul className="ep-about-pillar-values-list">
-                  <li><CheckCircle2 size={14} /> <strong>Bem-estar animal:</strong> Prioridade zero em qualquer decisão.</li>
-                  <li><CheckCircle2 size={14} /> <strong>Rigor técnico:</strong> Conformidade absoluta com órgãos oficiais.</li>
-                  <li><CheckCircle2 size={14} /> <strong>Empatia ativa:</strong> Cuidado genuíno com o tutor e sua família.</li>
-                  <li><CheckCircle2 size={14} /> <strong>Presença real:</strong> Acompanhamento presencial no aeroporto.</li>
+                  {content.pillars.values.map((value) => (
+                    <li key={value.name}><CheckCircle2 size={14} /> <strong>{value.name}</strong> {value.copy}</li>
+                  ))}
                 </ul>
               </div>
             </div>
@@ -452,21 +425,21 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
         <section className="ep-about-methodology-section" id="metodologia">
           <div className="ep-container ep-about-methodology-container">
             <div className="ep-about-methodology-header">
-              <span className="ep-eyebrow">Metodologia Embarpet</span>
+              <span className="ep-eyebrow">{content.methodology.eyebrow}</span>
               <h2 className="ep-title-lg">
-                Do diagnóstico inicial ao <em>abraço no destino.</em>
+                {content.methodology.title.lead}{content.methodology.title.em}
               </h2>
               <p className="ep-copy">
-                Conheça a jornada completa que conecta inteligência de rota, controle de prazos e acompanhamento presencial para uma viagem sem imprevistos.
+                {content.methodology.intro}
               </p>
             </div>
 
             {/* Central Illuminated Stepper Timeline */}
-            <CenteredMethodologyTimeline onOpenAnalysis={() => openAnalysis()} />
+            <CenteredMethodologyTimeline content={content.methodology} />
 
             <div className="ep-about-methodology-footer">
               <button type="button" className="ep-button ep-button--primary" onClick={() => openAnalysis()}>
-                Planejar a viagem do meu pet <ArrowRight size={16} aria-hidden="true" />
+                {content.methodology.cta} <ArrowRight size={16} aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -481,21 +454,21 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
             <div className="ep-about-split-authority__col-left">
               <div className="ep-about-split-authority__text-half">
                 <div className="ep-about-split-authority__text-inner">
-                  <span className="ep-eyebrow ep-eyebrow--dark">Base Operacional & Liderança</span>
+                  <span className="ep-eyebrow ep-eyebrow--dark">{content.authority.eyebrow}</span>
 
                   <h2 className="ep-title-lg ep-about-split-authority__title">
-                    Estrutura própria, base operacional e <em>liderança internacional.</em>
+                    {content.authority.title.lead}{content.authority.title.em}
                   </h2>
 
                   <p className="ep-copy ep-about-split-authority__lead">
-                    A Embarpet é a empresa especializada em transporte aéreo de animais do <strong>Grupo Embarcompany</strong>, ecossistema líder em mobilidade internacional. Nossa sede e equipe de solo estão estrategicamente posicionadas em Guarulhos / SP, a minutos do Aeroporto Internacional (GRU), garantindo suporte presencial no MAPA e fiscalização em tempo real.
+                    {content.authority.leadBefore}<strong>{content.authority.leadStrong}</strong>{content.authority.leadAfter}
                   </p>
                 </div>
               </div>
 
               <div className="ep-about-split-authority__map-half">
                 <iframe
-                  title="Localização Embarpet - Base Guarulhos"
+                  title={content.authority.mapTitle}
                   src="https://maps.google.com/maps?q=Rua+Leonor+Bresser+Corr%C3%AAa,+33+-+Vila+Galv%C3%A3o,+Guarulhos+-+SP&t=&z=15&ie=UTF8&iwloc=&output=embed"
                   width="100%"
                   height="100%"
@@ -511,7 +484,7 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
               <div className="ep-about-split-authority__photo-frame">
                 <img
                   src="/embarpet-embarcompany-lideranca.jpg"
-                  alt="Daiane Sarmento e Thamires Felix na sede do Grupo Embarcompany"
+                  alt={content.authority.photoAlt}
                   className="ep-about-split-authority__photo"
                 />
               </div>
@@ -524,46 +497,17 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
             ================================================================== */}
         <section className="ep-about-cases-section" id="historias">
           <CaseDragCards
-            cases={[
-              { id: "leandro-hassum", title: "Leandro Hassum", subtitle: "Brasil → Estados Unidos", instagramHandle: "@leandrohassum", instagramUrl: "https://www.instagram.com/leandrohassum/", imageSrc: "/case-leandro-hassum.jpeg", imageAlt: "Leandro Hassum e equipe Embarpet no aeroporto" },
-              { id: "talles-magno", title: "Talles Magno", subtitle: "Brasil → Estados Unidos", instagramHandle: "@talles_magno", instagramUrl: "https://www.instagram.com/talles_magno/", imageSrc: "/case-talles-magno.jpg", imageAlt: "Tutor com pet em Nova York" },
-              { id: "renato-paiva", title: "Renato Paiva", subtitle: "Jornada internacional com a Embarpet", instagramHandle: "@renatopaiva009", instagramUrl: "https://www.instagram.com/renatopaiva009/", imageSrc: "/case-renato-paiva.jpeg", imageAlt: "Renato Paiva com a equipe Embarpet" },
-              { id: "kiliquinha", title: "Kiliquinha", subtitle: "Brasil → Estados Unidos", instagramHandle: "@kiliquinha", instagramUrl: "https://www.instagram.com/kiliquinha/", imageSrc: "/embarpet-service-management.webp", videoSrc: "/case-kiliquinha-preview-5s.mp4", previewWebmSrc: "/case-kiliquinha-preview-5s.webm", fullVideoSrc: "/case-kiliquinha.mp4", imageAlt: "Vídeo da Kiliquinha em contexto de viagem" },
-            ]}
+            cases={aboutCases.map((item) => ({ ...item, ...content.cases[item.id] }))}
           />
         </section>
 
         {/* ==================================================================
             9. FINAL IMPACT & CTA: ScrollFlyIn (O destino pode mudar. A família vai junto.)
             ================================================================== */}
-        <ScrollFlyIn className="ep-final-fly-in" imageUrl="/embarpet-cta-plane-top.webp" imageAlt="Avião Embarpet cruzando a tela">
-          <div className="mx-auto max-w-3xl px-4 text-center">
-            <div className="ep-final-impact" aria-label="Mais de dois mil embarques realizados">
-              <span className="ep-final-impact__avatars" aria-hidden="true"><i /><i /><i /><i /></span>
-              <strong>+2.000</strong>
-              <small>embarques<br />realizados</small>
-            </div>
-            <p className="ep-about-final-manifesto-quote">
-              “Documentos atravessam fronteiras. Aviões atravessam oceanos. Mas aquilo que realmente levamos de um lugar para outro é muito maior: <strong>histórias, vínculos e famílias.</strong>”
-            </p>
-            <h2 className="mt-2 text-5xl font-bold leading-tight text-white md:text-7xl">
-              O destino pode mudar. <em style={{ color: "var(--ep-lime)", fontStyle: "normal" }}>A família vai junto.</em>
-            </h2>
-            <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-white/75">
-              Conte o destino e os dados do seu pet. Nossa equipe começa a desenhar o plano de viagem de vocês hoje mesmo.
-            </p>
-            <button type="button" onClick={() => openAnalysis()} className="ep-button ep-button--primary mt-8">
-              Iniciar análise da viagem
-            </button>
-          </div>
-        </ScrollFlyIn>
+        <PreFooterCta onStart={() => openAnalysis()} />
       </main>
 
-      <SiteFooter
-        logoSrc="/logo-embarpet-dark.png"
-        note="Especialistas em transporte aéreo internacional de animais — Grupo Embarcompany."
-        onAnalysisClick={() => openAnalysis()}
-      />
+      <SiteFooter onAnalysisClick={() => openAnalysis()} />
     </div>
   );
 }

@@ -3,6 +3,15 @@
 import { Star, Volume2, VolumeX } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { InternalLink } from "./buttons";
+import { contentLocale, useLocale, type ContentLocale } from "../../i18n/locale";
+
+const casesCopy: Record<ContentLocale, { region: string; canvas: string; trips: string; rating: string; titleA: string; titleB: string; lead: string; drag: string; more: string; mute: string; unmute: string; goTo: string }> = {
+  "pt-BR": { region: "Histórias de famílias atendidas pela Embarpet", canvas: "Depoimentos de famílias atendidas. Arraste os cartões para explorar.", trips: "embarques realizados", rating: "4,9 estrelas no Google", titleA: "Histórias de quem", titleB: "confiou na jornada", lead: "Relatos reais de jornadas acompanhadas pela Embarpet.", drag: "Arraste os cartões para explorar relatos.", more: "Veja mais histórias", mute: "Silenciar", unmute: "Ativar som", goTo: "Ir para" },
+  en: { region: "Stories from families Embarpet has helped", canvas: "Testimonials from families we have helped. Drag the cards to explore.", trips: "pets flown", rating: "4.9 stars on Google", titleA: "Stories from families", titleB: "who trusted the journey", lead: "Real journeys accompanied by Embarpet.", drag: "Drag the cards to explore their stories.", more: "See more stories", mute: "Mute", unmute: "Turn on sound", goTo: "Go to" },
+  es: { region: "Historias de familias atendidas por Embarpet", canvas: "Testimonios de familias atendidas. Arrastra las tarjetas para explorar.", trips: "viajes realizados", rating: "4,9 estrellas en Google", titleA: "Historias de quienes", titleB: "confiaron en el viaje", lead: "Relatos reales de viajes acompañados por Embarpet.", drag: "Arrastra las tarjetas para explorar los relatos.", more: "Ver más historias", mute: "Silenciar", unmute: "Activar sonido", goTo: "Ir a" },
+  ja: { region: "Embarpetがサポートしたご家族のストーリー", canvas: "ご家族の声。カードをドラッグしてご覧ください。", trips: "件の渡航実績", rating: "Googleで4.9つ星", titleA: "旅を任せてくださった", titleB: "ご家族のストーリー", lead: "Embarpetが付き添った実際の旅の記録です。", drag: "カードをドラッグしてストーリーをご覧ください。", more: "もっと見る", mute: "ミュート", unmute: "音声をオン", goTo: "移動:" },
+};
+const INSTAGRAM = "https://www.instagram.com/embarpet/";
 
 export type CaseCard = { id: string; title: string; subtitle: string; imageSrc: string; imageAlt: string; videoSrc?: string; previewWebmSrc?: string; fullVideoSrc?: string; instagramHandle?: string; instagramUrl?: string };
 type Position = { x: number; y: number };
@@ -19,7 +28,8 @@ function CaseVideo({ item, unmuted, loop = false }: { item: CaseCard; unmuted: b
   </video>;
 }
 
-export function CaseDragCards({ cases }: { cases: CaseCard[] }) {
+export function CaseDragCards({ cases, showProof = true }: { cases: CaseCard[]; showProof?: boolean }) {
+  const c = casesCopy[contentLocale(useLocale().locale)];
   // Começa igual no servidor e no cliente; o media query só atualiza após hidratar.
   const [isMobile, setIsMobile] = useState(false);
   const [mobileIndex, setMobileIndex] = useState(0);
@@ -98,15 +108,33 @@ export function CaseDragCards({ cases }: { cases: CaseCard[] }) {
     if (!loadedVideos[item.id]) setLoadedVideos((current) => ({ ...current, [item.id]: true }));
     setUnmutedVideos((current) => ({ ...current, [item.id]: !current[item.id] }));
   };
-  if (isMobile) return <div className="ep-case-carousel" aria-label="Histórias de famílias atendidas pela Embarpet">
-    <div className="ep-case-carousel__heading"><div className="ep-case-canvas__proof"><p className="ep-eyebrow"><strong>+2.000</strong> embarques realizados</p><span className="ep-case-google"><img src="/logo-google.svg" alt="Google" /><b>4,9</b><span aria-label="4,9 estrelas no Google"><Star size={9} fill="currentColor" /><Star size={9} fill="currentColor" /><Star size={9} fill="currentColor" /><Star size={9} fill="currentColor" /><Star size={9} fill="currentColor" /></span></span></div><h2>Histórias de quem<br /><em>confiou na jornada.</em></h2><p>Relatos reais de jornadas acompanhadas pela Embarpet.</p></div>
-    <div className="ep-case-carousel__viewport"><div className="ep-case-carousel__track" style={{ transform:`translateX(-${mobileIndex * 100}%)` }}>{mobileCases.map((item, index) => <article className={mobileIndex === index ? "ep-case-carousel__card is-active" : "ep-case-carousel__card"} key={item.id}>{item.videoSrc && mobileIndex === index ? <CaseVideo item={item} unmuted={Boolean(unmutedVideos[item.id])} loop /> : <img className="ep-case-card__image" src={item.imageSrc} alt={item.imageAlt} loading="lazy" decoding="async" />}<div className="ep-case-carousel__story-progress" aria-hidden="true">{mobileCases.map((story, storyIndex) => <i className={storyIndex < mobileIndex ? "is-complete" : storyIndex === mobileIndex ? "is-current" : ""} key={story.id} />)}</div>{item.videoSrc ? <button type="button" className="ep-case-card__sound" onClick={() => toggleVideoSound(item)}>{unmutedVideos[item.id] ? <VolumeX size={12} /> : <Volume2 size={12} />}{unmutedVideos[item.id] ? "Silenciar" : "Ativar som"}</button> : null}<span><b>{item.title}</b><small>{item.subtitle}</small>{item.instagramHandle && item.instagramUrl ? <a className="ep-case-card__instagram" href={item.instagramUrl} target="_blank" rel="noreferrer"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="" loading="lazy" decoding="async" />{item.instagramHandle}</a> : null}</span></article>)}</div></div>
-    <InternalLink href="/historias">Veja mais histórias</InternalLink>
-  </div>;
-  return <div className="ep-case-canvas" ref={areaRef} aria-label="Depoimentos de famílias atendidas. Arraste os cartões para explorar.">
-    <div className="ep-case-canvas__center"><div className="ep-case-canvas__proof"><p className="ep-eyebrow"><strong>+2.000</strong> embarques realizados</p><span className="ep-case-google"><img src="/logo-google.svg" alt="Google" /><b>4,9</b><span aria-label="4,9 estrelas no Google"><Star size={9} fill="currentColor" /><Star size={9} fill="currentColor" /><Star size={9} fill="currentColor" /><Star size={9} fill="currentColor" /><Star size={9} fill="currentColor" /></span></span></div><h2>Histórias de quem<br /><em>confiou na jornada.</em></h2><p>Arraste os cartões para explorar relatos.</p><InternalLink href="/historias">Veja mais histórias</InternalLink></div>
-    {cases.map((item, index) => { const position = currentPositions[item.id] ?? positions[index]; return <article ref={(node) => { cardRefs.current[item.id] = node; }} data-case-id={item.id} className={active === item.id ? "ep-case-card is-active" : "ep-case-card"} key={item.id} style={{ left: `${position.x}%`, top: `${position.y}%`, "--ep-case-rotation": `${rotations[index]}deg`, zIndex: topCard === item.id ? 20 : index + 1 } as CSSProperties} onPointerDown={(event) => startDrag(event, item)} onPointerMove={(event) => active === item.id && moveCard(event, item)} onPointerUp={() => setActive(null)} onPointerCancel={() => setActive(null)}>
-      {item.videoSrc && loadedVideos[item.id] ? <CaseVideo item={item} unmuted={Boolean(unmutedVideos[item.id])} loop /> : <img className="ep-case-card__image" src={item.imageSrc} alt={item.imageAlt} draggable={false} loading="lazy" decoding="async" />}{item.videoSrc ? <button type="button" className="ep-case-card__sound" onPointerDown={(event) => event.stopPropagation()} onClick={() => toggleVideoSound(item)}>{unmutedVideos[item.id] ? <VolumeX size={12} /> : <Volume2 size={12} />}{unmutedVideos[item.id] ? "Silenciar" : "Ativar som"}</button> : null}<span><b>{item.title}</b><small>{item.subtitle}</small>{item.instagramHandle && item.instagramUrl ? <a className="ep-case-card__instagram" href={item.instagramUrl} target="_blank" rel="noreferrer" onPointerDown={(event) => event.stopPropagation()}><img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="" loading="lazy" decoding="async" />{item.instagramHandle}</a> : null}</span>
-    </article>; })}
-  </div>;
+  const swipeStartRef = useRef(0);
+  const swipeDeltaRef = useRef(0);
+  const startSwipe = (event: PointerEvent<HTMLDivElement>) => {
+    swipeStartRef.current = event.clientX;
+    swipeDeltaRef.current = 0;
+  };
+  const moveSwipe = (event: PointerEvent<HTMLDivElement>) => {
+    swipeDeltaRef.current = event.clientX - swipeStartRef.current;
+  };
+  const endSwipe = () => {
+    const delta = swipeDeltaRef.current;
+    swipeDeltaRef.current = 0;
+    if (Math.abs(delta) < 40 || mobileCases.length < 2) return;
+    setMobileIndex((current) => (delta < 0 ? (current + 1) % mobileCases.length : (current - 1 + mobileCases.length) % mobileCases.length));
+  };
+  return <>
+    <div className="ep-case-carousel" aria-label={c.region}>
+      <div className="ep-case-carousel__heading">{showProof ? <div className="ep-case-canvas__proof"><p className="ep-eyebrow"><strong>+2.000</strong> {c.trips}</p><span className="ep-case-google"><img src="/logo-google.svg" alt="Google" /><b>4,9</b><span aria-label={c.rating}><Star size={9} fill="currentColor" /><Star size={9} fill="currentColor" /><Star size={9} fill="currentColor" /><Star size={9} fill="currentColor" /><Star size={9} fill="currentColor" /></span></span></div> : null}<h2>{c.titleA}<br />{c.titleB}</h2><p>{c.lead}</p></div>
+      <div className="ep-case-carousel__viewport" onPointerDown={startSwipe} onPointerMove={moveSwipe} onPointerUp={endSwipe} onPointerCancel={endSwipe}><div className="ep-case-carousel__track" style={{ transform:`translateX(-${mobileIndex * 100}%)` }}>{mobileCases.map((item, index) => <article className={mobileIndex === index ? "ep-case-carousel__card is-active" : "ep-case-carousel__card"} key={item.id}>{item.videoSrc && mobileIndex === index ? <CaseVideo item={item} unmuted={Boolean(unmutedVideos[item.id])} loop /> : <img className="ep-case-card__image" src={item.imageSrc} alt={item.imageAlt} loading="lazy" decoding="async" draggable={false} />}<div className="ep-case-carousel__story-progress" aria-hidden="true">{mobileCases.map((story, storyIndex) => <i className={storyIndex < mobileIndex ? "is-complete" : storyIndex === mobileIndex ? "is-current" : ""} key={story.id} />)}</div>{item.videoSrc ? <button type="button" className="ep-case-card__sound" onPointerDown={(event) => event.stopPropagation()} onClick={() => toggleVideoSound(item)}>{unmutedVideos[item.id] ? <VolumeX size={12} /> : <Volume2 size={12} />}{unmutedVideos[item.id] ? c.mute : c.unmute}</button> : null}<span><b>{item.title}</b><small>{item.subtitle}</small>{item.instagramHandle && item.instagramUrl ? <a className="ep-case-card__instagram" href={item.instagramUrl} target="_blank" rel="noreferrer" onPointerDown={(event) => event.stopPropagation()}><span className="ep-case-card__instagram-icon" aria-hidden="true" />{item.instagramHandle}</a> : null}</span></article>)}</div></div>
+      <div className="ep-case-carousel__pagination" aria-hidden="true">{mobileCases.map((item, index) => <button key={item.id} type="button" className={mobileIndex === index ? "is-active" : ""} onClick={() => setMobileIndex(index)} aria-label={`${c.goTo} ${item.title}`} />)}</div>
+      <InternalLink href={INSTAGRAM} external>{c.more}</InternalLink>
+    </div>
+    <div className="ep-case-canvas" ref={areaRef} aria-label={c.canvas}>
+      <div className="ep-case-canvas__center">{showProof ? <div className="ep-case-canvas__proof"><p className="ep-eyebrow"><strong>+2.000</strong> {c.trips}</p><span className="ep-case-google"><img src="/logo-google.svg" alt="Google" /><b>4,9</b><span aria-label={c.rating}><Star size={9} fill="currentColor" /><Star size={9} fill="currentColor" /><Star size={9} fill="currentColor" /><Star size={9} fill="currentColor" /><Star size={9} fill="currentColor" /></span></span></div> : null}<h2>{c.titleA}<br />{c.titleB}</h2><p>{c.drag}</p><InternalLink href={INSTAGRAM} external>{c.more}</InternalLink></div>
+      {cases.map((item, index) => { const position = currentPositions[item.id] ?? positions[index]; return <article ref={(node) => { cardRefs.current[item.id] = node; }} data-case-id={item.id} className={active === item.id ? "ep-case-card is-active" : "ep-case-card"} key={item.id} style={{ left: `${position.x}%`, top: `${position.y}%`, "--ep-case-rotation": `${rotations[index]}deg`, zIndex: topCard === item.id ? 20 : index + 1 } as CSSProperties} onPointerDown={(event) => startDrag(event, item)} onPointerMove={(event) => active === item.id && moveCard(event, item)} onPointerUp={() => setActive(null)} onPointerCancel={() => setActive(null)}>
+        {item.videoSrc && loadedVideos[item.id] ? <CaseVideo item={item} unmuted={Boolean(unmutedVideos[item.id])} loop /> : <img className="ep-case-card__image" src={item.imageSrc} alt={item.imageAlt} draggable={false} loading="lazy" decoding="async" />}{item.videoSrc ? <button type="button" className="ep-case-card__sound" onPointerDown={(event) => event.stopPropagation()} onClick={() => toggleVideoSound(item)}>{unmutedVideos[item.id] ? <VolumeX size={12} /> : <Volume2 size={12} />}{unmutedVideos[item.id] ? c.mute : c.unmute}</button> : null}<span><b>{item.title}</b><small>{item.subtitle}</small>{item.instagramHandle && item.instagramUrl ? <a className="ep-case-card__instagram" href={item.instagramUrl} target="_blank" rel="noreferrer" onPointerDown={(event) => event.stopPropagation()}><span className="ep-case-card__instagram-icon" aria-hidden="true" />{item.instagramHandle}</a> : null}</span>
+      </article>; })}
+    </div>
+  </>;
 }

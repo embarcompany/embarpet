@@ -3,6 +3,14 @@ import { Icon, type IconName } from "./icons";
 import { Button, Notice, SelectField, TextField } from "./primitives";
 import { trackConversionEvent } from "../lib/analytics";
 import { InternalLink } from "../components/ui/buttons";
+import { contentLocale, useLocale, type ContentLocale } from "../i18n/locale";
+
+const modalityRailGoTo: Record<ContentLocale, (title: string) => string> = {
+  "pt-BR": (title) => `Ir para ${title}`,
+  en: (title) => `Go to ${title}`,
+  es: (title) => `Ir a ${title}`,
+  ja: (title) => `${title}へ移動`,
+};
 
 export type RouteData = { origin: string; destination: string; period: string };
 
@@ -22,6 +30,7 @@ export function TrustStrip({ items }: { items: Array<{ icon: IconName; children:
 
 export function ModalityRail({ items, onItemAction }: { items: Array<{ icon: IconName; title: string; copy: string; detailHref: string; imageSrc: string; imageAlt: string; ctaLabel: string; featured?: boolean; videoSrc?: string }>; onItemAction?: (title: string) => void }) {
   const railRef = useRef<HTMLDivElement>(null);
+  const goTo = modalityRailGoTo[contentLocale(useLocale().locale)];
   const [activeIndex, setActiveIndex] = useState(0);
   const isDraggingRef = useRef(false);
   const startXRef = useRef(0);
@@ -157,7 +166,7 @@ export function ModalityRail({ items, onItemAction }: { items: Array<{ icon: Ico
             type="button"
             className={`ep-modality-rail__dot ${activeIndex === idx ? "is-active" : ""}`}
             onClick={() => scrollToCard(idx)}
-            aria-label={`Ir para ${item.title}`}
+            aria-label={goTo(item.title)}
           />
         ))}
       </div>

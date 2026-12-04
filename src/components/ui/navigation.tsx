@@ -13,9 +13,7 @@ import {
   Globe2,
   HeartHandshake,
   HelpCircle,
-  MapPin,
   Menu,
-  MessageCircle,
   Package,
   Plane,
   Route,
@@ -28,8 +26,14 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "../../lib/utils";
-import { DEFAULT_EMBARPET_WHATSAPP, getSmartWhatsAppUrl, openWhatsApp } from "../../lib/whatsapp";
-import { languageOptions, localizePath, useLocale } from "../../i18n/locale";
+import { contentLocale, languageOptions, localizePath, useLocale, type ContentLocale } from "../../i18n/locale";
+
+const navCopy: Record<ContentLocale, { searchLanguage: string; noLanguage: string; openMenu: string; mainNav: string; breadcrumb: string; logoTitle: string }> = {
+  "pt-BR": { searchLanguage: "Buscar idioma", noLanguage: "Nenhum idioma encontrado.", openMenu: "Abrir menu", mainNav: "Navegação principal", breadcrumb: "Você está em", logoTitle: "Embarpet — Transporte Aéreo Internacional de Pets" },
+  en: { searchLanguage: "Search language", noLanguage: "No language found.", openMenu: "Open menu", mainNav: "Main navigation", breadcrumb: "Breadcrumb", logoTitle: "Embarpet — International Pet Air Transport" },
+  es: { searchLanguage: "Buscar idioma", noLanguage: "No se encontró ningún idioma.", openMenu: "Abrir menú", mainNav: "Navegación principal", breadcrumb: "Estás en", logoTitle: "Embarpet — Transporte aéreo internacional de mascotas" },
+  ja: { searchLanguage: "言語を検索", noLanguage: "該当する言語がありません。", openMenu: "メニューを開く", mainNav: "メインナビゲーション", breadcrumb: "現在の位置", logoTitle: "Embarpet — ペットの国際航空輸送" },
+};
 import { countryFlagSvg } from "../../lib/country-flag";
 
 export type NavigationLink = {
@@ -71,6 +75,7 @@ export function extractBadges(item?: { badge?: string; badges?: string[] } | nul
 
 export function LanguageSelector({ compact = false }: { compact?: boolean }) {
   const { locale, text } = useLocale();
+  const nav = navCopy[contentLocale(locale)];
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -100,8 +105,8 @@ export function LanguageSelector({ compact = false }: { compact?: boolean }) {
   return (
     <div
       className={cn("ep-language-selector", compact && "ep-language-selector--compact")}
-      onMouseEnter={openMenu}
-      onMouseLeave={scheduleClose}
+      onPointerEnter={(event) => event.pointerType === "mouse" && openMenu()}
+      onPointerLeave={(event) => event.pointerType === "mouse" && scheduleClose()}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) close();
       }}
@@ -125,8 +130,8 @@ export function LanguageSelector({ compact = false }: { compact?: boolean }) {
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Buscar idioma"
-              aria-label="Buscar idioma"
+              placeholder={nav.searchLanguage}
+              aria-label={nav.searchLanguage}
             />
           </label>
           <div className="ep-language-selector__list" role="listbox" aria-label={text.language}>
@@ -145,7 +150,7 @@ export function LanguageSelector({ compact = false }: { compact?: boolean }) {
                 {locale === option.code ? <Check size={14} aria-hidden="true" /> : null}
               </a>
             ))}
-            {filteredOptions.length === 0 ? <p>Nenhum idioma encontrado.</p> : null}
+            {filteredOptions.length === 0 ? <p>{nav.noLanguage}</p> : null}
           </div>
         </div>
       ) : null}
@@ -176,11 +181,13 @@ export function SiteHeader({
   mobileCtaLabel?: string;
   onCtaClick?: () => void;
 }) {
-  const { text, path } = useLocale();
+  const { locale, text, path } = useLocale();
+  const nav = navCopy[contentLocale(locale)];
   const [open, setOpen] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileAccordion, setMobileAccordion] = useState<string | null>(null);
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const touchFocusRef = useRef(false);
 
   const handleMenuEnter = (label: string) => {
     if (closeTimeoutRef.current) {
@@ -219,30 +226,30 @@ export function SiteHeader({
     () => [
       {
         label: text.navDestinations,
-        href: path("/#destinos"),
+        href: path("/destinos/estados-unidos"),
         children: [
-          { label: "Estados Unidos", href: path("/destinos/estados-unidos"), description: "Conformidade CDC e entrada ágil", flagSrc: countryFlagSvg("US") },
-          { label: "Portugal & Europa", href: path("/destinos/portugal"), description: "Porta de entrada na UE com microchip", flagSrc: countryFlagSvg("PT") },
-          { label: "Espanha", href: path("/destinos/espanha"), description: "Planejamento e CVI oficial", flagSrc: countryFlagSvg("ES") },
-          { label: "Itália", href: path("/destinos/italia"), description: "Rotas e trânsito comunitário", flagSrc: countryFlagSvg("IT") },
-          { label: "Argentina", href: path("/destinos/argentina"), description: "Conexões e MERCOSUL", flagSrc: countryFlagSvg("AR") },
-          { label: "Uruguai", href: path("/destinos/uruguai"), description: "Documentação fronteiriça", flagSrc: countryFlagSvg("UY") },
-          { label: "Paraguai", href: path("/destinos/paraguai"), description: "Requisitos de entrada", flagSrc: countryFlagSvg("PY") },
+          { label: text.destUsaLabel, href: path("/destinos/estados-unidos"), description: text.destUsaDesc, flagSrc: countryFlagSvg("US") },
+          { label: text.destPortugalLabel, href: path("/destinos/portugal"), description: text.destPortugalDesc, flagSrc: countryFlagSvg("PT") },
+          { label: text.destSpainLabel, href: path("/destinos/espanha"), description: text.destSpainDesc, flagSrc: countryFlagSvg("ES") },
+          { label: text.destItalyLabel, href: path("/destinos/italia"), description: text.destItalyDesc, flagSrc: countryFlagSvg("IT") },
+          { label: text.destArgentinaLabel, href: path("/destinos/argentina"), description: text.destArgentinaDesc, flagSrc: countryFlagSvg("AR") },
+          { label: text.destUruguayLabel, href: path("/destinos/uruguai"), description: text.destUruguayDesc, flagSrc: countryFlagSvg("UY") },
+          { label: text.destParaguayLabel, href: path("/destinos/paraguai"), description: text.destParaguayDesc, flagSrc: countryFlagSvg("PY") },
           {
-            label: "Outros 80+ Destinos",
-            href: path("/#destinos"),
-            description: "Consulte sua rota sob medida para mais de 80 países atendidos",
-            badge: "Rotas Globais",
+            label: text.destOtherLabel,
+            href: path("/destinos/estados-unidos"),
+            description: text.destOtherDesc,
+            badge: text.destOtherBadge,
             icon: Globe2,
             colSpan: 2,
           },
         ],
         promoAction: {
-          badge: "Planejamento Sob Medida",
+          badge: text.destPromoBadge,
           icon: Compass,
-          title: "Vai para outro país?",
-          description: "Planejamos rotas personalizadas com sincronia de laudos, vacinas e microchip para mais de 80 destinos internacionais.",
-          buttonLabel: "Consultar Especialista",
+          title: text.destPromoTitle,
+          description: text.destPromoDesc,
+          buttonLabel: text.destPromoButton,
           imageSrc: "/embarpet-megamenu-destinos.jpg",
         },
       },
@@ -251,57 +258,57 @@ export function SiteHeader({
         href: path("/#modalidades"),
         children: [
           {
-            label: "Viagem na Cabine",
+            label: text.modCabinLabel,
             href: path("/modalidades/viagem-na-cabine"),
-            badge: "Até 8–10kg",
-            description: "Com o tutor dentro da cabine de passageiros, quando rota e porte permitem.",
+            badge: text.modCabinBadge,
+            description: text.modCabinDesc,
             icon: Plane,
           },
           {
-            label: "Bagagem Acompanhada",
+            label: text.modLuggageLabel,
             href: path("/modalidades/bagagem-acompanhada"),
-            badge: "Mesmo Voo",
-            description: "No mesmo voo do tutor, em compartimento apropriado, pressurizado e climatizado.",
+            badge: text.modLuggageBadge,
+            description: text.modLuggageDesc,
             icon: Package,
           },
           {
-            label: "Compartimento de Cargas",
+            label: text.modCargoLabel,
             href: path("/modalidades/compartimento-de-cargas"),
-            badge: "Carga Viva",
-            description: "Operação dedicada para portes médios/grandes ou quando o tutor viaja em outra data.",
+            badge: text.modCargoBadge,
+            description: text.modCargoDesc,
             icon: Route,
           },
           {
-            label: "Suporte Emocional & Cão Guia",
+            label: text.modEmotionalLabel,
             href: path("/modalidades/suporte-emocional"),
-            badge: "Casos Especiais",
-            description: "Orientação e conformidade técnica para animais de assistência em viagens internacionais.",
+            badge: text.modEmotionalBadge,
+            description: text.modEmotionalDesc,
             icon: HeartHandshake,
           },
           {
-            label: "PetLuxo",
-            href: path("/#modalidades"),
-            badges: ["Exclusivo", "Acompanhamento VIP"],
-            description: "Consultor dedicado acompanhando cada marco da jornada até a entrega com a família.",
+            label: text.modPetluxoLabel,
+            href: path("/pet-luxo"),
+            badges: [...text.modPetluxoBadges],
+            description: text.modPetluxoDesc,
             icon: Crown,
           },
         ],
         promoAction: {
-          badge: "Diagnóstico Veterinário",
+          badge: text.modPromoBadge,
           icon: Stethoscope,
-          title: "Dúvida sobre a modalidade?",
-          description: "Nossa equipe avalia raça, medidas anatômicas e peso para indicar a modalidade 100% segura para seu pet.",
-          buttonLabel: "Avaliar Modalidade",
+          title: text.modPromoTitle,
+          description: text.modPromoDesc,
+          buttonLabel: text.modPromoButton,
           imageSrc: "/embarpet-megamenu-modalidades.jpg",
         },
       },
       {
-        label: "Sobre Nós",
+        label: text.navAboutLabel,
         href: path("/sobre"),
-        badges: ["Aeroporto GRU", "Desde 2018"],
+        badges: [...text.navAboutBadges],
       },
     ],
-    [path, text.navDestinations, text.navModalities]
+    [path, text]
   );
 
   const navigationItems = items ?? standardItems;
@@ -316,6 +323,14 @@ export function SiteHeader({
       return;
     }
     window.dispatchEvent(new CustomEvent("embarp:open-analysis", { detail }));
+  };
+
+  const skipToContent = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    const main = document.querySelector("main");
+    if (!main) return;
+    event.preventDefault();
+    if (!main.hasAttribute("tabindex")) main.setAttribute("tabindex", "-1");
+    main.focus();
   };
 
   const openPrimaryCta = () => {
@@ -334,11 +349,12 @@ export function SiteHeader({
 
   return (
     <>
+      <a className="ep-skip-link" href="#conteudo" onClick={skipToContent}>{text.skipToContent}</a>
       <header className={cn("ep-site-header", overlay && "ep-site-header--overlay", !showMobileJourney && "ep-site-header--compact-mobile")}>
-        <nav className="ep-site-nav ep-container" aria-label="Main navigation">
+        <nav className="ep-site-nav ep-container" aria-label={nav.mainNav}>
           {/* Left: Logo + Desktop Menu */}
           <div className="ep-site-nav__left">
-            <a className="ep-site-logo" href={path("/")} title="Embarpet — Transporte Aéreo Internacional de Pets">
+            <a className="ep-site-logo" href={path("/")} title={nav.logoTitle}>
               <img src={logoSrc} alt="Embarpet" />
             </a>
 
@@ -364,9 +380,19 @@ export function SiteHeader({
                   <div
                     key={item.label}
                     className="ep-nav-dropdown"
-                    onMouseEnter={() => handleMenuEnter(item.label)}
-                    onMouseLeave={handleMenuLeave}
-                    onFocus={() => handleMenuEnter(item.label)}
+                    onPointerEnter={(event) => event.pointerType === "mouse" && handleMenuEnter(item.label)}
+                    onPointerLeave={(event) => event.pointerType === "mouse" && handleMenuLeave()}
+                    onPointerDown={(event) => {
+                      touchFocusRef.current = event.pointerType !== "mouse";
+                    }}
+                    onFocus={() => {
+                      // Toque já foca o botão antes do clique; abrir aqui faria o clique fechar logo em seguida.
+                      if (touchFocusRef.current) {
+                        touchFocusRef.current = false;
+                        return;
+                      }
+                      handleMenuEnter(item.label);
+                    }}
                     onBlur={(event) => {
                       if (!event.currentTarget.contains(event.relatedTarget)) handleMenuLeave();
                     }}
@@ -392,7 +418,7 @@ export function SiteHeader({
                             {/* Main Options Grid */}
                             <div className="ep-mega-menu__main-col">
                               <span className="ep-mega-menu__section-label">
-                                {item.label === text.navDestinations ? "Destinos Internacionais" : "Modalidades de Voo"}
+                                {item.label === text.navDestinations ? text.megaDestSectionLabel : text.megaModSectionLabel}
                               </span>
                               <div className="ep-mega-menu__grid">
                                 {item.children?.map((child) => {
@@ -450,7 +476,7 @@ export function SiteHeader({
                             {item.promoAction ? (
                               <div className="ep-mega-menu__promo-col">
                                 <span className="ep-mega-menu__section-label">
-                                  {item.label === text.navDestinations ? "Assessoria Personalizada" : "Diagnóstico Seguro"}
+                                  {item.label === text.navDestinations ? text.megaDestPromoLabel : text.megaModPromoLabel}
                                 </span>
                                 <div className="ep-mega-menu__promo-card">
                                   <div className="ep-mega-menu__promo-top">
@@ -528,15 +554,16 @@ export function SiteHeader({
             </a>
           </div>
 
-          {/* Mobile Right Controls: Fast CTA + Burger Trigger */}
+          {/* Mobile Right Controls: Language + Fast CTA + Burger Trigger */}
           <div className="ep-site-nav__mobile-controls">
+            {showLanguage ? <LanguageSelector compact /> : null}
             <button className="ep-nav-mobile-cta" type="button" onClick={openPrimaryCta}>
-              <span>{mobileCtaLabel ?? (resolvedCta.label === text.analyze ? "Analisar viagem" : resolvedCta.label)}</span>
+              <span>{mobileCtaLabel ?? resolvedCta.label}</span>
             </button>
             <button
               className="ep-nav-mobile-toggle"
               type="button"
-              aria-label={mobileOpen ? text.close : "Abrir menu"}
+              aria-label={mobileOpen ? text.close : nav.openMenu}
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((value) => !value)}
             >
@@ -549,51 +576,6 @@ export function SiteHeader({
         {mobileOpen ? (
           <div className="ep-mobile-menu">
             <div className="ep-container ep-mobile-menu__inner">
-              {/* Quick Trip Search inside Megamenu */}
-              <div className="ep-mobile-menu__search">
-                <MapPin size={17} className="ep-mobile-menu__search-icon" aria-hidden="true" />
-                <button
-                  className="ep-mobile-menu__search-trigger"
-                  type="button"
-                  onClick={openPrimaryCta}
-                >
-                  Analisar a viagem
-                </button>
-                <button
-                  className="ep-mobile-menu__search-cta"
-                  type="button"
-                  onClick={openPrimaryCta}
-                >
-                  {text.startTrip}
-                </button>
-              </div>
-
-
-              {/* WhatsApp Fast Header on Mobile */}
-              <a
-                href={getSmartWhatsAppUrl(
-                  DEFAULT_EMBARPET_WHATSAPP,
-                  "Olá, gostaria de informações sobre viagem internacional com meu pet."
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ep-mobile-menu__whatsapp-bar"
-                onClick={(e) => {
-                  e.preventDefault();
-                  openWhatsApp(
-                    DEFAULT_EMBARPET_WHATSAPP,
-                    "Olá, gostaria de informações sobre viagem internacional com meu pet."
-                  );
-                }}
-              >
-                <MessageCircle size={18} />
-                <div>
-                  <b>Falar com Especialista</b>
-                  <small>Atendimento direto no WhatsApp</small>
-                </div>
-                <ArrowRight size={15} />
-              </a>
-
               {/* Navigation Items with Accordions */}
               <div className="ep-mobile-menu__links">
                 {navigationItems.map((item) => {
@@ -686,14 +668,8 @@ export function SiteHeader({
 
               {/* Bottom Actions in Drawer */}
               <div className="ep-mobile-menu__bottom">
-                {showLanguage ? (
-                  <div className="ep-mobile-menu__lang-wrap">
-                    <LanguageSelector />
-                  </div>
-                ) : null}
-
                 <button type="button" className="ep-button ep-button--primary ep-mobile-menu__cta-btn" onClick={openPrimaryCta}>
-                  <span>Iniciar Análise da Viagem</span>
+                  <span>{resolvedCta.label}</span>
                   <ArrowRight size={16} />
                 </button>
               </div>
@@ -720,8 +696,8 @@ export function AdaptiveHeader({ logoSrc, isLp, sections, ctaLabel, onCtaClick, 
   activeLabel?: string;
 }) {
   return isLp
-    ? <SiteHeader logoSrc={logoSrc} overlay={overlay} items={sections} cta={{ label: ctaLabel, href: "#planejar" }} showMobileJourney={false} mobileCtaLabel="Começar análise" onCtaClick={onCtaClick} />
-    : <SiteHeader logoSrc={logoSrc} overlay={overlay} activeLabel={activeLabel} mobileCtaLabel="Começar análise" onCtaClick={onCtaClick} />;
+    ? <SiteHeader logoSrc={logoSrc} overlay={overlay} items={sections} cta={{ label: ctaLabel, href: "#planejar" }} showMobileJourney={false} mobileCtaLabel={ctaLabel} onCtaClick={onCtaClick} />
+    : <SiteHeader logoSrc={logoSrc} overlay={overlay} activeLabel={activeLabel} cta={{ label: ctaLabel, href: "#planejar" }} mobileCtaLabel={ctaLabel} onCtaClick={onCtaClick} />;
 }
 
 export function Breadcrumbs({ items }: { items: Array<{ label: string; href?: string }> }) {
