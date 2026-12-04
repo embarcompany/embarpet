@@ -324,7 +324,7 @@ const en: DestinationUi = {
     intro: "Real stories from families who trusted Embarpet with their pets’ international trips.",
     tracksAria: "Customer reviews on Google",
     starsAria: "5 out of 5 stars",
-    source: "Google review",
+    source: "Google review · translated from Portuguese",
     quotes: [
       "Everything was perfect! The whole team was so patient and attentive with my little dog Sophia.",
       "I was able to make my international trip knowing my dog would travel safely.",
@@ -471,7 +471,7 @@ const es: DestinationUi = {
     intro: "Relatos reales de familias que confiaron a Embarpet el viaje internacional de sus mascotas.",
     tracksAria: "Reseñas de clientes en Google",
     starsAria: "5 de 5 estrellas",
-    source: "Reseña en Google",
+    source: "Reseña en Google · traducida del portugués",
     quotes: [
       "¡Todo salió perfecto! Todo el equipo fue muy paciente y atento con mi perrita Sophia.",
       "Pude hacer mi viaje internacional con la certeza de que mi perro viajaría seguro.",
@@ -618,7 +618,7 @@ const ja: DestinationUi = {
     intro: "ペットの国際渡航をEmbarpetに任せてくださったご家族の、実際の声です。",
     tracksAria: "Googleのお客さまレビュー",
     starsAria: "5つ星中5つ星",
-    source: "Googleレビュー",
+    source: "Googleレビュー（ポルトガル語から翻訳）",
     quotes: [
       "すべてが完璧でした。チームの皆さんが愛犬ソフィアにとても辛抱強く、丁寧に接してくれました。",
       "愛犬が安全に移動できると確信して、海外渡航をすることができました。",

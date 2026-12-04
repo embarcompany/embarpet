@@ -163,16 +163,16 @@ export const destinationContentJa: Record<DestinationSlug, DestinationCopy> = {
     hero: {
       titleLead: "ペットと一緒に",
       titleHighlight: "アルゼンチンへ",
-      intro: "ルート分析、Mercosulの規則、CVI、安全な到着まで、アルゼンチンへのペットの国際輸送を計画します。",
+      intro: "ルート分析、メルコスールの規則、CVI、安全な到着まで、アルゼンチンへのペットの国際輸送を計画します。",
       introHighlight: "ペットと渡航予定について教えてください。",
     },
     methodArrivalCopy: "Embarpetが、アルゼンチンへのペットの空輸をスムーズかつ規則どおりにご案内・調整します。",
     servicesHeading: "アルゼンチンへのペットの渡航を",
     servicesHeadingHighlight: "支えるサービス",
-    servicesIntro: "Mercosulの規則で簡素化された手続きを、スムーズな計画と万全のサポートで進めます。",
+    servicesIntro: "メルコスールの規則で簡素化された手続きを、スムーズな計画と万全のサポートで進めます。",
     services: [
       { title: "国際線での搭乗", copy: "ブエノスアイレスなどアルゼンチン各都市へ、飛行時間の短い直行ルートをご提案します。" },
-      { title: "CVIとSenasa / Mercosulの規則", copy: "健康証明書、有効なワクチン、寄生虫駆除の処置を整え、CVIをスムーズに発行します。" },
+      { title: "CVIとSenasa / メルコスールの規則", copy: "健康証明書、有効なワクチン、寄生虫駆除の処置を整え、CVIをスムーズに発行します。" },
       { title: "地域内の輸出", copy: "ブラジル主要空港での出国手続きをサポートします。" },
       { title: "輸入と帰国", copy: "ブラジルとアルゼンチン間の入国・帰国手続きを行います。" },
       { title: "Senasaの獣医プロトコル", copy: "アルゼンチン当局が定める期限内の内部・外部寄生虫駆除についてご案内します。" },
@@ -186,7 +186,7 @@ export const destinationContentJa: Record<DestinationSlug, DestinationCopy> = {
     context: {
       title: "アルゼンチンの",
       titleHighlight: "目的地とルート",
-      intro: "短いフライトとMercosulの統一された規則により、ペットとのアルゼンチン渡航は安全でスムーズです。",
+      intro: "短いフライトとメルコスールの統一された規則により、ペットとのアルゼンチン渡航は安全でスムーズです。",
       introHighlight: "搭乗のあらゆる細部まで計画します。",
       cards: [
         { place: "ブエノスアイレスと首都圏", label: "首都とその周辺", imageAlt: "ブエノスアイレスのオベリスコと7月9日大通り", copy: "エセイサ空港（EZE）またはアエロパルケ空港（AEP）から入国でき、ブラジルからの直行便も毎日複数あります。", route: "約3時間の短いフライトで、到着もシンプルで安心です。" },
@@ -201,13 +201,13 @@ export const destinationContentJa: Record<DestinationSlug, DestinationCopy> = {
     hero: {
       titleLead: "ペットと一緒に",
       titleHighlight: "ウルグアイへ",
-      intro: "Mercosul/MGAPの書類、CVI、搭乗オペレーションまで、ウルグアイへのペットの輸送を計画します。",
+      intro: "メルコスール/MGAPの書類、CVI、搭乗オペレーションまで、ウルグアイへのペットの輸送を計画します。",
       introHighlight: "ペットと渡航予定について教えてください。",
     },
     methodArrivalCopy: "Embarpetがウルグアイへのペットの渡航に必要な計画と書類を調整し、安心してご出発いただけるようにします。",
     servicesHeading: "ウルグアイへのペットの渡航を",
     servicesHeadingHighlight: "支えるサービス",
-    servicesIntro: "Mercosulの書類、CVI、航空手配で、犬や猫がウルグアイへ安全に到着できるようにします。",
+    servicesIntro: "メルコスールの書類、CVI、航空手配で、犬や猫がウルグアイへ安全に到着できるようにします。",
     services: [
       { title: "国際線での空輸", copy: "ブラジルの各州都とモンテビデオを結ぶ短いフライトを手配します。" },
       { title: "MGAPの書類とCVI", copy: "ウルグアイ畜産農業水産省（MGAP）の規則に対応します。" },
@@ -239,7 +239,7 @@ export const destinationContentJa: Record<DestinationSlug, DestinationCopy> = {
     hero: {
       titleLead: "ペットと一緒に",
       titleHighlight: "パラグアイへ",
-      intro: "Mercosulの書類、CVI、ルート分析のサポートとともに、パラグアイへのペットの国際輸送を計画します。",
+      intro: "メルコスールの書類、CVI、ルート分析のサポートとともに、パラグアイへのペットの国際輸送を計画します。",
       introHighlight: "ペットと渡航予定について教えてください。",
     },
     methodArrivalCopy: "Embarpetが書類と輸送の各段階を計画し、ペットがパラグアイへ安全に到着できるようにします。",

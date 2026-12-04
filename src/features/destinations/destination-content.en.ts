@@ -160,16 +160,16 @@ export const destinationContentEn: Record<DestinationSlug, DestinationCopy> = {
     hero: {
       titleLead: "Take your pet to",
       titleHighlight: "Argentina",
-      intro: "Plan your pet’s international transport to Argentina with route analysis, Mercosul rules, CVI and a safe arrival.",
+      intro: "Plan your pet’s international transport to Argentina with route analysis, Mercosur rules, CVI and a safe arrival.",
       introHighlight: "Tell us about your pet and your trip.",
     },
     methodArrivalCopy: "Embarpet guides and coordinates your pet’s air transport to Argentina efficiently and in full compliance.",
     servicesHeading: "Our services for",
     servicesHeadingHighlight: "your pet’s trip to Argentina",
-    servicesIntro: "A process simplified by Mercosul rules, with efficient planning and complete support.",
+    servicesIntro: "A process simplified by Mercosur rules, with efficient planning and complete support.",
     services: [
       { title: "International boarding", copy: "Direct routes to Buenos Aires and other Argentine cities with shorter flight times." },
-      { title: "CVI and Senasa / Mercosul rules", copy: "Efficient CVI issuance with health certificate, valid vaccines and antiparasitic treatments." },
+      { title: "CVI and Senasa / Mercosur rules", copy: "Efficient CVI issuance with health certificate, valid vaccines and antiparasitic treatments." },
       { title: "Regional export", copy: "Support with airport clearance at Brazil’s main airports." },
       { title: "Import and return", copy: "Entry and return procedures between Brazil and Argentina." },
       { title: "Senasa veterinary protocol", copy: "Guidance on internal and external deworming within the deadlines required by Argentine authorities." },
@@ -183,7 +183,7 @@ export const destinationContentEn: Record<DestinationSlug, DestinationCopy> = {
     context: {
       title: "Destinations and routes",
       titleHighlight: "in Argentina",
-      intro: "With short flights and rules integrated through Mercosul, traveling with your pet to Argentina is a safe and efficient process.",
+      intro: "With short flights and rules integrated through Mercosur, traveling with your pet to Argentina is a safe and efficient process.",
       introHighlight: "We plan every detail of the boarding.",
       cards: [
         { place: "Buenos Aires and Greater Buenos Aires", label: "Capital and surroundings", imageAlt: "The Obelisk and 9 de Julio Avenue in Buenos Aires", copy: "Entry through Ezeiza (EZE) or Aeroparque (AEP) airports, with multiple daily direct flights from Brazil.", route: "Quick 3-hour flights with a simple, welcoming arrival." },
@@ -198,13 +198,13 @@ export const destinationContentEn: Record<DestinationSlug, DestinationCopy> = {
     hero: {
       titleLead: "Take your pet to",
       titleHighlight: "Uruguay",
-      intro: "Plan your pet’s transport to Uruguay with support on Mercosul/MGAP documentation, CVI and boarding operations.",
+      intro: "Plan your pet’s transport to Uruguay with support on Mercosur/MGAP documentation, CVI and boarding operations.",
       introHighlight: "Tell us about your pet and your trip.",
     },
     methodArrivalCopy: "Embarpet coordinates the planning and documentation for your pet’s trip to Uruguay, so you can travel with peace of mind.",
     servicesHeading: "Our services for",
     servicesHeadingHighlight: "your pet’s trip to Uruguay",
-    servicesIntro: "Mercosul documentation, CVI and air logistics so dogs and cats arrive safely in Uruguay.",
+    servicesIntro: "Mercosur documentation, CVI and air logistics so dogs and cats arrive safely in Uruguay.",
     services: [
       { title: "International air boarding", copy: "Quick flights connecting Brazilian capitals to Montevideo." },
       { title: "MGAP documentation and CVI", copy: "Compliance with the rules of Uruguay’s Ministry of Livestock, Agriculture and Fisheries." },
@@ -236,7 +236,7 @@ export const destinationContentEn: Record<DestinationSlug, DestinationCopy> = {
     hero: {
       titleLead: "Take your pet to",
       titleHighlight: "Paraguay",
-      intro: "Plan your pet’s international transport to Paraguay with support on Mercosul documentation, CVI and route analysis.",
+      intro: "Plan your pet’s international transport to Paraguay with support on Mercosur documentation, CVI and route analysis.",
       introHighlight: "Tell us about your pet and your trip.",
     },
     methodArrivalCopy: "Embarpet plans every documentation and transport step so your pet arrives safely in Paraguay.",
