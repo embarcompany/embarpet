@@ -172,7 +172,7 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
       role: "Cofundadora da Embarpet",
       eyebrow: "Pessoas por trás de cada etapa",
       title: "Sua viagem internacional merece clareza antes de cada decisão",
-      copy: ["À frente da Embarpet, Thamires conecta ", "atendimento, documentação e operação", " para transformar uma jornada complexa em próximos passos claros. Hoje, lidera uma equipe de ", "mais de 30 especialistas", " dedicada a planejar cada embarque com o cuidado que o seu pet merece."],
+      copy: ["À frente da Embarpet, Thamires conecta ", "atendimento, documentação e operação", " para transformar uma jornada complexa em próximos passos claros. Hoje lidera a ", "equipe da base de Guarulhos", ", dedicada a planejar cada embarque com o cuidado que o seu pet merece."],
       cta: "Conhecer a equipe Embarpet",
     },
     process: {
@@ -313,7 +313,7 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
       role: "Co-founder of Embarpet",
       eyebrow: "The people behind every step",
       title: "Your international move deserves clarity before every decision",
-      copy: ["At the head of Embarpet, Thamires brings together ", "client care, documentation and operations", " to turn a complex journey into clear next steps. Today she leads a team of ", "more than 30 specialists", " dedicated to planning every departure with the care your pet deserves."],
+      copy: ["At the head of Embarpet, Thamires brings together ", "client care, documentation and operations", " to turn a complex journey into clear next steps. Today she leads the ", "team at the Guarulhos base", ", dedicated to planning every departure with the care your pet deserves."],
       cta: "Meet the Embarpet team",
     },
     process: {
@@ -454,7 +454,7 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
       role: "Cofundadora de Embarpet",
       eyebrow: "Personas detrás de cada etapa",
       title: "Tu viaje internacional merece claridad antes de cada decisión",
-      copy: ["Al frente de Embarpet, Thamires une ", "atención, documentación y operación", " para convertir un proceso complejo en próximos pasos claros. Hoy lidera un equipo de ", "más de 30 especialistas", " dedicado a planificar cada embarque con el cuidado que tu mascota merece."],
+      copy: ["Al frente de Embarpet, Thamires une ", "atención, documentación y operación", " para convertir un proceso complejo en próximos pasos claros. Hoy lidera el ", "equipo de la base de Guarulhos", ", dedicado a planificar cada embarque con el cuidado que tu mascota merece."],
       cta: "Conocer al equipo Embarpet",
     },
     process: {
@@ -595,7 +595,7 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
       role: "Embarpet共同創業者",
       eyebrow: "一つひとつのステップを支えるチーム",
       title: "海外への渡航には、判断の前に確かな見通しが必要です",
-      copy: ["Embarpetを率いるThamiresは、", "ご相談対応、書類、オペレーション", "をつなぎ、複雑な渡航を分かりやすい次のステップに変えています。現在は", "30名以上の専門スタッフ", "からなるチームを率い、ペットにふさわしい配慮をもって一つひとつの渡航を計画しています。"],
+      copy: ["Embarpetを率いるThamiresは、", "ご相談対応、書類、オペレーション", "をつなぎ、複雑な渡航を分かりやすい次のステップに変えています。現在は", "グアルーリョス拠点のチーム", "を率い、ペットにふさわしい配慮をもって一つひとつの渡航を計画しています。"],
       cta: "Embarpetのチームを見る",
     },
     process: {

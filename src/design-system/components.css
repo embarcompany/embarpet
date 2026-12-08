@@ -767,4 +767,7 @@ main[tabindex="-1"]:focus { outline:none; }
 
 /* Lead: campo isca escondido de pessoas (robô preenche) e aviso de consentimento. */
 .ep-lead-trap { position:absolute!important; left:-9999px; width:1px; height:1px; opacity:0; pointer-events:none; }
+.ep-lead-next { display:flex; align-items:flex-start; gap:10px; margin:16px 0 0; padding:12px 14px; border:1px solid var(--ep-line); border-radius:var(--ep-radius-md,10px); background:var(--ep-soft); color:var(--ep-ink); font-size:14px; line-height:1.45; }
+.ep-lead-next svg { flex:0 0 auto; margin-top:2px; color:var(--ep-turq-text); }
+.ep-lead-next b { color:var(--ep-teal); font-weight:var(--ep-weight-semibold); }
 .ep-lead-consent { margin:10px 0 0; color:var(--ep-muted); font-size:12px; line-height:1.45; font-weight:500; }

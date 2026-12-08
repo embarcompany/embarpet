@@ -8,7 +8,7 @@ const WHATSAPP = "https://wa.me/5511978253579";
 
 const footerCopy: Record<"pt-BR" | "en" | "es" | "ja", FooterCopy> = {
   "pt-BR": {
-    note: "Transporte internacional de pets com planejamento individual, desde 2018 em Guarulhos.",
+    note: "Transporte internacional de pets com planejamento individual, a partir de Guarulhos.",
     links: [
       { label: "Como funciona", href: "/#como-funciona" }, { label: "Destinos", href: "/destinos/estados-unidos" }, { label: "Modalidades", href: "/modalidades/viagem-na-cabine" }, { label: "PetLuxo", href: "/pet-luxo" },
       { label: "Sobre nós", href: "/sobre" }, { label: "Histórias reais", href: "/#historias" }, { label: "Perguntas frequentes", href: "/#faq" },
@@ -17,7 +17,7 @@ const footerCopy: Record<"pt-BR" | "en" | "es" | "ja", FooterCopy> = {
     rights: "Todos os direitos reservados", socials: "Redes sociais da Embarpet", nav: "Rodapé",
   },
   en: {
-    note: "International pet transport with individual planning, based in Guarulhos since 2018.",
+    note: "International pet transport with individual planning, based in Guarulhos.",
     links: [
       { label: "How it works", href: "/#como-funciona" }, { label: "Destinations", href: "/destinos/estados-unidos" }, { label: "Travel options", href: "/modalidades/viagem-na-cabine" }, { label: "PetLuxo", href: "/pet-luxo" },
       { label: "About us", href: "/sobre" }, { label: "Real stories", href: "/#historias" }, { label: "FAQ", href: "/#faq" },
@@ -26,7 +26,7 @@ const footerCopy: Record<"pt-BR" | "en" | "es" | "ja", FooterCopy> = {
     rights: "All rights reserved", socials: "Embarpet on social media", nav: "Footer",
   },
   es: {
-    note: "Transporte internacional de mascotas con planificación individual, en Guarulhos desde 2018.",
+    note: "Transporte internacional de mascotas con planificación individual, desde Guarulhos.",
     links: [
       { label: "Cómo funciona", href: "/#como-funciona" }, { label: "Destinos", href: "/destinos/estados-unidos" }, { label: "Modalidades", href: "/modalidades/viagem-na-cabine" }, { label: "PetLuxo", href: "/pet-luxo" },
       { label: "Sobre nosotros", href: "/sobre" }, { label: "Historias reales", href: "/#historias" }, { label: "Preguntas frecuentes", href: "/#faq" },
@@ -35,7 +35,7 @@ const footerCopy: Record<"pt-BR" | "en" | "es" | "ja", FooterCopy> = {
     rights: "Todos los derechos reservados", socials: "Redes sociales de Embarpet", nav: "Pie de página",
   },
   ja: {
-    note: "2018年からグアルーリョスを拠点に、一頭ごとに計画するペットの国際輸送。",
+    note: "グアルーリョスを拠点に、一頭ごとに計画するペットの国際輸送。",
     links: [
       { label: "ご利用の流れ", href: "/#como-funciona" }, { label: "渡航先", href: "/destinos/estados-unidos" }, { label: "輸送方法", href: "/modalidades/viagem-na-cabine" }, { label: "PetLuxo", href: "/pet-luxo" },
       { label: "会社概要", href: "/sobre" }, { label: "お客様の事例", href: "/#historias" }, { label: "よくある質問", href: "/#faq" },

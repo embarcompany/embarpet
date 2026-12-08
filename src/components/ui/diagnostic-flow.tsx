@@ -14,6 +14,7 @@ import {
   CircleHelp,
   Dog,
   MapPin,
+  MessageCircle,
   Minus,
   Plane,
   Plus,
@@ -787,12 +788,12 @@ export function DiagnosticFlow({
           <p className="ep-flow-intro">
             A rota e o prazo já ajudam a abrir a conversa certa.
           </p>
-          <p className="ep-flow-international-notice" role="note">
-            <AlertTriangle size={16} aria-hidden="true" />
-            <span>
-              <b>Aviso importante:</b> {text.notice}
-            </span>
-          </p>
+          {route.origin && route.destination && !hasValidInternationalRoute() ? (
+            <p className="ep-flow-international-notice" role="alert">
+              <AlertTriangle size={16} aria-hidden="true" />
+              <span>{text.notice}</span>
+            </p>
+          ) : null}
           <RoutePreview {...route} petCount={selectedPetCount} />
           <div className="ep-flow-fields ep-flow-fields--stack">
             <div className="ep-route-inline ep-route-inline--airport">
@@ -983,7 +984,7 @@ export function DiagnosticFlow({
       {step === 4 && !sent && (
         <div className="ep-flow-card">
           <p className="ep-flow-kicker">Quase pronto</p>
-          <h2 className="ep-flow-title">Para quem enviamos <em>a análise?</em></h2>
+          <h2 className="ep-flow-title">Com quem a equipe <em>fala no WhatsApp?</em></h2>
           <div className="ep-flow-summary">
             <span className="ep-flow-summary__icon">
               <Plane size={21} aria-hidden="true" />
@@ -1126,12 +1127,18 @@ export function DiagnosticFlow({
               value={website}
               onChange={(event) => setWebsite(event.target.value)}
             />
+            <p className="ep-lead-next">
+              <MessageCircle size={17} aria-hidden="true" />
+              <span>
+                <b>Uma pessoa da equipe chama você em até 2 horas</b>, em horário comercial, com a leitura da sua rota. Sem propaganda.
+              </span>
+            </p>
             <p className="ep-lead-consent">{LEAD_CONSENT_TEXT.replace(/ v\d+$/, "")}</p>
           </div>
           <FlowActions
             back={() => go(3)}
             next={complete}
-            nextLabel="Ver meu resumo"
+            nextLabel="Enviar para a equipe"
             disabled={!contact.name.trim() || !phoneIsComplete}
             message={!contact.name.trim() ? "Informe seu nome." : !phoneIsComplete ? "Confira o WhatsApp: o número está incompleto." : undefined}
           />
