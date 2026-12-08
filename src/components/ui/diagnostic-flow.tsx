@@ -21,7 +21,8 @@ import {
   UserRound,
   type LucideIcon,
 } from "lucide-react";
-import type { PublicLead } from "../../lead-contract";
+import { LEAD_CONSENT_TEXT, submitLead, type PublicLead } from "../../lead-contract";
+import { getAttribution } from "../../lib/attribution";
 import {
   resolveCountryCode,
   useCountrySuggestions,
@@ -165,6 +166,7 @@ export function DiagnosticFlow({
   const [pets, setPets] = useState<PetDetail[]>([]);
   const [activePetDetail, setActivePetDetail] = useState(0);
   const [contact, setContact] = useState({ name: "", phone: "" });
+  const [website, setWebsite] = useState("");
   const [phoneCountry, setPhoneCountry] = useState(phoneCountries[0]);
   const [phoneCountryOpen, setPhoneCountryOpen] = useState(false);
   const [sent, setSent] = useState(false);
@@ -380,8 +382,6 @@ export function DiagnosticFlow({
     onRouteChange?.(route);
     go(routeFirst ? 1 : 3);
   };
-  const swapRoute = () => {
-    const nextOrigin = route.destination;
   // Diz exatamente o que falta na rota, em vez de "Preencha as informações" com tudo preenchido.
   const routeProblem = () => {
     if (!route.origin.trim() || !route.destination.trim()) return "Informe a origem e o destino.";
@@ -395,6 +395,8 @@ export function DiagnosticFlow({
   };
   const phoneMinDigits = phoneCountry.code === "BR" ? 10 : (phoneMasks[phoneCountry.code]?.max ?? 8);
   const phoneIsComplete = contact.phone.length >= phoneMinDigits;
+  const swapRoute = () => {
+    const nextOrigin = route.destination;
     setRoute((current) => ({
       ...current,
       origin: current.destination,
@@ -411,10 +413,15 @@ export function DiagnosticFlow({
       ...route,
       species: pets.map((pet) => pet.kind).join(", "),
       size: pets.map((pet) => pet.weight).join(", "),
-      name: contact.name,
+      name: contact.name.trim(),
       phone: `${phoneCountry.dial}${contact.phone}`,
+      locale,
+      attribution: getAttribution(),
+      website,
       consent: true,
     };
+    // Não espera a resposta: o keepalive termina o envio mesmo com a ida pra /obrigado.
+    submitLead(lead).catch(() => undefined);
     const query = new URLSearchParams({
       destino: route.destination,
       animal: lead.species ?? "Pet",
@@ -784,6 +791,7 @@ export function DiagnosticFlow({
             next={advanceRoute}
             nextLabel="Continuar"
             disabled={!hasValidInternationalRoute() || !route.period}
+            message={routeProblem()}
           />
         </div>
       )}
@@ -791,7 +799,6 @@ export function DiagnosticFlow({
       {step === 3 && (
         <div className="ep-flow-card">
           <p className="ep-flow-kicker">Detalhes que ajudam a analisar</p>
-            message={routeProblem()}
           <h2 className="ep-flow-title">Vamos conhecer <em>{pets.length > 1 ? "cada pet." : "seu pet."}</em></h2>
           {pets.length > 1 ? (
             <div className="ep-pet-detail-progress" aria-label={`Pet ${activePetDetail + 1} de ${pets.length}`}>
@@ -1037,6 +1044,17 @@ export function DiagnosticFlow({
                 Preenchido pelo país de origem. Você pode alterar o país.
               </small>
             </div>
+            <input
+              className="ep-lead-trap"
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              value={website}
+              onChange={(event) => setWebsite(event.target.value)}
+            />
+            <p className="ep-lead-consent">{LEAD_CONSENT_TEXT.replace(/ v\d+$/, "")}</p>
           </div>
           <FlowActions
             back={() => go(3)}
@@ -1371,11 +1389,13 @@ function FlowActions({
   next,
   nextLabel,
   disabled,
+  message,
 }: {
   back?: () => void;
   next: () => void;
   nextLabel: string;
   disabled?: boolean;
+  message?: string;
 }) {
   const [showValidation, setShowValidation] = useState(false);
   const advance = () => {
@@ -1389,13 +1409,11 @@ function FlowActions({
   return (
     <div
       className={`ep-flow-actions ${back ? "ep-flow-actions--split" : "ep-flow-actions--single"}`}
-  message,
     >
       {showValidation ? (
         <small className="ep-flow-validation" role="alert">
           {message ?? "Preencha as informações desta etapa para continuar."}
         </small>
-  message?: string;
       ) : null}
       {back ? (
         <button

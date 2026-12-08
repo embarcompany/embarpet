@@ -766,3 +766,7 @@ main[tabindex="-1"]:focus { outline:none; }
   .ep-prefooter-cta__visual::before { right:50%; bottom:-30px; width:260px; transform:translateX(50%); }
   .ep-prefooter-cta__visual img { right:50%; bottom:0; width:280px; transform:translateX(50%); }
 }
+
+/* Lead: campo isca escondido de pessoas (robô preenche) e aviso de consentimento. */
+.ep-lead-trap { position:absolute!important; left:-9999px; width:1px; height:1px; opacity:0; pointer-events:none; }
+.ep-lead-consent { margin:10px 0 0; color:var(--ep-muted); font-size:12px; line-height:1.45; font-weight:500; }

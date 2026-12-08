@@ -17,7 +17,8 @@ import {
   Check,
   RotateCcw,
 } from "lucide-react";
-import { submitLead, type PublicLead } from "../../lead-contract";
+import { LEAD_CONSENT_TEXT, submitLead, type PublicLead } from "../../lead-contract";
+import { getAttribution } from "../../lib/attribution";
 import { trackConversionEvent } from "../../lib/analytics";
 import { CountryFlag } from "./country-flag";
 import { useCountrySuggestions } from "../../hooks/use-country-suggestions";
@@ -363,6 +364,7 @@ export function WhatsAppChatFlow({
   const [tutorName, setTutorName] = useState("");
   const [tutorPhone, setTutorPhone] = useState("");
   const [tutorEmail, setTutorEmail] = useState("");
+  const [website, setWebsite] = useState("");
   const [phoneCountry, setPhoneCountry] = useState(phoneCountries[0]);
   const [phoneCountryOpen, setPhoneCountryOpen] = useState(false);
   const ddiWrapRef = useRef<HTMLDivElement>(null);
@@ -1163,6 +1165,9 @@ export function WhatsAppChatFlow({
       name: tutorName.trim(),
       phone: fullPhone,
       email: tutorEmail.trim() || undefined,
+      locale: typeof document !== "undefined" ? document.documentElement.lang : undefined,
+      attribution: getAttribution(),
+      website,
       consent: true,
     };
 
@@ -1839,6 +1844,16 @@ export function WhatsAppChatFlow({
                     value={tutorEmail}
                     onChange={(e) => setTutorEmail(e.target.value)}
                   />
+                  <input
+                    className="ep-lead-trap"
+                    type="text"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                  />
                 </div>
 
                 <button
@@ -1850,7 +1865,7 @@ export function WhatsAppChatFlow({
                 </button>
 
                 <span className="ep-wa-privacy-text">
-                  🔒 Seus dados são protegidos e confidenciais.
+                  {LEAD_CONSENT_TEXT.replace(/ v\d+$/, "")}
                 </span>
               </form>
             )}
