@@ -5,12 +5,12 @@ import { setPageMetadata } from "../../lib/seo";
 import { useLocale } from "../../i18n/locale";
 import { DEFAULT_EMBARPET_WHATSAPP, getSmartWhatsAppUrl, openWhatsApp } from "../../lib/whatsapp";
 
-type ThankYouContext = { destination: string; origin: string; animal: string; breed: string; weight: string; period: string; modality: string; source: string; registrationFailed: boolean };
+type ThankYouContext = { destination: string; origin: string; animal: string; breed: string; weight: string; period: string; modality: string; source: string; registrationFailed: boolean; registrationPending: boolean };
 
 function contextFromLocation(): ThankYouContext {
-  if (typeof window === "undefined") return { destination: "seu destino", origin: "", animal: "seu pet", breed: "", weight: "", period: "", modality: "", source: "direct", registrationFailed: false };
+  if (typeof window === "undefined") return { destination: "seu destino", origin: "", animal: "seu pet", breed: "", weight: "", period: "", modality: "", source: "direct", registrationFailed: false, registrationPending: false };
   const query = new URLSearchParams(window.location.search);
-  return { destination: query.get("destino") || "seu destino", origin: query.get("origem") || "", animal: query.get("animal") || "pet", breed: query.get("raca") || "", weight: query.get("peso") || "", period: query.get("prazo") || "", modality: query.get("modalidade") || "", source: query.get("source") || "direct", registrationFailed: ["falhou", "pendente"].includes(query.get("registro") ?? "") };
+  return { destination: query.get("destino") || "seu destino", origin: query.get("origem") || "", animal: query.get("animal") || "pet", breed: query.get("raca") || "", weight: query.get("peso") || "", period: query.get("prazo") || "", modality: query.get("modalidade") || "", source: query.get("source") || "direct", registrationFailed: query.get("registro") === "falhou", registrationPending: query.get("registro") === "pendente" };
 }
 function cleanDestination(value: string) { return value.split("·")[0].trim() || "seu destino"; }
 function toWhatsappMessage(context: ThankYouContext) {
@@ -65,11 +65,14 @@ export default function ThankYouPage() {
         : <><span className="ep-thank-you-hero__eyebrow"><CheckCircle2 size={16} aria-hidden="true" />{text.thankYouKicker}</span>
           <h1>{text.thankYouTitle} <em>{destination}</em></h1></>}
       {context.registrationFailed
-        // Sem confirmação do registro, o WhatsApp deixa de ser opcional: é o caminho garantido.
-        ? <p role="alert">Não conseguimos confirmar o registro dos seus dados. Abra o WhatsApp abaixo: a mensagem já vai com a rota e os dados do seu pet, e a equipe segue por lá.</p>
-        : <p>{text.thankYouCopy}</p>}
-      {context.registrationFailed ? null : <div className="ep-thank-you-hero__step"><span>{text.thankYouStep}</span><b>{text.thankYouAction}</b></div>}
-      <a className="ep-thank-you-whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer" onClick={continueToWhatsApp}><MessageCircle size={22} aria-hidden="true" /><span>{context.registrationFailed ? "Continuar pelo WhatsApp" : text.whatsapp}{context.registrationFailed ? null : <small>{text.whatsappHint}</small>}</span><ArrowRight size={19} aria-hidden="true" /></a>
+        // Falhou: o WhatsApp deixa de ser opcional, é o caminho garantido.
+        ? <p role="alert">Não conseguimos registrar seus dados. Abra o WhatsApp abaixo: a mensagem já vai com a rota e os dados do seu pet, e a equipe segue por lá.</p>
+        : context.registrationPending
+          // Pendente: o envio só demorou (keepalive segue em segundo plano). Sem tom de falha.
+          ? <p role="status">Estamos confirmando o seu envio. Se quiser, adiante pelo WhatsApp: a mensagem já vai com a rota e os dados do seu pet.</p>
+          : <p>{text.thankYouCopy}</p>}
+      {context.registrationFailed || context.registrationPending ? null : <div className="ep-thank-you-hero__step"><span>{text.thankYouStep}</span><b>{text.thankYouAction}</b></div>}
+      <a className="ep-thank-you-whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer" onClick={continueToWhatsApp}><MessageCircle size={22} aria-hidden="true" /><span>{context.registrationFailed ? "Continuar pelo WhatsApp" : text.whatsapp}{context.registrationFailed || context.registrationPending ? null : <small>{text.whatsappHint}</small>}</span><ArrowRight size={19} aria-hidden="true" /></a>
       <p className="ep-thank-you-hero__security"><ShieldCheck size={15} aria-hidden="true" />{text.whatsappOfficial}</p>
       <ThankYouRecap context={context} destination={destination} />
     </div><aside className="ep-thank-you-hero__video" aria-label="Como funciona o transporte internacional de pets"><video poster="/embarpet-pet-luxo-real.jpeg" autoPlay muted loop playsInline preload="metadata"><source src="/embarpet-petluxo-preview-5s.webm" type="video/webm" /><source src="/embarpet-petluxo-preview-5s.mp4" type="video/mp4" /></video><span><Play size={15} fill="currentColor" aria-hidden="true" />Enquanto analisamos: como funciona o transporte internacional de pets</span></aside></section>

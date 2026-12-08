@@ -63,7 +63,7 @@ export function AnalysisModal({ open, onClose, initialRoute = {}, analyticsSourc
     {/* No celular o painel ocupa quase a tela toda: um toque na borda não deve fechar a análise. */}
     <button className="ep-analysis-modal__backdrop" type="button" onClick={() => { if (!window.matchMedia("(max-width: 700px)").matches) onClose(); }} aria-label={text.close} tabIndex={-1} />
     <section className="ep-analysis-modal__panel" ref={panelRef} tabIndex={-1} data-lenis-prevent>
-      <button className="ep-analysis-modal__close" type="button" onClick={onClose} aria-label={text.close}><X size={21} /></button>
+      <button className="ep-analysis-modal__close" type="button" onClick={onClose} aria-label={text.closeAnalysis}><X size={21} /></button>
       <div className="ep-analysis-modal__content">
         <DiagnosticFlow key={flowKey} routeFirst startAtPet={routeIsComplete} initialRoute={initialRoute} analyticsSource={analyticsSource} />
       </div>

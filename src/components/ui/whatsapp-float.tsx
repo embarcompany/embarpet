@@ -257,14 +257,14 @@ export function WhatsAppFloat({
 
   return (
     <>
-      <aside className={`ep-whatsapp-float${tucked && nudgePhase === "hidden" ? " is-tucked" : ""}`} aria-label="Atendimento pelo WhatsApp">
+      <aside className={`ep-whatsapp-float${tucked && nudgePhase === "hidden" ? " is-tucked" : ""}`} aria-label="Conversa com a Maya aqui no site">
         {nudgePhase !== "hidden" && !chatModalOpen ? (
           <div
             className={`ep-whatsapp-balloon ${nudgePhase === "typing" ? "ep-whatsapp-balloon--typing" : "ep-whatsapp-balloon--message"}`}
             onClick={handleStart}
             role="button"
             tabIndex={0}
-            aria-label="Abrir atendimento pelo WhatsApp"
+            aria-label="Conversar com a Maya aqui no site"
           >
             {nudgePhase === "typing" ? (
               <div className="ep-whatsapp-balloon__typing">
@@ -287,7 +287,7 @@ export function WhatsAppFloat({
           <button
             className={`ep-whatsapp-trigger ${personaRevealed ? "ep-whatsapp-trigger--persona" : ""}`}
             type="button"
-            aria-label={personaRevealed ? "Abrir conversa com a Maya no WhatsApp" : "Abrir ajuda pelo WhatsApp"}
+            aria-label="Conversar com a Maya aqui no site"
             aria-expanded={chatModalOpen}
             onClick={handleDirectTrigger}
           >

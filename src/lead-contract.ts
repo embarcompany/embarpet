@@ -31,7 +31,7 @@ export type LeadSubmission = { leadId?: string; whatsappUrl?: string };
 
 /** Texto que a pessoa aceita ao enviar. Mudou o texto, muda a versão. */
 export const LEAD_CONSENT_TEXT =
-  "Ao continuar, você autoriza a Embarpet a falar com você pelo WhatsApp sobre esta viagem. v1";
+  "Ao enviar, você autoriza a Embarpet a falar com você pelo WhatsApp sobre esta viagem. v2";
 
 /**
  * `keepalive` deixa o envio terminar mesmo se a página navegar logo em seguida
