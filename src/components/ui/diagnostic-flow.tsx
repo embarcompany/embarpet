@@ -109,6 +109,16 @@ const URGENT_PERIOD = "Em menos de 30 dias";
 const LATER_PERIOD = "Mais de 6 meses ou sem data";
 const travelPeriodOptions = [URGENT_PERIOD, "Dentro de 1 a 3 meses", "De 3 a 6 meses", LATER_PERIOD];
 
+// Raças de focinho curto: várias companhias têm regra própria, então o fluxo avisa sem prometer nada.
+const BRACHYCEPHALIC = /buldog|bulldog|pug|boxer|shih|lhasa|pequin|pekin|boston|cavalier|dogue|chow|persa|himalai|ex[oó]tico de pelo curto|exotic/;
+const isBrachycephalic = (breed: string) =>
+  BRACHYCEPHALIC.test(breed.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase());
+const breedPlaceholder: Partial<Record<PetKind, string>> = {
+  Cachorro: "Ex.: Shih-tzu, Golden, SRD",
+  Gato: "Ex.: Persa, Siamês, SRD",
+  Hamster: "Ex.: Sírio, Anão Russo",
+};
+
 // Valores que chegam de outros CTAs (e opções antigas) viram uma das quatro opções.
 const normalizedTravelPeriods: Record<string, string> = {
   "Em até 30 dias": URGENT_PERIOD,
@@ -483,10 +493,11 @@ export function DiagnosticFlow({
       consent: true,
     };
     clearDraft();
-    // Espera o registro por até 3 s: se falhar, a /obrigado avisa e o WhatsApp leva tudo.
-    const registered = await Promise.race([
-      submitLead(lead).then(() => true, () => false),
-      new Promise<boolean>((resolve) => window.setTimeout(() => resolve(true), 3000)),
+    // Espera o registro por até 3 s. Falhou ou ainda não respondeu: a /obrigado não promete
+    // retorno e põe o WhatsApp (com a mensagem completa) como caminho principal.
+    const registration = await Promise.race([
+      submitLead(lead).then(() => "ok" as const, () => "falhou" as const),
+      new Promise<"pendente">((resolve) => window.setTimeout(() => resolve("pendente"), 3000)),
     ]);
     // Sem nome nem telefone na URL: só dados da viagem.
     const query = new URLSearchParams({
@@ -498,7 +509,7 @@ export function DiagnosticFlow({
     });
     if (lead.breed) query.set("raca", lead.breed);
     if (lead.size) query.set("peso", lead.size);
-    if (!registered) query.set("registro", "falhou");
+    if (registration !== "ok") query.set("registro", registration);
     trackConversionEvent("form_submitted", {
       source: analyticsSource,
       pet_count: pets.length,
@@ -857,6 +868,11 @@ export function DiagnosticFlow({
               </button>
             </div>
           </div>
+          {route.period === URGENT_PERIOD ? (
+            <p className="ep-flow-context-note" role="status">
+              Prazo curto: vale concluir agora. Algumas exigências levam semanas, e a equipe precisa ver a sua rota logo.
+            </p>
+          ) : null}
           <FlowActions
             back={routeFirst ? undefined : () => go(1)}
             next={advanceRoute}
@@ -914,11 +930,16 @@ export function DiagnosticFlow({
                           changePet(index, "breed", event.target.value)
                         }
                         maxLength={60}
-                        placeholder="Ex.: Sírio, Anão Russo, Teddy..."
+                        placeholder={breedPlaceholder[pet.kind] ?? "Ex.: Calopsita, Coelho"}
                         disabled={pet.breed === "Sem raça definida"}
                         required
                       />
                     </label>
+                    {isBrachycephalic(pet.breed) ? (
+                      <p className="ep-flow-context-note" role="status">
+                        Raças de focinho curto têm regras próprias em várias companhias aéreas. A equipe confere isso na sua rota.
+                      </p>
+                    ) : null}
                     <label>
                       <span>
                         Peso aproximado (kg) <RequiredMark />
