@@ -229,9 +229,11 @@ export default function EmbarpetHome({ isLp = false }: { isLp?: boolean }) {
     observer.observe(heroCta);
     return () => { observer.disconnect(); root.classList.remove("ep-hero-cta-in-view"); };
   }, []);
+  // Igual à hero: destino estrangeiro já vem com o Brasil como origem.
   const startFromDestination = (destination = "") => {
-    setRoute((current) => ({ ...current, destination }));
-    openAnalysis({ destination });
+    const origin = destination ? "Brasil" : "";
+    setRoute((current) => ({ ...current, origin, destination }));
+    openAnalysis({ origin, destination });
   };
 
   const lpNavigation = [
@@ -264,7 +266,6 @@ export default function EmbarpetHome({ isLp = false }: { isLp?: boolean }) {
     <section className="ep-home-cases" id="historias"><CaseDragCards cases={[
       { id:"leandro-hassum", title:"Leandro Hassum", subtitle:c.cases["leandro-hassum"].subtitle, instagramHandle:"@leandrohassum", instagramUrl:"https://www.instagram.com/leandrohassum/", imageSrc:"/case-leandro-hassum.jpeg", imageAlt:c.cases["leandro-hassum"].imageAlt },
       { id:"talles-magno", title:"Talles Magno", subtitle:c.cases["talles-magno"].subtitle, instagramHandle:"@talles_magno", instagramUrl:"https://www.instagram.com/talles_magno/", imageSrc:"/case-talles-magno.jpg", imageAlt:c.cases["talles-magno"].imageAlt },
-      { id:"alan-franco", title:"Alan Franco", subtitle:c.cases["alan-franco"].subtitle, instagramHandle:"@alanfranco_", instagramUrl:"https://www.instagram.com/alanfranco_/", imageSrc:images.documents, imageAlt:c.cases["alan-franco"].imageAlt },
       { id:"kiliquinha", title:"Kiliquinha", subtitle:c.cases["kiliquinha"].subtitle, instagramHandle:"@kiliquinha", instagramUrl:"https://www.instagram.com/kiliquinha/", imageSrc:images.service, videoSrc:"/case-kiliquinha-preview-5s.mp4", previewWebmSrc:"/case-kiliquinha-preview-5s.webm", fullVideoSrc:"/case-kiliquinha.mp4", imageAlt:c.cases["kiliquinha"].imageAlt },
       { id:"renato-paiva", title:"Renato Paiva", subtitle:c.cases["renato-paiva"].subtitle, instagramHandle:"@renatopaiva009", instagramUrl:"https://www.instagram.com/renatopaiva009/", imageSrc:"/case-renato-paiva.jpeg", imageAlt:c.cases["renato-paiva"].imageAlt },
     ]} showProof={false} /></section>

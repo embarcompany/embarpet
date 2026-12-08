@@ -116,8 +116,8 @@ const BRACHYCEPHALIC = /buldog|bulldog|pug|boxer|shih|lhasa|pequin|pekin|boston|
 const isBrachycephalic = (breed: string) =>
   BRACHYCEPHALIC.test(breed.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase());
 const breedPlaceholder: Partial<Record<PetKind, string>> = {
-  Cachorro: "Ex.: Shih-tzu, Golden, SRD",
-  Gato: "Ex.: Persa, Siamês, SRD",
+  Cachorro: "Ex.: Shih-tzu, Golden",
+  Gato: "Ex.: Persa, Siamês",
   Hamster: "Ex.: Sírio, Anão Russo",
 };
 
@@ -210,6 +210,8 @@ export function DiagnosticFlow({
   );
   const [otherPets, setOtherPets] = useState<string[]>(draft?.otherPets ?? []);
   const [isChoosingOtherSpecies, setIsChoosingOtherSpecies] = useState(false);
+  // Rascunho retomado: avisa e deixa recomeçar, em vez de cair na etapa salva em silêncio.
+  const [resumed, setResumed] = useState(Boolean(draft));
   const [editingOtherSpecies, setEditingOtherSpecies] = useState<string | null>(null);
   const [otherSpeciesDraft, setOtherSpeciesDraft] = useState("");
   const [otherSpeciesQuantity, setOtherSpeciesQuantity] = useState(1);
@@ -452,7 +454,9 @@ export function DiagnosticFlow({
   };
   // Diz exatamente o que falta na rota, em vez de "Preencha as informações" com tudo preenchido.
   const routeProblem = () => {
-    if (!route.origin.trim() || !route.destination.trim()) return "Informe a origem e o destino.";
+    if (!route.origin.trim() && !route.destination.trim()) return "Informe a origem e o destino.";
+    if (!route.origin.trim()) return "Informe de qual país o pet parte.";
+    if (!route.destination.trim()) return "Informe para qual país o pet vai.";
     const originCode = route.originCode ?? resolveCountryCode(route.origin, locale);
     const destinationCode = route.destinationCode ?? resolveCountryCode(route.destination, locale);
     if (!originCode) return `Não encontramos “${route.origin}”. Escolha a origem na lista de países.`;
@@ -473,6 +477,26 @@ export function DiagnosticFlow({
       destinationCode: current.originCode,
     }));
     setPhoneCountry(dialFromOrigin(nextOrigin));
+  };
+  const restart = () => {
+    clearDraft();
+    setResumed(false);
+    setStep(routeFirst && !startAtPet ? 2 : 1);
+    setFirstKind("");
+    setHasMultiplePets(false);
+    setPetCounts({});
+    setOtherPets([]);
+    setPets([]);
+    setActivePetDetail(0);
+    setContact({ name: "", phone: "" });
+    setHasSpecificDate(false);
+    setRoute({
+      origin: initialRoute?.origin ?? "",
+      destination: initialRoute?.destination ?? "",
+      period: normalizeTravelPeriod(initialRoute?.period ?? ""),
+      originCode: initialRoute?.originCode ?? resolveCountryCode(initialRoute?.origin ?? "", locale),
+      destinationCode: initialRoute?.destinationCode ?? resolveCountryCode(initialRoute?.destination ?? "", locale),
+    });
   };
   const completing = useRef(false);
   const [submitting, setSubmitting] = useState(false);
@@ -563,6 +587,12 @@ export function DiagnosticFlow({
           </div>
           <RoutePreview {...route} petCount={selectedPetCount} />
         </header>
+      ) : null}
+      {resumed ? (
+        <p className="ep-flow-resume" role="status">
+          <span>Continuando sua análise{route.destination ? ` para ${route.destination}` : ""}.</span>
+          <button type="button" onClick={restart}>Recomeçar</button>
+        </p>
       ) : null}
       {step === 1 && !isChoosingOtherSpecies && (
         <div className="ep-flow-card">
@@ -693,6 +723,7 @@ export function DiagnosticFlow({
                 ? Object.values(petCounts).every((count) => !count)
                 : !firstKind
             }
+            message={hasMultiplePets ? "Indique quantos pets de cada tipo vão viajar." : "Escolha quem vai viajar."}
           />
         </div>
       )}
@@ -790,6 +821,7 @@ export function DiagnosticFlow({
             }}
             nextLabel="Continuar"
             disabled={identifiedOtherPets !== totalOtherPets}
+            message="Informe a espécie de cada pet."
           />
         </div>
       )}
@@ -1001,6 +1033,7 @@ export function DiagnosticFlow({
             }}
             nextLabel={activePetDetail < pets.length - 1 ? "Próximo pet" : "Continuar"}
             disabled={!pets[activePetDetail]?.breed || !pets[activePetDetail]?.weight}
+            message={!pets[activePetDetail]?.breed ? "Informe a raça ou marque Sem raça definida." : "Informe o peso aproximado em kg."}
           />
         </div>
       )}
@@ -1485,10 +1518,34 @@ function FlowActions({
   busyLabel?: string;
 }) {
   const [showValidation, setShowValidation] = useState(false);
+  const actionsRef = useRef<HTMLDivElement>(null);
+  // Corrigiu a etapa? O alerta some sem precisar clicar de novo.
+  useEffect(() => {
+    if (!disabled) setShowValidation(false);
+  }, [disabled]);
+  // Campo preenchido deixa de ser marcado como inválido.
+  useEffect(() => {
+    const card = actionsRef.current?.closest(".ep-flow-card");
+    if (!card) return;
+    const onInput = (event: Event) => {
+      const target = event.target as HTMLInputElement;
+      if (target.value?.trim()) target.removeAttribute("aria-invalid");
+    };
+    card.addEventListener("input", onInput);
+    return () => card.removeEventListener("input", onInput);
+  }, []);
+  const pointToFirstGap = () => {
+    const card = actionsRef.current?.closest(".ep-flow-card");
+    if (!card) return;
+    const required = [...card.querySelectorAll<HTMLInputElement>("input[required]")].filter((input) => input.offsetParent !== null && !input.disabled);
+    required.forEach((input) => input.setAttribute("aria-invalid", String(!input.value.trim())));
+    required.find((input) => !input.value.trim())?.focus();
+  };
   const advance = () => {
     if (busy) return;
     if (disabled) {
       setShowValidation(true);
+      pointToFirstGap();
       return;
     }
     setShowValidation(false);
@@ -1496,6 +1553,7 @@ function FlowActions({
   };
   return (
     <div
+      ref={actionsRef}
       className={`ep-flow-actions ${back ? "ep-flow-actions--split" : "ep-flow-actions--single"}`}
     >
       {showValidation ? (
