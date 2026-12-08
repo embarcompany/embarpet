@@ -775,3 +775,7 @@ main[tabindex="-1"]:focus { outline:none; }
 .ep-analysis-modal__panel:focus:not(:focus-visible) { outline:none; }
 /* Resposta do fluxo a escolhas sensíveis (prazo curto, raça de focinho curto): informa sem alarmar. */
 .ep-flow-context-note { margin:12px 0 0; padding:10px 12px; border:1px solid var(--ep-line); border-radius:var(--ep-radius-md); background:var(--ep-soft); color:var(--ep-ink); font-size:13px; line-height:1.45; }
+/* Envio do diagnóstico em andamento. */
+.ep-flow-spinner { animation:ep-flow-spin .9s linear infinite; }
+@keyframes ep-flow-spin { to { transform:rotate(360deg); } }
+@media (prefers-reduced-motion:reduce) { .ep-flow-spinner { animation:none; } }

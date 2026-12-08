@@ -14,6 +14,7 @@ import {
   CircleHelp,
   Dog,
   MapPin,
+  Loader2,
   MessageCircle,
   Minus,
   Plane,
@@ -473,9 +474,11 @@ export function DiagnosticFlow({
     setPhoneCountry(dialFromOrigin(nextOrigin));
   };
   const completing = useRef(false);
+  const [submitting, setSubmitting] = useState(false);
   const complete = async () => {
     if (completing.current) return;
     completing.current = true;
+    setSubmitting(true);
     const lead: PublicLead = {
       source: analyticsSource,
       page: typeof window === "undefined" ? "/" : window.location.pathname,
@@ -935,11 +938,6 @@ export function DiagnosticFlow({
                         required
                       />
                     </label>
-                    {isBrachycephalic(pet.breed) ? (
-                      <p className="ep-flow-context-note" role="status">
-                        Raças de focinho curto têm regras próprias em várias companhias aéreas. A equipe confere isso na sua rota.
-                      </p>
-                    ) : null}
                     <label>
                       <span>
                         Peso aproximado (kg) <RequiredMark />
@@ -975,6 +973,12 @@ export function DiagnosticFlow({
                     />
                     <span>Sem raça definida</span>
                   </label>
+                  {/* Abaixo dos campos, para não deslocar o peso enquanto a pessoa digita a raça. */}
+                  {isBrachycephalic(pet.breed) ? (
+                    <p className="ep-flow-context-note" role="status">
+                      Raças de focinho curto têm regras próprias em várias companhias aéreas. A equipe confere isso na sua rota.
+                    </p>
+                  ) : null}
                 </div>
               );
             })}
@@ -1158,6 +1162,8 @@ export function DiagnosticFlow({
             back={() => go(3)}
             next={complete}
             nextLabel="Enviar para a equipe"
+            busy={submitting}
+            busyLabel="Enviando para a equipe…"
             disabled={!contact.name.trim() || !phoneIsComplete}
             message={!contact.name.trim() ? "Informe seu nome." : !phoneIsComplete ? "Confira o WhatsApp: o número está incompleto." : undefined}
           />
@@ -1462,15 +1468,21 @@ function FlowActions({
   nextLabel,
   disabled,
   message,
+  busy = false,
+  busyLabel,
 }: {
   back?: () => void;
   next: () => void;
   nextLabel: string;
   disabled?: boolean;
   message?: string;
+  /** Envio em andamento: o botão diz o que está acontecendo e não aceita outro clique. */
+  busy?: boolean;
+  busyLabel?: string;
 }) {
   const [showValidation, setShowValidation] = useState(false);
   const advance = () => {
+    if (busy) return;
     if (disabled) {
       setShowValidation(true);
       return;
@@ -1500,12 +1512,14 @@ function FlowActions({
       <button
         className="ep-button ep-button--primary"
         type="button"
-        aria-disabled={disabled}
+        aria-disabled={disabled || busy}
+        aria-busy={busy}
         onClick={advance}
       >
-        {nextLabel}
-        <ArrowRight size={16} />
+        {busy ? busyLabel ?? nextLabel : nextLabel}
+        {busy ? <Loader2 className="ep-flow-spinner" size={16} aria-hidden="true" /> : <ArrowRight size={16} />}
       </button>
+      <span className="sr-only" role="status">{busy ? busyLabel : ""}</span>
     </div>
   );
 }
