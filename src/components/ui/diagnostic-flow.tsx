@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { LEAD_CONSENT_TEXT, submitLead, type PublicLead } from "../../lead-contract";
 import { getAttribution } from "../../lib/attribution";
+import { PRIVACY_POLICY_APPROVED } from "../../features/privacy/privacy-policy";
 import {
   resolveCountryCode,
   useCountrySuggestions,
@@ -1156,7 +1157,10 @@ export function DiagnosticFlow({
                 <b>Uma pessoa da equipe chama você em até 2 horas</b>, em horário comercial, com a leitura da sua rota. Sem propaganda.
               </span>
             </p>
-            <p className="ep-lead-consent">{LEAD_CONSENT_TEXT.replace(/ v\d+$/, "")}</p>
+            <p className="ep-lead-consent">
+              {LEAD_CONSENT_TEXT.replace(/ v\d+$/, "")}
+              {PRIVACY_POLICY_APPROVED ? <> <a href={path("/privacidade")} target="_blank" rel="noopener">Como usamos seus dados</a></> : null}
+            </p>
           </div>
           <FlowActions
             back={() => go(3)}

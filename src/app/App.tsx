@@ -8,6 +8,7 @@ import { getDestinationLanding } from "../features/destinations/destination-cont
 import { ModalityPage } from "../features/modalities/ModalityPage";
 import { modalityContent, type ModalitySlug } from "../features/modalities/modality-content";
 import PetLuxoPage from "../features/pet-luxo/PetLuxoPage";
+import PrivacyPage from "../features/privacy/PrivacyPage";
 import { getLocaleFromPath, locales, LocaleProvider, type Locale } from "../i18n/locale";
 import { WhatsAppFloat } from "../components/ui/whatsapp-float";
 import { SmoothScroll } from "../components/ui/smooth-scroll";
@@ -32,6 +33,7 @@ export function App({ initialLocale = "pt-BR", initialPath = "/", initialSearch 
     : (route === "/sobre" || route === "/quem-somos") ? <AboutPage isLp={isLp} />
     : route === "/viajar" ? <AnalysisPage />
     : route === "/obrigado" ? <ThankYouPage />
+    : route === "/privacidade" ? <PrivacyPage />
     : route === "/design-system/botoes" ? <ButtonsPage />
     : <EmbarpetHome isLp={isLp} />;
   return (

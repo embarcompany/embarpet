@@ -1,3 +1,4 @@
+import { PRIVACY_POLICY_APPROVED } from "../../features/privacy/privacy-policy";
 import type { CSSProperties, MouseEvent } from "react";
 import { useLocale, type Locale } from "../../i18n/locale";
 
@@ -85,7 +86,7 @@ export function SiteFooter({ onAnalysisClick }: { onAnalysisClick?: () => void }
           </div>
         </div>
         <div className="ep-footer-bottom">
-          <span>© {new Date().getFullYear()} Embarpet · {copy.rights}</span>
+          <span>© {new Date().getFullYear()} Embarpet · {copy.rights}{PRIVACY_POLICY_APPROVED ? <> · <a href={path("/privacidade")}>Política de privacidade</a></> : null}</span>
           <span className="ep-footer-credit">Criado por <a href="https://igormarin.io" target="_blank" rel="noopener noreferrer">Igor Marin Santos</a> · Mensuração por <a href="https://montuan.com.br" target="_blank" rel="noopener noreferrer">Fernando Montuan</a></span>
         </div>
       </div>
