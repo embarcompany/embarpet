@@ -13,7 +13,10 @@ create table if not exists public.leads (
   period          text,
   direction       text,
   species         text,
-  size            text,
+  size            text,                     -- peso em kg (um por pet, separados por vírgula)
+  breed           text,
+  pet_name        text,
+  urgent          boolean not null default false,  -- viagem em menos de 30 dias
 
   -- o contato
   name            text not null,
@@ -73,7 +76,9 @@ select
   destination as destino,
   period as quando,
   species as pet,
-  size as porte,
+  breed as raca,
+  size as peso_kg,
+  case when urgent then 'sim' else '' end as urgente,
   source as ponto_do_site,
   attribution ->> 'utm_source'   as utm_source,
   attribution ->> 'utm_campaign' as utm_campaign,

@@ -47,6 +47,40 @@ type RouteData = {
   destinationCode?: string;
 };
 
+/** Rascunho do diagnóstico: fechar o modal ou trocar de app não apaga o que a pessoa já preencheu. */
+const DRAFT_KEY = "embarp:diagnostic-draft";
+type FlowDraft = {
+  step: Step;
+  firstKind: PetKind | "";
+  hasMultiplePets: boolean;
+  petCounts: Partial<Record<PetKind, number>>;
+  otherPets: string[];
+  route: RouteData;
+  pets: PetDetail[];
+  contact: { name: string; phone: string };
+  phoneCountryCode: string;
+  hasSpecificDate: boolean;
+};
+function readDraft(initialRoute?: Partial<RouteData>): FlowDraft | undefined {
+  if (typeof window === "undefined") return undefined;
+  try {
+    const draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? "null") as FlowDraft | null;
+    if (!draft) return undefined;
+    // Um CTA com outro destino começa uma análise nova.
+    if (initialRoute?.destination && initialRoute.destination !== draft.route.destination) return undefined;
+    return draft;
+  } catch {
+    return undefined;
+  }
+}
+function clearDraft() {
+  try {
+    sessionStorage.removeItem(DRAFT_KEY);
+  } catch {
+    // storage bloqueado: nada a limpar
+  }
+}
+
 const phoneCountries = [
   { code: "BR", dial: "+55", name: "Brasil" },
   { code: "PT", dial: "+351", name: "Portugal" },
@@ -70,11 +104,20 @@ const petKinds: { label: PetKind; icon: LucideIcon }[] = [
   { label: "Exótico", icon: Bird },
 ];
 
+const URGENT_PERIOD = "Em menos de 30 dias";
+const LATER_PERIOD = "Mais de 6 meses ou sem data";
+const travelPeriodOptions = [URGENT_PERIOD, "Dentro de 1 a 3 meses", "De 3 a 6 meses", LATER_PERIOD];
+
+// Valores que chegam de outros CTAs (e opções antigas) viram uma das quatro opções.
 const normalizedTravelPeriods: Record<string, string> = {
+  "Em até 30 dias": URGENT_PERIOD,
+  "Em até 30 dias (Urgente)": URGENT_PERIOD,
   "1 a 3 meses": "Dentro de 1 a 3 meses",
   "3 a 6 meses": "De 3 a 6 meses",
-  "Mais de 6 meses": "De 6 a 12 meses",
-  "Ainda não sei": "Sem data definida",
+  "Mais de 6 meses": LATER_PERIOD,
+  "De 6 a 12 meses": LATER_PERIOD,
+  "Ainda não sei": LATER_PERIOD,
+  "Sem data definida": LATER_PERIOD,
 };
 
 const normalizeTravelPeriod = (period: string) => normalizedTravelPeriods[period] ?? period;
@@ -144,33 +187,47 @@ export function DiagnosticFlow({
   analyticsSource?: string;
 }) {
   const { path, text, locale } = useLocale();
+  const [draft] = useState(() => readDraft(initialRoute));
   // O pop-up móvel começa pela rota; o formulário da hero desktop preserva a ordem original.
-  const [step, setStep] = useState<Step>(routeFirst && !startAtPet ? 2 : 1);
-  const [firstKind, setFirstKind] = useState<PetKind | "">("");
-  const [hasMultiplePets, setHasMultiplePets] = useState(false);
+  const [step, setStep] = useState<Step>(draft?.step ?? (routeFirst && !startAtPet ? 2 : 1));
+  const [firstKind, setFirstKind] = useState<PetKind | "">(draft?.firstKind ?? "");
+  const [hasMultiplePets, setHasMultiplePets] = useState(draft?.hasMultiplePets ?? false);
   const [petCounts, setPetCounts] = useState<Partial<Record<PetKind, number>>>(
-    {},
+    draft?.petCounts ?? {},
   );
-  const [otherPets, setOtherPets] = useState<string[]>([]);
+  const [otherPets, setOtherPets] = useState<string[]>(draft?.otherPets ?? []);
   const [isChoosingOtherSpecies, setIsChoosingOtherSpecies] = useState(false);
   const [editingOtherSpecies, setEditingOtherSpecies] = useState<string | null>(null);
   const [otherSpeciesDraft, setOtherSpeciesDraft] = useState("");
   const [otherSpeciesQuantity, setOtherSpeciesQuantity] = useState(1);
-  const [route, setRoute] = useState<RouteData>({
+  const [route, setRoute] = useState<RouteData>(draft ? { ...draft.route, period: normalizeTravelPeriod(draft.route.period) } : {
     origin: initialRoute?.origin ?? "",
     destination: initialRoute?.destination ?? "",
     period: normalizeTravelPeriod(initialRoute?.period ?? ""),
     originCode: initialRoute?.originCode ?? resolveCountryCode(initialRoute?.origin ?? "", locale),
     destinationCode: initialRoute?.destinationCode ?? resolveCountryCode(initialRoute?.destination ?? "", locale),
   });
-  const [pets, setPets] = useState<PetDetail[]>([]);
+  const [pets, setPets] = useState<PetDetail[]>(draft?.pets ?? []);
   const [activePetDetail, setActivePetDetail] = useState(0);
-  const [contact, setContact] = useState({ name: "", phone: "" });
+  const [contact, setContact] = useState(draft?.contact ?? { name: "", phone: "" });
   const [website, setWebsite] = useState("");
-  const [phoneCountry, setPhoneCountry] = useState(phoneCountries[0]);
+  const [phoneCountry, setPhoneCountry] = useState(
+    phoneCountries.find((country) => country.code === draft?.phoneCountryCode) ?? phoneCountries[0],
+  );
   const [phoneCountryOpen, setPhoneCountryOpen] = useState(false);
   const [sent, setSent] = useState(false);
-  const [hasSpecificDate, setHasSpecificDate] = useState(false);
+  const [hasSpecificDate, setHasSpecificDate] = useState(draft?.hasSpecificDate ?? false);
+  useEffect(() => {
+    if (sent) return;
+    const touched = Boolean(firstKind || pets.length || contact.name || contact.phone || route.period);
+    if (!touched) return;
+    const next: FlowDraft = { step, firstKind, hasMultiplePets, petCounts, otherPets, route, pets, contact, phoneCountryCode: phoneCountry.code, hasSpecificDate };
+    try {
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify(next));
+    } catch {
+      // storage bloqueado: segue sem rascunho
+    }
+  }, [step, firstKind, hasMultiplePets, petCounts, otherPets, route, pets, contact, phoneCountry, hasSpecificDate, sent]);
   const hasTrackedStart = useRef(false);
   const otherPetCount = petCounts.Outro ?? 0;
   const totalOtherPets = hasMultiplePets
@@ -406,13 +463,19 @@ export function DiagnosticFlow({
     }));
     setPhoneCountry(dialFromOrigin(nextOrigin));
   };
-  const complete = () => {
+  const completing = useRef(false);
+  const complete = async () => {
+    if (completing.current) return;
+    completing.current = true;
     const lead: PublicLead = {
       source: analyticsSource,
       page: typeof window === "undefined" ? "/" : window.location.pathname,
       ...route,
       species: pets.map((pet) => pet.kind).join(", "),
-      size: pets.map((pet) => pet.weight).join(", "),
+      size: pets.map((pet) => pet.weight).filter(Boolean).join(", "),
+      breed: pets.map((pet) => pet.breed.trim()).filter(Boolean).join(", "),
+      petName: pets.map((pet) => pet.name?.trim()).filter(Boolean).join(", "),
+      urgent: route.period === URGENT_PERIOD,
       name: contact.name.trim(),
       phone: `${phoneCountry.dial}${contact.phone}`,
       locale,
@@ -420,14 +483,23 @@ export function DiagnosticFlow({
       website,
       consent: true,
     };
-    // Não espera a resposta: o keepalive termina o envio mesmo com a ida pra /obrigado.
-    submitLead(lead).catch(() => undefined);
+    clearDraft();
+    // Espera o registro por até 3 s: se falhar, a /obrigado avisa e o WhatsApp leva tudo.
+    const registered = await Promise.race([
+      submitLead(lead).then(() => true, () => false),
+      new Promise<boolean>((resolve) => window.setTimeout(() => resolve(true), 3000)),
+    ]);
+    // Sem nome nem telefone na URL: só dados da viagem.
     const query = new URLSearchParams({
       destino: route.destination,
+      origem: route.origin,
       animal: lead.species ?? "Pet",
       prazo: route.period,
       source: analyticsSource,
     });
+    if (lead.breed) query.set("raca", lead.breed);
+    if (lead.size) query.set("peso", lead.size);
+    if (!registered) query.set("registro", "falhou");
     trackConversionEvent("form_submitted", {
       source: analyticsSource,
       pet_count: pets.length,
@@ -1141,12 +1213,7 @@ function TravelPeriodSelect({
   value: string;
   onChange: (value: string) => void;
 }) {
-  const options = [
-    "Dentro de 1 a 3 meses",
-    "De 3 a 6 meses",
-    "De 6 a 12 meses",
-    "Sem data definida",
-  ];
+  const options = travelPeriodOptions;
   return (
     <div
       className="ep-period-pills"

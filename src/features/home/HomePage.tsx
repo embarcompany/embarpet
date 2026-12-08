@@ -263,13 +263,7 @@ export default function EmbarpetHome({ isLp = false }: { isLp?: boolean }) {
 
     <PetLuxoSection />
 
-    <InternationalTransfer subtitle={c.destinations.subtitle} title={c.destinations.title} description={c.destinations.description} regions={regions} labels={c.destinations} onCountrySelect={(country) => {
-      if (country.code === "us") {
-        window.location.assign(path("/destinos/estados-unidos"));
-        return;
-      }
-      startFromDestination(country.name);
-    }} onOtherDestination={() => startFromDestination()} />
+    <InternationalTransfer subtitle={c.destinations.subtitle} title={c.destinations.title} description={c.destinations.description} regions={regions} labels={c.destinations} onCountrySelect={(country) => startFromDestination(country.name)} onOtherDestination={() => startFromDestination()} />
 
     <section className="ep-home-authority"><div className="ep-container ep-home-authority__grid"><div className="ep-home-authority__mosaic" aria-label={c.authority.mosaicLabel}><figure className="ep-home-authority__tile ep-home-authority__tile--main"><img src={images.documents} alt={c.authority.mainAlt} /></figure><figure className="ep-home-authority__tile ep-home-authority__tile--talles"><img src="/embarpet-mosaico-cabine.jpeg" alt={c.authority.cabinAlt} /></figure><figure className="ep-home-authority__tile ep-home-authority__tile--leandro"><img src="/embarpet-mosaico-cuidado.jpg" alt={c.authority.careAlt} /></figure><figure className="ep-home-authority__tile ep-home-authority__tile--renato"><img src="/embarpet-mosaico-familia.jpg" alt={c.authority.familyAlt} /></figure><figure className="ep-home-authority__tile ep-home-authority__tile--luxury"><img src="/embarpet-mosaico-encontro.jpg" alt={c.authority.reunionAlt} /></figure></div><div className="ep-home-authority__content"><p className="ep-eyebrow">{c.authority.eyebrow}</p><h2 className="ep-title-lg">{c.authority.title}</h2><p className="ep-copy">{c.authority.copy}</p><div className="ep-home-authority__proof"><div><strong>{c.authority.trips.value}</strong><span>{c.authority.trips.lineOne}<br />{c.authority.trips.lineTwo}</span></div><div><img src="/logo-ipata.png" alt="IPATA" /><span>{c.authority.ipataMember}</span></div><div><img src="/logo-iata.png" alt="IATA" /><span>{c.authority.iataMember}</span></div></div><InternalLink href={path("/sobre")}>{c.authority.cta}</InternalLink></div></div></section>
 

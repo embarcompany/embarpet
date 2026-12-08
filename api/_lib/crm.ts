@@ -17,6 +17,9 @@ export type CrmLead = {
   period?: string;
   species?: string;
   size?: string;
+  breed?: string;
+  pet_name?: string;
+  urgent?: boolean;
   source: string;
 };
 
@@ -58,7 +61,10 @@ export async function sendToCrm(lead: CrmLead): Promise<CrmResult> {
           destino: lead.destination,
           quando: lead.period,
           pet: lead.species,
-          porte: lead.size,
+          raca: lead.breed,
+          nome_do_pet: lead.pet_name,
+          peso_kg: lead.size,
+          urgente: lead.urgent ? "sim" : "não",
           ponto_do_site: lead.source,
         },
       }),

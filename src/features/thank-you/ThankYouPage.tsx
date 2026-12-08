@@ -5,16 +5,17 @@ import { setPageMetadata } from "../../lib/seo";
 import { useLocale } from "../../i18n/locale";
 import { DEFAULT_EMBARPET_WHATSAPP, getSmartWhatsAppUrl, openWhatsApp } from "../../lib/whatsapp";
 
-type ThankYouContext = { destination: string; animal: string; period: string; modality: string; source: string };
+type ThankYouContext = { destination: string; origin: string; animal: string; breed: string; weight: string; period: string; modality: string; source: string; registrationFailed: boolean };
 
 function contextFromLocation(): ThankYouContext {
-  if (typeof window === "undefined") return { destination: "seu destino", animal: "seu pet", period: "", modality: "", source: "direct" };
+  if (typeof window === "undefined") return { destination: "seu destino", origin: "", animal: "seu pet", breed: "", weight: "", period: "", modality: "", source: "direct", registrationFailed: false };
   const query = new URLSearchParams(window.location.search);
-  return { destination: query.get("destino") || "seu destino", animal: query.get("animal") || "pet", period: query.get("prazo") || "", modality: query.get("modalidade") || "", source: query.get("source") || "direct" };
+  return { destination: query.get("destino") || "seu destino", origin: query.get("origem") || "", animal: query.get("animal") || "pet", breed: query.get("raca") || "", weight: query.get("peso") || "", period: query.get("prazo") || "", modality: query.get("modalidade") || "", source: query.get("source") || "direct", registrationFailed: query.get("registro") === "falhou" };
 }
 function cleanDestination(value: string) { return value.split("·")[0].trim() || "seu destino"; }
 function toWhatsappMessage(context: ThankYouContext) {
-  const details = [`Destino: ${cleanDestination(context.destination)}.`, `Animal: ${context.animal}.`, context.modality ? `Modalidade de interesse: ${context.modality}.` : "", context.period ? `Data prevista: ${context.period}.` : ""].filter(Boolean).join(" ");
+  const route = context.origin ? `${context.origin} para ${cleanDestination(context.destination)}` : cleanDestination(context.destination);
+  const details = [`Rota: ${route}.`, `Animal: ${context.animal}.`, context.breed ? `Raça: ${context.breed}.` : "", context.weight ? `Peso: ${context.weight} kg.` : "", context.modality ? `Modalidade de interesse: ${context.modality}.` : "", context.period ? `Data prevista: ${context.period}.` : ""].filter(Boolean).join(" ");
   return `Olá, Embarpet! Acabei de preencher o diagnóstico no site. ${details} Quero continuar o atendimento com a equipe.`;
 }
 
@@ -43,7 +44,9 @@ export default function ThankYouPage() {
       <div className="ep-thank-you-hero__step"><span>{text.thankYouStep}</span><b>{text.thankYouAction}</b></div>
       <a className="ep-thank-you-whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer" onClick={continueToWhatsApp}><MessageCircle size={22} aria-hidden="true" /><span>{text.whatsapp}<small>{text.whatsappHint}</small></span><ArrowRight size={19} aria-hidden="true" /></a>
       <p className="ep-thank-you-hero__security"><ShieldCheck size={15} aria-hidden="true" />{text.whatsappOfficial}</p>
-      <p className="ep-thank-you-hero__fallback">Se preferir, nossa equipe também poderá entrar em contato com base nos dados enviados.</p>
+      {context.registrationFailed
+        ? <p className="ep-thank-you-hero__fallback" role="alert">Não conseguimos registrar seus dados agora. Toque no botão do WhatsApp acima: a mensagem já vai com a rota e os dados do seu pet.</p>
+        : <p className="ep-thank-you-hero__fallback">Se preferir, nossa equipe também poderá entrar em contato com base nos dados enviados.</p>}
     </div><aside className="ep-thank-you-hero__video" aria-label="Como funciona o transporte internacional de pets"><video poster="/embarpet-pet-luxo-real.jpeg" autoPlay muted loop playsInline preload="metadata"><source src="/embarpet-petluxo-preview-5s.webm" type="video/webm" /><source src="/embarpet-petluxo-preview-5s.mp4" type="video/mp4" /></video><span><Play size={15} fill="currentColor" aria-hidden="true" />Enquanto analisamos: como funciona o transporte internacional de pets</span></aside></section>
     <section className="ep-thank-you-proof" aria-label="Provas de autoridade da Embarpet"><div><img src="/embarpet-avatar-dog.png" alt="" /><img src="/embarpet-avatar-cat.png" alt="" /><img src="/embarpet-avatar-hamster.png" alt="" /><strong>+2.000<small>embarques realizados</small></strong></div><div><img src="/logo-ipata.svg" alt="IPATA" /><img src="/logo-iata.svg" alt="IATA" /><strong>Credenciada<small>IATA e IPATA</small></strong></div><div><img src="/logo-google.svg" alt="Google" /><strong>4,9 <span aria-label="5 estrelas"><Star size={13} fill="currentColor" /><Star size={13} fill="currentColor" /><Star size={13} fill="currentColor" /><Star size={13} fill="currentColor" /><Star size={13} fill="currentColor" /></span><small>avaliação no Google</small></strong></div></section>
   </main>;

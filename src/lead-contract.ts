@@ -11,7 +11,12 @@ export type PublicLead = {
   period?: string;
   direction?: "exportacao" | "importacao" | "planejamento";
   species?: string;
+  /** Peso informado (kg). Mantido em `size` por compatibilidade com o chat. */
   size?: string;
+  breed?: string;
+  petName?: string;
+  /** Viagem em menos de 30 dias. */
+  urgent?: boolean;
   name?: string;
   phone?: string;
   email?: string;
