@@ -125,11 +125,15 @@ export function WhatsAppFloat({
       }, 1400);
     };
 
-    // "A dobra" = uma tela inteira rolada, não só um leve scroll.
+    // Na home o balão espera o Método (#como-funciona) chegar ao meio da tela, para não disputar
+    // a primeira dobra com o botão de análise. Nas outras páginas vale a dobra: uma tela rolada.
+    // Com o diagnóstico aberto, nunca aparece.
     let firstEligibleY: number | null = null;
     let lastCheckAt = 0;
     const revealOnScroll = () => {
-      if (window.scrollY <= window.innerHeight) return;
+      if (document.querySelector(".ep-analysis-modal")) return;
+      const method = document.getElementById("como-funciona");
+      if (method ? method.getBoundingClientRect().top > window.innerHeight * 0.5 : window.scrollY <= window.innerHeight) return;
       const now = Date.now();
       if (now - lastCheckAt < 150) return;
       lastCheckAt = now;
