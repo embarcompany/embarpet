@@ -876,14 +876,15 @@ main.ep-home-main > .ep-conversion-hero { order:1; }
 /* A faixa visual é continuação imediata da primeira dobra, não conteúdo prioritário do main. */
 main.ep-home-main > .ep-embarkation-marquee { order:2; }
 main.ep-home-main > .ep-authority-band { order:3; }
-main.ep-home-main > .ep-home-modalities { order:4; }
-main.ep-home-main > .ep-home-service { order:5; }
-main.ep-home-main > .ep-home-process-section { order:6; }
-main.ep-home-main > .ep-home-press { order:7; }
-main.ep-home-main > .ep-home-cases { order:8; }
-main.ep-home-main > .ep-home-luxury { order:9; }
-main.ep-home-main > .ep-home-destinations { order:10; }
-main.ep-home-main > .ep-home-authority { order:11; }
+main.ep-home-main > .ep-home-modalities { order:8; }
+main.ep-home-main > .ep-home-service { order:11; }
+main.ep-home-main > .ep-home-process-section { order:5; }
+main.ep-home-main > .ep-home-press { order:10; }
+main.ep-home-main > .ep-home-cases { order:6; }
+main.ep-home-main > .ep-home-luxury { order:7; }
+main.ep-home-main > .ep-home-destinations { order:4; }
+main.ep-home-main > .ep-home-authority { order:9; }
+/* A rota vem primeiro: destinos logo depois das fotos; PetLuxo segue colado aos cases. */
 main.ep-home-main > .ep-home-faq { order:12; }
 main.ep-home-main > .ep-final-fly-in { order:13; }
 
