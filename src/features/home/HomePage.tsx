@@ -210,6 +210,15 @@ export default function EmbarpetHome({ isLp = false }: { isLp?: boolean }) {
     window.addEventListener("popstate", handlePopState);
     return () => { window.removeEventListener("embarp:open-analysis", handleOpen); window.removeEventListener("popstate", handlePopState); };
   }, [path]);
+  // Regra do Avião Único: no celular, o CTA do header some enquanto o da hero está na tela.
+  useEffect(() => {
+    const heroCta = document.querySelector(".ep-hero-mobile-analysis");
+    if (!heroCta || !("IntersectionObserver" in window)) return;
+    const root = document.documentElement;
+    const observer = new IntersectionObserver(([entry]) => root.classList.toggle("ep-hero-cta-in-view", entry.isIntersecting));
+    observer.observe(heroCta);
+    return () => { observer.disconnect(); root.classList.remove("ep-hero-cta-in-view"); };
+  }, []);
   const startFromDestination = (destination = "") => {
     setRoute((current) => ({ ...current, destination }));
     openAnalysis({ destination });
@@ -228,7 +237,7 @@ export default function EmbarpetHome({ isLp = false }: { isLp?: boolean }) {
       <div className="ep-hero-proof" aria-label={c.hero.proofLabel}><div className="ep-hero-proof__metric"><span className="ep-team-avatars" aria-hidden="true"><i /><i /><i /><i /></span><strong>{c.hero.trips.value}</strong><small>{c.hero.trips.lineOne}<br />{c.hero.trips.lineTwo}</small></div><div className="ep-hero-proof__metric"><img src="/logo-google.svg" alt="Google" /><strong>{c.hero.rating.value}</strong><small>{c.hero.rating.lineOne}<br />{c.hero.rating.lineTwo}</small></div></div>
       <h1 className="ep-title-xl">{text.heroTitleBefore}<span className="ep-hero-highlight">{text.heroTitleHighlight}</span><span className="ep-hero-flags" aria-hidden="true">{["BR", "US", "PT", "ES", "IT"].map((code) => <img key={code} src={countryFlagSvg(code)} alt="" />)}</span></h1>
       <p className="ep-hero-route-intro">{text.heroIntro}<strong>{text.heroIntroStrong}</strong>{text.heroIntroAfter}</p>
-      <button type="button" className="ep-hero-mobile-analysis" onClick={() => openAnalysis()}><span>{c.analysisCta}</span><ArrowRight size={18} aria-hidden="true" /></button>
+      <AnalysisButton className="ep-hero-mobile-analysis" size="lg" fullWidth onClick={() => openAnalysis()}>{c.analysisCta}</AnalysisButton>
       <div className="ep-conversion-hero__form"><HeroRouteStarter /></div>
     </ConversionHero>
     <EmbarkationMarquee label={c.marqueeLabel} alts={c.galleryAlts} />
@@ -244,7 +253,7 @@ export default function EmbarpetHome({ isLp = false }: { isLp?: boolean }) {
 
     <section className="ep-home-service" id="servicos"><div className="ep-container ep-home-service__grid"><figure className="ep-home-ceo" aria-label={c.service.figureLabel}><div className="ep-home-ceo__glow" aria-hidden="true" /><img className="ep-home-ceo__portrait" src="/embarpet-thamires-felix.webp" alt={c.service.portraitAlt} /><span className="ep-home-ceo__fade" aria-hidden="true" /><figcaption className="ep-home-service__identity"><strong>{c.service.name}</strong><span>{c.service.role}</span></figcaption></figure><div className="ep-home-service__content"><p className="ep-eyebrow">{c.service.eyebrow}</p><h2 className="ep-title-lg">{c.service.title}</h2><p className="ep-copy">{c.service.copy[0]}<strong>{c.service.copy[1]}</strong>{c.service.copy[2]}<strong>{c.service.copy[3]}</strong>{c.service.copy[4]}</p><InternalLink className="ep-ds-button--on-dark" href={path("/sobre")}>{c.service.cta}</InternalLink></div></div></section>
 
-    <section className="ep-home-process-section" id="como-funciona"><div className="ep-container ep-home-process ep-home-process--framework"><div className="ep-home-process__intro"><p className="ep-eyebrow">{c.process.eyebrow}</p><h2 className="ep-title-lg">{c.process.title}</h2><p className="ep-copy">{c.process.copy}</p><a className="ep-home-process__cta" href="#analise"><span>{c.analysisCta}</span><ArrowRight size={18} aria-hidden="true" /></a></div><div className="ep-home-process__framework" aria-label={c.process.frameworkLabel}><ol>{[
+    <section className="ep-home-process-section" id="como-funciona"><div className="ep-container ep-home-process ep-home-process--framework"><div className="ep-home-process__intro"><p className="ep-eyebrow">{c.process.eyebrow}</p><h2 className="ep-title-lg">{c.process.title}</h2><p className="ep-copy">{c.process.copy}</p><AnalysisButton className="ep-home-process__start" size="lg" onClick={() => openAnalysis()}>{c.analysisCta}</AnalysisButton></div><div className="ep-home-process__framework" aria-label={c.process.frameworkLabel}><ol>{[
       { icon:Globe2, title:c.process.steps[0].title, copy:c.process.steps[0].copy, number:"01" },
       { icon:ClipboardCheck, title:c.process.steps[1].title, copy:c.process.steps[1].copy, number:"02" },
       { icon:FileText, title:c.process.steps[2].title, copy:c.process.steps[2].copy, number:"03" },
@@ -269,5 +278,5 @@ export default function EmbarpetHome({ isLp = false }: { isLp?: boolean }) {
 
     <section className="ep-section ep-container ep-home-faq" id="faq"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: c.faq.items.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) }) }} /><div><SectionHeading eyebrow={c.faq.eyebrow} title={c.faq.title} copy={c.faq.copy} /></div><div className="ds-faq">{c.faq.items.map((item) => <FAQItem key={item.question} question={item.question}>{item.answer}</FAQItem>)}</div></section>
     <section className="ep-home-final" aria-labelledby="home-final-title"><div className="ep-container ep-home-final__panel"><div className="ep-home-final__copy"><h2 id="home-final-title" className="ep-title-lg">{c.finalCta.titleBefore}<em>{c.finalCta.titleEm}</em>{c.finalCta.titleAfter}</h2><p className="ep-copy">{c.finalCta.copy}</p></div><div className="ep-home-final__action"><AnalysisButton size="lg" fullWidth onClick={() => openAnalysis()}>{c.analysisCta}</AnalysisButton><p className="ep-home-final__proof">{c.finalCta.proof}</p><p className="ep-home-final__alt">{c.finalCta.whatsappLead} <button type="button" onClick={() => openWhatsAppModal()}>{c.finalCta.whatsappLink}</button></p></div></div></section>
-  </main><SiteFooter onAnalysisClick={() => document.getElementById("analise")?.scrollIntoView({ behavior: "smooth" })} /></>;
+  </main><SiteFooter onAnalysisClick={() => openAnalysis()} /></>;
 }

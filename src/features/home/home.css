@@ -172,27 +172,7 @@
     justify-content:center;
   }
   .ep-hero-showcase__vsl { display:none; }
-  .ep-hero-mobile-analysis {
-    display:inline-flex;
-    width:100%;
-    max-width:380px;
-    min-height:54px;
-    align-items:center;
-    justify-content:center;
-    gap:12px;
-    margin:24px auto 0 !important;
-    padding:0 24px;
-    border:0;
-    border-radius:999px;
-    background:var(--ep-teal);
-    color:var(--ep-paper);
-    font:inherit;
-    font-size:15px;
-    font-weight:700;
-    cursor:pointer;
-  }
-  .ep-hero-mobile-analysis svg { color:var(--ep-turq); }
-  .ep-hero-mobile-analysis:active { transform:scale(.98); }
+  .ep-hero-mobile-analysis { display:inline-flex; width:100%; max-width:380px; margin:24px auto 0 !important; }
 }
 
 /* Mobile: todas as seções usam a mesma coluna integral de leitura. */
@@ -513,7 +493,7 @@
 .ep-home-press__feature-copy a,.ep-case-canvas__center > a { min-height:46px!important; align-items:center!important; gap:12px!important; padding:4px 5px 4px 16px!important; border-radius:999px!important; transition:padding .26s cubic-bezier(.2,.8,.2,1),gap .26s cubic-bezier(.2,.8,.2,1),border-color .22s ease,background .22s ease,color .22s ease!important; }.ep-home-press__feature-copy a svg,.ep-case-canvas__center > a i { display:grid; box-sizing:border-box; width:34px!important; height:34px!important; min-width:34px!important; place-items:center; padding:9px!important; border-radius:50%; background:var(--ep-teal); color:var(--ep-paper); font-style:normal; transition:transform .26s cubic-bezier(.2,.8,.2,1)!important; }.ep-case-canvas__center > a i svg { display:block; width:16px!important; height:16px!important; padding:0!important; background:transparent; color:inherit; }.ep-home-press__feature-copy a:hover,.ep-home-press__feature-copy a:focus-visible,.ep-case-canvas__center > a:hover,.ep-case-canvas__center > a:focus-visible { gap:18px!important; padding-right:13px!important; outline:0; transform:none!important; }.ep-home-press__feature-copy a:hover svg,.ep-home-press__feature-copy a:focus-visible svg,.ep-case-canvas__center > a:hover i,.ep-case-canvas__center > a:focus-visible i { transform:translateX(2px)!important; }.ep-case-canvas__center > a::after { content:none!important; }
 
 /* Duas famílias de CTA: análise sempre cruza com a aeronave; navegação interna usa cápsula e núcleo de seta. */
-.ep-home-process__cta,.ep-home-luxury .ep-button--secondary,.ep-final-fly-in .ep-button--primary,.ep-hero-mobile-analysis { position:relative; isolation:isolate; overflow:hidden; }.ep-home-process__cta > svg,.ep-home-luxury .ep-button--secondary > svg,.ep-hero-mobile-analysis > svg { display:none; }.ep-home-process__cta::after,.ep-home-luxury .ep-button--secondary::after,.ep-final-fly-in .ep-button--primary::after,.ep-hero-mobile-analysis::after { position:absolute; z-index:2; top:50%; left:-112px; width:106px; height:58px; background:url('/embarpet-cta-plane-top.webp') center / contain no-repeat; content:""; opacity:0; pointer-events:none; transform:translateY(-50%); }.ep-home-process__cta:hover::after,.ep-home-process__cta:focus-visible::after,.ep-home-luxury .ep-button--secondary:hover::after,.ep-home-luxury .ep-button--secondary:focus-visible::after,.ep-final-fly-in .ep-button--primary:hover::after,.ep-final-fly-in .ep-button--primary:focus-visible::after,.ep-hero-mobile-analysis:hover::after,.ep-hero-mobile-analysis:focus-visible::after { animation:ep-analysis-plane-cross 1s linear both; }.ep-home-process__cta:hover > span,.ep-home-process__cta:focus-visible > span,.ep-hero-mobile-analysis:hover > span,.ep-hero-mobile-analysis:focus-visible > span { opacity:.2; }@keyframes ep-analysis-plane-cross { 0% { left:-112px; opacity:0; transform:translateY(-50%); } 5% { opacity:1; } 95% { opacity:1; } 100% { left:calc(100% + 10px); opacity:0; transform:translateY(-50%); } }
+.ep-home-process__cta,.ep-home-luxury .ep-button--secondary,.ep-final-fly-in .ep-button--primary { position:relative; isolation:isolate; overflow:hidden; }.ep-home-process__cta > svg,.ep-home-luxury .ep-button--secondary > svg,.ep-hero-mobile-analysis > svg { display:none; }.ep-home-process__cta::after,.ep-home-luxury .ep-button--secondary::after,.ep-final-fly-in .ep-button--primary::after,.ep-hero-mobile-analysis::after { position:absolute; z-index:2; top:50%; left:-112px; width:106px; height:58px; background:url('/embarpet-cta-plane-top.webp') center / contain no-repeat; content:""; opacity:0; pointer-events:none; transform:translateY(-50%); }.ep-home-process__cta:hover::after,.ep-home-process__cta:focus-visible::after,.ep-home-luxury .ep-button--secondary:hover::after,.ep-home-luxury .ep-button--secondary:focus-visible::after,.ep-final-fly-in .ep-button--primary:hover::after,.ep-final-fly-in .ep-button--primary:focus-visible::after,.ep-hero-mobile-analysis:hover::after,.ep-hero-mobile-analysis:focus-visible::after { animation:ep-analysis-plane-cross 1s linear both; }.ep-home-process__cta:hover > span,.ep-home-process__cta:focus-visible > span,.ep-hero-mobile-analysis:hover > span,.ep-hero-mobile-analysis:focus-visible > span { opacity:.2; }@keyframes ep-analysis-plane-cross { 0% { left:-112px; opacity:0; transform:translateY(-50%); } 5% { opacity:1; } 95% { opacity:1; } 100% { left:calc(100% + 10px); opacity:0; transform:translateY(-50%); } }
 
 .ep-case-canvas__center > a { display:inline-flex; min-height:38px; align-items:center; justify-content:flex-start; gap:8px; padding:3px 4px 3px 12px; border-radius:999px; font-weight:700; }.ep-case-canvas__center > a { border:1px solid var(--ep-teal); background:transparent; color:var(--ep-teal); font-size:11px; text-decoration:none; transition:border-color .22s ease,background .22s ease,color .22s ease,transform .22s ease; }.ep-case-canvas__center > a::after { display:grid; width:28px; height:28px; place-items:center; border-radius:50%; background:var(--ep-teal); color:var(--ep-paper); content:"→"; font-size:15px; transition:transform .26s cubic-bezier(.2,.8,.2,1); }.ep-case-canvas__center > a:hover,.ep-case-canvas__center > a:focus-visible { outline:0; border-color:var(--ep-turq-deep); background:rgba(0,177,183,.08); transform:translateY(-1px); }.ep-case-canvas__center > a:hover::after,.ep-case-canvas__center > a:focus-visible::after { transform:translateX(2px); }
 /* Contrato visual único das CTAs internas: mesmas medidas e animação em qualquer seção. */
@@ -1600,8 +1580,7 @@ main > .ep-final-fly-in { order:11; }
 }
 .ep-home-process__cta::after,
 .ep-home-luxury .ep-button--secondary::after,
-.ep-final-fly-in .ep-button--primary::after,
-.ep-hero-mobile-analysis::after {
+.ep-final-fly-in .ep-button--primary::after {
   left:0;
   width:min(7.2em,58%);
   height:auto;
@@ -2200,3 +2179,10 @@ main.ep-home-main p { text-wrap:pretty; }
 .ep-hero-flags > img:nth-child(5) { animation-delay:5s; }
 @keyframes ep-hero-flag-cycle { 0%,18% { opacity:1; transform:translateY(0) scale(1); } 21%,100% { opacity:0; transform:translateY(-3px) scale(.94); } }
 @media (prefers-reduced-motion:reduce) { .ep-hero-flags > img { animation:none; }.ep-hero-flags > img:first-child { opacity:1; } }
+
+/* Botão de análise do Método e regra do avião único no header do celular. */
+.ep-home-process__start { margin-top:28px; }
+@media (max-width:700px) {
+  .ep-nav-mobile-cta { transition:opacity .2s ease, visibility .2s ease; }
+  .ep-hero-cta-in-view .ep-nav-mobile-cta { visibility:hidden; opacity:0; }
+}

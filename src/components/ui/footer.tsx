@@ -75,7 +75,10 @@ export function SiteFooter({ onAnalysisClick }: { onAnalysisClick?: () => void }
             <p>{copy.note}</p>
           </div>
           <nav className="ep-footer-nav" aria-label={copy.nav}>
-            <ul>{copy.links.map((link) => <li key={link.label}><a href={href(link)} onClick={(event) => openAnalysis(event, link)} {...(link.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>{link.label}</a></li>)}</ul>
+            <ul>{copy.links.map((link) => <li key={link.label}>{link.analysis && onAnalysisClick
+              // Botão, não link: o GTM decora e reabre links clicados, o que atropelava o preventDefault.
+              ? <button type="button" className="ep-footer-link-button" onClick={onAnalysisClick}>{link.label}</button>
+              : <a href={href(link)} onClick={(event) => openAnalysis(event, link)} {...(link.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>{link.label}</a>}</li>)}</ul>
           </nav>
           <div className="ep-footer-socials" aria-label={copy.socials}>
             {socials.map(({ label, href: url, iconSrc }) => <a key={label} href={url} target="_blank" rel="noreferrer" aria-label={label} title={label}><span style={{ "--ep-icon": `url(${iconSrc})` } as CSSProperties} /></a>)}
