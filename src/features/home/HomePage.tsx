@@ -58,6 +58,8 @@ function EmbarkationMarquee({ label, alts }: { label: string; alts: Record<Embar
     let velocity = 0;
     let resumeAt = 0;
     const speed = 46;
+    // Quem pede menos movimento vê a fila parada; arrastar continua funcionando.
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const normalizeOffset = () => {
       if (railWidth <= 0) return;
       while (offset <= -railWidth) offset += railWidth;
@@ -70,7 +72,7 @@ function EmbarkationMarquee({ label, alts }: { label: string; alts: Record<Embar
         if (Math.abs(velocity) > .015) {
           offset += velocity * elapsed;
           velocity *= Math.pow(.9, elapsed / 16.67);
-        } else if (now >= resumeAt) {
+        } else if (now >= resumeAt && !reduceMotion.matches) {
           velocity = 0;
           offset -= (elapsed / 1000) * speed;
         }
@@ -234,7 +236,7 @@ export default function EmbarpetHome({ isLp = false }: { isLp?: boolean }) {
     <AdaptiveHeader overlay logoSrc="/brand/embarpet_full_logo_word-white_support-cyan_tagline-cyan.svg" isLp={isLp} sections={lpNavigation} ctaLabel={c.analysisCta} onCtaClick={() => openAnalysis()} /><main className="ep-home-main">
     <ConversionHero aside={<aside className="ep-hero-showcase" aria-label={c.hero.asideLabel}><section className="ep-hero-showcase__vsl"><div className="ep-hero-showcase__video">{heroVideoFullLoaded ? <><video ref={heroVideoRef} src="/embarpet-hero-vsl.mp4" poster="/embarpet-hero-vsl-poster.jpg" aria-label={c.hero.videoLabel} autoPlay playsInline preload="auto" onPause={() => setHeroVideoPaused(true)} onPlay={() => setHeroVideoPaused(false)} /><button type="button" aria-label={heroVideoPaused ? c.hero.playVideo : c.hero.pauseVideo} className="ep-hero-video__sound is-playing" onClick={() => { if (heroVideoRef.current?.paused) void heroVideoRef.current.play(); else heroVideoRef.current?.pause(); }}>{heroVideoPaused ? <Play size={14} /> : <Pause size={14} />}</button></> : <button type="button" className="ep-hero-showcase__poster" aria-label={c.hero.posterButtonLabel} onClick={() => { setHeroVideoFullLoaded(true); setHeroVideoPaused(false); }}><img src="/embarpet-hero-vsl-poster.jpg" alt={c.hero.posterAlt} fetchPriority="high" decoding="async" /><span><Play size={18} fill="currentColor" /></span></button>}</div></section></aside>}>
       <div className="ep-hero-proof" aria-label={c.hero.proofLabel}><div className="ep-hero-proof__metric"><span className="ep-team-avatars" aria-hidden="true"><i /><i /><i /><i /></span><strong>{c.hero.trips.value}</strong><small>{c.hero.trips.lineOne}<br />{c.hero.trips.lineTwo}</small></div><div className="ep-hero-proof__metric"><img src="/logo-google.svg" alt="Google" /><strong>{c.hero.rating.value}</strong><small>{c.hero.rating.lineOne}<br />{c.hero.rating.lineTwo}</small></div></div>
-      <h1 className="ep-title-xl">{text.heroTitleBefore}<span className="ep-hero-highlight">{text.heroTitleHighlight}</span><span className="ep-hero-flags" aria-hidden="true">{["BR", "US", "PT", "ES", "IT"].map((code) => <img key={code} src={countryFlagSvg(code)} alt="" />)}</span></h1>
+      <h1 className="ep-title-xl">{text.heroTitleBefore}<span className="ep-hero-highlight">{text.heroTitleHighlight}</span><span className="ep-hero-flags" aria-hidden="true">{["US", "PT", "ES", "IT", "CA"].map((code) => <img key={code} src={countryFlagSvg(code)} alt="" />)}</span></h1>
       <p className="ep-hero-route-intro">{text.heroIntro}<strong>{text.heroIntroStrong}</strong>{text.heroIntroAfter}</p>
       <AnalysisButton className="ep-hero-mobile-analysis" size="lg" fullWidth onClick={() => openAnalysis()}>{c.analysisCta}</AnalysisButton>
       <div className="ep-conversion-hero__form"><HeroRouteStarter /></div>

@@ -3,7 +3,7 @@
   --ep-turq-deep:#009dac;
   /* Turquesa para texto pequeno sobre fundo claro: #009dac fica em 3,3:1; este passa 4,5:1 até sobre o gradiente do topo. */
   --ep-turq-text:#007a86;
-  --ep-nav-background:#009dac;
+  --ep-nav-background:var(--ep-turq-text); /* branco passa 5,1:1; o turquesa profundo dava 3,3:1 */
   --ep-nav-action:#fff;
   --ep-teal:#05434a;
   --ep-teal-soft:#0b5b62;

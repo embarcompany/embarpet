@@ -131,7 +131,7 @@ components:
     rounded: "{rounded.lg}"
     padding: "15px 17px"
   site-header:
-    backgroundColor: "{colors.turquesa-profundo}"
+    backgroundColor: "{colors.turquesa-texto}"
     textColor: "{colors.papel}"
     height: "73px"
 ---
@@ -162,7 +162,7 @@ Uma paleta fria e limpa, ancorada no petróleo e iluminada por turquesa e lima, 
 ### Primary
 - **Turquesa de Ação** (turquesa-acao): a cor do clique que converte. Fundo do botão "Começar minha análise" (com avião), anel de foco e destaques interativos. No hover clareia para turquesa-acao-hover.
 - **Petróleo Profundo** (petroleo): a voz de autoridade. Títulos, texto dos botões turquesa, fundo do botão primário de interface e núcleo circular da seta do link interno.
-- **Turquesa Profundo** (turquesa-profundo): o cabeçalho fixo do site, ícones e bordas de destaque.
+- **Turquesa Profundo** (turquesa-profundo): ícones e bordas de destaque. O cabeçalho fixo usa Turquesa de Texto, para o branco passar 4,5:1.
 - **Turquesa de Texto** (turquesa-texto): todo texto turquesa sobre fundo claro (destaque de título, números, links pequenos). O Turquesa Profundo fica em 3,3:1 no branco; este passa 4,5:1 até sobre o gradiente.
 
 ### Secondary

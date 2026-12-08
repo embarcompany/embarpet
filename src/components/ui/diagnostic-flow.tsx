@@ -216,10 +216,8 @@ export function DiagnosticFlow({
     phoneCountries.find((country) => country.code === draft?.phoneCountryCode) ?? phoneCountries[0],
   );
   const [phoneCountryOpen, setPhoneCountryOpen] = useState(false);
-  const [sent, setSent] = useState(false);
   const [hasSpecificDate, setHasSpecificDate] = useState(draft?.hasSpecificDate ?? false);
   useEffect(() => {
-    if (sent) return;
     const touched = Boolean(firstKind || pets.length || contact.name || contact.phone || route.period);
     if (!touched) return;
     const next: FlowDraft = { step, firstKind, hasMultiplePets, petCounts, otherPets, route, pets, contact, phoneCountryCode: phoneCountry.code, hasSpecificDate };
@@ -228,7 +226,7 @@ export function DiagnosticFlow({
     } catch {
       // storage bloqueado: segue sem rascunho
     }
-  }, [step, firstKind, hasMultiplePets, petCounts, otherPets, route, pets, contact, phoneCountry, hasSpecificDate, sent]);
+  }, [step, firstKind, hasMultiplePets, petCounts, otherPets, route, pets, contact, phoneCountry, hasSpecificDate]);
   const hasTrackedStart = useRef(false);
   const otherPetCount = petCounts.Outro ?? 0;
   const totalOtherPets = hasMultiplePets
@@ -259,7 +257,7 @@ export function DiagnosticFlow({
     });
   };
   const go = (next: Step) => {
-    if (next === 4 && !sent)
+    if (next === 4)
       trackConversionEvent("pets_completed", {
         source: analyticsSource,
         pet_count: pets.length,
@@ -981,7 +979,7 @@ export function DiagnosticFlow({
         </div>
       )}
 
-      {step === 4 && !sent && (
+      {step === 4 && (
         <div className="ep-flow-card">
           <p className="ep-flow-kicker">Quase pronto</p>
           <h2 className="ep-flow-title">Com quem a equipe <em>fala no WhatsApp?</em></h2>
@@ -993,7 +991,7 @@ export function DiagnosticFlow({
               <small>Sua rota</small>
               <b className="ep-flow-summary__route">
                 <CountryFlag code={route.originCode} name={route.origin} />
-                {route.origin} <i><ArrowRight size={14} aria-hidden="true" /><span className="sr-only">→</span></i>
+                {route.origin} <i><ArrowRight size={14} aria-hidden="true" /><span className="sr-only">para</span></i>
                 <CountryFlag
                   code={route.destinationCode}
                   name={route.destination}
@@ -1145,27 +1143,6 @@ export function DiagnosticFlow({
         </div>
       )}
 
-      {step === 4 && sent && (
-        <div className="ep-flow-card ep-flow-success">
-          <span>
-            <Check size={23} />
-          </span>
-          <p className="ep-eyebrow">Resumo preparado</p>
-          <h2 className="ep-flow-title">
-            Sua viagem está pronta <em>para análise.</em>
-          </h2>
-          <p className="ep-flow-intro">
-            {route.origin} <ArrowRight className="ep-inline-arrow" size={14} aria-hidden="true" /><span className="sr-only">→</span> {route.destination} · {pets.length}{" "}
-            {pets.length === 1 ? "pet" : "pets"}
-          </p>
-          <button type="button" className="ep-button ep-button--primary">
-            Continuar no WhatsApp <ArrowRight size={16} />
-          </button>
-          <small>
-            Fluxo de frontend: o envio ao banco será conectado na próxima fase.
-          </small>
-        </div>
-      )}
     </section>
   );
 }
@@ -1195,7 +1172,7 @@ function RoutePreview({
               <CountryFlag code={originCode} name={origin} />
               {origin || "Origem"}
             </span>
-            <i><ArrowRight size={14} aria-hidden="true" /><span className="sr-only">→</span></i>
+            <i><ArrowRight size={14} aria-hidden="true" /><span className="sr-only">para</span></i>
             <span title={destination}>
               <CountryFlag code={destinationCode} name={destination} />
               {destination || "Destino"}
