@@ -382,6 +382,19 @@ export function DiagnosticFlow({
   };
   const swapRoute = () => {
     const nextOrigin = route.destination;
+  // Diz exatamente o que falta na rota, em vez de "Preencha as informações" com tudo preenchido.
+  const routeProblem = () => {
+    if (!route.origin.trim() || !route.destination.trim()) return "Informe a origem e o destino.";
+    const originCode = route.originCode ?? resolveCountryCode(route.origin, locale);
+    const destinationCode = route.destinationCode ?? resolveCountryCode(route.destination, locale);
+    if (!originCode) return `Não encontramos “${route.origin}”. Escolha a origem na lista de países.`;
+    if (!destinationCode) return `Não encontramos “${route.destination}”. Escolha o destino na lista de países.`;
+    if (!hasValidInternationalRoute()) return "A rota precisa ter o Brasil na origem ou no destino.";
+    if (!route.period) return "Escolha quando pretende viajar.";
+    return undefined;
+  };
+  const phoneMinDigits = phoneCountry.code === "BR" ? 10 : (phoneMasks[phoneCountry.code]?.max ?? 8);
+  const phoneIsComplete = contact.phone.length >= phoneMinDigits;
     setRoute((current) => ({
       ...current,
       origin: current.destination,
@@ -778,6 +791,7 @@ export function DiagnosticFlow({
       {step === 3 && (
         <div className="ep-flow-card">
           <p className="ep-flow-kicker">Detalhes que ajudam a analisar</p>
+            message={routeProblem()}
           <h2 className="ep-flow-title">Vamos conhecer <em>{pets.length > 1 ? "cada pet." : "seu pet."}</em></h2>
           {pets.length > 1 ? (
             <div className="ep-pet-detail-progress" aria-label={`Pet ${activePetDetail + 1} de ${pets.length}`}>
@@ -1028,7 +1042,8 @@ export function DiagnosticFlow({
             back={() => go(3)}
             next={complete}
             nextLabel="Ver meu resumo"
-            disabled={!contact.name || !contact.phone}
+            disabled={!contact.name.trim() || !phoneIsComplete}
+            message={!contact.name.trim() ? "Informe seu nome." : !phoneIsComplete ? "Confira o WhatsApp: o número está incompleto." : undefined}
           />
         </div>
       )}
@@ -1374,11 +1389,13 @@ function FlowActions({
   return (
     <div
       className={`ep-flow-actions ${back ? "ep-flow-actions--split" : "ep-flow-actions--single"}`}
+  message,
     >
       {showValidation ? (
         <small className="ep-flow-validation" role="alert">
-          Preencha as informações desta etapa para continuar.
+          {message ?? "Preencha as informações desta etapa para continuar."}
         </small>
+  message?: string;
       ) : null}
       {back ? (
         <button
