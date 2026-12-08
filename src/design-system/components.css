@@ -411,8 +411,6 @@ main section[id] { scroll-margin-top:84px; }
 @media (max-width:900px) { .ep-diagnostic-flow--hero { border-radius:22px!important; }.ep-diagnostic-flow--hero .ep-flow-card,.ep-diagnostic-flow--hero .ep-flow-success { border-radius:20px!important; } }
 
 /* Assinatura PetLuxo sem o qualificador secundário. */
-.ep-home-luxury .ep-eyebrow { font-size:0; }
-.ep-home-luxury .ep-eyebrow::before { content:"PetLuxo"; font-size:var(--eyebrow-size,.75rem); }
 
 /* A pílula de Quem somos começa pelas histórias, sem imagem genérica. */
 .ep-home-service .ep-eyebrow::before { display:none; }

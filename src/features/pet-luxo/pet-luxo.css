@@ -1,6 +1,6 @@
 .ep-petluxo-page { background:linear-gradient(118deg,#080c0a 0%,#101813 56%,#0a0907 100%); color:#fff9ec; }
 .ep-petluxo-page .ep-section { padding-block:clamp(64px,7vw,104px); }
-.ep-petluxo-page .ep-eyebrow { display:inline-flex; align-items:center; min-height:32px; margin:0; padding:5px 14px; border:1px solid rgba(238,203,130,.34); border-radius:999px; background:rgba(255,248,233,.06); color:#e7c16d; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:none; }
+.ep-petluxo-page .ep-eyebrow { display:inline-flex;align-items:center;margin:0;color:#e7c16d;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:none; }
 .ep-petluxo-page .ep-title-lg,.ep-petluxo-page .ep-title-xl { color:#fff9ec; text-wrap:balance; }
 .ep-petluxo-page .ep-title-lg em,.ep-petluxo-page .ep-title-xl em { color:#e7c16d; font-style:normal; }
 .ep-petluxo-page .ep-copy { color:#d7c5a5; }

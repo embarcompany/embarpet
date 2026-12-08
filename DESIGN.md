@@ -113,12 +113,9 @@ components:
     backgroundColor: "{colors.perigo}"
     textColor: "{colors.papel}"
     rounded: "{rounded.pill}"
-  eyebrow-pill:
-    backgroundColor: "{colors.superficie-suave}"
-    textColor: "{colors.petroleo}"
+  eyebrow:
+    textColor: "{colors.turquesa-texto}"
     typography: "{typography.label}"
-    rounded: "{rounded.pill}"
-    padding: "5px 12px"
   field:
     backgroundColor: "{colors.papel}"
     textColor: "{colors.petroleo}"
@@ -180,7 +177,7 @@ Uma paleta fria e limpa, ancorada no petróleo e iluminada por turquesa e lima, 
 - **Texto Suave** (texto-suave): parágrafos de apoio. Contraste de 5,2:1 sobre a página.
 - **Linha** (linha): bordas de cards, divisórias do FAQ e contornos de campos.
 - **Página** (pagina): fundo neutro de todas as páginas.
-- **Superfície Suave** (superficie-suave): pílulas de selo, hover de botões secundários e blocos leves.
+- **Superfície Suave** (superficie-suave): hover de botões secundários e blocos leves.
 - **Papel** (papel): cards, campos e o texto sobre petróleo.
 - **Sucesso / Perigo** (sucesso, perigo): apenas estados de formulário e ações destrutivas.
 
@@ -203,7 +200,7 @@ Uma paleta fria e limpa, ancorada no petróleo e iluminada por turquesa e lima, 
 - **Title Small** (700, clamp 17 a 20px): títulos de cards de modalidade, passos e itens de lista.
 - **Lead** (400, clamp 17 a 21px, entrelinha 1,55): subtítulo do topo.
 - **Body** (400, 16px, entrelinha 1,55, máximo 62ch): parágrafos. No celular cai para 14px.
-- **Label** (600, 12px): selos-pílula acima dos títulos e microtextos de prova.
+- **Label** (600, 12px): selos de seção (texto puro, sem caixa) acima dos títulos e microtextos de prova.
 
 ### Named Rules
 **The Color Highlight Rule (Regra do Destaque em Cor).** Destaque dentro de título é só cor de texto (Turquesa de Texto ou lima sobre escuro). Nunca marca-texto, fundo ou sublinhado.
@@ -228,7 +225,7 @@ O sistema é plano. Profundidade vem de camadas tonais (papel sobre página, sup
 ## Shapes
 
 Três famílias de forma:
-- **Cápsula** (pill, 999px): todo botão, todo selo, todo chip.
+- **Cápsula** (pill, 999px): todo botão e todo chip. O selo de seção não tem caixa.
 - **Círculo** (50%): núcleo da seta do link interno, botões só de ícone, avatares.
 - **Retângulo suave** (de sm a lg, 7 a 14px): cards, campos (field, 12px), opções de destino e blocos de mídia.
 
@@ -247,7 +244,7 @@ Cinco famílias separadas por intenção. Nunca se misturam.
 - **Disabled:** quase nunca. O clique valida e aponta o campo que falta.
 
 ### Chips
-- **Selo-pílula:** fundo Superfície Suave, borda turquesa profundo a 20%, texto Petróleo em Label. Fica acima do título da seção.
+- **Selo de seção:** texto puro em Label, Turquesa de Texto (claro sobre fundo escuro), sem fundo, borda, pílula nem ícone. Fica acima do título da seção.
 
 ### Cards / Containers
 - **Corner Style:** retângulo suave (md, 10px) nos cards de modalidade, lg nas opções de destino.

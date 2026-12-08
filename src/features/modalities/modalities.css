@@ -1,6 +1,6 @@
 .ep-modality-page{ padding-top:0; background:var(--ep-page); }
 .ep-modality-page .ep-section{ margin:10px; padding-block:clamp(64px,7vw,104px); border-radius:var(--ep-radius-lg); overflow:hidden; }
-.ep-modality-page .ep-eyebrow{ display:inline-flex; align-items:center; min-height:32px; margin:0; padding:5px 12px; border:1px solid rgba(0,157,172,.2); border-radius:999px; background:rgba(232,249,247,.72); color:var(--ep-teal); font-size:11px; font-weight:700; letter-spacing:.01em; line-height:1; text-transform:none; }
+.ep-modality-page .ep-eyebrow{display:inline-flex; align-items:center; margin:0; color:var(--ep-teal); font-size:11px; font-weight:700; letter-spacing:.01em; line-height:1; text-transform:none; }
 .ep-modality-hero{ height:100vh; overflow:hidden; background:var(--ep-gradient-idv); }
 .ep-modality-hero__grid,.ep-modality-introduction__grid,.ep-modality-faq__grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:var(--ep-layout-gap); }
 .ep-modality-hero__grid{ align-items:stretch; gap:0; height:100%; }

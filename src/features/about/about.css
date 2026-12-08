@@ -20,23 +20,7 @@
 /* --------------------------------------------------------------------------
    0. UNIFIED EYEBROW DESIGN SYSTEM TOKEN
    -------------------------------------------------------------------------- */
-.ep-about-page-v2 .ep-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 32px;
-  padding: 4px 14px;
-  border: 1px solid rgba(0, 157, 172, 0.24);
-  border-radius: 999px;
-  background: rgba(232, 249, 247, 0.85);
-  color: var(--ep-teal);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform:none;
-  line-height: 1;
-  width: max-content;
-}
+.ep-about-page-v2 .ep-eyebrow { display: inline-flex;align-items: center;gap: 6px;color: var(--ep-teal);font-size: 11px;font-weight: 700;letter-spacing: 0.04em;text-transform:none;line-height: 1;width: max-content; }
 
 .ep-about-page-v2 .ep-eyebrow svg {
   color: var(--ep-turq-deep);
@@ -192,8 +176,6 @@
 }
 
 .ep-eyebrow--dark {
-  background: rgba(255, 255, 255, 0.18) !important;
-  border-color: rgba(255, 255, 255, 0.35) !important;
   color: #ffffff !important;
 }
 
@@ -264,11 +246,7 @@
   align-items: center;
 }
 
-.ep-about-pillars-header .ep-eyebrow {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.24);
-  color: var(--ep-lime);
-}
+.ep-about-pillars-header .ep-eyebrow { color: var(--ep-lime); }
 
 .ep-about-pillars-grid {
   display: grid;
