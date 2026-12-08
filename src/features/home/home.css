@@ -882,7 +882,7 @@
   --ep-marquee-gap:12px;
   overflow:hidden;
   padding:12px 0;
-  background:var(--ep-lime);
+  background:transparent;
 }
 .ep-embarkation-marquee__viewport { width:100%; overflow:hidden; cursor:grab; touch-action:pan-y; user-select:none; }
 .ep-embarkation-marquee__viewport.is-dragging { cursor:grabbing; }
