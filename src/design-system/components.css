@@ -751,7 +751,7 @@ main[tabindex="-1"]:focus { outline:none; }
 .ep-prefooter-cta__card { position:relative; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); align-items:center; min-height:340px; padding:clamp(32px,5vw,64px); border-radius:28px; background:linear-gradient(135deg,#bfeee9 0%,#d9efc4 100%); }
 .ep-prefooter-cta__content { position:relative; z-index:1; max-width:520px; }
 .ep-prefooter-cta__content h2 { margin:0; color:var(--ep-teal); font-size:clamp(28px,calc(2vw + 16px),44px); font-weight:600; letter-spacing:-.02em; line-height:1.12; text-wrap:balance; }
-.ep-prefooter-cta__content h2 em { color:var(--ep-turq-deep); font-style:italic; font-weight:600; }
+.ep-prefooter-cta__content h2 em { color:var(--ep-turq-text); font-style:italic; font-weight:600; }
 .ep-prefooter-cta__content p { max-width:440px; margin:16px 0 28px; color:var(--ep-ink); font-size:16px; line-height:1.6; }
 .ep-prefooter-cta__button { display:inline-flex; min-height:52px; align-items:center; gap:10px; padding:0 26px; border:0; border-radius:999px; background:var(--ep-teal); color:#fff; font:inherit; font-size:16px; font-weight:600; cursor:pointer; transition:background-color .18s ease, transform .18s ease; }
 .ep-prefooter-cta__button:hover { background:#032f34; transform:translateY(-1px); }

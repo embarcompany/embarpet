@@ -589,3 +589,7 @@
 @media (max-width:620px) {
   .ep-destination-lp .ep-us-method .ep-us-section-heading > p:last-child { text-align:left; }
 }
+
+/* Prazo obrigatório no planejador do topo */
+.ep-us-planner__field.is-invalid .ep-us-choice-row button { border-color:var(--ep-danger); }
+.ep-us-planner__error { margin:9px 0 0; color:var(--ep-danger); font-size:13px; font-weight:600; }

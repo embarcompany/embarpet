@@ -114,15 +114,28 @@ export function WhatsAppFloat({
     let messageTimer: ReturnType<typeof setTimeout> | undefined;
     let autoDismissTimer: ReturnType<typeof setTimeout> | undefined;
     let hasTriggered = false;
+    // No celular o balão ocupa boa parte da tela: some mais cedo e ao rolar.
+    const isPhone = window.matchMedia("(max-width: 620px)").matches;
+    let shownAtY: number | null = null;
+    const hideOnScroll = () => {
+      if (shownAtY !== null && Math.abs(window.scrollY - shownAtY) > 160) {
+        setNudgePhase("hidden");
+        window.removeEventListener("scroll", hideOnScroll);
+      }
+    };
 
     const startTypingSequence = () => {
       if (hasTriggered) return;
       hasTriggered = true;
       setPersonaRevealed(true);
       setNudgePhase("typing");
+      if (isPhone) {
+        shownAtY = window.scrollY;
+        window.addEventListener("scroll", hideOnScroll, { passive: true });
+      }
       messageTimer = setTimeout(() => {
         setNudgePhase("message");
-        autoDismissTimer = setTimeout(() => setNudgePhase("hidden"), 11000);
+        autoDismissTimer = setTimeout(() => setNudgePhase("hidden"), isPhone ? 6000 : 11000);
       }, 1400);
     };
 
@@ -191,6 +204,7 @@ export function WhatsAppFloat({
 
     return () => {
       window.removeEventListener("scroll", revealOnScroll);
+      window.removeEventListener("scroll", hideOnScroll);
       window.removeEventListener("embarp:open-whatsapp", handleGlobalOpen);
       window.removeEventListener("embarp:open-analysis", handleAnalysisOpen);
       window.removeEventListener("popstate", handlePopState);

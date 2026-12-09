@@ -32,6 +32,7 @@ export type DestinationUi = {
     editDestination: string;
     swapRoute: string;
     periodLegend: string;
+    periodRequired: string;
     periods: Record<typeof travelPeriodValues[number], string>;
     plannerNote: string;
   };
@@ -121,6 +122,7 @@ const ptBR: DestinationUi = {
     editDestination: "Editar destino",
     swapRoute: "Inverter origem e destino",
     periodLegend: "Quando vocês pretendem viajar?",
+    periodRequired: "Escolha quando vocês pretendem viajar para continuar.",
     periods: { "Em até 30 dias": "Em até 30 dias", "1 a 3 meses": "1 a 3 meses", "3 a 6 meses": "3 a 6 meses", "Mais de 6 meses ou sem data": "6+ meses ou sem data" },
     plannerNote: "Sem compromisso. Você recebe uma orientação inicial para a sua rota.",
   },
@@ -267,6 +269,7 @@ const en: DestinationUi = {
     editDestination: "Edit destination",
     swapRoute: "Swap origin and destination",
     periodLegend: "When are you planning to travel?",
+    periodRequired: "Choose when you plan to travel to continue.",
     periods: { "Em até 30 dias": "Within 30 days", "1 a 3 meses": "1 to 3 months", "3 a 6 meses": "3 to 6 months", "Mais de 6 meses ou sem data": "6+ months or no date" },
     plannerNote: "No commitment. You get initial guidance for your route.",
   },
@@ -413,6 +416,7 @@ const es: DestinationUi = {
     editDestination: "Editar destino",
     swapRoute: "Invertir origen y destino",
     periodLegend: "¿Cuándo piensan viajar?",
+    periodRequired: "Elige cuándo piensan viajar para continuar.",
     periods: { "Em até 30 dias": "En hasta 30 días", "1 a 3 meses": "1 a 3 meses", "3 a 6 meses": "3 a 6 meses", "Mais de 6 meses ou sem data": "6+ meses o sin fecha" },
     plannerNote: "Sin compromiso. Recibes una orientación inicial para tu ruta.",
   },
@@ -559,6 +563,7 @@ const ja: DestinationUi = {
     editDestination: "目的地を編集",
     swapRoute: "出発地と目的地を入れ替える",
     periodLegend: "渡航予定はいつ頃ですか？",
+    periodRequired: "続けるには渡航予定の時期を選んでください。",
     periods: { "Em até 30 dias": "30日以内", "1 a 3 meses": "1〜3か月以内", "3 a 6 meses": "3〜6か月以内", "Mais de 6 meses ou sem data": "6か月以上先・未定" },
     plannerNote: "ご相談だけでも大丈夫です。ルートに合わせた最初のご案内をお届けします。",
   },
