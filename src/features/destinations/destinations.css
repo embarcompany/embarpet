@@ -536,3 +536,56 @@
   .ep-service-mock__window { min-height:160px; }
 }
 @media (prefers-reduced-motion:reduce) { .ep-service-mock__window { transition:none; } }
+
+/* Revisão 2026-12-09 (critique das LPs de destino): superfícies planas com borda Linha,
+   sem brilho radial, gradiente decorativo nem sombra de elevação (DESIGN.md). */
+.ep-destination-lp .ep-us-hero__planner-wrap::before,
+.ep-destination-lp .ep-us-doubt__visual::before,
+.ep-destination-lp .ep-us-support__visual::before,
+.ep-destination-lp .ep-us-ai-warning::before { display:none; }
+.ep-destination-lp .ep-us-hero__planner,
+.ep-destination-lp .ep-us-proof > span,
+.ep-destination-lp .ep-us-planner__route-edit,
+.ep-destination-lp .ep-us-planner__route-swap,
+.ep-destination-lp .ep-us-google-reviews__card,
+.ep-destination-lp .ep-final-fly-in { box-shadow:none; }
+.ep-destination-lp .ep-us-planner__route-edit:hover,.ep-destination-lp .ep-us-planner__route-edit:focus-visible,
+.ep-destination-lp .ep-us-planner__route-swap:hover,.ep-destination-lp .ep-us-planner__route-swap:focus-visible { box-shadow:none; }
+/* Área de toque de 44px nos botões pequenos do planejador, sem mudar o desenho. */
+.ep-destination-lp .ep-us-planner__route-edit::after,
+.ep-destination-lp .ep-us-planner__route-swap::after { position:absolute; inset:-8px; content:""; }
+.ep-destination-lp .ep-destination-services__card.is-tone-0 { background:#e6f8f5; }
+.ep-destination-lp .ep-destination-services__card.is-tone-1 { background:#f3f8df; }
+.ep-destination-lp .ep-destination-services__card.is-tone-2 { background:#e5f5f8; }
+.ep-destination-lp .ep-us-method .ep-us-steps li,
+.ep-destination-lp .ep-us-method .ep-us-steps li:hover { box-shadow:none; transform:none; }
+.ep-destination-lp .ep-us-method .ep-us-steps li + li::after { background:var(--ep-line); }
+.ep-destination-lp .ep-us-support__copy li { backdrop-filter:none; }
+.ep-destination-lp .ep-us-support__copy li:hover { box-shadow:none; transform:none; }
+.ep-destination-lp .ep-us-comparison__row:not(.ep-us-comparison__row--head):hover { box-shadow:none; transform:none; }
+
+/* Risco: tom calmo da marca no lugar do vermelho. Perigo fica só para estado de formulário. */
+.ep-destination-lp .ep-us-doubt__heading .ep-us-kicker { color:var(--ep-turq-text); }
+.ep-destination-lp .ep-us-doubt h2 { color:var(--ep-teal); }
+.ep-destination-lp .ep-us-doubt h2 em { color:var(--ep-turq-text); }
+.ep-destination-lp .ep-us-doubt__questions article,
+.ep-destination-lp .ep-us-doubt__questions article:hover { border:1px solid var(--ep-line); background:var(--ep-soft); box-shadow:none; transform:none; }
+.ep-destination-lp .ep-us-doubt__questions article:hover { border-color:var(--ep-turq-deep); }
+.ep-destination-lp .ep-us-doubt__questions svg,
+.ep-destination-lp .ep-us-doubt__questions article:hover svg { color:var(--ep-turq-text); transform:none; }
+.ep-destination-lp .ep-us-doubt__questions p,
+.ep-destination-lp .ep-us-doubt__questions b,
+.ep-destination-lp .ep-us-doubt p strong { color:var(--ep-teal); }
+.ep-destination-lp .ep-us-doubt__questions small { color:var(--ep-muted); }
+.ep-destination-lp .ep-us-ai-warning { padding-top:0; }
+.ep-destination-lp .ep-us-ai-warning h2 em { color:var(--ep-turq-text); }
+.ep-destination-lp .ep-us-ai-warning__eyebrow { border-color:var(--ep-line); background:var(--ep-soft); color:var(--ep-teal); }
+
+/* Card de região sem foto conferida: nome sobre a cor da marca, sem véu de foto. */
+.ep-us-destination-context__card.is-no-photo .ep-us-destination-context__visual { flex-direction:column; align-items:flex-start; justify-content:space-between; }
+.ep-us-destination-context__card.is-no-photo .ep-us-destination-context__visual::after { display:none; }
+.ep-us-destination-context__card.is-no-photo .ep-us-destination-context__visual svg { color:var(--ep-turq); }
+
+@media (max-width:620px) {
+  .ep-destination-lp .ep-us-method .ep-us-section-heading > p:last-child { text-align:left; }
+}

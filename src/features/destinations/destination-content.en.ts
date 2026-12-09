@@ -110,8 +110,8 @@ export const destinationContentEn: Record<DestinationSlug, DestinationCopy> = {
       intro: "Madrid, Barcelona and other provinces have specific airport veterinary inspection requirements.",
       introHighlight: "We build the most comfortable route for your companion.",
       cards: [
-        { place: "Madrid and Central Spain", label: "Main hub", imageAlt: "Cibeles Palace and illuminated square in Madrid", copy: "Madrid-Barajas Airport (MAD) is the main gateway, with direct flights and a border veterinary control post (PIF).", route: "Direct routes planned for the clearance on arrival." },
-        { place: "Barcelona and Catalonia", label: "Mediterranean coast", imageAlt: "Park Güell with a view of Barcelona and the sea", copy: "Well-structured connections to El Prat Airport (BCN) or a road transfer from Madrid with full support.", route: "Logistics planning adapted to your final destination in Catalonia." },
+        { place: "Madrid and Central Spain", label: "Main hub", imageAlt: "Gran Vía and historic buildings in Madrid at sunset", copy: "Madrid-Barajas Airport (MAD) is the main gateway, with direct flights and a border veterinary control post (PIF).", route: "Direct routes planned for the clearance on arrival." },
+        { place: "Barcelona and Catalonia", label: "Mediterranean coast", imageAlt: "Aerial view of Barcelona's city blocks and the Sagrada Família", copy: "Well-structured connections to El Prat Airport (BCN) or a road transfer from Madrid with full support.", route: "Logistics planning adapted to your final destination in Catalonia." },
         { place: "Valencia and Andalusia", label: "The South and the Levante", imageAlt: "Historic architecture and squares in Seville, Andalusia", copy: "Coordinated service for cities such as Seville, Málaga and Valencia, ensuring well-being after the international flight.", route: "Domestic flight connections or dedicated ground transport." },
       ],
     },
@@ -149,7 +149,7 @@ export const destinationContentEn: Record<DestinationSlug, DestinationCopy> = {
       introHighlight: "Comfort and safety for your pet at every stage.",
       cards: [
         { place: "Rome and Central Italy", label: "International connection", imageAlt: "The Colosseum and Rome’s historic landscape at dusk", copy: "Leonardo da Vinci / Fiumicino Airport (FCO) has direct flights and a border veterinary post for arrivals.", route: "Direct routes that reduce the stress of international travel." },
-        { place: "Milan and the North", label: "Economic center", imageAlt: "Milan Cathedral and classic Italian architecture", copy: "Malpensa Airport (MXP) offers a wide network of connections for those moving to Lombardy, Piedmont or Veneto.", route: "Smooth arrival and planning of ground connections within Italy." },
+        { place: "Milan and the North", label: "Economic center", imageAlt: "Naviglio canal lit up at dusk in Milan", copy: "Malpensa Airport (MXP) offers a wide network of connections for those moving to Lombardy, Piedmont or Veneto.", route: "Smooth arrival and planning of ground connections within Italy." },
         { place: "Southern Italy and the Islands", label: "Mediterranean", imageAlt: "Amalfi Coast with colorful houses and blue sea", copy: "For destinations in the south or on the islands (Sicily and Sardinia), we design connections with safe rest intervals for your pet.", route: "Continuous follow-up until you reach your new home." },
       ],
     },
@@ -264,7 +264,7 @@ export const destinationContentEn: Record<DestinationSlug, DestinationCopy> = {
       cards: [
         { place: "Asunción and Greater Asunción", label: "Capital", imageAlt: "Urban view of Asunción, Paraguay", copy: "Arrival through Silvio Pettirossi International Airport (ASU), with operational support for fast customs clearance.", route: "Short flights with direct connections from São Paulo and Curitiba." },
         { place: "Ciudad del Este and the Triple Frontier", label: "Border region", imageAlt: "Friendship Bridge and border traffic", copy: "Specialized logistics for the border region, aligning air transport and ground transfer with all legal documentation.", route: "Planning for ground transit or connections via Guaraní Airport (AGT)." },
-        { place: "Encarnación and the Interior", label: "South and farming hubs", imageAlt: "Rural landscapes and green fields in the interior of Paraguay", copy: "Extended service for families and professionals moving to Paraguay’s interior and production hubs.", route: "Complete logistics follow-up to the final destination." },
+        { place: "Encarnación and the Interior", label: "South and farming hubs", imageAlt: "Golden field at sunset in the interior of Paraguay", copy: "Extended service for families and professionals moving to Paraguay’s interior and production hubs.", route: "Complete logistics follow-up to the final destination." },
       ],
     },
   },

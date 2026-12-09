@@ -5,7 +5,8 @@ type Faq = readonly [question: string, answer: string];
 type TitledCopy = { title: string; copy: string };
 
 /** Valores enviados ao fluxo de análise; o diagnostic-flow normaliza estas chaves pt-BR. Não traduzir. */
-export const travelPeriodValues = ["1 a 3 meses", "3 a 6 meses", "Mais de 6 meses", "Ainda não sei"] as const;
+/** Mesmas quatro opções do diagnóstico (diagnostic-flow), para o prazo escolhido aqui seguir direto para a análise. */
+export const travelPeriodValues = ["Em até 30 dias", "1 a 3 meses", "3 a 6 meses", "Mais de 6 meses ou sem data"] as const;
 
 /** Textos fixos das seções das LPs de destino (tudo que não depende do país). */
 export type DestinationUi = {
@@ -120,7 +121,7 @@ const ptBR: DestinationUi = {
     editDestination: "Editar destino",
     swapRoute: "Inverter origem e destino",
     periodLegend: "Quando vocês pretendem viajar?",
-    periods: { "1 a 3 meses": "1 a 3 meses", "3 a 6 meses": "3 a 6 meses", "Mais de 6 meses": "Mais de 6 meses", "Ainda não sei": "Ainda não sei" },
+    periods: { "Em até 30 dias": "Em até 30 dias", "1 a 3 meses": "1 a 3 meses", "3 a 6 meses": "3 a 6 meses", "Mais de 6 meses ou sem data": "6+ meses ou sem data" },
     plannerNote: "Sem compromisso. Você recebe uma orientação inicial para a sua rota.",
   },
   authority: {
@@ -266,7 +267,7 @@ const en: DestinationUi = {
     editDestination: "Edit destination",
     swapRoute: "Swap origin and destination",
     periodLegend: "When are you planning to travel?",
-    periods: { "1 a 3 meses": "1 to 3 months", "3 a 6 meses": "3 to 6 months", "Mais de 6 meses": "More than 6 months", "Ainda não sei": "Not sure yet" },
+    periods: { "Em até 30 dias": "Within 30 days", "1 a 3 meses": "1 to 3 months", "3 a 6 meses": "3 to 6 months", "Mais de 6 meses ou sem data": "6+ months or no date" },
     plannerNote: "No commitment. You get initial guidance for your route.",
   },
   authority: {
@@ -412,7 +413,7 @@ const es: DestinationUi = {
     editDestination: "Editar destino",
     swapRoute: "Invertir origen y destino",
     periodLegend: "¿Cuándo piensan viajar?",
-    periods: { "1 a 3 meses": "1 a 3 meses", "3 a 6 meses": "3 a 6 meses", "Mais de 6 meses": "Más de 6 meses", "Ainda não sei": "Aún no lo sé" },
+    periods: { "Em até 30 dias": "En hasta 30 días", "1 a 3 meses": "1 a 3 meses", "3 a 6 meses": "3 a 6 meses", "Mais de 6 meses ou sem data": "6+ meses o sin fecha" },
     plannerNote: "Sin compromiso. Recibes una orientación inicial para tu ruta.",
   },
   authority: {
@@ -558,7 +559,7 @@ const ja: DestinationUi = {
     editDestination: "目的地を編集",
     swapRoute: "出発地と目的地を入れ替える",
     periodLegend: "渡航予定はいつ頃ですか？",
-    periods: { "1 a 3 meses": "1〜3か月以内", "3 a 6 meses": "3〜6か月以内", "Mais de 6 meses": "6か月以上先", "Ainda não sei": "まだ未定" },
+    periods: { "Em até 30 dias": "30日以内", "1 a 3 meses": "1〜3か月以内", "3 a 6 meses": "3〜6か月以内", "Mais de 6 meses ou sem data": "6か月以上先・未定" },
     plannerNote: "ご相談だけでも大丈夫です。ルートに合わせた最初のご案内をお届けします。",
   },
   authority: {

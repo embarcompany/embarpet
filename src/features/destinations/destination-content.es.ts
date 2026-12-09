@@ -110,8 +110,8 @@ export const destinationContentEs: Record<DestinationSlug, DestinationCopy> = {
       intro: "Madrid, Barcelona y otras provincias tienen exigencias específicas de inspección veterinaria en el aeropuerto.",
       introHighlight: "Estructuramos el trayecto más cómodo para tu compañero.",
       cards: [
-        { place: "Madrid y Centro", label: "Hub principal", imageAlt: "Palacio de Cibeles y plaza iluminada en Madrid", copy: "El aeropuerto de Madrid-Barajas (MAD) es la principal puerta de entrada, con vuelos directos y puesto de control veterinario fronterizo (PIF).", route: "Rutas directas que facilitan un despacho rápido a la llegada." },
-        { place: "Barcelona y Cataluña", label: "Costa mediterránea", imageAlt: "Park Güell con vista de Barcelona y el mar", copy: "Conexiones estructuradas al aeropuerto de El Prat (BCN) o traslado por carretera desde Madrid con acompañamiento completo.", route: "Planificación logística adaptada al destino final en Cataluña." },
+        { place: "Madrid y Centro", label: "Hub principal", imageAlt: "Gran Vía y edificios históricos de Madrid al atardecer", copy: "El aeropuerto de Madrid-Barajas (MAD) es la principal puerta de entrada, con vuelos directos y puesto de control veterinario fronterizo (PIF).", route: "Rutas directas que facilitan un despacho rápido a la llegada." },
+        { place: "Barcelona y Cataluña", label: "Costa mediterránea", imageAlt: "Vista aérea de las manzanas de Barcelona con la Sagrada Familia", copy: "Conexiones estructuradas al aeropuerto de El Prat (BCN) o traslado por carretera desde Madrid con acompañamiento completo.", route: "Planificación logística adaptada al destino final en Cataluña." },
         { place: "Valencia y Andalucía", label: "Sur y Levante", imageAlt: "Arquitectura histórica y plazas en Sevilla, Andalucía", copy: "Atención coordinada para ciudades como Sevilla, Málaga y Valencia, asegurando el bienestar después del vuelo internacional.", route: "Conexión con vuelos internos o transporte terrestre dedicado." },
       ],
     },
@@ -149,7 +149,7 @@ export const destinationContentEs: Record<DestinationSlug, DestinationCopy> = {
       introHighlight: "Comodidad para tu mascota en cada etapa, con nuestro equipo al lado.",
       cards: [
         { place: "Roma y Región Centro", label: "Conexión internacional", imageAlt: "Coliseo y paisaje histórico de Roma al atardecer", copy: "El aeropuerto Leonardo da Vinci / Fiumicino (FCO) cuenta con vuelos directos y puesto veterinario fronterizo para la recepción.", route: "Rutas directas que reducen el estrés del viaje internacional." },
-        { place: "Milán y el Norte", label: "Centro económico", imageAlt: "Duomo de Milán y arquitectura clásica italiana", copy: "El aeropuerto de Malpensa (MXP) ofrece una amplia red de conexiones para quienes vivirán en Lombardía, Piamonte o Véneto.", route: "Llegada planificada y planificación de la conexión terrestre en Italia." },
+        { place: "Milán y el Norte", label: "Centro económico", imageAlt: "Canal Naviglio iluminado al anochecer en Milán", copy: "El aeropuerto de Malpensa (MXP) ofrece una amplia red de conexiones para quienes vivirán en Lombardía, Piamonte o Véneto.", route: "Llegada planificada y planificación de la conexión terrestre en Italia." },
         { place: "Sur de Italia e Islas", label: "Mediterráneo", imageAlt: "Costa Amalfitana con casas coloridas y mar azul", copy: "Para destinos en el sur o en las islas (Sicilia y Cerdeña), diseñamos conexiones con intervalos seguros para el descanso del animal.", route: "Acompañamiento continuo hasta la llegada a tu nueva casa." },
       ],
     },
@@ -264,7 +264,7 @@ export const destinationContentEs: Record<DestinationSlug, DestinationCopy> = {
       cards: [
         { place: "Asunción y Gran Asunción", label: "Capital", imageAlt: "Vista urbana de Asunción, Paraguay", copy: "Llegada por el aeropuerto internacional Silvio Pettirossi (ASU), con apoyo operativo para la liberación aduanera.", route: "Vuelos cortos con conexiones directas desde São Paulo y Curitiba." },
         { place: "Ciudad del Este y Triple Frontera", label: "Región de frontera", imageAlt: "Puente de la Amistad y tránsito fronterizo", copy: "Logística especializada para la región de frontera, que alinea transporte aéreo y traslado terrestre con toda la documentación legal.", route: "Planificación para tránsito terrestre o conexiones por el aeropuerto Guaraní (AGT)." },
-        { place: "Encarnación e Interior", label: "Sur y polos agrícolas", imageAlt: "Paisajes rurales y campos verdes en el interior de Paraguay", copy: "Atención extendida para familias y profesionales que se mudan al interior y a los polos productivos de Paraguay.", route: "Acompañamiento logístico completo hasta el destino final." },
+        { place: "Encarnación e Interior", label: "Sur y polos agrícolas", imageAlt: "Campo dorado al atardecer en el interior de Paraguay", copy: "Atención extendida para familias y profesionales que se mudan al interior y a los polos productivos de Paraguay.", route: "Acompañamiento logístico completo hasta el destino final." },
       ],
     },
   },

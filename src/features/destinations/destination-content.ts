@@ -39,7 +39,8 @@ export type DestinationLandingContent = {
     cards: readonly {
       place: string;
       label: string;
-      image: string;
+      /** Só foto conferida do lugar. Sem foto, o card mostra o nome sobre a cor da marca. */
+      image?: string;
       imageAlt: string;
       copy: string;
       route: string;
@@ -145,9 +146,9 @@ export const portugalDestination: DestinationLandingContent = {
     intro: "A entrada em Portugal exige planejamento rigoroso de rota e aeroporto de chegada.",
     introHighlight: "Conectamos sua origem no Brasil ao destino final português.",
     cards: [
-      { place: "Lisboa e Região Central", label: "Porta de entrada principal", image: "/destinos/lisboa-e-regiao-central.webp", imageAlt: "Vista panorâmica dos telhados e rio Tejo em Lisboa", copy: "Principal hub aéreo com voos diretos de várias capitais brasileiras e posto de inspeção veterinária no aeroporto Humberto Delgado (LIS).", route: "Análise de voos diretos para minimizar o tempo de deslocamento do seu pet.", tone: "city" },
+      { place: "Lisboa e Região Central", label: "Porta de entrada principal", imageAlt: "Vista panorâmica dos telhados e rio Tejo em Lisboa", copy: "Principal hub aéreo com voos diretos de várias capitais brasileiras e posto de inspeção veterinária no aeroporto Humberto Delgado (LIS).", route: "Análise de voos diretos para minimizar o tempo de deslocamento do seu pet.", tone: "city" },
       { place: "Porto e Norte", label: "Conexão e conforto", image: "/destinos/porto-e-norte.webp", imageAlt: "Ponte Dom Luís I e rio Douro no Porto", copy: "Excelente opção para famílias que vão residir no norte do país, com desembarque estruturado no aeroporto Francisco Sá Carneiro (OPO).", route: "Operação desenhada considerando a rota direta ou conexão otimizada.", tone: "sun" },
-      { place: "Algarve e Ilhas", label: "Rotas integradas", image: "/destinos/algarve-e-ilhas.webp", imageAlt: "Falésias douradas e mar azul no litoral do Algarve", copy: "Para o sul ou regiões insulares (Madeira e Açores), planejamos a recepção e conexão aérea ou terrestre com total acolhimento.", route: "Planejamento estendido até a entrega na porta da sua nova residência.", tone: "coast" },
+      { place: "Algarve e Ilhas", label: "Rotas integradas", imageAlt: "Falésias douradas e mar azul no litoral do Algarve", copy: "Para o sul ou regiões insulares (Madeira e Açores), planejamos a recepção e conexão aérea ou terrestre com total acolhimento.", route: "Planejamento estendido até a entrega na porta da sua nova residência.", tone: "coast" },
     ],
   },
 };
@@ -188,9 +189,9 @@ export const spainDestination: DestinationLandingContent = {
     intro: "Madrid, Barcelona e outras províncias contam com exigências específicas de inspeção veterinária aeroportuária.",
     introHighlight: "Estruturamos o trajeto mais confortável para o seu companheiro.",
     cards: [
-      { place: "Madrid e Centro", label: "Hub principal", image: "/destinos/madrid-e-centro.webp", imageAlt: "Palácio de Cibeles e praça iluminada em Madrid", copy: "O aeroporto de Madrid-Barajas (MAD) é a principal porta de entrada com voos diretos e posto alfandegário de controle veterinário (PIF).", route: "Rotas diretas que facilitam o desembaraço rápido na chegada.", tone: "city" },
-      { place: "Barcelona e Catalunha", label: "Litoral mediterrâneo", image: "/destinos/barcelona-e-catalunha.webp", imageAlt: "Parque Güell com vista de Barcelona e mar", copy: "Conexões estruturadas para o aeroporto El Prat (BCN) ou transfer rodoviário a partir de Madrid com total acompanhamento.", route: "Planejamento logístico adaptado ao destino final na Catalunha.", tone: "sun" },
-      { place: "Valência e Andaluzia", label: "Sul e Levante", image: "/destinos/valencia-e-andaluzia.webp", imageAlt: "Arquitetura histórica e praças em Sevilha, Andaluzia", copy: "Atendimento coordenado para cidades como Sevilha, Málaga e Valência, assegurando bem-estar após o voo internacional.", route: "Conexão de voos internos ou transporte terrestre dedicado.", tone: "coast" },
+      { place: "Madrid e Centro", label: "Hub principal", image: "/destinos/madrid-e-centro.webp", imageAlt: "Avenida Gran Vía e prédios históricos de Madrid ao entardecer", copy: "O aeroporto de Madrid-Barajas (MAD) é a principal porta de entrada com voos diretos e posto alfandegário de controle veterinário (PIF).", route: "Rotas diretas que facilitam o desembaraço rápido na chegada.", tone: "city" },
+      { place: "Barcelona e Catalunha", label: "Litoral mediterrâneo", image: "/destinos/barcelona-e-catalunha.webp", imageAlt: "Vista aérea dos quarteirões de Barcelona com a Sagrada Família", copy: "Conexões estruturadas para o aeroporto El Prat (BCN) ou transfer rodoviário a partir de Madrid com total acompanhamento.", route: "Planejamento logístico adaptado ao destino final na Catalunha.", tone: "sun" },
+      { place: "Valência e Andaluzia", label: "Sul e Levante", imageAlt: "Arquitetura histórica e praças em Sevilha, Andaluzia", copy: "Atendimento coordenado para cidades como Sevilha, Málaga e Valência, assegurando bem-estar após o voo internacional.", route: "Conexão de voos internos ou transporte terrestre dedicado.", tone: "coast" },
     ],
   },
 };
@@ -232,8 +233,8 @@ export const italyDestination: DestinationLandingContent = {
     introHighlight: "Conforto para o seu pet em cada etapa, com a nossa equipe ao lado.",
     cards: [
       { place: "Roma e Região Central", label: "Conexão internacional", image: "/destinos/roma-e-regiao-central.webp", imageAlt: "Coliseu e paisagem histórica de Roma ao entardecer", copy: "O aeroporto Leonardo da Vinci / Fiumicino (FCO) conta com voos diretos e posto veterinário de fronteira para recepção.", route: "Rotas diretas que reduzem o estresse da viagem internacional.", tone: "city" },
-      { place: "Milão e Norte", label: "Centro econômico", image: "/destinos/milao-e-norte.webp", imageAlt: "Duomo de Milão e arquitetura clássica italiana", copy: "O aeroporto de Malpensa (MXP) oferece ampla malha de conexões para quem vai residir na Lombardia, Piemonte ou Vêneto.", route: "Desembarque planejado e planejamento de conexão terrestre na Itália.", tone: "sun" },
-      { place: "Sul da Itália e Ilhas", label: "Mediterrâneo", image: "/destinos/sul-da-italia-e-ilhas.webp", imageAlt: "Costa Amalfitana com casas coloridas e mar azul", copy: "Para destinos no sul ou nas ilhas (Sicília e Sardenha), desenhamos conexões com intervalos seguros para descanso do animal.", route: "Acompanhamento contínuo até a chegada à sua nova casa.", tone: "coast" },
+      { place: "Milão e Norte", label: "Centro econômico", image: "/destinos/milao-e-norte.webp", imageAlt: "Canal Naviglio iluminado ao anoitecer em Milão", copy: "O aeroporto de Malpensa (MXP) oferece ampla malha de conexões para quem vai residir na Lombardia, Piemonte ou Vêneto.", route: "Desembarque planejado e planejamento de conexão terrestre na Itália.", tone: "sun" },
+      { place: "Sul da Itália e Ilhas", label: "Mediterrâneo", imageAlt: "Costa Amalfitana com casas coloridas e mar azul", copy: "Para destinos no sul ou nas ilhas (Sicília e Sardenha), desenhamos conexões com intervalos seguros para descanso do animal.", route: "Acompanhamento contínuo até a chegada à sua nova casa.", tone: "coast" },
     ],
   },
 };
@@ -275,8 +276,8 @@ export const argentinaDestination: DestinationLandingContent = {
     introHighlight: "Planejamos cada detalhe do embarque.",
     cards: [
       { place: "Buenos Aires e Grande Buenos Aires", label: "Capital e arredores", image: "/destinos/buenos-aires-e-grande-buenos-aires.webp", imageAlt: "Obelisco e Avenida 9 de Julho em Buenos Aires", copy: "Entrada pelos aeroportos de Ezeiza (EZE) ou Aeroparque (AEP), com múltiplas opções de voos diretos diários saindo do Brasil.", route: "Voos rápidos de 3 horas com desembarque simples e acolhedor.", tone: "city" },
-      { place: "Córdoba e Região Central", label: "Interior argentino", image: "/destinos/cordoba-e-regiao-central.webp", imageAlt: "Serras e paisagem natural de Córdoba, Argentina", copy: "Atendimento para cidades universitárias e polos do interior, conectando voos com atenção ao conforto térmico.", route: "Rotas diretas ou conexões curtas para minimizar o manuseio.", tone: "sun" },
-      { place: "Mendoza e Patagônia", label: "Regiões sul e andina", image: "/destinos/mendoza-e-patagonia.webp", imageAlt: "Montanhas dos Andes com neve e vinhedos em Mendoza", copy: "Planejamento especial para rotas com variações climáticas, garantindo que o pet viaje protegido contra o frio ou calor.", route: "Cuidados térmicos e caixas preparadas para a altitude e clima.", tone: "coast" },
+      { place: "Córdoba e Região Central", label: "Interior argentino", imageAlt: "Serras e paisagem natural de Córdoba, Argentina", copy: "Atendimento para cidades universitárias e polos do interior, conectando voos com atenção ao conforto térmico.", route: "Rotas diretas ou conexões curtas para minimizar o manuseio.", tone: "sun" },
+      { place: "Mendoza e Patagônia", label: "Regiões sul e andina", imageAlt: "Montanhas dos Andes com neve e vinhedos em Mendoza", copy: "Planejamento especial para rotas com variações climáticas, garantindo que o pet viaje protegido contra o frio ou calor.", route: "Cuidados térmicos e caixas preparadas para a altitude e clima.", tone: "coast" },
     ],
   },
 };
@@ -317,9 +318,9 @@ export const uruguayDestination: DestinationLandingContent = {
     intro: "Proximidade geográfica e regras unificadas facilitam a transição da sua família para o Uruguai.",
     introHighlight: "Organizamos a chegada do seu companheiro.",
     cards: [
-      { place: "Montevidéu e Região Metropolitana", label: "Capital uruguaia", image: "/destinos/montevideu-e-regiao-metropolitana.webp", imageAlt: "Rambla de Montevidéu e costa ao pôr do sol", copy: "Desembarque no moderno aeroporto internacional de Carrasco (MVD), com inspeção sanitária eficiente e rápida liberação.", route: "Rotas aéreas diretas com média de 2h30 de voo saindo de São Paulo.", tone: "city" },
-      { place: "Punta del Este e Maldonado", label: "Litoral leste", image: "/destinos/punta-del-este-e-maldonado.webp", imageAlt: "Praia e arquitetura litorânea em Punta del Este", copy: "Destino muito procurado por famílias brasileiras, com conexões sazonais ou transfer terrestre confortável a partir de Montevidéu.", route: "Logística integrada até a porta da residência no litoral.", tone: "sun" },
-      { place: "Colônia e Interior", label: "Região histórica e oeste", image: "/destinos/colonia-e-interior.webp", imageAlt: "Ruas históricas de pedra em Colonia del Sacramento", copy: "Planejamento logístico para regiões fluviais ou do interior do país, com foco no bem-estar durante todo o trajeto.", route: "Planejamento sob medida para viagens terrestres e fluviais complementares.", tone: "coast" },
+      { place: "Montevidéu e Região Metropolitana", label: "Capital uruguaia", imageAlt: "Rambla de Montevidéu e costa ao pôr do sol", copy: "Desembarque no moderno aeroporto internacional de Carrasco (MVD), com inspeção sanitária eficiente e rápida liberação.", route: "Rotas aéreas diretas com média de 2h30 de voo saindo de São Paulo.", tone: "city" },
+      { place: "Punta del Este e Maldonado", label: "Litoral leste", imageAlt: "Praia e arquitetura litorânea em Punta del Este", copy: "Destino muito procurado por famílias brasileiras, com conexões sazonais ou transfer terrestre confortável a partir de Montevidéu.", route: "Logística integrada até a porta da residência no litoral.", tone: "sun" },
+      { place: "Colônia e Interior", label: "Região histórica e oeste", imageAlt: "Ruas históricas de pedra em Colonia del Sacramento", copy: "Planejamento logístico para regiões fluviais ou do interior do país, com foco no bem-estar durante todo o trajeto.", route: "Planejamento sob medida para viagens terrestres e fluviais complementares.", tone: "coast" },
     ],
   },
 };
@@ -360,9 +361,9 @@ export const paraguayDestination: DestinationLandingContent = {
     intro: "Conectamos sua cidade de origem no Brasil ao Paraguai com um plano feito para a sua rota.",
     introHighlight: "Transporte planejado para o bem-estar do seu pet.",
     cards: [
-      { place: "Assunção e Grande Assunção", label: "Capital", image: "/destinos/assuncao-e-grande-assuncao.webp", imageAlt: "Vista urbana de Assunção, Paraguai", copy: "Chegada pelo aeroporto internacional Silvio Pettirossi (ASU), com suporte operacional para a liberação aduaneira.", route: "Voos curtos com conexões diretas a partir de São Paulo e Curitiba.", tone: "city" },
-      { place: "Ciudad del Este e Tríplice Fronteira", label: "Região de fronteira", image: "/destinos/ciudad-del-este-e-triplice-fronteira.webp", imageAlt: "Ponte da Amizade e trânsito fronteiriço", copy: "Logística especializada para a região de fronteira, alinhando transporte aéreo e transfer terrestre com toda a documentação legal.", route: "Planejamento para trânsito terrestre ou conexões pelo aeroporto Guaraní (AGT).", tone: "sun" },
-      { place: "Encarnación e Interior", label: "Sul e polos agrícolas", image: "/destinos/encarnacion-e-interior.webp", imageAlt: "Paisagens rurais e campos verdes no interior do Paraguai", copy: "Atendimento estendido para famílias e profissionais que se mudam para o interior e polos produtivos do Paraguai.", route: "Acompanhamento logístico completo até o destino final.", tone: "coast" },
+      { place: "Assunção e Grande Assunção", label: "Capital", imageAlt: "Vista urbana de Assunção, Paraguai", copy: "Chegada pelo aeroporto internacional Silvio Pettirossi (ASU), com suporte operacional para a liberação aduaneira.", route: "Voos curtos com conexões diretas a partir de São Paulo e Curitiba.", tone: "city" },
+      { place: "Ciudad del Este e Tríplice Fronteira", label: "Região de fronteira", imageAlt: "Ponte da Amizade e trânsito fronteiriço", copy: "Logística especializada para a região de fronteira, alinhando transporte aéreo e transfer terrestre com toda a documentação legal.", route: "Planejamento para trânsito terrestre ou conexões pelo aeroporto Guaraní (AGT).", tone: "sun" },
+      { place: "Encarnación e Interior", label: "Sul e polos agrícolas", image: "/destinos/encarnacion-e-interior.webp", imageAlt: "Campo dourado ao pôr do sol no interior do Paraguai", copy: "Atendimento estendido para famílias e profissionais que se mudam para o interior e polos produtivos do Paraguai.", route: "Acompanhamento logístico completo até o destino final.", tone: "coast" },
     ],
   },
 };
