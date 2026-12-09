@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import type { PublicLead } from "../../lead-contract";
 import { trackConversionEvent } from "../../lib/analytics";
-import { WhatsAppChatModal } from "./whatsapp-chat-modal";
+// O chat da Maya (fluxo, base de espécies, estilos) só é baixado quando alguém abre o chat.
+const WhatsAppChatModal = lazy(() => import("./whatsapp-chat-modal").then((module) => ({ default: module.WhatsAppChatModal })));
 
 export type LeadContext = Omit<PublicLead, "consent">;
 
@@ -304,7 +305,7 @@ export function WhatsAppFloat({
         </span>
       </aside>
 
-      <WhatsAppChatModal
+      {chatModalOpen ? <Suspense fallback={null}><WhatsAppChatModal
         open={chatModalOpen}
         onClose={() => setChatModalOpen(false)}
         initialRoute={{
@@ -313,7 +314,7 @@ export function WhatsAppFloat({
           period: activeRoute.period,
         }}
         analyticsSource="whatsapp_floating_widget"
-      />
+      /></Suspense> : null}
     </>
   );
 }

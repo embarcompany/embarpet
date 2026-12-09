@@ -58,8 +58,8 @@ const alternatesFor = (bare) => {
   return [...versions.map((page) => `<link rel="alternate" hreflang="${page.lang}" href="${siteUrl}${page.path}" />`), `<link rel="alternate" hreflang="x-default" href="${siteUrl}${ptBR.path}" />`].join("\n    ");
 };
 
-function renderPage(page) {
-  const renderedRoot = `<div id="root">${render(page.lang, page.path)}</div>`;
+async function renderPage(page) {
+  const renderedRoot = `<div id="root">${await render(page.lang, page.path)}</div>`;
   if (!template.includes('<div id="root"></div>')) throw new Error("Could not find the application root for prerendering.");
   const title = escapeAttr(page.title);
   const description = escapeAttr(page.description);
@@ -80,7 +80,7 @@ function renderPage(page) {
 for (const page of all) {
   const destination = page.path === "/" ? templatePath : resolve(dist, page.path.replace(/^\/|\/$/g, ""), "index.html");
   await mkdir(dirname(destination), { recursive: true });
-  await writeFile(destination, renderPage(page), "utf8");
+  await writeFile(destination, await renderPage(page), "utf8");
 }
 
 const priority = (page) => (page.bare === "/" ? (page.lang === "pt-BR" ? "1.0" : "0.8") : page.lang === "pt-BR" ? "0.9" : "0.7");
