@@ -31,3 +31,6 @@ jobs:
 
       - name: Production & SSG Prerender Build
         run: npm run build
+
+      - name: Bundle and image size guard
+        run: npm run check:bundle
