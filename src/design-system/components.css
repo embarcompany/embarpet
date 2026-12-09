@@ -784,32 +784,33 @@ main[tabindex="-1"]:focus { outline:none; }
 /* Aviso de análise retomada do rascunho. */
 .ep-flow-resume { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 12px; padding:10px 12px; border:1px solid var(--ep-line); border-radius:var(--ep-radius-md); background:var(--ep-soft); color:var(--ep-ink); font-size:13px; }
 .ep-flow-resume button { flex:0 0 auto; min-height:32px; padding:0 4px; border:0; background:none; color:var(--ep-turq-text); font:inherit; font-weight:700; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
-/* Aviso de cookies: cartão discreto no canto. "Aceitar todos" em destaque; "Só necessários" visível ao lado. */
-.ep-cookie-consent { position:fixed; z-index:60; left:16px; bottom:16px; display:grid; width:min(360px, calc(100vw - 32px)); gap:12px; padding:14px; border:1px solid var(--ep-line); border-radius:var(--ep-radius-lg,14px); background:var(--ep-paper); color:var(--ep-ink); font-size:13px; line-height:1.45; animation:ep-cookie-in .24s ease-out both; }
-@keyframes ep-cookie-in { from { opacity:0; transform:translateY(8px); } }
+/* Aviso de cookies: faixa pequena no canto, sem disputar com a página. "Aceitar" é o único botão cheio. */
+.ep-cookie-consent { position:fixed; z-index:60; left:16px; bottom:16px; display:grid; width:min(300px, calc(100vw - 32px)); gap:8px; padding:10px 12px; border:1px solid var(--ep-line); border-radius:12px; background:rgba(255,255,255,.96); color:var(--ep-ink); font-size:12.5px; line-height:1.4; animation:ep-cookie-in .2s ease-out both; }
+@keyframes ep-cookie-in { from { opacity:0; transform:translateY(6px); } }
 @media (prefers-reduced-motion:reduce) { .ep-cookie-consent { animation:none; } }
-.ep-cookie-consent__text { display:flex; align-items:flex-start; gap:9px; margin:0; }
-.ep-cookie-consent__text svg { flex:0 0 auto; margin-top:1px; color:var(--ep-turq-text); }
+.ep-cookie-consent__text { margin:0; color:var(--ep-muted); }
 .ep-cookie-consent__text a { color:var(--ep-turq-text); font-weight:600; text-underline-offset:3px; }
-.ep-cookie-consent__actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
-.ep-cookie-consent__actions button { min-height:36px; border-radius:999px; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
-.ep-cookie-consent__accept { padding:0 16px; border:1px solid var(--ep-teal); background:var(--ep-teal); color:var(--ep-paper); }
+.ep-cookie-consent__actions { display:flex; align-items:center; gap:4px; }
+.ep-cookie-consent__actions button { min-height:28px; border:0; border-radius:999px; font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
+.ep-cookie-consent__accept { padding:0 14px; background:var(--ep-teal); color:var(--ep-paper); }
 .ep-cookie-consent__accept:hover { background:var(--ep-teal-soft); }
-.ep-cookie-consent__secondary { padding:0 14px; border:1px solid var(--ep-line); background:var(--ep-paper); color:var(--ep-teal); }
-.ep-cookie-consent__secondary:hover { border-color:var(--ep-teal); }
-.ep-cookie-consent__link { margin-left:auto; padding:0 4px; border:0; background:none; color:var(--ep-muted); text-decoration:underline; text-underline-offset:3px; }
-.ep-cookie-consent__actions button:focus-visible { outline:3px solid var(--ep-turq); outline-offset:2px; }
-.ep-cookie-consent__options { display:grid; gap:2px; border-top:1px solid var(--ep-line); }
-.ep-cookie-consent__option { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid var(--ep-line); cursor:pointer; }
-.ep-cookie-consent__option > span { display:grid; gap:2px; }
-.ep-cookie-consent__option b { color:var(--ep-teal); font-size:13px; }
-.ep-cookie-consent__option small { color:var(--ep-muted); font-size:12px; }
+.ep-cookie-consent__secondary { padding:0 8px; background:none; color:var(--ep-teal); }
+.ep-cookie-consent__secondary:hover,.ep-cookie-consent__link:hover { text-decoration:underline; text-underline-offset:3px; }
+.ep-cookie-consent__link { margin-left:auto; padding:0 4px; background:none; color:var(--ep-muted); font-weight:600!important; }
+.ep-cookie-consent__actions button:focus-visible { outline:2px solid var(--ep-turq-text); outline-offset:2px; }
+.ep-cookie-consent.is-customizing { width:min(320px, calc(100vw - 32px)); }
+.ep-cookie-consent__options { display:grid; border-top:1px solid var(--ep-line); }
+.ep-cookie-consent__option { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid var(--ep-line); cursor:pointer; }
+.ep-cookie-consent__option > span { display:grid; gap:1px; }
+.ep-cookie-consent__option b { color:var(--ep-teal); font-size:12px; }
+.ep-cookie-consent__option small { color:var(--ep-muted); font-size:11.5px; }
 .ep-cookie-consent__option.is-locked { cursor:default; }
-.ep-cookie-consent__option em { flex:0 0 auto; color:var(--ep-muted); font-size:12px; font-style:normal; font-weight:600; }
-.ep-cookie-consent__option input { flex:0 0 auto; width:38px; height:22px; margin:0; appearance:none; border-radius:999px; background:var(--ep-line); position:relative; cursor:pointer; transition:background .18s ease; }
-.ep-cookie-consent__option input::after { position:absolute; top:3px; left:3px; width:16px; height:16px; border-radius:50%; background:var(--ep-paper); content:""; transition:transform .18s ease; }
+.ep-cookie-consent__option em { flex:0 0 auto; color:var(--ep-muted); font-size:11.5px; font-style:normal; font-weight:600; }
+.ep-cookie-consent__option input { flex:0 0 auto; width:32px; height:18px; margin:0; appearance:none; border-radius:999px; background:var(--ep-line); position:relative; cursor:pointer; transition:background .18s ease; }
+.ep-cookie-consent__option input::after { position:absolute; top:2px; left:2px; width:14px; height:14px; border-radius:50%; background:var(--ep-paper); content:""; transition:transform .18s ease; }
 .ep-cookie-consent__option input:checked { background:var(--ep-teal); }
-.ep-cookie-consent__option input:checked::after { transform:translateX(16px); }
-.ep-cookie-consent__option input:focus-visible { outline:3px solid var(--ep-turq); outline-offset:2px; }
-@media (max-width:620px) { .ep-cookie-consent { left:12px; right:12px; bottom:12px; width:auto; } }
+.ep-cookie-consent__option input:checked::after { transform:translateX(14px); }
+.ep-cookie-consent__option input:focus-visible { outline:2px solid var(--ep-turq-text); outline-offset:2px; }
+/* No celular, fica à esquerda e não cobre o botão do WhatsApp. */
+@media (max-width:620px) { .ep-cookie-consent { left:12px; right:84px; bottom:14px; width:auto; } }
 .ep-footer-cookies { padding:0; border:0; background:none; color:inherit; font:inherit; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }

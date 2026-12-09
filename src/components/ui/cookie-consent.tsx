@@ -1,5 +1,4 @@
 import { useEffect, useId, useState } from "react";
-import { Cookie } from "lucide-react";
 import { PRIVACY_POLICY_APPROVED } from "../../features/privacy/privacy-policy";
 import { useLocale, type Locale } from "../../i18n/locale";
 import { ACCEPT_ALL, ONLY_NECESSARY, OPEN_CONSENT_EVENT, readConsent, saveConsent, type CookieConsent } from "../../lib/consent";
@@ -11,8 +10,8 @@ type Copy = {
 
 const copy: Partial<Record<Locale, Copy>> = {
   "pt-BR": {
-    text: "Usamos cookies para medir nossas campanhas e melhorar o site.",
-    acceptAll: "Aceitar todos", necessary: "Só necessários", customize: "Personalizar", save: "Salvar escolhas", policy: "Política de privacidade",
+    text: "Usamos cookies para medir nossas campanhas.",
+    acceptAll: "Aceitar", necessary: "Só necessários", customize: "Opções", save: "Salvar escolhas", policy: "Política de privacidade",
     alwaysOn: "Sempre ativos",
     categories: {
       necessary: ["Necessários", "Fazem o site funcionar, como lembrar esta escolha."],
@@ -21,8 +20,8 @@ const copy: Partial<Record<Locale, Copy>> = {
     },
   },
   en: {
-    text: "We use cookies to measure our campaigns and improve the site.",
-    acceptAll: "Accept all", necessary: "Necessary only", customize: "Customize", save: "Save choices", policy: "Privacy policy",
+    text: "We use cookies to measure our campaigns.",
+    acceptAll: "Accept", necessary: "Necessary only", customize: "Options", save: "Save choices", policy: "Privacy policy",
     alwaysOn: "Always on",
     categories: {
       necessary: ["Necessary", "Keep the site working, like remembering this choice."],
@@ -31,8 +30,8 @@ const copy: Partial<Record<Locale, Copy>> = {
     },
   },
   es: {
-    text: "Usamos cookies para medir nuestras campañas y mejorar el sitio.",
-    acceptAll: "Aceptar todas", necessary: "Solo necesarias", customize: "Personalizar", save: "Guardar elección", policy: "Política de privacidad",
+    text: "Usamos cookies para medir nuestras campañas.",
+    acceptAll: "Aceptar", necessary: "Solo necesarias", customize: "Opciones", save: "Guardar elección", policy: "Política de privacidad",
     alwaysOn: "Siempre activas",
     categories: {
       necessary: ["Necesarias", "Hacen funcionar el sitio, como recordar esta elección."],
@@ -93,7 +92,6 @@ export function CookieConsentBanner() {
 
   return <section className={`ep-cookie-consent${customizing ? " is-customizing" : ""}`} role="region" aria-labelledby={textId}>
     <p className="ep-cookie-consent__text" id={textId}>
-      <Cookie size={16} aria-hidden="true" />
       <span>
         {t.text}
         {PRIVACY_POLICY_APPROVED ? <> <a href={path("/privacidade")}>{t.policy}</a></> : null}
