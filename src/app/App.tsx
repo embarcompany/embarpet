@@ -11,7 +11,6 @@ import PetLuxoPage from "../features/pet-luxo/PetLuxoPage";
 import PrivacyPage from "../features/privacy/PrivacyPage";
 import { getLocaleFromPath, locales, LocaleProvider, type Locale } from "../i18n/locale";
 import { WhatsAppFloat } from "../components/ui/whatsapp-float";
-import { SmoothScroll } from "../components/ui/smooth-scroll";
 
 /** Application shell. Future routes should be composed here, never inside the design system. */
 export function App({ initialLocale = "pt-BR", initialPath = "/", initialSearch = "" }: { initialLocale?: Locale; initialPath?: string; initialSearch?: string }) {
@@ -38,7 +37,6 @@ export function App({ initialLocale = "pt-BR", initialPath = "/", initialSearch 
     : <EmbarpetHome isLp={isLp} />;
   return (
     <LocaleProvider locale={locale}>
-      <SmoothScroll />
       {page}
       {/* No obrigado o único próximo passo é o botão do WhatsApp da página; o flutuante competiria com ele. */}
       {route === "/obrigado" ? null : <WhatsAppFloat />}

@@ -102,9 +102,6 @@ export function ModalityRail({ items, onItemAction }: { items: Array<{ icon: Ico
       <div
         ref={railRef}
         className="ep-modality-rail"
-        data-lenis-prevent
-        data-lenis-prevent-wheel
-        data-lenis-prevent-touch
         onPointerDown={startDrag}
         onPointerMove={moveDrag}
         onPointerUp={endDrag}

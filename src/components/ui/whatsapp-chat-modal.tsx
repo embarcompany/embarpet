@@ -103,7 +103,7 @@ export function WhatsAppChatModal({
         aria-label={text.close}
       />
 
-      <section className="ep-wa-modal__panel" data-lenis-prevent>
+      <section className="ep-wa-modal__panel">
         {/* Minimalist WhatsApp Top Bar with Maya */}
         <header className="ep-wa-header">
           <div className="ep-wa-header__profile">
