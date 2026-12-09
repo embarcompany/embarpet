@@ -11,6 +11,7 @@ import { ComparisonSection } from "./sections/ComparisonSection";
 import { DestinationContextSection } from "./sections/DestinationContextSection";
 import { EmbarkationMosaicSection } from "./sections/EmbarkationMosaicSection";
 import { FaqSection } from "./sections/FaqSection";
+import { FinalCtaSection } from "./sections/FinalCtaSection";
 import { HeroPlannerSection } from "./sections/HeroPlannerSection";
 import { MethodSection } from "./sections/MethodSection";
 import { GoogleReviewsSection } from "./sections/GoogleReviewsSection";
@@ -92,6 +93,7 @@ export function DestinationPage({ destination: baseDestination, isLp = false }: 
       <PetLuxoSection />
       <DestinationContextSection destination={destination} onStartPlanning={() => startPlanning("context")} />
       <FaqSection destination={destination} onStartPlanning={() => startPlanning("faq")} />
+      <FinalCtaSection onStartPlanning={() => startPlanning("final")} />
     </main>
     <AnalysisModal open={analysisOpen} onClose={() => setAnalysisOpen(false)} initialRoute={analysisRoute} analyticsSource={analysisSource} />
     <SiteFooter onAnalysisClick={() => startPlanning("footer")} />

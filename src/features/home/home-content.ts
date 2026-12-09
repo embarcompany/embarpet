@@ -127,7 +127,7 @@ export type HomeContent = {
 
 export const homeContent: Record<ContentLocale, HomeContent> = {
   "pt-BR": {
-    analysisCta: "Começar minha análise",
+    analysisCta: "Quero minha análise grátis",
     lpNavigation: { modalities: "Modalidades", how: "Como funciona", stories: "Histórias" },
     hero: {
       asideLabel: "Embarpet em operação",
@@ -268,7 +268,7 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
   },
 
   en: {
-    analysisCta: "Start my assessment",
+    analysisCta: "Get my free assessment",
     lpNavigation: { modalities: "Travel options", how: "How it works", stories: "Stories" },
     hero: {
       asideLabel: "Embarpet at work",
@@ -409,7 +409,7 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
   },
 
   es: {
-    analysisCta: "Comenzar mi análisis",
+    analysisCta: "Quiero mi análisis gratis",
     lpNavigation: { modalities: "Modalidades", how: "Cómo funciona", stories: "Historias" },
     hero: {
       asideLabel: "Embarpet en operación",
@@ -550,7 +550,7 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
   },
 
   ja: {
-    analysisCta: "相談を始める",
+    analysisCta: "無料診断を受ける",
     lpNavigation: { modalities: "輸送方法", how: "ご利用の流れ", stories: "お客様の事例" },
     hero: {
       asideLabel: "Embarpetの業務の様子",

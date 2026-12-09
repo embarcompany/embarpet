@@ -20,6 +20,7 @@ import {
 import { CaseDragCards } from "../../components/ui/case-drag-cards";
 import { AdaptiveHeader } from "../../components/ui/navigation";
 import { SiteFooter } from "../../components/ui/footer";
+import { PreFooterCta } from "../../components/ui/pre-footer-cta";
 import { AnalysisModal } from "../../components/ui/analysis-modal";
 import { setPageMetadata } from "../../lib/seo";
 import { openWhatsAppModal } from "../../components/ui/whatsapp-float";
@@ -499,6 +500,8 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
             cases={aboutCases.map((item) => ({ ...item, ...content.cases[item.id] }))}
           />
         </section>
+
+        <PreFooterCta onStart={() => openAnalysis()} />
       </main>
 
       <SiteFooter onAnalysisClick={() => openAnalysis()} />

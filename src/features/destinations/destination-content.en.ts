@@ -26,7 +26,7 @@ export const destinationContentEn: Record<DestinationSlug, DestinationCopy> = {
     faq: [
       ["What documents does my pet need to travel to the United States?", "The documents needed to bring a pet to the United States depend on the animal’s profile, the route and the health requirements in force at the time of travel (such as CDC guidelines for dogs). The assessment covers vaccines, microchip, certificates, deadlines and the chosen travel option."],
       ["Do I need a CVI to travel with my pet to the United States?", "The CVI (International Veterinary Certificate) is the mandatory official document for pets leaving Brazil. The application and issuance process is handled with Vigiagro/MAPA."],
-      ["Can my pet travel in the cabin on flights to the United States?", "Cabin travel depends on the combined weight of the pet and carrier, the measurements accepted by the airline and availability on the flight. Larger dogs and cats travel safely as accompanied baggage or live cargo."],
+      ["Can my pet travel in the cabin on flights to the United States?", "Cabin travel depends on the combined weight of the pet and carrier, the measurements accepted by the airline and availability on the flight. Larger dogs and cats travel as accompanied baggage or live cargo."],
     ],
     context: {
       title: "Where your family is going to live",
@@ -49,7 +49,7 @@ export const destinationContentEn: Record<DestinationSlug, DestinationCopy> = {
       intro: "Plan your pet’s trip to Portugal with route analysis, European Union documentation, rabies titer testing and CVI issuance.",
       introHighlight: "Tell us about your pet and your trip.",
     },
-    methodArrivalCopy: "Embarpet plans and coordinates every stage so your pet lands in Portugal calmly and safely.",
+    methodArrivalCopy: "Embarpet plans and coordinates every stage so your pet lands in Portugal with everything checked.",
     servicesHeading: "Our services for",
     servicesHeadingHighlight: "your pet’s trip to Portugal",
     servicesIntro: "From the rabies titer test to the CVI and travel crate, we organize every detail of entry into the European Union.",
@@ -87,14 +87,14 @@ export const destinationContentEn: Record<DestinationSlug, DestinationCopy> = {
       intro: "Plan your pet’s international transport to Spain with route analysis, ISO microchip, titer testing and CVI issuance.",
       introHighlight: "Tell us about your pet and your trip.",
     },
-    methodArrivalCopy: "Embarpet handles the entire technical and documentation journey so your pet lands safely in Spain.",
+    methodArrivalCopy: "Embarpet handles the entire technical and documentation journey so your pet lands in Spain with everything checked.",
     servicesHeading: "Our services for",
     servicesHeadingHighlight: "your pet’s trip to Spain",
     servicesIntro: "From veterinary preparation to arrival in Madrid, Barcelona or other Spanish provinces.",
     services: [
       { title: "International boarding", copy: "Selection of the route and the airline with the best pet policy for Spain." },
       { title: "European Union documentation", copy: "Follow-up on the ISO microchip, rabies vaccination, titer test and CVI issuance." },
-      { title: "Safe export", copy: "Advance check at the departure airport to ensure full compliance on departure." },
+      { title: "Checked export", copy: "Advance check at the departure airport so the departure follows the rules." },
       { title: "Import into Brazil", copy: "Complete support for repatriation or relocation from Spain to Brazil." },
       { title: "Veterinary protocol", copy: "Coordination of the tests and reports required by European health authorities." },
       { title: "Approved crates and kennels", copy: "Correct sizing to meet the standards of airlines flying to Spain." },
@@ -110,7 +110,7 @@ export const destinationContentEn: Record<DestinationSlug, DestinationCopy> = {
       intro: "Madrid, Barcelona and other provinces have specific airport veterinary inspection requirements.",
       introHighlight: "We build the most comfortable route for your companion.",
       cards: [
-        { place: "Madrid and Central Spain", label: "Main hub", imageAlt: "Cibeles Palace and illuminated square in Madrid", copy: "Madrid-Barajas Airport (MAD) is the main gateway, with direct flights and a border veterinary control post (PIF).", route: "Direct routes that make for a quick clearance on arrival." },
+        { place: "Madrid and Central Spain", label: "Main hub", imageAlt: "Cibeles Palace and illuminated square in Madrid", copy: "Madrid-Barajas Airport (MAD) is the main gateway, with direct flights and a border veterinary control post (PIF).", route: "Direct routes planned for the clearance on arrival." },
         { place: "Barcelona and Catalonia", label: "Mediterranean coast", imageAlt: "Park Güell with a view of Barcelona and the sea", copy: "Well-structured connections to El Prat Airport (BCN) or a road transfer from Madrid with full support.", route: "Logistics planning adapted to your final destination in Catalonia." },
         { place: "Valencia and Andalusia", label: "The South and the Levante", imageAlt: "Historic architecture and squares in Seville, Andalusia", copy: "Coordinated service for cities such as Seville, Málaga and Valencia, ensuring well-being after the international flight.", route: "Domestic flight connections or dedicated ground transport." },
       ],
@@ -131,7 +131,7 @@ export const destinationContentEn: Record<DestinationSlug, DestinationCopy> = {
     servicesIntro: "We take care of every administrative and operational step so your pet’s entry into Italy goes smoothly.",
     services: [
       { title: "International boarding", copy: "Analysis of direct flights and connections with a focus on your pet’s thermal and operational comfort." },
-      { title: "Documentation and CVI", copy: "CVI issuance in line with the Italian Ministry of Health and European Union requirements." },
+      { title: "Documentation and CVI", copy: "We organize the documents for the CVI, issued by MAPA, in line with the Italian Ministry of Health and European Union requirements." },
       { title: "Planned export", copy: "Detailed guidance on airport rules and departure clearance in Brazil." },
       { title: "Import and return", copy: "Support for animals returning from Italy to Brazil with international documentation." },
       { title: "Titer test and veterinary reports", copy: "Follow-up on the vaccination protocol and antibody titer testing at an accredited laboratory." },
@@ -160,16 +160,16 @@ export const destinationContentEn: Record<DestinationSlug, DestinationCopy> = {
     hero: {
       titleLead: "Take your pet to",
       titleHighlight: "Argentina",
-      intro: "Plan your pet’s international transport to Argentina with route analysis, Mercosur rules, CVI and a safe arrival.",
+      intro: "Plan your pet’s international transport to Argentina with route analysis, Mercosur rules, CVI and a planned arrival.",
       introHighlight: "Tell us about your pet and your trip.",
     },
-    methodArrivalCopy: "Embarpet guides and coordinates your pet’s air transport to Argentina efficiently and in full compliance.",
+    methodArrivalCopy: "Embarpet guides and coordinates your pet’s air transport to Argentina following Senasa and Mercosur rules.",
     servicesHeading: "Our services for",
     servicesHeadingHighlight: "your pet’s trip to Argentina",
-    servicesIntro: "A process simplified by Mercosur rules, with efficient planning and complete support.",
+    servicesIntro: "A process simplified by Mercosur rules, with planning and support from start to boarding.",
     services: [
       { title: "International boarding", copy: "Direct routes to Buenos Aires and other Argentine cities with shorter flight times." },
-      { title: "CVI and Senasa / Mercosur rules", copy: "Efficient CVI issuance with health certificate, valid vaccines and antiparasitic treatments." },
+      { title: "CVI and Senasa / Mercosur rules", copy: "We organize the documents for the CVI, issued by MAPA, with health certificate, valid vaccines and antiparasitic treatments." },
       { title: "Regional export", copy: "Support with airport clearance at Brazil’s main airports." },
       { title: "Import and return", copy: "Entry and return procedures between Brazil and Argentina." },
       { title: "Senasa veterinary protocol", copy: "Guidance on internal and external deworming within the deadlines required by Argentine authorities." },
@@ -183,7 +183,7 @@ export const destinationContentEn: Record<DestinationSlug, DestinationCopy> = {
     context: {
       title: "Destinations and routes",
       titleHighlight: "in Argentina",
-      intro: "With short flights and rules integrated through Mercosur, traveling with your pet to Argentina is a safe and efficient process.",
+      intro: "With short flights and rules integrated through Mercosur, traveling with your pet to Argentina is a shorter process, with our team by your side.",
       introHighlight: "We plan every detail of the boarding.",
       cards: [
         { place: "Buenos Aires and Greater Buenos Aires", label: "Capital and surroundings", imageAlt: "The Obelisk and 9 de Julio Avenue in Buenos Aires", copy: "Entry through Ezeiza (EZE) or Aeroparque (AEP) airports, with multiple daily direct flights from Brazil.", route: "Quick 3-hour flights with a simple, welcoming arrival." },
@@ -204,7 +204,7 @@ export const destinationContentEn: Record<DestinationSlug, DestinationCopy> = {
     methodArrivalCopy: "Embarpet coordinates the planning and documentation for your pet’s trip to Uruguay, so you can travel with peace of mind.",
     servicesHeading: "Our services for",
     servicesHeadingHighlight: "your pet’s trip to Uruguay",
-    servicesIntro: "Mercosur documentation, CVI and air logistics so dogs and cats arrive safely in Uruguay.",
+    servicesIntro: "Mercosur documentation, CVI and air logistics so dogs and cats arrive in Uruguay with everything checked.",
     services: [
       { title: "International air boarding", copy: "Quick flights connecting Brazilian capitals to Montevideo." },
       { title: "MGAP documentation and CVI", copy: "Compliance with the rules of Uruguay’s Ministry of Livestock, Agriculture and Fisheries." },
@@ -224,7 +224,7 @@ export const destinationContentEn: Record<DestinationSlug, DestinationCopy> = {
       intro: "Geographic proximity and unified rules make your family’s move to Uruguay easier.",
       introHighlight: "We organize your companion’s arrival.",
       cards: [
-        { place: "Montevideo and Metropolitan Area", label: "Uruguay’s capital", imageAlt: "Montevideo’s Rambla and coastline at sunset", copy: "Arrival at the modern Carrasco International Airport (MVD), with efficient health inspection and quick clearance.", route: "Direct flights averaging 2h30 from São Paulo." },
+        { place: "Montevideo and Metropolitan Area", label: "Uruguay’s capital", imageAlt: "Montevideo’s Rambla and coastline at sunset", copy: "Arrival at the modern Carrasco International Airport (MVD), with the health inspection and clearance planned ahead.", route: "Direct flights averaging 2h30 from São Paulo." },
         { place: "Punta del Este and Maldonado", label: "East coast", imageAlt: "Beach and coastal architecture in Punta del Este", copy: "A destination popular with Brazilian families, with seasonal connections or a comfortable road transfer from Montevideo.", route: "Integrated logistics to the door of your coastal home." },
         { place: "Colonia and the Interior", label: "Historic and western region", imageAlt: "Historic cobblestone streets in Colonia del Sacramento", copy: "Logistics planning for river regions or the interior of the country, focused on well-being throughout the journey.", route: "Tailored planning for additional road and river travel." },
       ],
@@ -239,14 +239,14 @@ export const destinationContentEn: Record<DestinationSlug, DestinationCopy> = {
       intro: "Plan your pet’s international transport to Paraguay with support on Mercosur documentation, CVI and route analysis.",
       introHighlight: "Tell us about your pet and your trip.",
     },
-    methodArrivalCopy: "Embarpet plans every documentation and transport step so your pet arrives safely in Paraguay.",
+    methodArrivalCopy: "Embarpet plans every documentation and transport step so your pet arrives in Paraguay with everything checked.",
     servicesHeading: "Our services for",
     servicesHeadingHighlight: "your pet’s trip to Paraguay",
-    servicesIntro: "From the CVI to Senacsa rules, we handle the entire operation for a trip without surprises.",
+    servicesIntro: "From the CVI to Senacsa rules, we handle the entire operation so the trip runs with no surprises on deadlines or documents.",
     services: [
       { title: "International boarding", copy: "Regular flights to Asunción with shorter travel times." },
-      { title: "Senacsa documentation and CVI", copy: "Guidance and CVI issuance in line with Paraguay’s health requirements." },
-      { title: "Simplified export", copy: "An efficient process at the departure airport in Brazil." },
+      { title: "Senacsa documentation and CVI", copy: "Guidance and documents for the CVI in line with Paraguay’s health requirements." },
+      { title: "Simplified export", copy: "Departure from Brazil with documents checked before the airport." },
       { title: "Import and return", copy: "Customs and health support for return trips to Brazil." },
       { title: "Veterinary protocol", copy: "Management of vaccinations, health certificate and deworming." },
       { title: "Travel crate", copy: "Sizing and guidance for choosing the right crate." },
@@ -259,7 +259,7 @@ export const destinationContentEn: Record<DestinationSlug, DestinationCopy> = {
     context: {
       title: "Routes and cities",
       titleHighlight: "in Paraguay",
-      intro: "We connect your home city in Brazil to Paraguay safely and efficiently.",
+      intro: "We connect your home city in Brazil to Paraguay with a plan built for your route.",
       introHighlight: "Transport planned around your pet’s well-being.",
       cards: [
         { place: "Asunción and Greater Asunción", label: "Capital", imageAlt: "Urban view of Asunción, Paraguay", copy: "Arrival through Silvio Pettirossi International Airport (ASU), with operational support for fast customs clearance.", route: "Short flights with direct connections from São Paulo and Curitiba." },

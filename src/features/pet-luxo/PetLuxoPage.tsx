@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ChevronRight, CircleAlert, Crown, HeartHandshake, ShieldCheck } from "lucide-react";
 import { AdaptiveHeader } from "../../components/ui/navigation";
 import { SiteFooter } from "../../components/ui/footer";
+import { PreFooterCta } from "../../components/ui/pre-footer-cta";
 import { AnalysisButton } from "../../components/ui/buttons";
 import { AnalysisModal, type AnalysisRouteContext } from "../../components/ui/analysis-modal";
 import { setPageMetadata } from "../../lib/seo";
@@ -88,6 +89,8 @@ export default function PetLuxoPage({ isLp = false }: { isLp?: boolean }) {
         <div><p className="ep-eyebrow">{ui.faqSection.eyebrow}</p><h2 className="ep-title-lg">{ui.faqSection.title}</h2></div>
         <div>{content.faqs.map(([question, answer]) => <details key={question}><summary>{question}<ChevronRight aria-hidden="true" /></summary><p>{answer}</p></details>)}</div>
       </div></section>
+
+      <PreFooterCta onStart={() => startPlanning("final")} />
     </main>
     <AnalysisModal open={analysisOpen} onClose={() => setAnalysisOpen(false)} initialRoute={analysisRoute} analyticsSource={analysisSource} />
     <SiteFooter onAnalysisClick={() => startPlanning("footer")} />
