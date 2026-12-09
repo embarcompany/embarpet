@@ -15,6 +15,7 @@ const PetLuxoPage = lazy(() => import("../features/pet-luxo/PetLuxoPage"));
 const PrivacyPage = lazy(() => import("../features/privacy/PrivacyPage"));
 import { getLocaleFromPath, locales, LocaleProvider, type Locale } from "../i18n/locale";
 import { WhatsAppFloat } from "../components/ui/whatsapp-float";
+import { CookieConsentBanner } from "../components/ui/cookie-consent";
 
 /** Application shell. Future routes should be composed here, never inside the design system. */
 export function App({ initialLocale = "pt-BR", initialPath = "/", initialSearch = "" }: { initialLocale?: Locale; initialPath?: string; initialSearch?: string }) {
@@ -44,6 +45,7 @@ export function App({ initialLocale = "pt-BR", initialPath = "/", initialSearch 
       <Suspense fallback={null}>{page}</Suspense>
       {/* No obrigado o único próximo passo é o botão do WhatsApp da página; o flutuante competiria com ele. */}
       {route === "/obrigado" ? null : <WhatsAppFloat />}
+      <CookieConsentBanner />
     </LocaleProvider>
   );
 }

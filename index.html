@@ -51,7 +51,8 @@
       }
     </script>
     <link rel="preload" href="/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
-      <!-- Google Tag Manager + Meta Pixel: o mesmo snippet de www.embarpet.com.br, para domínio e subdomínio dividirem o mesmo contêiner. Carrega na primeira interação. -->
+      <!-- Google Tag Manager + Meta Pixel: o mesmo snippet de www.embarpet.com.br. Só carrega depois do aceite de cookies
+           (LGPD): com aceite salvo, na primeira interação; sem escolha, quando a pessoa clica em Aceitar no aviso. -->
     <script>
   (function() {
     if (!window.location.protocol.startsWith('http')) return;
@@ -92,10 +93,17 @@
     }
 
     const events = ['scroll', 'touchstart', 'mousemove', 'keydown', 'click'];
-    events.forEach(e => window.addEventListener(e, initMarketing, { once: true, passive: true }));
+    // O aviso de cookies chama esta função quando a pessoa aceita.
+    window.__embarpLoadMarketing = initMarketing;
+    let consent = null;
+    try { consent = window.localStorage.getItem('embarp:cookie-consent'); } catch (error) { /* storage bloqueado: sem aceite */ }
+    if (consent === 'granted') {
+      window.__embarpConsentGranted = true;
+      events.forEach(e => window.addEventListener(e, initMarketing, { once: true, passive: true }));
+    }
   })();
   </script>
   </head>
   <body>
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-59RCBLT" height="0" width="0" style="display:none;visibility:hidden" loading="lazy"></iframe></noscript><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
+    <div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
 </html>
