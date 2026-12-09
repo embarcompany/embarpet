@@ -56,23 +56,19 @@
     <script>
   (function() {
     if (!window.location.protocol.startsWith('http')) return;
-    let loaded = false;
-
-    function initMarketing() {
-      if (loaded) return;
-      loaded = true;
-      
-      events.forEach(e => window.removeEventListener(e, initMarketing, { passive: true }));
-
-      // 1. Google Tag Manager (Disparo Imediato)
+    // Escolha por categoria: medição (Google Tag Manager) e anúncios (Meta Pixel).
+    var gtmLoaded = false, pixelLoaded = false;
+    function loadGtm() {
+      if (gtmLoaded) return; gtmLoaded = true;
       (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
       new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
       j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
       })(window,document,'script','dataLayer','GTM-59RCBLT');
-
-      // 2. Facebook Pixel (Escalonado em Tempo Ocioso para Evitar Long Tasks de CPU)
-      var loadMeta = function() {
+    }
+    function loadPixel() {
+      if (pixelLoaded) return; pixelLoaded = true;
+      var run = function() {
         !function(f,b,e,v,n,t,s)
         {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
         n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -84,22 +80,29 @@
         fbq('init', '775989102768970');
         fbq('track', 'PageView');
       };
-
-      if ('requestIdleCallback' in window) {
-        window.requestIdleCallback(loadMeta, { timeout: 1500 });
-      } else {
-        setTimeout(loadMeta, 250);
-      }
+      // Em tempo ocioso, para não disputar a CPU com a primeira tela.
+      if ('requestIdleCallback' in window) window.requestIdleCallback(run, { timeout: 1500 });
+      else setTimeout(run, 250);
     }
-
-    const events = ['scroll', 'touchstart', 'mousemove', 'keydown', 'click'];
-    // O aviso de cookies chama esta função quando a pessoa aceita.
-    window.__embarpLoadMarketing = initMarketing;
-    let consent = null;
-    try { consent = window.localStorage.getItem('embarp:cookie-consent'); } catch (error) { /* storage bloqueado: sem aceite */ }
-    if (consent === 'granted') {
-      window.__embarpConsentGranted = true;
-      events.forEach(e => window.addEventListener(e, initMarketing, { once: true, passive: true }));
+    // O aviso de cookies chama esta função com a escolha da pessoa.
+    window.__embarpLoadMarketing = function(choice) {
+      if (choice && choice.analytics) loadGtm();
+      if (choice && choice.ads) loadPixel();
+    };
+    var stored = null;
+    try {
+      var raw = window.localStorage.getItem('embarp:cookie-consent');
+      stored = raw === 'granted' ? { analytics: true, ads: true } : raw === 'denied' ? { analytics: false, ads: false } : raw ? JSON.parse(raw) : null;
+    } catch (error) { stored = null; /* storage bloqueado ou valor inválido: sem aceite */ }
+    if (stored && (stored.analytics || stored.ads)) {
+      window.__embarpConsentGranted = !!stored.analytics;
+      // Com aceite salvo, carrega na primeira interação (não pesa no carregamento da página).
+      var events = ['scroll', 'touchstart', 'mousemove', 'keydown', 'click'];
+      var start = function() {
+        events.forEach(function(e) { window.removeEventListener(e, start); });
+        window.__embarpLoadMarketing(stored);
+      };
+      events.forEach(function(e) { window.addEventListener(e, start, { once: true, passive: true }); });
     }
   })();
   </script>

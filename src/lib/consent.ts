@@ -1,23 +1,30 @@
 /**
- * Escolha de cookies (LGPD). Sem aceite, Google Tag Manager e Meta Pixel não carregam e os
- * eventos de conversão não vão para o dataLayer. Com aceite, o loader do index.html carrega os
- * dois e trackConversionEvent passa a enviar.
+ * Escolha de cookies (LGPD), por categoria:
+ * - analytics: Google Tag Manager e os eventos de conversão no dataLayer;
+ * - ads: Meta Pixel.
+ * Sem escolha, nada carrega. O loader do index.html lê a mesma chave na próxima visita.
  */
-export type CookieConsent = "granted" | "denied";
+export type CookieConsent = { analytics: boolean; ads: boolean };
 
 const STORAGE_KEY = "embarp:cookie-consent";
 export const OPEN_CONSENT_EVENT = "embarp:open-cookie-consent";
+export const ACCEPT_ALL: CookieConsent = { analytics: true, ads: true };
+export const ONLY_NECESSARY: CookieConsent = { analytics: false, ads: false };
 
 declare global {
   interface Window {
-    __embarpLoadMarketing?: () => void;
+    __embarpLoadMarketing?: (choice: CookieConsent) => void;
   }
 }
 
 export function readConsent(): CookieConsent | null {
   try {
-    const value = window.localStorage.getItem(STORAGE_KEY);
-    return value === "granted" || value === "denied" ? value : null;
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (raw === "granted") return ACCEPT_ALL; // valor da primeira versão do aviso
+    if (raw === "denied") return ONLY_NECESSARY;
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<CookieConsent>;
+    return { analytics: parsed.analytics === true, ads: parsed.ads === true };
   } catch {
     return null;
   }
@@ -25,12 +32,12 @@ export function readConsent(): CookieConsent | null {
 
 export function saveConsent(choice: CookieConsent) {
   try {
-    window.localStorage.setItem(STORAGE_KEY, choice);
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(choice));
   } catch {
     // storage bloqueado: a escolha vale só nesta visita
   }
-  window.__embarpConsentGranted = choice === "granted";
-  if (choice === "granted") window.__embarpLoadMarketing?.();
+  window.__embarpConsentGranted = choice.analytics;
+  window.__embarpLoadMarketing?.(choice);
 }
 
 /** Reabre o aviso (link "Cookies" do rodapé). */
