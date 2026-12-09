@@ -13,6 +13,7 @@ export type DestinationUi = {
   /** Separador entre trechos de título montados por partes: " " ou "" (japonês). */
   space: string;
   analysisCta: string;
+  sectionCtas: { services: string; reviews: string; context: string };
   whatsappCta: string;
   nav: { authority: string; method: string; stories: string };
   brazil: string;
@@ -103,6 +104,7 @@ type ModalityCopy = { title: string; copy: string; imageAlt: string };
 const ptBR: DestinationUi = {
   space: " ",
   analysisCta: "Quero minha análise grátis",
+  sectionCtas: { services: "Montar o plano da minha rota", reviews: "Quero esse cuidado para o meu pet", context: "Ver o que vale para a minha data" },
   whatsappCta: "Falar com a equipe",
   nav: { authority: "Por que a Embarpet", method: "Como ajudamos", stories: "Histórias" },
   brazil: "Brasil",
@@ -250,6 +252,7 @@ const ptBR: DestinationUi = {
 const en: DestinationUi = {
   space: " ",
   analysisCta: "Get my free assessment",
+  sectionCtas: { services: "Build my route plan", reviews: "I want this care for my pet", context: "See what applies to my date" },
   whatsappCta: "Talk to the team",
   nav: { authority: "Why Embarpet", method: "How we help", stories: "Stories" },
   brazil: "Brazil",
@@ -397,6 +400,7 @@ const en: DestinationUi = {
 const es: DestinationUi = {
   space: " ",
   analysisCta: "Quiero mi análisis gratis",
+  sectionCtas: { services: "Armar el plan de mi ruta", reviews: "Quiero este cuidado para mi mascota", context: "Ver qué aplica a mi fecha" },
   whatsappCta: "Hablar con el equipo",
   nav: { authority: "Por qué Embarpet", method: "Cómo ayudamos", stories: "Historias" },
   brazil: "Brasil",
@@ -544,6 +548,7 @@ const es: DestinationUi = {
 const ja: DestinationUi = {
   space: "",
   analysisCta: "無料診断を受ける",
+  sectionCtas: { services: "ルートの計画を相談する", reviews: "同じサポートを受けたい", context: "自分の時期に必要なことを確認" },
   whatsappCta: "チームに相談する",
   nav: { authority: "Embarpetが選ばれる理由", method: "サポート内容", stories: "渡航ストーリー" },
   brazil: "ブラジル",

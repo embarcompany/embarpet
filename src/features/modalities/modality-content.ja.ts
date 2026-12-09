@@ -181,13 +181,13 @@ export const modalityStorytellingJa: Record<ModalitySlug, ModalityStorytelling> 
   "bagagem-acompanhada": {
     reassuranceTitle: "予約の前に、",
     reassuranceTitleHighlight: "航空会社・ルート・クレートを確認します",
-    reassuranceCopy: "国際的な輸送基準に沿った、与圧・空調管理されたエリアでの輸送を前提に、予約前にルート、体の大きさ、犬種・猫種を確認します。",
+    reassuranceCopy: "予約の前に、ルート、体の大きさ、犬種・猫種を確認します。ペットは一般貨物とは分けられた、与圧・空調管理された貨物室のエリアで移動します。",
     reassurancePoints: ["一般貨物とは分けられた、与圧・空調管理されたエリア", "極端な気温を避けるため、時間帯とルートを確認", "短頭種（鼻の短い犬・猫）の制限を確認", "ご家族と同じ便・旅程に合わせた予約"],
   },
   "compartimento-de-cargas": {
-    reassuranceTitle: "空調管理されたエリアで、",
-    reassuranceTitleHighlight: "ペットを安全に送り出す",
-    reassuranceCopy: "国際的な動物輸送の基準に沿った与圧エリアでの輸送を前提に、予約前にルート、犬種・猫種、渡航日を確認します。",
+    reassuranceTitle: "予約の前に、",
+    reassuranceTitleHighlight: "ルート・犬種・渡航日を確認します",
+    reassuranceCopy: "予約の前に、ルート、犬種・猫種、渡航日を確認します。ペットは一般貨物とは分けられた、気圧と温度が管理された貨物室のエリアで移動します。",
     reassurancePoints: ["国際基準に沿った、与圧・空調管理されたエリア", "猛暑や厳寒を避けるため、日程と時間帯を確認", "短頭種（鼻の短い犬・猫）の制限を確認", "IATA基準に適合した輸送用クレート"],
   },
   "suporte-emocional": {
@@ -207,7 +207,7 @@ export const modalityPageCopyJa: ModalityPageCopy = {
   reassuranceEyebrow: "しっかりとした確認で変わること",
   processEyebrow: "最初のご相談から出発まで",
   processTitle: "すべてのステップは、判断を明確にするためにあります",
-  decisionEyebrow: "適しているケース",
+  decisionEyebrow: "選ぶ前に",
   faqEyebrow: (label) => `${label}についてのご質問`,
   faqTitle: "決める前に知っておきたいこと",
   faqSupportTitle: "まだ疑問がありますか？",

@@ -63,7 +63,7 @@ export const modalityPageCopyPtBr: ModalityPageCopy = {
   reassuranceEyebrow: "O que muda com uma boa análise",
   processEyebrow: "Do primeiro contato ao embarque",
   processTitle: "Cada etapa existe para dar clareza à decisão",
-  decisionEyebrow: "Quando ela pode fazer sentido",
+  decisionEyebrow: "Antes de escolher",
   faqEyebrow: (label) => `Dúvidas sobre ${label.toLocaleLowerCase("pt-BR")}`,
   faqTitle: "Respostas antes de decidir",
   faqSupportTitle: "Ainda com dúvidas?",
@@ -162,13 +162,13 @@ export const modalityStorytelling: Record<ModalitySlug, ModalityStorytelling> = 
   "bagagem-acompanhada": {
     reassuranceTitle: "Companhia, rota e caixa são conferidas",
     reassuranceTitleHighlight: "antes de qualquer reserva",
-    reassuranceCopy: "Avaliamos rota, porte e raça antes da reserva, na mesma área pressurizada e climatizada usada em padrões internacionais de transporte.",
+    reassuranceCopy: "Avaliamos rota, porte e raça antes de reservar. O pet segue na área do porão pressurizada e climatizada, separada da carga comum.",
     reassurancePoints: ["Área pressurizada e climatizada, separada da carga comum", "Horário e rota avaliados para evitar temperaturas extremas", "Restrição avaliada para raças de focinho curto (braquicefálicas)", "Reserva alinhada ao mesmo voo e itinerário da família"],
   },
   "compartimento-de-cargas": {
-    reassuranceTitle: "Envie seu pet com a nossa equipe ao lado",
-    reassuranceTitleHighlight: "na área com temperatura controlada",
-    reassuranceCopy: "Avaliamos rota, raça e a data escolhida antes da reserva, na mesma área pressurizada usada em padrões internacionais de transporte de animais vivos.",
+    reassuranceTitle: "Rota, raça e data são conferidas",
+    reassuranceTitleHighlight: "antes da reserva",
+    reassuranceCopy: "Avaliamos rota, raça e data antes de reservar. O pet viaja na área do porão com pressão e temperatura controladas, separada da carga comum.",
     reassurancePoints: ["Área pressurizada e climatizada, dentro de padrões internacionais", "Datas e horários avaliados para evitar calor ou frio extremos", "Restrição avaliada para raças de focinho curto (braquicefálicas)", "Caixa de transporte aprovada conforme padrão IATA"],
   },
   "suporte-emocional": {

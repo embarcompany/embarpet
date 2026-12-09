@@ -80,7 +80,7 @@ export function DestinationPage({ destination: baseDestination, isLp = false }: 
     <AdaptiveHeader logoSrc="/brand/embarpet_full_logo_word-white_support-cyan_tagline-cyan.svg" isLp={isLp} sections={pageNavigation} ctaLabel={ui.analysisCta} onCtaClick={() => startPlanning("header")} />
     <main className="ep-destination-lp">
       <HeroPlannerSection destination={destination} period={period} routeInverted={routeInverted} heroVisible={heroVisible} heroRef={heroRef} onPeriodChange={setPeriod} onToggleRoute={() => setRouteInverted((current) => !current)} onEditDestination={() => startPlanning("route_edit")} onStartPlanning={() => startPlanning()} />
-      <AuthoritySection onStartPlanning={() => startPlanning("authority")} />
+      <AuthoritySection />
       <ServicesSection destination={destination} onStartPlanning={() => startPlanning("services")} />
       <RiskSection />
       <AiWarningSection />
@@ -88,8 +88,8 @@ export function DestinationPage({ destination: baseDestination, isLp = false }: 
       <ModalitiesSection onStartPlanning={() => startPlanning("modalities")} />
       <GoogleReviewsSection onStartPlanning={() => startPlanning("google_reviews")} />
       <WhatsappSupportSection onStartPlanning={() => startPlanning("whatsapp")} />
-      <ComparisonSection onStartPlanning={() => startPlanning("comparison")} />
-      <EmbarkationMosaicSection onStartPlanning={() => startPlanning("embarkations")} />
+      <ComparisonSection />
+      <EmbarkationMosaicSection />
       <PetLuxoSection />
       <DestinationContextSection destination={destination} onStartPlanning={() => startPlanning("context")} />
       <FaqSection destination={destination} onStartPlanning={() => startPlanning("faq")} />

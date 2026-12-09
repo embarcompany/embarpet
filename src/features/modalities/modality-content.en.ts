@@ -181,13 +181,13 @@ export const modalityStorytellingEn: Record<ModalitySlug, ModalityStorytelling> 
   "bagagem-acompanhada": {
     reassuranceTitle: "Airline, route and crate are checked",
     reassuranceTitleHighlight: "before any booking",
-    reassuranceCopy: "We review the route, size and breed before booking, in the same pressurized and climate-controlled area used under international transport standards.",
+    reassuranceCopy: "We review the route, size and breed before booking. Your pet travels in the pressurized, climate-controlled hold area, separate from regular cargo.",
     reassurancePoints: ["Pressurized, climate-controlled area, separate from regular cargo", "Flight time and route reviewed to avoid extreme temperatures", "Restrictions reviewed for short-nosed (brachycephalic) breeds", "Booking aligned with your family's flight and itinerary"],
   },
   "compartimento-de-cargas": {
-    reassuranceTitle: "Send your pet with our team by their side",
-    reassuranceTitleHighlight: "in the aircraft's climate-controlled area",
-    reassuranceCopy: "We review the route, breed and travel date before booking, in the same pressurized area used under international standards for live animal transport.",
+    reassuranceTitle: "Route, breed and date are checked",
+    reassuranceTitleHighlight: "before booking",
+    reassuranceCopy: "We review the route, breed and travel date before booking. Your pet travels in the hold area with controlled pressure and temperature, separate from regular cargo.",
     reassurancePoints: ["Pressurized, climate-controlled area within international standards", "Dates and times reviewed to avoid extreme heat or cold", "Restrictions reviewed for short-nosed (brachycephalic) breeds", "Travel crate approved to IATA standards"],
   },
   "suporte-emocional": {
@@ -207,7 +207,7 @@ export const modalityPageCopyEn: ModalityPageCopy = {
   reassuranceEyebrow: "What a good assessment changes",
   processEyebrow: "From first contact to departure",
   processTitle: "Every step is there to make the decision clear",
-  decisionEyebrow: "When it can make sense",
+  decisionEyebrow: "Before you choose",
   faqEyebrow: (label) => `Questions about ${label.toLocaleLowerCase("en")}`,
   faqTitle: "Answers before you decide",
   faqSupportTitle: "Still have questions?",

@@ -20,7 +20,7 @@
 /* --------------------------------------------------------------------------
    0. UNIFIED EYEBROW DESIGN SYSTEM TOKEN
    -------------------------------------------------------------------------- */
-.ep-about-page-v2 .ep-eyebrow { display: inline-flex;align-items: center;gap: 6px;color: var(--ep-teal);font-size: 11px;font-weight: 700;letter-spacing: 0.04em;text-transform:none;line-height: 1;width: max-content; }
+.ep-about-page-v2 .ep-eyebrow { display: inline-flex;align-items: center;gap: 6px;color: var(--ep-teal);font-size: 12px;font-weight: 700;letter-spacing: 0.04em;text-transform:none;line-height: 1;width: max-content; }
 
 .ep-about-page-v2 .ep-eyebrow svg {
   color: var(--ep-turq-deep);
@@ -65,6 +65,10 @@
   color: var(--ep-teal);
 }
 
+.ep-about-centered-hero .ep-hero-highlight {
+  color: var(--ep-turq-text);
+}
+
 .ep-about-centered-hero__actions {
   display: flex;
   align-items: center;
@@ -94,7 +98,6 @@
   background: rgba(0, 157, 172, 0.08);
   border-color: var(--ep-teal);
   color: var(--ep-teal);
-  transform: translateY(-2px);
 }
 
 .ep-about-centered-hero__actions .ep-button--outline svg {
@@ -164,7 +167,7 @@
   align-items: center;
   justify-content: flex-start;
   padding: clamp(48px, 6vw, 92px) clamp(24px, 5vw, 76px);
-  background: linear-gradient(135deg, #007682 0%, #009dac 50%, #00b5c2 100%);
+  background: var(--ep-teal-soft);
   color: #ffffff;
 }
 
@@ -187,6 +190,7 @@
 }
 
 .ep-about-split-origin__title em {
+  background: transparent;
   color: var(--ep-lime);
   font-style: normal;
 }
@@ -233,7 +237,7 @@
    -------------------------------------------------------------------------- */
 .ep-about-pillars-section {
   padding-block: clamp(72px, 8vw, 108px);
-  background: linear-gradient(135deg, #05434a 0%, #033238 100%);
+  background: var(--ep-teal);
   color: #ffffff;
 }
 
@@ -248,6 +252,21 @@
 
 .ep-about-pillars-header .ep-eyebrow { color: var(--ep-lime); }
 
+.ep-about-pillars-header__title {
+  color: #ffffff;
+  margin-top: 12px;
+}
+
+.ep-about-pillars-header__title em {
+  background: transparent;
+  color: var(--ep-lime);
+  font-style: normal;
+}
+
+.ep-about-pillars-header__intro {
+  color: rgba(255, 255, 255, 0.82);
+}
+
 .ep-about-pillars-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -257,15 +276,14 @@
 .ep-about-pillar-card {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 20px;
+  border-radius: var(--ep-radius-lg, 14px);
   padding: 28px 24px;
   display: flex;
   flex-direction: column;
-  transition: transform 0.25s ease, background 0.25s ease;
+  transition: background 0.25s ease;
 }
 
 .ep-about-pillar-card:hover {
-  transform: translateY(-2px);
   background: rgba(255, 255, 255, 0.08);
 }
 
@@ -286,7 +304,7 @@
 }
 
 .ep-about-pillar-card__label {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   text-transform:none;
   letter-spacing: 0.06em;
@@ -323,8 +341,8 @@
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  font-size: 12px;
-  line-height: 1.45;
+  font-size: 14px;
+  line-height: 1.5;
   color: rgba(255, 255, 255, 0.85);
 }
 
@@ -373,6 +391,12 @@
   margin: 0 0 14px;
 }
 
+.ep-about-methodology-header .ep-title-lg em {
+  background: transparent;
+  color: var(--ep-turq-text);
+  font-style: normal;
+}
+
 .ep-about-methodology-header .ep-copy {
   max-width: 580px;
   margin: 0;
@@ -401,7 +425,7 @@
 
 .ep-about-centered-timeline__bar {
   width: 100%;
-  background: linear-gradient(180deg, var(--ep-turq) 0%, var(--ep-turq-deep) 50%, var(--ep-teal) 100%);
+  background: var(--ep-turq-deep);
   border-radius: 999px;
   transition: height 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -466,7 +490,7 @@
   width: calc(50% - 40px);
   background: #ffffff;
   border: 1px solid rgba(0, 73, 77, 0.1);
-  border-radius: 18px;
+  border-radius: var(--ep-radius-lg, 14px);
   padding: 22px 24px;
   transition:0.25s cubic-bezier(0.2, 0.8, 0.2, 1);transition-property:color,background-color,border-color,opacity,transform;
 }
@@ -474,8 +498,6 @@
 .ep-about-timeline-item:hover .ep-about-timeline-item__card,
 .ep-about-timeline-item.is-active .ep-about-timeline-item__card {
   border-color: var(--ep-turq);
-  background: linear-gradient(145deg, #ffffff 0%, #f7fcfa 100%);
-  transform: translateY(-2px);
 }
 
 .ep-about-timeline-item__card-head {
@@ -505,11 +527,11 @@
 
 .ep-about-timeline-item__eyebrow {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   text-transform:none;
   letter-spacing: 0.06em;
-  color: var(--ep-turq-deep);
+  color: var(--ep-turq-text);
   margin-bottom: 2px;
 }
 
@@ -523,9 +545,9 @@
 }
 
 .ep-about-timeline-item__subtitle {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
-  color: var(--ep-turq-deep);
+  color: var(--ep-turq-text);
   margin: 0;
   line-height: 1.4;
 }
@@ -566,7 +588,7 @@
 .ep-about-split-authority__col-left {
   display: flex;
   flex-direction: column;
-  background: linear-gradient(135deg, #007682 0%, #009dac 50%, #00b5c2 100%);
+  background: var(--ep-teal-soft);
   color: #ffffff;
   height: 100%;
 }
@@ -594,6 +616,7 @@
 }
 
 .ep-about-split-authority__title em {
+  background: transparent;
   color: var(--ep-lime);
   font-style: normal;
 }
@@ -742,7 +765,7 @@
   .ep-about-timeline-item__node {
     width: 36px;
     height: 36px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .ep-about-timeline-item__card {
     width: calc(100% - 48px);
@@ -783,3 +806,21 @@
 .ep-about-main strong { font-weight:700; }
 .ep-about-main .ep-final-fly-in h2 { font-size:clamp(28px,calc(1.8vw + 16px),46px) !important; line-height:1.08 !important; }
 .ep-about-main .ep-case-carousel__heading h2 { font-size:clamp(26px,8vw,32px) !important; }
+
+/* Galeria: botão de pausa (WCAG 2.2.2) */
+.ep-about-page-v2 .ep-embarkation-marquee { position: relative; }
+.ep-embarkation-marquee__toggle {
+  position: absolute;
+  right: 16px;
+  bottom: 24px;
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ep-about-centered-timeline__bar,
+  .ep-about-timeline-item__node,
+  .ep-about-timeline-item__card,
+  .ep-about-pillar-card { transition: none; }
+  .ep-about-timeline-item.is-passed .ep-about-timeline-item__node,
+  .ep-about-timeline-item.is-active .ep-about-timeline-item__node { transform: none; }
+}

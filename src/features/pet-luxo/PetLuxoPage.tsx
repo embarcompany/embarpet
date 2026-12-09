@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { ChevronRight, CircleAlert, Crown, HeartHandshake, ShieldCheck } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { CalendarCheck, ChevronRight, CircleAlert, PawPrint, Route, ShieldCheck } from "lucide-react";
 import { AdaptiveHeader } from "../../components/ui/navigation";
 import { SiteFooter } from "../../components/ui/footer";
 import { PreFooterCta } from "../../components/ui/pre-footer-cta";
@@ -9,10 +9,11 @@ import { setPageMetadata } from "../../lib/seo";
 import { contentLocale, useLocale } from "../../i18n/locale";
 import { petLuxoContent, petLuxoSeo, petLuxoUi } from "./pet-luxo-content";
 
-const eligibilityIcons = [Crown, HeartHandshake, ShieldCheck];
+const eligibilityIcons = [PawPrint, Route, CalendarCheck];
 
 export default function PetLuxoPage({ isLp = false }: { isLp?: boolean }) {
   const [analysisOpen, setAnalysisOpen] = useState(false);
+  const heroVideoRef = useRef<HTMLVideoElement>(null);
   const [analysisSource, setAnalysisSource] = useState("pet_luxo_hero");
   const analysisRoute: AnalysisRouteContext = {};
   const { locale, path } = useLocale();
@@ -23,6 +24,11 @@ export default function PetLuxoPage({ isLp = false }: { isLp?: boolean }) {
   const canonicalPath = path("/pet-luxo");
 
   useEffect(() => setPageMetadata({ title: seo.title, description: seo.description, canonicalPath }), [seo, canonicalPath]);
+
+  // Respeita prefers-reduced-motion: o vídeo do herói fica parado no poster.
+  useEffect(() => {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) heroVideoRef.current?.pause();
+  }, []);
 
   const startPlanning = (placement = "hero") => {
     setAnalysisSource(`pet_luxo_${placement}`);
@@ -48,7 +54,7 @@ export default function PetLuxoPage({ isLp = false }: { isLp?: boolean }) {
             <ul className="ep-petluxo-hero__facts">{content.hero.heroFacts.map((fact) => <li key={fact}><ShieldCheck size={14} aria-hidden="true" />{fact}</li>)}</ul>
           </div>
           <div className="ep-petluxo-hero__media">
-            <video poster="/embarpet-pet-luxo-real.jpeg" aria-label={ui.heroVideoLabel} autoPlay loop muted playsInline preload="metadata">
+            <video ref={heroVideoRef} poster="/embarpet-pet-luxo-real.jpeg" aria-label={ui.heroVideoLabel} autoPlay loop muted playsInline preload="metadata">
               <source src="/embarpet-petluxo-preview-5s.webm" type="video/webm" />
               <source src="/embarpet-petluxo-preview-5s.mp4" type="video/mp4" />
             </video>
@@ -62,7 +68,7 @@ export default function PetLuxoPage({ isLp = false }: { isLp?: boolean }) {
       </div></section>
 
       <section className="ep-section ep-petluxo-process" id="processo"><div className="ep-container">
-        <div><p className="ep-eyebrow">{content.process.eyebrow}</p><h2 className="ep-title-lg">{content.process.title}</h2><p className="ep-copy">{content.process.copy}</p></div>
+        <div className="ep-petluxo-heading"><p className="ep-eyebrow">{content.process.eyebrow}</p><h2 className="ep-title-lg">{content.process.title}</h2><p className="ep-copy">{content.process.copy}</p></div>
         <ol className="ep-petluxo-process__steps">{content.process.steps.map((step) => <li key={step.number}><span>{step.number}</span><h3>{step.title}</h3><p>{step.copy}</p></li>)}</ol>
       </div></section>
 
@@ -72,7 +78,7 @@ export default function PetLuxoPage({ isLp = false }: { isLp?: boolean }) {
       </div></section>
 
       <section className="ep-section"><div className="ep-container">
-        <div><p className="ep-eyebrow">{ui.authority.eyebrow}</p><h2 className="ep-title-lg">{ui.authority.title}</h2></div>
+        <div className="ep-petluxo-heading"><p className="ep-eyebrow">{ui.authority.eyebrow}</p><h2 className="ep-title-lg">{ui.authority.title}</h2></div>
         <div className="ep-petluxo-authority__grid">
           <div><strong>{ui.authority.tripsValue}</strong><span>{ui.authority.tripsLabel}</span></div>
           <div><strong>{ui.authority.ratingValue}</strong><span>{ui.authority.ratingLabel}</span></div>
@@ -81,12 +87,12 @@ export default function PetLuxoPage({ isLp = false }: { isLp?: boolean }) {
       </div></section>
 
       <section className="ep-section"><div className="ep-container">
-        <div><p className="ep-eyebrow">{ui.casesSection.eyebrow}</p><h2 className="ep-title-lg">{ui.casesSection.title}</h2></div>
+        <div className="ep-petluxo-heading"><p className="ep-eyebrow">{ui.casesSection.eyebrow}</p><h2 className="ep-title-lg">{ui.casesSection.title}</h2></div>
         <div className="ep-petluxo-cases__grid">{content.cases.map((item) => <figure key={item.image}><img src={item.image} alt={item.alt} loading="lazy" /><figcaption>{item.label}</figcaption></figure>)}</div>
       </div></section>
 
       <section className="ep-section ep-petluxo-faq"><div className="ep-container ep-petluxo-faq__grid">
-        <div><p className="ep-eyebrow">{ui.faqSection.eyebrow}</p><h2 className="ep-title-lg">{ui.faqSection.title}</h2></div>
+        <div className="ep-petluxo-heading"><p className="ep-eyebrow">{ui.faqSection.eyebrow}</p><h2 className="ep-title-lg">{ui.faqSection.title}</h2></div>
         <div>{content.faqs.map(([question, answer]) => <details key={question}><summary>{question}<ChevronRight aria-hidden="true" /></summary><p>{answer}</p></details>)}</div>
       </div></section>
 

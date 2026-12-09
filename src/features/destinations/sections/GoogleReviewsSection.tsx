@@ -52,6 +52,6 @@ export function GoogleReviewsSection({ onStartPlanning }: { onStartPlanning: () 
       <ReviewTrack reviews={googleReviews.slice(0, 3)} />
       <ReviewTrack reviews={googleReviews.slice(3)} reverse />
     </div>
-    <div className="ep-us-google-reviews__cta"><AnalysisButton onClick={onStartPlanning}>{ui.analysisCta}</AnalysisButton></div>
+    <div className="ep-us-google-reviews__cta"><AnalysisButton onClick={onStartPlanning}>{ui.sectionCtas.reviews}</AnalysisButton></div>
   </section>;
 }

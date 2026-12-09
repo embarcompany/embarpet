@@ -17,6 +17,8 @@ export type AboutContent = {
   /** Eight entries, matched by index to the gallery photos in AboutPage. */
   marquee: {
     ariaLabel: string;
+    pauseLabel: string;
+    playLabel: string;
     items: [
       { alt: string; destination: string },
       { alt: string; destination: string },
@@ -132,6 +134,7 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
     pageNavigation: { story: "Nossa história", method: "Como atuamos", cases: "Casos reais" },
     marquee: {
       ariaLabel: "Galeria de embarques internacionais de pets",
+      pauseLabel: "Pausar galeria", playLabel: "Continuar galeria",
       items: [
         { alt: "Pet e caixa de transporte prontos para o embarque", destination: "Canadá" },
         { alt: "Pet em deslocamento para o aeroporto", destination: "Portugal" },
@@ -242,6 +245,7 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
     pageNavigation: { story: "Our story", method: "How we work", cases: "Family stories" },
     marquee: {
       ariaLabel: "Gallery of international pet journeys",
+      pauseLabel: "Pause gallery", playLabel: "Play gallery",
       items: [
         { alt: "Pet and travel crate ready for boarding", destination: "Canada" },
         { alt: "Pet on the way to the airport", destination: "Portugal" },
@@ -352,6 +356,7 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
     pageNavigation: { story: "Nuestra historia", method: "Cómo trabajamos", cases: "Casos reales" },
     marquee: {
       ariaLabel: "Galería de viajes internacionales de mascotas",
+      pauseLabel: "Pausar galería", playLabel: "Reanudar galería",
       items: [
         { alt: "Mascota y transportín listos para el embarque", destination: "Canadá" },
         { alt: "Mascota de camino al aeropuerto", destination: "Portugal" },
@@ -462,6 +467,7 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
     pageNavigation: { story: "私たちの歩み", method: "サポートの流れ", cases: "実際の事例" },
     marquee: {
       ariaLabel: "ペットの国際渡航ギャラリー",
+      pauseLabel: "ギャラリーを一時停止", playLabel: "ギャラリーを再生",
       items: [
         { alt: "搭乗の準備が整ったペットとキャリー", destination: "カナダ" },
         { alt: "空港へ向かうペット", destination: "ポルトガル" },

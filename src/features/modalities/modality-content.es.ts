@@ -181,13 +181,13 @@ export const modalityStorytellingEs: Record<ModalitySlug, ModalityStorytelling> 
   "bagagem-acompanhada": {
     reassuranceTitle: "Aerolínea, ruta y caja se comprueban",
     reassuranceTitleHighlight: "antes de cualquier reserva",
-    reassuranceCopy: "Evaluamos la ruta, el tamaño y la raza antes de reservar, en la misma área presurizada y climatizada que exigen los estándares internacionales de transporte.",
+    reassuranceCopy: "Evaluamos la ruta, el tamaño y la raza antes de reservar. Tu mascota viaja en el área presurizada y climatizada de la bodega, separada de la carga común.",
     reassurancePoints: ["Área presurizada y climatizada, separada de la carga común", "Horario y ruta evaluados para evitar temperaturas extremas", "Restricción evaluada para razas de hocico corto (braquicéfalas)", "Reserva alineada con el mismo vuelo e itinerario de la familia"],
   },
   "compartimento-de-cargas": {
-    reassuranceTitle: "Envía a tu mascota con nuestro equipo al lado",
-    reassuranceTitleHighlight: "en el área climatizada del avión",
-    reassuranceCopy: "Evaluamos la ruta, la raza y la fecha elegida antes de reservar, en la misma área presurizada que exigen los estándares internacionales de transporte de animales vivos.",
+    reassuranceTitle: "Ruta, raza y fecha se comprueban",
+    reassuranceTitleHighlight: "antes de reservar",
+    reassuranceCopy: "Evaluamos la ruta, la raza y la fecha antes de reservar. Tu mascota viaja en el área de la bodega con presión y temperatura controladas, separada de la carga común.",
     reassurancePoints: ["Área presurizada y climatizada, dentro de estándares internacionales", "Fechas y horarios evaluados para evitar calor o frío extremos", "Restricción evaluada para razas de hocico corto (braquicéfalas)", "Caja de transporte aprobada según el estándar IATA"],
   },
   "suporte-emocional": {
@@ -207,7 +207,7 @@ export const modalityPageCopyEs: ModalityPageCopy = {
   reassuranceEyebrow: "Lo que cambia con un buen análisis",
   processEyebrow: "Del primer contacto al embarque",
   processTitle: "Cada etapa existe para dar claridad a la decisión",
-  decisionEyebrow: "Cuándo puede tener sentido",
+  decisionEyebrow: "Antes de elegir",
   faqEyebrow: (label) => `Preguntas sobre ${label.toLocaleLowerCase("es")}`,
   faqTitle: "Respuestas antes de decidir",
   faqSupportTitle: "¿Todavía tienes dudas?",

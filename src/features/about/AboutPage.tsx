@@ -8,6 +8,8 @@ import {
   Compass,
   Eye,
   Heart,
+  Pause,
+  Play,
   HeartHandshake,
   Luggage,
   PawPrint,
@@ -42,6 +44,18 @@ function EmbarkationMarquee({ content }: { content: AboutContent["marquee"] }) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const rails = [0, 1];
+  const [isPaused, setIsPaused] = useState(false);
+  const pausedRef = useRef(false);
+  const hoverRef = useRef(false);
+
+  useEffect(() => {
+    pausedRef.current = isPaused;
+  }, [isPaused]);
+
+  useEffect(() => {
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motionQuery.matches) setIsPaused(true);
+  }, []);
 
   useEffect(() => {
     const viewport = viewportRef.current;
@@ -54,9 +68,6 @@ function EmbarkationMarquee({ content }: { content: AboutContent["marquee"] }) {
     let lastFrame = performance.now();
     let railWidth = rail.getBoundingClientRect().width;
     let isVisible = true;
-    let isDragging = false;
-    let velocity = 0;
-    let resumeAt = 0;
     const speed = 46;
 
     const normalizeOffset = () => {
@@ -68,14 +79,8 @@ function EmbarkationMarquee({ content }: { content: AboutContent["marquee"] }) {
     const render = (now: number) => {
       const elapsed = Math.min(now - lastFrame, 40);
       lastFrame = now;
-      if (isVisible && !document.hidden && railWidth > 0 && !isDragging) {
-        if (Math.abs(velocity) > 0.015) {
-          offset += velocity * elapsed;
-          velocity *= Math.pow(0.9, elapsed / 16.67);
-        } else if (now >= resumeAt) {
-          velocity = 0;
-          offset -= (elapsed / 1000) * speed;
-        }
+      if (isVisible && !document.hidden && railWidth > 0 && !pausedRef.current && !hoverRef.current) {
+        offset -= (elapsed / 1000) * speed;
         normalizeOffset();
         track.style.transform = `translate3d(${offset}px,0,0)`;
       }
@@ -102,7 +107,22 @@ function EmbarkationMarquee({ content }: { content: AboutContent["marquee"] }) {
   }, []);
 
   return (
-    <section className="ep-embarkation-marquee" aria-label={content.ariaLabel} ref={viewportRef}>
+    <section
+      className="ep-embarkation-marquee"
+      aria-label={content.ariaLabel}
+      ref={viewportRef}
+      onPointerEnter={(event) => { if (event.pointerType === "mouse") hoverRef.current = true; }}
+      onPointerLeave={() => { hoverRef.current = false; }}
+    >
+      <button
+        type="button"
+        className="ep-ds-icon-button ep-ds-icon-button--lg ep-embarkation-marquee__toggle"
+        aria-label={isPaused ? content.playLabel : content.pauseLabel}
+        aria-pressed={isPaused}
+        onClick={() => setIsPaused((value) => !value)}
+      >
+        {isPaused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
+      </button>
       <div className="ep-embarkation-marquee__track" ref={trackRef}>
         {rails.map((railIndex) => (
           <div key={railIndex} className="ep-embarkation-marquee__rail" aria-hidden={railIndex === 1}>
@@ -206,7 +226,7 @@ function CenteredMethodologyTimeline({ content }: { content: AboutContent["metho
               className={`ep-about-timeline-item ${isEven ? "is-left" : "is-right"} ${isPassed ? "is-passed" : ""} ${isCurrent ? "is-active" : ""}`}
             >
               {/* Central Node Badge with Number */}
-              <div className="ep-about-timeline-item__center">
+              <div className="ep-about-timeline-item__center" aria-hidden="true">
                 <div className="ep-about-timeline-item__node">
                   <span>{step.number}</span>
                 </div>
@@ -215,7 +235,7 @@ function CenteredMethodologyTimeline({ content }: { content: AboutContent["metho
               {/* Minimal Card */}
               <div className="ep-about-timeline-item__card">
                 <div className="ep-about-timeline-item__card-head">
-                  <div className="ep-about-timeline-item__card-icon">
+                  <div className="ep-about-timeline-item__card-icon" aria-hidden="true">
                     <Icon size={18} strokeWidth={2.2} />
                   </div>
                   <div>
@@ -330,7 +350,7 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
                 <span className="ep-eyebrow ep-eyebrow--dark">{content.origin.eyebrow}</span>
                 
                 <h2 className="ep-title-lg ep-about-split-origin__title">
-                  {content.origin.title.lead}{content.origin.title.em}
+                  {content.origin.title.lead}<em>{content.origin.title.em}</em>
                 </h2>
 
                 <div className="ep-about-split-origin__text-body">
@@ -358,10 +378,10 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
           <div className="ep-container">
             <div className="ep-about-pillars-header">
               <span className="ep-eyebrow">{content.pillars.eyebrow}</span>
-              <h2 className="ep-title-lg" style={{ color: "#ffffff", marginTop: "12px" }}>
-                {content.pillars.title.lead}{content.pillars.title.em}
+              <h2 className="ep-title-lg ep-about-pillars-header__title">
+                {content.pillars.title.lead}<em>{content.pillars.title.em}</em>
               </h2>
-              <p className="ep-copy" style={{ color: "rgba(255, 255, 255, 0.82)" }}>
+              <p className="ep-copy ep-about-pillars-header__intro">
                 {content.pillars.intro}
               </p>
             </div>
@@ -427,7 +447,7 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
             <div className="ep-about-methodology-header">
               <span className="ep-eyebrow">{content.methodology.eyebrow}</span>
               <h2 className="ep-title-lg">
-                {content.methodology.title.lead}{content.methodology.title.em}
+                {content.methodology.title.lead}<em>{content.methodology.title.em}</em>
               </h2>
               <p className="ep-copy">
                 {content.methodology.intro}
@@ -457,7 +477,7 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
                   <span className="ep-eyebrow ep-eyebrow--dark">{content.authority.eyebrow}</span>
 
                   <h2 className="ep-title-lg ep-about-split-authority__title">
-                    {content.authority.title.lead}{content.authority.title.em}
+                    {content.authority.title.lead}<em>{content.authority.title.em}</em>
                   </h2>
 
                   <p className="ep-copy ep-about-split-authority__lead">
