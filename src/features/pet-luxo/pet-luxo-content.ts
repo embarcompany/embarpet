@@ -44,7 +44,7 @@ export const petLuxoSeo: Record<ContentLocale, PetLuxoSeo> = {
   },
 };
 
-const caseImages = ["/case-leandro-hassum.jpeg", "/case-talles-magno.jpg", "/case-renato-paiva.jpeg"] as const;
+const caseImages = ["/case-leandro-hassum.webp", "/case-talles-magno.jpg", "/case-renato-paiva.jpeg"] as const;
 
 /**
  * Fonte única de conteúdo da página PetLuxo. Oferta premium condicionada à

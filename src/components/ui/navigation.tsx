@@ -144,7 +144,7 @@ export function LanguageSelector({ compact = false }: { compact?: boolean }) {
                 onClick={close}
               >
                 <span>
-                  <img src={option.flagSrc} alt="" aria-hidden="true" />
+                  <img loading="lazy" decoding="async" src={option.flagSrc} alt="" aria-hidden="true" />
                 </span>
                 <b>{option.label}</b>
                 {locale === option.code ? <Check size={14} aria-hidden="true" /> : null}
@@ -250,7 +250,7 @@ export function SiteHeader({
           title: text.destPromoTitle,
           description: text.destPromoDesc,
           buttonLabel: text.destPromoButton,
-          imageSrc: "/embarpet-megamenu-destinos.jpg",
+          imageSrc: "/embarpet-megamenu-destinos.webp",
         },
       },
       {
@@ -299,7 +299,7 @@ export function SiteHeader({
           title: text.modPromoTitle,
           description: text.modPromoDesc,
           buttonLabel: text.modPromoButton,
-          imageSrc: "/embarpet-megamenu-modalidades.jpg",
+          imageSrc: "/embarpet-megamenu-modalidades.webp",
         },
       },
       {
@@ -440,7 +440,7 @@ export function SiteHeader({
                                     >
                                       <span className={cn("ep-mega-menu__icon", isLuxury && "ep-mega-menu__icon--luxury")}>
                                         {child.flagSrc ? (
-                                          <img src={child.flagSrc} alt="" aria-hidden="true" />
+                                          <img loading="lazy" decoding="async" src={child.flagSrc} alt="" aria-hidden="true" />
                                         ) : (
                                           <ChildIcon size={18} />
                                         )}
@@ -482,7 +482,7 @@ export function SiteHeader({
                                   <div className="ep-mega-menu__promo-top">
                                     {item.promoAction.imageSrc ? (
                                       <div className="ep-mega-menu__promo-media">
-                                        <img src={item.promoAction.imageSrc} alt="" />
+                                        <img loading="lazy" decoding="async" src={item.promoAction.imageSrc} alt="" />
                                       </div>
                                     ) : null}
                                     <div className="ep-mega-menu__badges-wrap">
@@ -550,7 +550,7 @@ export function SiteHeader({
               }}
             >
               <span>{resolvedCta.label}</span>
-              <img className="ep-nav-cta__plane" src="/embarpet-cta-plane-top.webp" alt="" aria-hidden="true" />
+              <img loading="lazy" decoding="async" className="ep-nav-cta__plane" src="/embarpet-cta-plane-top.webp" alt="" aria-hidden="true" />
             </a>
           </div>
 
@@ -631,7 +631,7 @@ export function SiteHeader({
                               >
                                 <span className={cn("ep-mobile-menu__child-icon", isLuxury && "ep-mobile-menu__child-icon--luxury")}>
                                   {child.flagSrc ? (
-                                    <img src={child.flagSrc} alt="" aria-hidden="true" />
+                                    <img loading="lazy" decoding="async" src={child.flagSrc} alt="" aria-hidden="true" />
                                   ) : (
                                     <ChildIcon size={14} />
                                   )}

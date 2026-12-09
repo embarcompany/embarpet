@@ -72,7 +72,7 @@ export function SiteFooter({ onAnalysisClick }: { onAnalysisClick?: () => void }
       <div className="ep-container">
         <div className="ep-footer-main">
           <div className="ep-footer-brand">
-            <img src="/brand/embarpet_full_logo_original.svg" alt="Embarpet" width="150" height="38" />
+            <img loading="lazy" decoding="async" src="/brand/embarpet_full_logo_original.svg" alt="Embarpet" width="150" height="38" />
             <p>{copy.note}</p>
           </div>
           <nav className="ep-footer-nav" aria-label={copy.nav}>

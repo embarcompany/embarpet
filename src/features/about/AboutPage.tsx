@@ -132,7 +132,7 @@ const methodologySteps = [
 ];
 
 const aboutCases: Array<{ id: AboutCaseId; title: string; instagramHandle: string; instagramUrl: string; imageSrc: string; videoSrc?: string; previewWebmSrc?: string; fullVideoSrc?: string }> = [
-  { id: "leandro-hassum", title: "Leandro Hassum", instagramHandle: "@leandrohassum", instagramUrl: "https://www.instagram.com/leandrohassum/", imageSrc: "/case-leandro-hassum.jpeg" },
+  { id: "leandro-hassum", title: "Leandro Hassum", instagramHandle: "@leandrohassum", instagramUrl: "https://www.instagram.com/leandrohassum/", imageSrc: "/case-leandro-hassum.webp" },
   { id: "talles-magno", title: "Talles Magno", instagramHandle: "@talles_magno", instagramUrl: "https://www.instagram.com/talles_magno/", imageSrc: "/case-talles-magno.jpg" },
   { id: "renato-paiva", title: "Renato Paiva", instagramHandle: "@renatopaiva009", instagramUrl: "https://www.instagram.com/renatopaiva009/", imageSrc: "/case-renato-paiva.jpeg" },
   { id: "kiliquinha", title: "Kiliquinha", instagramHandle: "@kiliquinha", instagramUrl: "https://www.instagram.com/kiliquinha/", imageSrc: "/embarpet-service-management.webp", videoSrc: "/case-kiliquinha-preview-5s.mp4", previewWebmSrc: "/case-kiliquinha-preview-5s.webm", fullVideoSrc: "/case-kiliquinha.mp4" },
@@ -316,7 +316,7 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
             <div className="ep-about-split-origin__visual">
               <div className="ep-about-split-origin__photo-frame">
                 <img
-                  src="/embarpet-fundacao-2018.jpg"
+                  src="/embarpet-fundacao-2018.webp"
                   alt={content.origin.photoAlt}
                   className="ep-about-split-origin__photo"
                 />
@@ -482,7 +482,7 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
             <div className="ep-about-split-authority__visual">
               <div className="ep-about-split-authority__photo-frame">
                 <img
-                  src="/embarpet-embarcompany-lideranca.jpg"
+                  src="/embarpet-embarcompany-lideranca.webp"
                   alt={content.authority.photoAlt}
                   className="ep-about-split-authority__photo"
                 />

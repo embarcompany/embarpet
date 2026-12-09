@@ -21,7 +21,7 @@ export function PreFooterCta({ onStart }: { onStart: () => void }) {
             <button type="button" className="ep-prefooter-cta__button" onClick={onStart}>{c.button}<ArrowRight size={18} aria-hidden="true" /></button>
           </div>
           <div className="ep-prefooter-cta__visual">
-            <img src="/embarpet-cta-dog.png" alt={c.imageAlt} width="800" height="800" loading="lazy" decoding="async" />
+            <img src="/embarpet-cta-dog.webp" alt={c.imageAlt} width="800" height="800" loading="lazy" decoding="async" />
           </div>
         </div>
       </div>
