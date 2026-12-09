@@ -112,7 +112,8 @@ export type HomeContent = {
     eyebrow: string;
     title: string;
     copy: string;
-    items: Array<{ question: string; answer: string }>;
+    /** O último item leva o botão da análise grátis (withAnalysisCta). */
+    items: Array<{ question: string; answer: string; withAnalysisCta?: boolean }>;
   };
   finalCta: {
     titleBefore: string;
@@ -243,17 +244,17 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
     },
     faq: {
       eyebrow: "Dúvidas frequentes",
-      title: "Perguntas frequentes sobre transporte aéreo de pets",
-      copy: "Respostas claras para os pontos que mais geram dúvidas antes de uma viagem internacional com animal de estimação.",
+      title: "Perguntas frequentes sobre levar o pet para o exterior",
+      copy: "Respostas diretas da equipe da Embarpet para o que mais pesa na decisão de quem vai viajar ou se mudar com o pet.",
       items: [
-        { question: "Como transportar meu animal de estimação em avião?", answer: "O transporte aéreo de animais começa pela análise de origem, destino, prazo, espécie, porte e regras da companhia aérea. Com isso, avaliamos possibilidades como viagem na cabine, bagagem acompanhada ou compartimento de cargas, além do planejamento da documentação." },
-        { question: "O deck inferior do avião é confortável para pets?", answer: "Quando a modalidade é bagagem acompanhada ou compartimento de cargas, o pet viaja em compartimento apropriado da aeronave. As condições dependem da companhia aérea, rota, caixa de transporte e critérios operacionais; por isso cada embarque precisa ser avaliado individualmente." },
-        { question: "Alguém viaja com meu animal no deck inferior?", answer: "O pet não viaja acompanhado por uma pessoa dentro do compartimento de transporte. A operação é conduzida pela companhia aérea e pelas equipes de solo; quando aplicável, o tutor segue no mesmo voo e recebe orientação sobre cada etapa do embarque." },
-        { question: "Animais braquicefálicos podem viajar de avião?", answer: "Cães e gatos braquicefálicos podem ter restrições específicas por causa de características respiratórias. A possibilidade de transporte aéreo depende da raça, condição veterinária, companhia aérea, rota e modalidade disponível no momento da viagem." },
-        { question: "O transporte aéreo de animais é seguro?", answer: "O transporte de pets por avião segue processos, normas e cuidados próprios, mas a segurança depende de uma decisão bem planejada: rota adequada, documentação, caixa correta, condição do animal e regras atualizadas da companhia aérea e do destino." },
-        { question: "Como preparar meu animal para o transporte aéreo?", answer: "A preparação para viagem de pet inclui adaptação à caixa de transporte, consulta veterinária quando indicada, documentação, rotina de alimentação e orientações para o dia do voo. O plano correto varia conforme o perfil do animal e a rota internacional." },
-        { question: "O que é CVI para viagem internacional com pet?", answer: "O CVI, ou Certificado Veterinário Internacional, é um documento oficial usado no processo de saída do Brasil com animal de estimação. Os requisitos e a emissão seguem o fluxo da autoridade competente e as exigências do país de destino." },
-        { question: "Como escolher a caixa de transporte ideal para meu pet?", answer: "A caixa de transporte para avião precisa respeitar as medidas do pet, ventilação, material, modalidade de embarque e regras da companhia aérea. Uma caixa adequada permite que o animal fique em posição natural e atende às especificações da viagem." },
+        { question: "Como levar meu cachorro para Portugal ou outro país?", answer: "O primeiro passo é analisar a rota: destino, data da viagem, porte e raça do pet. A Embarpet faz essa análise grátis, indica se ele vai na cabine, como bagagem acompanhada ou no compartimento de cargas, e organiza a documentação com você até o embarque no aeroporto de Guarulhos (GRU)." },
+        { question: "Meu pet pode ir na cabine do avião?", answer: "Depende do peso do pet junto com a caixa de transporte, da companhia aérea e do destino. Cada companhia tem o seu limite, e nem toda rota internacional aceita pet na cabine. A Embarpet confere essas regras na análise grátis, antes de você comprar a passagem, e mostra as outras formas de viagem se a cabine não der." },
+        { question: "Quanto tempo antes devo começar a preparar a viagem do pet?", answer: "Assim que a data da mudança estiver definida. O prazo depende do destino, porque cada país tem as suas exigências de vacinas, exames e documentos. Na análise grátis da rota, a Embarpet calcula o prazo da sua viagem e diz se a data que você tem é suficiente para cumprir todas as etapas." },
+        { question: "A análise da Embarpet tem custo?", answer: "Não, a análise da rota é grátis. Você informa origem, destino, data e o perfil do pet, e a equipe da Embarpet responde no WhatsApp em até 2 horas, em horário comercial. O pacote completo da viagem é feito sob orçamento, depois que você já entendeu o plano para a sua rota." },
+        { question: "Quanto custa levar meu pet para o exterior?", answer: "O valor depende da rota, por isso a Embarpet não tem tabela de preço: cada viagem recebe um orçamento próprio depois da análise grátis. O que mais pesa no valor é o destino, o tamanho do pet, a forma de viagem (cabine, bagagem acompanhada ou cargas) e a companhia aérea escolhida." },
+        { question: "Quem fica com meu pet no aeroporto?", answer: "No aeroporto de Guarulhos (GRU), a equipe própria da Embarpet acompanha o seu pet no embarque, em pessoa, a partir da base ao lado do aeroporto. Ninguém viaja junto no porão (deck inferior): durante o voo, quem cuida dele é a companhia aérea, e a Embarpet acompanha cada etapa até confirmar a chegada." },
+        { question: "Moro fora de São Paulo, vocês atendem?", answer: "Você pode pedir a análise de qualquer cidade, porque ela é feita pelo WhatsApp. A base própria da Embarpet fica em Guarulhos (GRU), onde a equipe acompanha o embarque em pessoa. Se você mora longe, a análise mostra como o seu pet chega até lá, por exemplo com um voo nacional de conexão." },
+        { question: "O que acontece depois que envio o formulário?", answer: "A equipe da Embarpet recebe a rota do seu pet e chama você no WhatsApp em até 2 horas, em horário comercial. Na conversa, ela explica o que o destino exige, o prazo e a melhor forma de viagem para o seu pet. Se você quiser seguir, recebe uma proposta com tudo o que o pacote completo inclui.", withAnalysisCta: true },
       ],
     },
     finalCta: {
@@ -384,17 +385,17 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
     },
     faq: {
       eyebrow: "Common questions",
-      title: "Frequently asked questions about pet air travel",
-      copy: "Clear answers to the points that raise the most questions before an international trip with a pet.",
+      title: "Frequently asked questions about taking your pet abroad",
+      copy: "Straight answers from the Embarpet team to what matters most when you are travelling or moving abroad with your pet.",
       items: [
-        { question: "How do I transport my pet by plane?", answer: "Pet air travel starts with a review of origin, destination, timing, species, size and airline rules. From there, we assess options such as in-cabin, checked baggage (accompanied) or air cargo, and plan the documentation." },
-        { question: "Is the aircraft’s lower deck comfortable for pets?", answer: "When the option is checked baggage (accompanied) or air cargo, the pet travels in an appropriate compartment of the aircraft. Conditions depend on the airline, route, travel crate and operational criteria, so every departure needs to be assessed individually." },
-        { question: "Does anyone travel with my pet in the lower deck?", answer: "No person travels with the pet inside the transport compartment. The operation is handled by the airline and ground teams; where applicable, the owner flies on the same flight and receives guidance on each step of boarding." },
-        { question: "Can brachycephalic pets fly?", answer: "Brachycephalic dogs and cats may face specific restrictions because of their breathing characteristics. Whether air travel is possible depends on the breed, veterinary condition, airline, route and the options available at the time of travel." },
-        { question: "Is air travel safe for pets?", answer: "Pet air travel follows its own processes, rules and care standards, but safety depends on a well-planned decision: a suitable route, documentation, the right crate, the animal’s condition and up-to-date airline and destination rules." },
-        { question: "How do I prepare my pet for air travel?", answer: "Preparing a pet for travel includes getting used to the travel crate, a veterinary consultation when recommended, documentation, a feeding routine and guidance for the day of the flight. The right plan depends on your pet’s profile and the international route." },
-        { question: "What is a CVI for international travel with a pet?", answer: "The CVI (Certificado Veterinário Internacional, the international veterinary certificate) is an official document used when leaving Brazil with a pet. Its requirements and issuance follow the process of the competent authority and the rules of the destination country." },
-        { question: "How do I choose the right travel crate for my pet?", answer: "An air travel crate must suit your pet’s measurements, ventilation, material, travel option and airline rules. A suitable crate lets the animal stand and lie in a natural position and meets the specifications for the trip." },
+        { question: "How do I take my dog to Portugal or another country?", answer: "The first step is a route assessment: destination, travel date, size and breed. Embarpet does this assessment for free, tells you whether your pet can fly in the cabin, as accompanied checked baggage or in air cargo, and organizes the paperwork with you until boarding at Guarulhos airport (GRU) in São Paulo." },
+        { question: "Can my pet fly in the cabin?", answer: "It depends on your pet's weight together with the carrier, the airline and the destination. Each airline sets its own limit, and not every international route accepts pets in the cabin. Embarpet checks these rules in the free assessment, before you buy your ticket, and shows you the other ways to travel if the cabin is not an option." },
+        { question: "How far in advance should I start preparing my pet's trip?", answer: "As soon as your moving date is set. The lead time depends on the destination, because each country has its own vaccine, test and document requirements. In the free route assessment, Embarpet works out the timeline for your trip and tells you whether the date you have is enough to complete every step." },
+        { question: "Does the Embarpet assessment cost anything?", answer: "No, the route assessment is free. You share the origin, destination, date and your pet's profile, and the Embarpet team replies on WhatsApp within 2 hours during business hours. The full travel package is quoted separately, once you already understand the plan for your route." },
+        { question: "How much does it cost to take my pet abroad?", answer: "The price depends on the route, so Embarpet has no public price list: each trip gets its own quote after the free assessment. What weighs most on the price is the destination, your pet's size, the travel option (cabin, accompanied baggage or air cargo) and the airline you choose." },
+        { question: "Who looks after my pet at the airport?", answer: "At Guarulhos airport (GRU), Embarpet's own team is with your pet at boarding, in person, working from its base next to the airport. No one travels with your pet in the lower deck: during the flight, the airline takes care of it, and Embarpet follows each step until arrival is confirmed." },
+        { question: "I don't live in São Paulo. Can you still help?", answer: "You can request the assessment from any city, because it happens on WhatsApp. Embarpet's own base is at Guarulhos airport (GRU), where the team handles boarding in person. If you live far away, the assessment shows how your pet can get there, for example on a domestic connecting flight." },
+        { question: "What happens after I send the form?", answer: "The Embarpet team receives your pet's route and contacts you on WhatsApp within 2 hours during business hours. In that conversation, the team explains what the destination requires, the timeline and the best way for your pet to travel. If you want to go ahead, you receive a proposal with everything the full package includes.", withAnalysisCta: true },
       ],
     },
     finalCta: {
@@ -525,17 +526,17 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
     },
     faq: {
       eyebrow: "Dudas frecuentes",
-      title: "Preguntas frecuentes sobre el transporte aéreo de mascotas",
-      copy: "Respuestas claras a los puntos que más dudas generan antes de un viaje internacional con una mascota.",
+      title: "Preguntas frecuentes sobre llevar a tu mascota al exterior",
+      copy: "Respuestas directas del equipo de Embarpet a lo que más pesa al decidir viajar o mudarte con tu mascota.",
       items: [
-        { question: "¿Cómo transportar a mi mascota en avión?", answer: "El transporte aéreo de animales empieza por el análisis de origen, destino, plazo, especie, tamaño y reglas de la aerolínea. Con eso evaluamos opciones como viaje en cabina, equipaje acompañado o carga aérea, además de planificar la documentación." },
-        { question: "¿La bodega del avión es cómoda para las mascotas?", answer: "Cuando la modalidad es equipaje acompañado o carga aérea, la mascota viaja en un compartimento apropiado de la aeronave. Las condiciones dependen de la aerolínea, la ruta, el transportín y los criterios operativos; por eso cada embarque debe evaluarse de forma individual." },
-        { question: "¿Alguien viaja con mi mascota en la bodega?", answer: "Ninguna persona acompaña a la mascota dentro del compartimento de transporte. La operación la realizan la aerolínea y los equipos de tierra; cuando corresponde, el tutor viaja en el mismo vuelo y recibe orientación sobre cada etapa del embarque." },
-        { question: "¿Pueden viajar en avión los animales braquicéfalos?", answer: "Los perros y gatos braquicéfalos pueden tener restricciones específicas por sus características respiratorias. La posibilidad de transporte aéreo depende de la raza, la condición veterinaria, la aerolínea, la ruta y la modalidad disponible en el momento del viaje." },
-        { question: "¿Es seguro el transporte aéreo de animales?", answer: "El transporte de mascotas en avión sigue procesos, normas y cuidados propios, pero la seguridad depende de una decisión bien planificada: ruta adecuada, documentación, transportín correcto, condición del animal y reglas actualizadas de la aerolínea y del destino." },
-        { question: "¿Cómo preparar a mi mascota para el transporte aéreo?", answer: "La preparación incluye la adaptación al transportín, una consulta veterinaria cuando se recomiende, la documentación, la rutina de alimentación y orientaciones para el día del vuelo. El plan adecuado varía según el perfil del animal y la ruta internacional." },
-        { question: "¿Qué es el CVI para un viaje internacional con mascota?", answer: "El CVI (Certificado Veterinário Internacional, el certificado veterinario internacional) es un documento oficial que se usa en el proceso de salida de Brasil con una mascota. Los requisitos y la emisión siguen el procedimiento de la autoridad competente y las exigencias del país de destino." },
-        { question: "¿Cómo elegir el transportín ideal para mi mascota?", answer: "El transportín para avión debe respetar las medidas de la mascota, la ventilación, el material, la modalidad de embarque y las reglas de la aerolínea. Un transportín adecuado permite que el animal adopte una postura natural y cumple las especificaciones del viaje." },
+        { question: "¿Cómo llevar a mi perro a Portugal o a otro país?", answer: "El primer paso es analizar la ruta: destino, fecha del viaje, tamaño y raza de la mascota. Embarpet hace este análisis gratis, indica si puede ir en cabina, como equipaje acompañado o en carga aérea, y organiza la documentación contigo hasta el embarque en el aeropuerto de Guarulhos (GRU), en São Paulo." },
+        { question: "¿Mi mascota puede viajar en la cabina del avión?", answer: "Depende del peso de la mascota junto con el transportín, de la aerolínea y del destino. Cada aerolínea tiene su propio límite, y no toda ruta internacional acepta mascotas en cabina. Embarpet revisa estas reglas en el análisis gratis, antes de que compres el pasaje, y te muestra las otras formas de viajar si la cabina no es posible." },
+        { question: "¿Con cuánto tiempo de antelación debo preparar el viaje de mi mascota?", answer: "En cuanto tengas definida la fecha de la mudanza. El plazo depende del destino, porque cada país tiene sus propias exigencias de vacunas, exámenes y documentos. En el análisis gratis de la ruta, Embarpet calcula el plazo de tu viaje y te dice si la fecha que tienes alcanza para cumplir todas las etapas." },
+        { question: "¿El análisis de Embarpet tiene costo?", answer: "No, el análisis de la ruta es gratis. Nos cuentas el origen, el destino, la fecha y el perfil de tu mascota, y el equipo de Embarpet responde por WhatsApp en hasta 2 horas, en horario comercial. El paquete completo del viaje se cotiza aparte, cuando ya entiendes el plan para tu ruta." },
+        { question: "¿Cuánto cuesta llevar a mi mascota al exterior?", answer: "El valor depende de la ruta, por eso Embarpet no tiene una tabla de precios: cada viaje recibe su propio presupuesto después del análisis gratis. Lo que más influye en el valor es el destino, el tamaño de la mascota, la forma de viaje (cabina, equipaje acompañado o carga) y la aerolínea elegida." },
+        { question: "¿Quién se queda con mi mascota en el aeropuerto?", answer: "En el aeropuerto de Guarulhos (GRU), el equipo propio de Embarpet acompaña a tu mascota en el embarque, en persona, desde su base al lado del aeropuerto. Nadie viaja con ella en la bodega: durante el vuelo la cuida la aerolínea, y Embarpet sigue cada etapa hasta confirmar la llegada." },
+        { question: "No vivo en São Paulo, ¿me pueden atender?", answer: "Puedes pedir el análisis desde cualquier ciudad, porque se hace por WhatsApp. La base propia de Embarpet está en Guarulhos (GRU), donde el equipo acompaña el embarque en persona. Si vives lejos, el análisis muestra cómo llega tu mascota hasta allí, por ejemplo con un vuelo nacional de conexión." },
+        { question: "¿Qué pasa después de enviar el formulario?", answer: "El equipo de Embarpet recibe la ruta de tu mascota y te escribe por WhatsApp en hasta 2 horas, en horario comercial. En la conversación te explica qué exige el destino, el plazo y la mejor forma de viaje para tu mascota. Si quieres seguir, recibes una propuesta con todo lo que incluye el paquete completo.", withAnalysisCta: true },
       ],
     },
     finalCta: {
@@ -666,17 +667,17 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
     },
     faq: {
       eyebrow: "よくあるご質問",
-      title: "ペットの航空輸送に関するよくある質問",
-      copy: "ペットとの海外渡航の前に、特に多く寄せられる疑問に分かりやすくお答えします。",
+      title: "ペットを海外へ連れて行くときのよくある質問",
+      copy: "ペットと海外へ渡航・移住する方が判断に迷いやすい点に、Embarpetのチームが簡潔にお答えします。",
       items: [
-        { question: "ペットを飛行機で輸送するにはどうすればよいですか？", answer: "ペットの航空輸送は、出発地、目的地、時期、動物の種類、体の大きさ、航空会社の規定を確認するところから始まります。そのうえで、機内持ち込み、受託手荷物（同伴）、貨物輸送などの選択肢を検討し、書類の準備を計画します。" },
-        { question: "飛行機の貨物室はペットにとって快適ですか？", answer: "受託手荷物（同伴）や貨物輸送の場合、ペットは機体の適切な区画で渡航します。環境は航空会社、ルート、クレート、運航上の基準によって異なるため、渡航ごとに個別の確認が必要です。" },
-        { question: "貨物室でペットに誰か付き添いますか？", answer: "輸送区画の中で人がペットに付き添うことはありません。オペレーションは航空会社と地上スタッフが行い、該当する場合は飼い主が同じ便に搭乗し、搭乗の各ステップについて案内を受けます。" },
-        { question: "短頭種のペットは飛行機に乗れますか？", answer: "短頭種の犬や猫は、呼吸器の特徴から特別な制限を受けることがあります。航空輸送が可能かどうかは、犬種・猫種、健康状態、航空会社、ルート、渡航時に利用できる輸送方法によって決まります。" },
-        { question: "ペットの航空輸送は安全ですか？", answer: "ペットの航空輸送には独自の手順、規則、配慮があります。ただし安全性は、適切なルート、書類、正しいクレート、動物の健康状態、航空会社と渡航先の最新の規則を踏まえた、十分に計画された判断にかかっています。" },
-        { question: "航空輸送に向けてペットをどう準備すればよいですか？", answer: "準備には、クレートに慣れること、必要に応じた獣医師の診察、書類、食事のスケジュール、フライト当日の案内が含まれます。適切な計画は、ペットのプロフィールと海外ルートによって異なります。" },
-        { question: "ペットとの海外渡航に必要なCVIとは何ですか？", answer: "CVI（Certificado Veterinário Internacional、国際獣医証明書）は、ペットを連れてブラジルを出国する手続きで使われる公的な書類です。要件と発行は、所管当局の手続きと渡航先の国の要件に従います。" },
-        { question: "ペットに合ったクレートはどう選べばよいですか？", answer: "航空輸送用のクレートは、ペットの体のサイズ、通気性、素材、輸送方法、航空会社の規定に合ったものである必要があります。適切なクレートであれば、ペットが自然な姿勢をとることができ、渡航の仕様も満たします。" },
+        { question: "犬をポルトガルなど海外へ連れて行くにはどうすればよいですか？", answer: "最初のステップはルートの確認です。渡航先、渡航日、ペットの大きさと犬種を確認します。Embarpetはこの診断を無料で行い、機内持ち込み、受託手荷物（同伴）、貨物輸送のどれが合うかをご案内し、サンパウロのグアルーリョス空港（GRU）での搭乗まで書類の準備を一緒に進めます。" },
+        { question: "ペットを機内に持ち込めますか？", answer: "ペットとクレートを合わせた重さ、航空会社、渡航先によって決まります。上限は航空会社ごとに異なり、すべての国際線で機内持ち込みができるわけではありません。Embarpetは航空券を購入する前に無料診断でこれらの規定を確認し、機内が難しい場合はほかの輸送方法をご案内します。" },
+        { question: "ペットの渡航準備はどのくらい前から始めればよいですか？", answer: "引っ越しの日程が決まったらすぐに始めてください。必要な期間は渡航先によって異なります。ワクチン、検査、書類の要件が国ごとに違うためです。Embarpetは無料のルート診断で準備にかかる期間を算出し、予定の日程ですべての手続きが間に合うかをお伝えします。" },
+        { question: "Embarpetの診断は有料ですか？", answer: "いいえ、ルート診断は無料です。出発地、渡航先、日程、ペットのプロフィールをお知らせいただくと、Embarpetのチームが営業時間内であれば2時間以内にWhatsAppでご返信します。渡航のフルパッケージは、ルートの計画をご理解いただいたあとに個別にお見積もりします。" },
+        { question: "ペットを海外へ連れて行く費用はいくらですか？", answer: "費用はルートによって異なるため、Embarpetには公開の料金表がありません。無料診断のあと、渡航ごとに個別のお見積もりをお出しします。費用に大きく関わるのは、渡航先、ペットの大きさ、輸送方法（機内持ち込み、受託手荷物、貨物輸送）、選ぶ航空会社です。" },
+        { question: "空港では誰がペットに付き添いますか？", answer: "グアルーリョス空港（GRU）では、空港のそばにある拠点からEmbarpet自社のスタッフが搭乗まで直接付き添います。貨物室で人が同乗することはありません。フライト中は航空会社がペットを預かり、Embarpetは到着の確認まで各ステップを見守ります。" },
+        { question: "サンパウロ以外に住んでいても対応してもらえますか？", answer: "診断はWhatsAppで行うため、どの都市からでもお申し込みいただけます。Embarpet自社の拠点はグアルーリョス空港（GRU）にあり、スタッフが搭乗に直接立ち会います。遠方にお住まいの場合は、国内線の乗り継ぎなど、ペットが空港まで移動する方法も診断でご案内します。" },
+        { question: "フォームを送信したあとはどうなりますか？", answer: "Embarpetのチームがペットのルートを受け取り、営業時間内であれば2時間以内にWhatsAppでご連絡します。会話の中で、渡航先の要件、必要な期間、ペットに合った輸送方法をご説明します。進めることになった場合は、フルパッケージの内容をすべて記載したご提案をお送りします。", withAnalysisCta: true },
       ],
     },
     finalCta: {

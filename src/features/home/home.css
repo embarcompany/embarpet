@@ -2144,3 +2144,6 @@ main.ep-home-main p { text-wrap:pretty; }
   .ep-nav-mobile-cta { transition:opacity .2s ease, visibility .2s ease; }
   .ep-hero-cta-in-view .ep-nav-mobile-cta { visibility:hidden; opacity:0; }
 }
+
+/* FAQ: o último item leva o botão da análise grátis. */
+.ep-home-faq .ep-faq-item__action { margin-top:16px; }
