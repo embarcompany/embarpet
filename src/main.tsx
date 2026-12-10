@@ -10,6 +10,7 @@ import "./features/destinations/destinations.css";
 import "./features/about/about.css";
 import "./features/modalities/modalities.css";
 import "./features/pet-luxo/pet-luxo.css";
+import "./design-system/page-background.css";
 import { App } from "./app/App";
 import { captureAttribution } from "./lib/attribution";
 
