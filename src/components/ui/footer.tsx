@@ -6,7 +6,6 @@ import { useLocale, type Locale } from "../../i18n/locale";
 type FooterLink = { label: string; href: string; analysis?: boolean };
 type FooterCopy = { note: string; links: FooterLink[]; rights: string; socials: string; nav: string };
 
-const WHATSAPP = "https://wa.me/5511978253579";
 
 const footerCopy: Record<"pt-BR" | "en" | "es" | "ja", FooterCopy> = {
   "pt-BR": {
@@ -14,7 +13,7 @@ const footerCopy: Record<"pt-BR" | "en" | "es" | "ja", FooterCopy> = {
     links: [
       { label: "Como funciona", href: "/#como-funciona" }, { label: "Destinos", href: "/destinos/estados-unidos" }, { label: "Modalidades", href: "/modalidades/viagem-na-cabine" }, { label: "PetLuxo", href: "/pet-luxo" },
       { label: "Sobre nós", href: "/sobre" }, { label: "Histórias reais", href: "/#historias" }, { label: "Perguntas frequentes", href: "/#faq" },
-      { label: "Quero minha análise grátis", href: "/viajar", analysis: true }, { label: "WhatsApp", href: WHATSAPP },
+      { label: "Quero minha análise grátis", href: "/viajar", analysis: true },
     ],
     rights: "Todos os direitos reservados", socials: "Redes sociais da Embarpet", nav: "Rodapé",
   },
@@ -23,7 +22,7 @@ const footerCopy: Record<"pt-BR" | "en" | "es" | "ja", FooterCopy> = {
     links: [
       { label: "How it works", href: "/#como-funciona" }, { label: "Destinations", href: "/destinos/estados-unidos" }, { label: "Travel options", href: "/modalidades/viagem-na-cabine" }, { label: "PetLuxo", href: "/pet-luxo" },
       { label: "About us", href: "/sobre" }, { label: "Family stories", href: "/#historias" }, { label: "FAQ", href: "/#faq" },
-      { label: "Get my free assessment", href: "/viajar", analysis: true }, { label: "WhatsApp", href: WHATSAPP },
+      { label: "Get my free assessment", href: "/viajar", analysis: true },
     ],
     rights: "All rights reserved", socials: "Embarpet on social media", nav: "Footer",
   },
@@ -32,7 +31,7 @@ const footerCopy: Record<"pt-BR" | "en" | "es" | "ja", FooterCopy> = {
     links: [
       { label: "Cómo funciona", href: "/#como-funciona" }, { label: "Destinos", href: "/destinos/estados-unidos" }, { label: "Modalidades", href: "/modalidades/viagem-na-cabine" }, { label: "PetLuxo", href: "/pet-luxo" },
       { label: "Sobre nosotros", href: "/sobre" }, { label: "Historias reales", href: "/#historias" }, { label: "Preguntas frecuentes", href: "/#faq" },
-      { label: "Quiero mi análisis gratis", href: "/viajar", analysis: true }, { label: "WhatsApp", href: WHATSAPP },
+      { label: "Quiero mi análisis gratis", href: "/viajar", analysis: true },
     ],
     rights: "Todos los derechos reservados", socials: "Redes sociales de Embarpet", nav: "Pie de página",
   },
@@ -41,7 +40,7 @@ const footerCopy: Record<"pt-BR" | "en" | "es" | "ja", FooterCopy> = {
     links: [
       { label: "ご利用の流れ", href: "/#como-funciona" }, { label: "渡航先", href: "/destinos/estados-unidos" }, { label: "輸送方法", href: "/modalidades/viagem-na-cabine" }, { label: "PetLuxo", href: "/pet-luxo" },
       { label: "会社概要", href: "/sobre" }, { label: "お客様の事例", href: "/#historias" }, { label: "よくある質問", href: "/#faq" },
-      { label: "無料診断を受ける", href: "/viajar", analysis: true }, { label: "WhatsApp", href: WHATSAPP },
+      { label: "無料診断を受ける", href: "/viajar", analysis: true },
     ],
     rights: "All rights reserved", socials: "Embarpet のSNS", nav: "フッター",
   },

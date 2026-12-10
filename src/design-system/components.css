@@ -847,3 +847,34 @@ body:has(.ep-petluxo-page) .ep-site-header { --ep-nav-background:#0a0c0a; border
 
 /* Bloco final sem círculo decorativo (DESIGN.md: nada de enfeite atrás da foto). */
 .ep-prefooter-cta__visual::before { display:none; }
+
+/* Bloco final único (modelo da home), usado em todas as páginas. */
+.ep-home-final { padding-block:0 var(--ep-section-space); }
+.ep-home-final__panel { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(300px,.85fr); gap:clamp(36px,5vw,72px); align-items:center; padding:clamp(40px,5vw,64px); border-radius:18px; background:var(--ep-teal); color:var(--ep-paper); }
+.ep-home-final .ep-title-lg { margin:0; color:var(--ep-paper); }
+.ep-home-final .ep-title-lg em { color:var(--ep-lime); font-style:normal; }
+.ep-home-final .ep-copy { margin:var(--ep-stack-title-copy) 0 0; color:#c6dcda; font-size:16px; }
+.ep-home-final__action { display:grid; gap:14px; justify-items:center; text-align:center; }
+.ep-home-final__proof { margin:0; color:#c6dcda; font-size:14px; font-weight:600; }
+.ep-home-final__alt { margin:0; color:#c6dcda; font-size:14px; }
+.ep-home-final__alt button { display:inline-block; min-height:24px; padding:2px 0; border:0; background:none; color:var(--ep-paper); font:inherit; font-weight:700; text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+.ep-home-final__alt button:hover { color:var(--ep-turq); }
+.ep-home-final__alt button:focus-visible { outline:3px solid var(--ep-turq); outline-offset:3px; border-radius:4px; }
+@media (max-width:800px) {
+  .ep-home-final__panel { grid-template-columns:1fr; gap:28px; padding:36px 24px; text-align:center; }
+  .ep-home-final .ep-copy { margin-inline:auto; }
+}
+/* Gato segurando o painel: patas apoiadas na borda de cima, acima da coluna do botão. */
+.ep-home-final { padding-top:clamp(190px,19vw,252px); }
+.ep-home-final__panel { position:relative; }
+.ep-home-final__pet { position:absolute; right:clamp(60px,9vw,150px); bottom:calc(100% - 34px); width:clamp(170px,17vw,230px); height:auto; pointer-events:none; }
+@media (max-width:800px) {
+  .ep-home-final { padding-top:176px; }
+  .ep-home-final__pet { right:50%; width:160px; transform:translateX(50%); bottom:calc(100% - 26px); }
+}
+/* PetLuxo: mesmo bloco, em preto e dourado. */
+.ep-home-final--luxury .ep-home-final__panel { border:1px solid rgba(218,177,91,.46); background:#0a0c0a; }
+.ep-home-final--luxury .ep-title-lg em { color:#f3d28e; }
+.ep-home-final--luxury .ep-copy, .ep-home-final--luxury .ep-home-final__proof, .ep-home-final--luxury .ep-home-final__alt { color:#e9dfca; }
+.ep-home-final--luxury .ep-home-final__action > button { background:#f3d28e; color:#101813; }
+.ep-home-final--luxury .ep-home-final__action > button:hover { background:#e7c16d; }

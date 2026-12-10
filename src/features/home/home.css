@@ -2100,21 +2100,6 @@ main > .ep-home-faq {
 
 /* Fechamento da home: depois das dúvidas mais pesadas do FAQ, um último convite à análise, com prova perto da decisão. */
 main.ep-home-main > .ep-home-final { order:13; width:100%; }
-.ep-home-final { padding-block:0 var(--ep-section-space); }
-.ep-home-final__panel { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(300px,.85fr); gap:clamp(36px,5vw,72px); align-items:center; padding:clamp(40px,5vw,64px); border-radius:18px; background:var(--ep-teal); color:var(--ep-paper); }
-.ep-home-final .ep-title-lg { margin:0; color:var(--ep-paper); }
-.ep-home-final .ep-title-lg em { color:var(--ep-lime); font-style:normal; }
-.ep-home-final .ep-copy { margin:var(--ep-stack-title-copy) 0 0; color:#c6dcda; font-size:16px; }
-.ep-home-final__action { display:grid; gap:14px; justify-items:center; text-align:center; }
-.ep-home-final__proof { margin:0; color:#c6dcda; font-size:14px; font-weight:600; }
-.ep-home-final__alt { margin:0; color:#c6dcda; font-size:14px; }
-.ep-home-final__alt button { display:inline-block; min-height:24px; padding:2px 0; border:0; background:none; color:var(--ep-paper); font:inherit; font-weight:700; text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
-.ep-home-final__alt button:hover { color:var(--ep-turq); }
-.ep-home-final__alt button:focus-visible { outline:3px solid var(--ep-turq); outline-offset:3px; border-radius:4px; }
-@media (max-width:800px) {
-  .ep-home-final__panel { grid-template-columns:1fr; gap:28px; padding:36px 24px; text-align:center; }
-  .ep-home-final .ep-copy { margin-inline:auto; }
-}
 
 /* Achados do detector do Impeccable: contraste do turquesa em texto pequeno, textos de 11px e palavra sozinha na última linha. */
 main.ep-home-main .ep-home-process__framework-number,
@@ -2187,3 +2172,4 @@ main.ep-home-main p { text-wrap:pretty; }
 .ep-embarkation-marquee__toggle:hover { background:var(--ep-soft); }
 .ep-embarkation-marquee__toggle:focus-visible { outline:3px solid var(--ep-turq-deep); outline-offset:2px; }
 @media (max-width:620px) { .ep-embarkation-marquee__toggle { bottom:16px; width:36px; height:36px; } }
+

@@ -15,6 +15,7 @@ import { countryFlagSvg } from "../../lib/country-flag";
 import { AnalysisModal } from "../../components/ui/analysis-modal";
 import { AnalysisButton, InternalLink } from "../../components/ui/buttons";
 import { PetLuxoSection } from "../../components/ui/pet-luxo-section";
+import { PreFooterCta } from "../../components/ui/pre-footer-cta";
 import { contentLocale, useLocale } from "../../i18n/locale";
 import { embarkationGallerySrcs, homeContent, type EmbarkationGallerySrc, type HomeCountryCode, type HomeRegionId } from "./home-content";
 
@@ -201,12 +202,6 @@ export default function EmbarpetHome({ isLp = false }: { isLp?: boolean }) {
     openWhatsAppModal(nextRoute);
   };
 
-  // "Falar com a equipe no WhatsApp" abre o WhatsApp de verdade (não o chat do site), com a rota se já houver.
-  const talkOnWhatsApp = () => {
-    const known = [route.origin, route.destination].every(Boolean) ? ` Rota: ${route.origin} para ${route.destination}.` : "";
-    trackConversionEvent("whatsapp_clicked", { source: "home_final_cta", has_route: Boolean(known) });
-    openWhatsApp(DEFAULT_EMBARPET_WHATSAPP, `Olá, Embarpet! Quero conversar sobre a viagem do meu pet.${known}`);
-  };
 
   const closeAnalysis = () => {
     if (window.location.pathname !== path("/analise")) { setAnalysisOpen(false); return; }
@@ -308,6 +303,6 @@ export default function EmbarpetHome({ isLp = false }: { isLp?: boolean }) {
     <section className="ep-home-service" id="servicos"><div className="ep-container ep-home-service__grid"><figure className="ep-home-ceo" aria-label={c.service.figureLabel}><div className="ep-home-ceo__glow" aria-hidden="true" /><img loading="lazy" decoding="async" className="ep-home-ceo__portrait" src="/embarpet-thamires-felix.webp" alt={c.service.portraitAlt} /><span className="ep-home-ceo__fade" aria-hidden="true" /><figcaption className="ep-home-service__identity"><strong>{c.service.name}</strong><span>{c.service.role}</span></figcaption></figure><div className="ep-home-service__content"><p className="ep-eyebrow">{c.service.eyebrow}</p><h2 className="ep-title-lg">{c.service.title}</h2><p className="ep-copy">{c.service.copy[0]}<strong>{c.service.copy[1]}</strong>{c.service.copy[2]}<strong>{c.service.copy[3]}</strong>{c.service.copy[4]}</p><InternalLink className="ep-ds-button--on-dark" href={path("/sobre")}>{c.service.cta}</InternalLink></div></div></section>
 
     <section className="ep-section ep-container ep-home-faq" id="faq"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: c.faq.items.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) }) }} /><div><SectionHeading eyebrow={c.faq.eyebrow} title={c.faq.title} copy={c.faq.copy} /></div><div className="ds-faq">{c.faq.items.map((item) => <FAQItem key={item.question} question={item.question} action={item.withAnalysisCta ? <AnalysisButton onClick={() => openAnalysis()}>{c.analysisCta}</AnalysisButton> : undefined}><p>{item.answer}</p></FAQItem>)}</div></section>
-    <section className="ep-home-final" aria-labelledby="home-final-title"><div className="ep-container ep-home-final__panel"><div className="ep-home-final__copy"><h2 id="home-final-title" className="ep-title-lg">{c.finalCta.titleBefore}<em>{c.finalCta.titleEm}</em>{c.finalCta.titleAfter}</h2><p className="ep-copy">{c.finalCta.copy}</p></div><div className="ep-home-final__action"><AnalysisButton size="lg" fullWidth onClick={() => openAnalysis()}>{c.analysisCta}</AnalysisButton><p className="ep-home-final__proof">{c.finalCta.proof}</p><p className="ep-home-final__alt">{c.finalCta.whatsappLead} <button type="button" onClick={talkOnWhatsApp}>{c.finalCta.whatsappLink}</button></p></div></div></section>
+    <PreFooterCta onStart={() => openAnalysis()} />
   </main><SiteFooter onAnalysisClick={() => openAnalysis()} /></>;
 }
