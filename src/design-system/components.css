@@ -814,3 +814,6 @@ main[tabindex="-1"]:focus { outline:none; }
 /* No celular, fica à esquerda e não cobre o botão do WhatsApp. */
 @media (max-width:620px) { .ep-cookie-consent { left:12px; right:84px; bottom:14px; width:auto; } }
 .ep-footer-cookies { padding:0; border:0; background:none; color:inherit; font:inherit; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+
+/* Bandeira de país (CountryFlag): global, porque o chat da Maya, que tinha esta regra, só carrega quando abre. */
+.ep-wa-flag-icon { width:19px; height:auto; border-radius:2px; flex-shrink:0; }

@@ -504,13 +504,6 @@
   flex-shrink: 0;
 }
 
-.ep-wa-flag-icon {
-  width: 19px;
-  height: auto;
-  border-radius: 2px;
-  flex-shrink: 0;
-}
-
 .ep-wa-quick-reply-sub {
   display: inline-flex;
   align-items: center;
