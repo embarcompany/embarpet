@@ -865,12 +865,13 @@ body:has(.ep-petluxo-page) .ep-site-header { --ep-nav-background:#0a0c0a; border
   .ep-home-final .ep-copy { margin-inline:auto; }
 }
 /* Gato segurando o painel: patas apoiadas na borda de cima, acima da coluna do botão. */
-.ep-home-final { padding-top:clamp(190px,19vw,252px); }
+.ep-home-final { --ep-cat-w:clamp(170px,15vw,210px); padding-top:calc(var(--ep-cat-w) * 1.106 + 6px); }
 .ep-home-final__panel { position:relative; }
-.ep-home-final__pet { position:absolute; right:clamp(60px,9vw,150px); bottom:calc(100% - 34px); width:clamp(170px,17vw,230px); height:auto; pointer-events:none; }
+/* A base do corpo fica a 94,6% da altura da imagem: ela encosta na borda do painel e só as patas passam por cima. */
+.ep-home-final__pet { position:absolute; right:clamp(60px,9vw,150px); bottom:100%; width:var(--ep-cat-w); height:auto; transform:translateY(5.4%); pointer-events:none; }
 @media (max-width:800px) {
-  .ep-home-final { padding-top:176px; }
-  .ep-home-final__pet { right:50%; width:160px; transform:translateX(50%); bottom:calc(100% - 26px); }
+  .ep-home-final { --ep-cat-w:150px; }
+  .ep-home-final__pet { right:50%; transform:translate(50%,5.4%); }
 }
 /* PetLuxo: mesmo bloco, em preto e dourado. */
 .ep-home-final--luxury .ep-home-final__panel { border:1px solid rgba(218,177,91,.46); background:#0a0c0a; }
