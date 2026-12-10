@@ -45,7 +45,7 @@ export const modalityContentEs: Record<ModalitySlug, ModalityContent> = {
     ],
     faqs: [
       { question: "¿La bodega del avión es segura para mi mascota?", answer: "El área reservada a animales vivos en la bodega está presurizada y a temperatura controlada, según los estándares internacionales de transporte de animales vivos. No es lo mismo que un área de carga común. El mayor cuidado está en la operación en tierra (embarque, desembarque, espera en pista), por eso la ruta, el horario y la época del año forman parte del análisis." },
-      { question: "¿Mi mascota puede viajar en carga aérea si es de hocico corto (braquicéfala)?", answer: "Razas como el bulldog, el pug, el shih tzu y el gato persa tienen mayor riesgo respiratorio con estrés y calor, y la mayoría de las aerolíneas restringe o prohíbe estas razas en la bodega. Cada caso se evalúa de forma individual antes de indicar esta modalidad." },
+      { question: "¿Mi mascota puede viajar en carga aérea si es de hocico corto (braquicéfala)?", answer: "Razas como el bulldog, el pug, el shih tzu y el gato persa tienen mayor riesgo respiratorio con estrés y calor, y muchas aerolíneas tienen reglas específicas para hocico corto en la bodega. Comprobamos la regla de tu aerolínea en el análisis, antes de indicar esta modalidad." },
       { question: "¿Mi mascota viaja en el mismo avión que yo?", answer: "Depende de la reserva, la ruta y el servicio disponible. En algunos casos el tutor va en el mismo vuelo; en otros, la operación debe planificarse de otra forma." },
       { question: "¿Cómo se elige la caja de transporte?", answer: "La caja debe adaptarse al tamaño de la mascota, la ventilación, su postura natural, la modalidad y las especificaciones de la aerolínea. Te orientamos sobre esto dentro del análisis del viaje." },
       ...sharedFaqs,
@@ -65,7 +65,7 @@ export const modalityContentEs: Record<ModalitySlug, ModalityContent> = {
     whatTitleHighlight: "ruta lo permite",
     whatCards: [
       { title: "Cómo funciona", copy: "Bolso o caja rígida aprobados por la aerolínea, colocados bajo el asiento delantero del tutor durante todo el vuelo." },
-      { title: "Cuándo se utiliza", copy: "Cuando el peso de la mascota más el bolso queda dentro del límite de la aerolínea, normalmente entre 8 y 10 kg, y la ruta acepta esta modalidad." },
+      { title: "Cuándo se utiliza", copy: "Cuando el peso de la mascota más el bolso queda dentro del límite de la aerolínea y la ruta acepta esta modalidad. El límite de peso varía según la aerolínea; lo comprobamos en el análisis." },
       { title: "Qué incluye el análisis", copy: "Tamaño, peso, especie, medidas del bolso, ruta, conexiones y la política específica de la aerolínea elegida." },
     ],
     whatImage: "/embarpet-viagem-cabine-cutout.webp",
@@ -79,13 +79,13 @@ export const modalityContentEs: Record<ModalitySlug, ModalityContent> = {
     decisionTitle: "¿Cuándo puede ser la cabina la",
     decisionTitleHighlight: "mejor alternativa?",
     decisionPoints: [
-      { title: "Mascotas dentro de los límites de la aerolínea", copy: "El peso de la mascota más el bolso normalmente debe estar entre 8 y 10 kg, según la aerolínea." },
+      { title: "Mascotas dentro de los límites de la aerolínea", copy: "El límite de peso de la mascota más el bolso varía según la aerolínea; lo comprobamos en el análisis." },
       { title: "Rutas y conexiones compatibles", copy: "No todas las rutas o conexiones aceptan mascotas en cabina; lo comprobamos antes de reservar." },
       { title: "Bolso o caja aprobados", copy: "El bolso debe respetar las medidas del espacio bajo el asiento definidas por la aerolínea." },
     ],
     faqs: [
       { question: "¿Cualquier mascota pequeña puede viajar en cabina?", answer: "No. Además del tamaño y el peso, cada aerolínea define criterios de bolso, especie, ruta y disponibilidad." },
-      { question: "¿Cuál es el límite de peso para viajar en cabina?", answer: "No hay un número único: la mayoría de las aerolíneas suma el peso de la mascota al del bolso y exige un total de entre 8 y 10 kg, pero el límite exacto varía según la aerolínea y debe confirmarse antes de reservar." },
+      { question: "¿Cuál es el límite de peso para viajar en cabina?", answer: "No hay un número único. El límite de peso varía según la aerolínea, y en general el peso de la mascota se suma al del bolso. Comprobamos el límite de tu aerolínea en el análisis, antes de reservar." },
       { question: "¿El bolso de transporte puede ser de cualquier modelo?", answer: "No. El bolso o la caja rígida deben respetar las medidas del espacio bajo el asiento definidas por la aerolínea elegida, que cambian según la ruta y la aeronave." },
       ...sharedFaqs,
     ],
@@ -125,7 +125,7 @@ export const modalityContentEs: Record<ModalitySlug, ModalityContent> = {
     faqs: [
       { question: "¿Mi mascota estará cerca de mí en el avión?", answer: "En esta modalidad la mascota no viaja en la cabina. Va en un compartimento adecuado, en el mismo itinerario cuando la ruta y la reserva lo permiten: físicamente separada del tutor, pero en el mismo vuelo." },
       { question: "¿Es seguro que mi mascota viaje en la bodega mientras yo voy en la cabina?", answer: "El área de animales vivos de la bodega está presurizada y climatizada, dentro de los estándares internacionales de temperatura, y es distinta de un área de carga común. El mayor cuidado está en la operación en tierra (embarque, desembarque, espera en pista), por eso la ruta, el horario y la época del año forman parte del análisis." },
-      { question: "¿Los perros de hocico corto pueden viajar como equipaje acompañado?", answer: "Las razas braquicéfalas (bulldog, pug, shih tzu, gato persa) tienen restricciones o requieren una evaluación adicional en la mayoría de las aerolíneas, por su mayor sensibilidad respiratoria al estrés y al calor. Lo comprobamos antes de confirmar la modalidad." },
+      { question: "¿Los perros de hocico corto pueden viajar como equipaje acompañado?", answer: "Las razas braquicéfalas (bulldog, pug, shih tzu, gato persa) son más sensibles al estrés y al calor al respirar, y muchas aerolíneas tienen reglas específicas para hocico corto. Lo comprobamos en el análisis, antes de confirmar la modalidad." },
       ...sharedFaqs,
     ],
     seo: { title: "Equipaje Acompañado para Mascotas | Embarpet", description: "Conoce cómo funciona el equipaje acompañado para el transporte internacional de mascotas en el mismo vuelo que el tutor." },
@@ -212,7 +212,7 @@ export const modalityPageCopyEs: ModalityPageCopy = {
   faqTitle: "Respuestas antes de decidir",
   faqSupportTitle: "¿Todavía tienes dudas?",
   faqSupportCopy: (label) => `Habla directamente con Maya por WhatsApp y resuelve tus dudas sobre ${label.toLocaleLowerCase("es")} antes de decidir.`,
-  whatsappCta: "Hablar con el equipo",
+  whatsappCta: "Conversar con Maya",
   decisionMap: {
     eyebrow: "Mapa de decisión",
     title: "La modalidad adecuada surge cuando ruta, caja y plazo encajan",

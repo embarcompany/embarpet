@@ -28,19 +28,19 @@ export type PetLuxoUi = {
 export const petLuxoSeo: Record<ContentLocale, PetLuxoSeo> = {
   "pt-BR": {
     title: "PetLuxo | Acompanhamento Dedicado para a Viagem do seu Pet | Embarpet",
-    description: "Conheça o PetLuxo: um consultor especializado acompanha o seu pet do planejamento até o encontro com a família, em cada marco da viagem internacional.",
+    description: "Conheça o PetLuxo: um consultor especializado coordena a viagem do seu pet do planejamento até o encontro com a família, com acompanhamento nos marcos combinados na análise.",
   },
   en: {
     title: "PetLuxo | Dedicated accompaniment for your pet's international trip | Embarpet",
-    description: "Meet PetLuxo: a specialist consultant accompanies your pet from planning to the reunion with your family, at every milestone of the international trip.",
+    description: "Meet PetLuxo: a specialist consultant coordinates your pet’s trip from planning to the reunion with your family, with support at the milestones agreed in the assessment.",
   },
   es: {
     title: "PetLuxo | Acompañamiento dedicado para el viaje de tu mascota | Embarpet",
-    description: "Conoce PetLuxo: un consultor especializado acompaña a tu mascota desde la planificación hasta el reencuentro con la familia, en cada etapa del viaje internacional.",
+    description: "Conoce PetLuxo: un consultor especializado coordina el viaje de tu mascota desde la planificación hasta el reencuentro con la familia, con acompañamiento en las etapas acordadas en el análisis.",
   },
   ja: {
     title: "PetLuxo | ペットの国際渡航に専任で同行するサービス | Embarpet",
-    description: "PetLuxoでは、専任コンサルタントが計画からご家族との再会まで、国際渡航の各段階でペットに同行します。",
+    description: "PetLuxoでは、専任コンサルタントが計画からご家族との再会まで、診断で決めた節目に付き添いながら、ペットの渡航をコーディネートします。",
   },
 };
 

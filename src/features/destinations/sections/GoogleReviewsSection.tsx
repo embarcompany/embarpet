@@ -39,7 +39,8 @@ function ReviewTrack({ reviews, reverse = false }: { reviews: readonly Review[];
   </div>;
 }
 
-export function GoogleReviewsSection({ onStartPlanning }: { onStartPlanning: () => void }) {
+/** Sem `onStartPlanning`, a seção fica sem botão (página de destino corta CTAs repetidos). */
+export function GoogleReviewsSection({ onStartPlanning }: { onStartPlanning?: () => void }) {
   const ui = useDestinationUi();
   const { reviews } = ui;
   const [isPaused, setIsPaused] = useState(false);
@@ -55,6 +56,6 @@ export function GoogleReviewsSection({ onStartPlanning }: { onStartPlanning: () 
       <ReviewTrack reviews={googleReviews.slice(0, 3)} />
       <ReviewTrack reviews={googleReviews.slice(3)} reverse />
     </div>
-    <div className="ep-us-google-reviews__cta"><AnalysisButton onClick={onStartPlanning}>{ui.sectionCtas.reviews}</AnalysisButton></div>
+    {onStartPlanning ? <div className="ep-us-google-reviews__cta"><AnalysisButton onClick={onStartPlanning}>{ui.sectionCtas.reviews}</AnalysisButton></div> : null}
   </section>;
 }

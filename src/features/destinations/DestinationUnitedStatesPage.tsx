@@ -5,7 +5,6 @@ import { setPageMetadata } from "../../lib/seo";
 import { contentLocale, useLocale } from "../../i18n/locale";
 import { AnalysisModal, type AnalysisRouteContext } from "../../components/ui/analysis-modal";
 import { openWhatsAppModal } from "../../components/ui/whatsapp-float";
-import { AiWarningSection } from "./sections/AiWarningSection";
 import { AuthoritySection } from "./sections/AuthoritySection";
 import { ComparisonSection } from "./sections/ComparisonSection";
 import { DestinationContextSection } from "./sections/DestinationContextSection";
@@ -82,17 +81,16 @@ export function DestinationPage({ destination: baseDestination, isLp = false }: 
       <HeroPlannerSection destination={destination} period={period} routeInverted={routeInverted} heroVisible={heroVisible} heroRef={heroRef} onPeriodChange={setPeriod} onToggleRoute={() => setRouteInverted((current) => !current)} onEditDestination={() => startPlanning("route_edit")} onStartPlanning={() => startPlanning()} />
       <AuthoritySection />
       <MethodSection destination={destination} onStartPlanning={() => startPlanning("method")} />
-      <ServicesSection destination={destination} onStartPlanning={() => startPlanning("services")} />
-      <RiskSection />
-      <AiWarningSection />
-      <GoogleReviewsSection onStartPlanning={() => startPlanning("google_reviews")} />
+      <DestinationContextSection destination={destination} onStartPlanning={() => startPlanning("context")} />
+      <ServicesSection destination={destination} />
+      <RiskSection withAiNote />
+      <GoogleReviewsSection />
       <EmbarkationMosaicSection />
       <ComparisonSection />
       <ModalitiesSection onStartPlanning={() => startPlanning("modalities")} />
       <WhatsappSupportSection onStartPlanning={() => startPlanning("whatsapp")} />
-      <DestinationContextSection destination={destination} onStartPlanning={() => startPlanning("context")} />
-      <PetLuxoSection />
       <FaqSection destination={destination} onStartPlanning={() => startPlanning("faq")} />
+      <PetLuxoSection />
       <FinalCtaSection onStartPlanning={() => startPlanning("final")} />
     </main>
     <AnalysisModal open={analysisOpen} onClose={() => setAnalysisOpen(false)} initialRoute={analysisRoute} analyticsSource={analysisSource} />

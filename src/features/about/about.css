@@ -61,10 +61,6 @@
   margin: 0 auto 32px;
 }
 
-.ep-about-centered-hero__copy strong {
-  color: var(--ep-teal);
-}
-
 .ep-about-centered-hero .ep-hero-highlight {
   color: var(--ep-turq-text);
 }
@@ -77,42 +73,8 @@
   flex-wrap: wrap;
 }
 
-.ep-about-centered-hero__actions .ep-button--outline {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: transparent;
-  border: 1.5px solid rgba(0, 157, 172, 0.4);
-  color: var(--ep-teal);
-  text-decoration: none;
-  border-radius: 999px;
-  padding: 12px 24px;
-  font-size: 14px;
-  font-weight: 700;
-  transition:0.22s cubic-bezier(0.2, 0.8, 0.2, 1);transition-property:color,background-color,border-color,opacity,transform;
-}
-
-.ep-about-centered-hero__actions .ep-button--outline:hover,
-.ep-about-centered-hero__actions .ep-button--outline:focus-visible {
-  background: rgba(0, 157, 172, 0.08);
-  border-color: var(--ep-teal);
-  color: var(--ep-teal);
-}
-
-.ep-about-centered-hero__actions .ep-button--outline svg {
-  flex-shrink: 0;
-  color: var(--ep-turq-deep);
-  transition: transform 0.22s ease;
-}
-
-.ep-about-centered-hero__actions .ep-button--outline:hover svg {
-  transform: translateY(3px);
-  color: var(--ep-teal);
-}
-
 /* --------------------------------------------------------------------------
-   2. A FUNDAÇÃO (2018): Split Screen Divididona (Foto 100% Largura Esquerda x Conteúdo Direita)
+   2. A FUNDAÇÃO: foto à esquerda, história à direita
    -------------------------------------------------------------------------- */
 .ep-about-split-origin {
   width: 100%;
@@ -308,7 +270,7 @@
   font-weight: 700;
   text-transform:none;
   letter-spacing: 0.06em;
-  color: var(--ep-turq);
+  color: var(--ep-lime);
   margin-bottom: 6px;
 }
 
@@ -684,23 +646,10 @@
 }
 
 /* --------------------------------------------------------------------------
-   6. CASOS REAIS & FINAL MANIFESTO QUOTE
+   6. CASOS REAIS
    -------------------------------------------------------------------------- */
 .ep-about-cases-section {
   padding-block: clamp(40px, 5vw, 64px);
-}
-
-.ep-about-final-manifesto-quote {
-  font-size: clamp(15px, 1.8vw, 18px);
-  color: rgba(255, 255, 255, 0.9);
-  line-height: 1.6;
-  margin: 18px auto 8px;
-  max-width: 640px;
-  font-weight:400;
-}
-
-.ep-about-final-manifesto-quote strong {
-  color: var(--ep-lime);
 }
 
 /* --------------------------------------------------------------------------
@@ -736,6 +685,10 @@
     min-height: 280px;
     height: clamp(280px, 50vw, 360px);
   }
+}
+
+/* Pilares: 2x2 em tablet e notebook pequeno, 1 coluna no celular. */
+@media (max-width: 1100px) {
   .ep-about-pillars-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -786,12 +739,79 @@
   .ep-about-timeline-item__copy {
     margin-top: 4px;
   }
-  .ep-about-pillars-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 640px) {
+  .ep-about-pillars-section {
+    padding-block: 48px;
+  }
+  .ep-about-pillars-header {
+    margin-bottom: 24px;
+  }
+  .ep-about-pillars-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .ep-about-pillar-card {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    column-gap: 10px;
+    padding: 18px 16px;
+  }
+  .ep-about-pillar-card > :not(.ep-about-pillar-card__icon, .ep-about-pillar-card__label) {
+    grid-column: 1 / -1;
+  }
+  .ep-about-pillar-card__icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+  }
+  .ep-about-pillar-card__label {
+    align-self: center;
+    margin-bottom: 10px;
+  }
+  .ep-about-pillar-card__icon svg {
+    width: 18px;
+    height: 18px;
+  }
+  .ep-about-pillar-card h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+  .ep-about-pillar-values-list {
+    gap: 8px;
+  }
+  .ep-about-methodology-section {
+    padding-block: 48px;
+  }
+  .ep-about-methodology-header {
+    margin-bottom: 24px;
+  }
+  .ep-about-centered-timeline {
+    margin-bottom: 28px;
+  }
+  .ep-about-centered-timeline__steps {
+    gap: 10px;
+  }
+  .ep-about-timeline-item__card {
+    padding: 12px 14px;
+  }
+  .ep-about-timeline-item__copy {
+    line-height: 1.5;
+  }
+  /* O número já aparece no círculo da linha; o rótulo fica só para leitor de tela. */
+  .ep-about-timeline-item__eyebrow {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .ep-about-timeline-item__card-head {
+    align-items: center;
+  }
   .ep-about-centered-hero {
     padding-top: 100px;
   }

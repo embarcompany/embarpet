@@ -45,7 +45,7 @@ const translatedCopy = {
     modLuggageLabel: "Bagagem Acompanhada", modLuggageBadge: "Mesmo Voo", modLuggageDesc: "No mesmo voo do tutor, em compartimento apropriado, pressurizado e climatizado.",
     modCargoLabel: "Compartimento de Cargas", modCargoBadge: "Carga Viva", modCargoDesc: "Operação dedicada para portes médios/grandes ou quando o tutor viaja em outra data.",
     modEmotionalLabel: "Suporte Emocional & Cão Guia", modEmotionalBadge: "Casos Especiais", modEmotionalDesc: "Orientação e conformidade técnica para animais de assistência em viagens internacionais.",
-    modPetluxoLabel: "PetLuxo", modPetluxoBadges: ["Exclusivo", "Acompanhamento VIP"], modPetluxoDesc: "Consultor dedicado acompanhando cada marco da jornada até a entrega com a família.",
+    modPetluxoLabel: "PetLuxo", modPetluxoBadges: ["Exclusivo", "Acompanhamento VIP"], modPetluxoDesc: "Consultor dedicado que coordena a viagem e acompanha os marcos combinados na análise.",
     modPromoBadge: "Análise da modalidade", modPromoTitle: "Dúvida sobre a modalidade?", modPromoDesc: "Nossa equipe avalia raça, medidas e peso para indicar a modalidade mais adequada ao seu pet.", modPromoButton: "Avaliar Modalidade",
   },
   en: {
@@ -71,7 +71,7 @@ const translatedCopy = {
     modLuggageLabel: "Checked Baggage", modLuggageBadge: "Same Flight", modLuggageDesc: "On the owner's same flight, in an appropriate, pressurized and climate-controlled hold.",
     modCargoLabel: "Cargo Hold", modCargoBadge: "Live Cargo", modCargoDesc: "Dedicated operation for medium/large pets or when the owner travels on a different date.",
     modEmotionalLabel: "Emotional Support & Service Dogs", modEmotionalBadge: "Special Cases", modEmotionalDesc: "Guidance and technical compliance for assistance animals on international trips.",
-    modPetluxoLabel: "PetLuxo", modPetluxoBadges: ["Exclusive", "VIP Escort"], modPetluxoDesc: "A dedicated consultant following every milestone of the journey through to delivery with the family.",
+    modPetluxoLabel: "PetLuxo", modPetluxoBadges: ["Exclusive", "VIP Escort"], modPetluxoDesc: "A dedicated consultant who coordinates the trip and joins the milestones agreed in the assessment.",
     modPromoBadge: "Travel option review", modPromoTitle: "Not sure which option fits?", modPromoDesc: "Our team checks breed, measurements and weight to recommend the most suitable option for your pet.", modPromoButton: "Assess My Pet",
   },
   es: {
@@ -97,7 +97,7 @@ const translatedCopy = {
     modLuggageLabel: "Equipaje Acompañado", modLuggageBadge: "Mismo Vuelo", modLuggageDesc: "En el mismo vuelo del tutor, en compartimento adecuado, presurizado y climatizado.",
     modCargoLabel: "Compartimento de Carga", modCargoBadge: "Carga Viva", modCargoDesc: "Operación dedicada para tamaños medianos/grandes o cuando el tutor viaja en otra fecha.",
     modEmotionalLabel: "Apoyo Emocional y Perros Guía", modEmotionalBadge: "Casos Especiales", modEmotionalDesc: "Orientación y cumplimiento técnico para animales de asistencia en viajes internacionales.",
-    modPetluxoLabel: "PetLuxo", modPetluxoBadges: ["Exclusivo", "Acompañamiento VIP"], modPetluxoDesc: "Un consultor dedicado que acompaña cada etapa del viaje hasta la entrega con la familia.",
+    modPetluxoLabel: "PetLuxo", modPetluxoBadges: ["Exclusivo", "Acompañamiento VIP"], modPetluxoDesc: "Un consultor dedicado que coordina el viaje y acompaña las etapas acordadas en el análisis.",
     modPromoBadge: "Análisis de la modalidad", modPromoTitle: "¿Dudas sobre la modalidad?", modPromoDesc: "Nuestro equipo evalúa raza, medidas y peso para indicar la modalidad más adecuada para tu mascota.", modPromoButton: "Evaluar Modalidad",
   },
   ja: {
@@ -123,7 +123,7 @@ const translatedCopy = {
     modLuggageLabel: "同伴手荷物輸送", modLuggageBadge: "同じ便", modLuggageDesc: "飼い主と同じ便の、加圧・空調管理された専用区画で輸送します。",
     modCargoLabel: "貨物室輸送", modCargoBadge: "生体貨物", modCargoDesc: "中型・大型犬種、または飼い主と別日程で渡航する場合の専用オペレーションです。",
     modEmotionalLabel: "情緒サポート・盲導犬", modEmotionalBadge: "特別対応", modEmotionalDesc: "国際渡航における補助動物のガイダンスと技術的な法令順守をサポートします。",
-    modPetluxoLabel: "PetLuxo", modPetluxoBadges: ["限定", "VIP同行"], modPetluxoDesc: "専任コンサルタントが渡航の節目ごとに同行し、ご家族のもとへお届けします。",
+    modPetluxoLabel: "PetLuxo", modPetluxoBadges: ["限定", "VIP同行"], modPetluxoDesc: "専任コンサルタントが渡航をコーディネートし、診断で決めた節目に付き添います。",
     modPromoBadge: "輸送方法の確認", modPromoTitle: "輸送方法に迷っていますか？", modPromoDesc: "犬種、サイズ、体重を確認し、ペットに合った輸送方法をご案内します。", modPromoButton: "輸送方法を相談",
   },
 } as const;

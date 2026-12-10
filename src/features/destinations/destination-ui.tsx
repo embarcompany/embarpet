@@ -49,7 +49,7 @@ export type DestinationUi = {
   };
   services: { kicker: string };
   risk: { kicker: string; title: string; imageAlt: string; points: readonly [TitledCopy, TitledCopy, TitledCopy, TitledCopy] };
-  aiWarning: { aria: string; title: string };
+  aiWarning: { aria: string; title: string; copy: string };
   method: {
     kicker: string;
     title: ReactNode;
@@ -107,7 +107,7 @@ const ptBR: DestinationUi = {
   space: " ",
   analysisCta: "Quero minha análise grátis",
   sectionCtas: { services: "Montar o plano da minha rota", reviews: "Quero esse cuidado para o meu pet", context: "Ver o que vale para a minha data" },
-  whatsappCta: "Falar com a equipe",
+  whatsappCta: "Conversar com a Maya",
   nav: { authority: "Por que a Embarpet", method: "Como ajudamos", stories: "Histórias" },
   brazil: "Brasil",
   brazilFlagAlt: "Bandeira do Brasil",
@@ -154,7 +154,8 @@ const ptBR: DestinationUi = {
   },
   aiWarning: {
     aria: "Limite de informações isoladas para planejar uma viagem com pet",
-    title: "Uma informação isolada do ChatGPT pode fazer seu pet não embarcar",
+    title: "Uma informação isolada do ChatGPT pode fazer seu pet não embarcar.",
+    copy: "Exigências mudam por rota, companhia aérea e data. Nossa equipe confere tudo junto, com as regras em vigor, antes de qualquer decisão.",
   },
   method: {
     kicker: "Como a Embarpet ajuda",
@@ -255,7 +256,7 @@ const en: DestinationUi = {
   space: " ",
   analysisCta: "Get my free assessment",
   sectionCtas: { services: "Build my route plan", reviews: "I want this care for my pet", context: "See what applies to my date" },
-  whatsappCta: "Talk to the team",
+  whatsappCta: "Chat with Maya",
   nav: { authority: "Why Embarpet", method: "How we help", stories: "Stories" },
   brazil: "Brazil",
   brazilFlagAlt: "Flag of Brazil",
@@ -302,7 +303,8 @@ const en: DestinationUi = {
   },
   aiWarning: {
     aria: "The limits of isolated information when planning a trip with a pet",
-    title: "A single piece of information from ChatGPT could keep your pet from boarding",
+    title: "A single piece of information from ChatGPT could keep your pet from boarding.",
+    copy: "Requirements change by route, airline and date. Our team checks everything together, against the rules in force, before any decision.",
   },
   method: {
     kicker: "How Embarpet helps",
@@ -403,7 +405,7 @@ const es: DestinationUi = {
   space: " ",
   analysisCta: "Quiero mi análisis gratis",
   sectionCtas: { services: "Armar el plan de mi ruta", reviews: "Quiero este cuidado para mi mascota", context: "Ver qué aplica a mi fecha" },
-  whatsappCta: "Hablar con el equipo",
+  whatsappCta: "Conversar con Maya",
   nav: { authority: "Por qué Embarpet", method: "Cómo ayudamos", stories: "Historias" },
   brazil: "Brasil",
   brazilFlagAlt: "Bandera de Brasil",
@@ -450,7 +452,8 @@ const es: DestinationUi = {
   },
   aiWarning: {
     aria: "Límites de la información aislada para planificar un viaje con mascota",
-    title: "Un dato aislado de ChatGPT puede hacer que tu mascota no embarque",
+    title: "Un dato aislado de ChatGPT puede hacer que tu mascota no embarque.",
+    copy: "Los requisitos cambian según la ruta, la aerolínea y la fecha. Nuestro equipo revisa todo junto, con las reglas vigentes, antes de cualquier decisión.",
   },
   method: {
     kicker: "Cómo ayuda Embarpet",
@@ -551,7 +554,7 @@ const ja: DestinationUi = {
   space: "",
   analysisCta: "無料診断を受ける",
   sectionCtas: { services: "ルートの計画を相談する", reviews: "同じサポートを受けたい", context: "自分の時期に必要なことを確認" },
-  whatsappCta: "チームに相談する",
+  whatsappCta: "Mayaとチャット",
   nav: { authority: "Embarpetが選ばれる理由", method: "サポート内容", stories: "渡航ストーリー" },
   brazil: "ブラジル",
   brazilFlagAlt: "ブラジルの国旗",
@@ -598,7 +601,8 @@ const ja: DestinationUi = {
   },
   aiWarning: {
     aria: "断片的な情報だけでペットの渡航を計画するリスク",
-    title: "ChatGPTの断片的な情報だけで、ペットが搭乗できなくなることがあります",
+    title: "ChatGPTの断片的な情報だけで、ペットが搭乗できなくなることがあります。",
+    copy: "要件はルート、航空会社、時期によって変わります。私たちのチームが最新のルールに沿って、決定の前にすべてをまとめて確認します。",
   },
   method: {
     kicker: "Embarpetのサポート",

@@ -11,7 +11,6 @@ import { RiskSection } from "../destinations/sections/RiskSection";
 import { GoogleReviewsSection } from "../destinations/sections/GoogleReviewsSection";
 import { WhatsappSupportSection } from "../destinations/sections/WhatsappSupportSection";
 import { ComparisonSection } from "../destinations/sections/ComparisonSection";
-import { EmbarkationMosaicSection } from "../destinations/sections/EmbarkationMosaicSection";
 import { PetLuxoSection } from "../../components/ui/pet-luxo-section";
 import { contentLocale, useLocale } from "../../i18n/locale";
 import type { ModalityContent, ModalityPageCopy } from "./modality-content";
@@ -139,6 +138,11 @@ export function ModalityPage({ modality: baseModality, isLp = false }: { modalit
         <div className="ep-modality-introduction__media"><img src={modality.whatImage} alt={modality.whatImageAlt} loading="lazy" /></div>
       </div></section>
 
+      <section className="ep-section ep-modality-process" id="processo"><div className="ep-container">
+        <div className="ep-modality-section-heading"><p className="ep-eyebrow">{copy.processEyebrow}</p><h2 className="ep-title-lg">{copy.processTitle}</h2></div>
+        <ol className="ep-modality-steps">{modality.howItWorks.map((step, index) => { const StepIcon = modalityStepIcons[index]; return <li key={step.number}><div className="ep-modality-steps__icon-wrap"><span aria-hidden="true">{step.number}</span><StepIcon className="ep-modality-steps__icon" aria-hidden="true" /></div><div><h3>{step.title}</h3><p>{step.copy}</p></div></li>; })}</ol>
+      </div></section>
+
       <RiskSection />
 
       <section className="ep-section ep-modality-reassurance">
@@ -149,24 +153,19 @@ export function ModalityPage({ modality: baseModality, isLp = false }: { modalit
         <div className="ep-modality-reassurance__cta"><AnalysisButton onClick={() => startPlanning("reassurance")}>{copy.analysisCta}</AnalysisButton></div>
       </section>
 
-      <section className="ep-section ep-modality-process" id="processo"><div className="ep-container">
-        <div className="ep-modality-section-heading"><p className="ep-eyebrow">{copy.processEyebrow}</p><h2 className="ep-title-lg">{copy.processTitle}</h2></div>
-        <ol className="ep-modality-steps">{modality.howItWorks.map((step, index) => { const StepIcon = modalityStepIcons[index]; return <li key={step.number}><div className="ep-modality-steps__icon-wrap"><span aria-hidden="true">{step.number}</span><StepIcon className="ep-modality-steps__icon" aria-hidden="true" /></div><div><h3>{step.title}</h3><p>{step.copy}</p></div></li>; })}</ol>
-      </div></section>
-
-      <section className="ep-section ep-modality-decision">
-        <div className="ep-container ep-modality-decision__heading"><p className="ep-eyebrow">{copy.decisionEyebrow}</p><h2 className="ep-title-lg">{modality.decisionTitle}{copy.titleGap}<em>{modality.decisionTitleHighlight}</em></h2></div>
-        <div className="ep-container">
-          <ul className="ep-modality-decision__points">{modality.decisionPoints.map((point, index) => { const PointIcon = decisionIcons[index]; return <li key={point.title}><PointIcon aria-hidden="true" /><h3>{point.title}</h3><p>{point.copy}</p></li>; })}</ul>
-        </div>
-      </section>
-
-      {modality.slug === "bagagem-acompanhada" ? <BagagemDecisionMap copy={copy.decisionMap} onStartPlanning={startPlanning} /> : null}
+      {/* Bagagem acompanhada usa só o mapa da decisão: o bloco genérico repetia a mesma pergunta. */}
+      {modality.slug === "bagagem-acompanhada" ? <BagagemDecisionMap copy={copy.decisionMap} onStartPlanning={startPlanning} /> : (
+        <section className="ep-section ep-modality-decision">
+          <div className="ep-container ep-modality-decision__heading"><p className="ep-eyebrow">{copy.decisionEyebrow}</p><h2 className="ep-title-lg">{modality.decisionTitle}{copy.titleGap}<em>{modality.decisionTitleHighlight}</em></h2></div>
+          <div className="ep-container">
+            <ul className="ep-modality-decision__points">{modality.decisionPoints.map((point, index) => { const PointIcon = decisionIcons[index]; return <li key={point.title}><PointIcon aria-hidden="true" /><h3>{point.title}</h3><p>{point.copy}</p></li>; })}</ul>
+          </div>
+        </section>
+      )}
 
       <ComparisonSection onStartPlanning={() => startPlanning("comparison")} />
 
       <GoogleReviewsSection onStartPlanning={() => startPlanning("google_reviews")} />
-      <EmbarkationMosaicSection onStartPlanning={() => startPlanning("embarkations")} />
 
       <section className="ep-section ep-modality-faq" id="faq">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({

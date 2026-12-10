@@ -45,7 +45,7 @@ export const modalityContentEn: Record<ModalitySlug, ModalityContent> = {
     ],
     faqs: [
       { question: "Is the aircraft hold safe for my pet?", answer: "The area reserved for live animals in the hold is pressurized and kept at a controlled temperature, following international standards for live animal transport. It is not the same as a regular cargo area. The greatest care goes into ground handling (loading, unloading, waiting on the tarmac), which is why the route, flight time and season are part of the assessment." },
-      { question: "Can my pet travel as air cargo if it is a short-nosed (brachycephalic) breed?", answer: "Breeds such as bulldogs, pugs, shih tzus and Persian cats have a higher breathing risk under stress and heat, and most airlines restrict or ban these breeds in the hold. Each case is reviewed individually before this option is recommended." },
+      { question: "Can my pet travel as air cargo if it is a short-nosed (brachycephalic) breed?", answer: "Breeds such as bulldogs, pugs, shih tzus and Persian cats have a higher breathing risk under stress and heat, and many airlines have specific rules for short-nosed breeds in the hold. We check your airline's rule during the analysis, before recommending this option." },
       { question: "Will my pet be on the same plane as me?", answer: "That depends on the booking, the route and the service available. In some cases the owner travels on the same flight; in others, the operation needs to be planned differently." },
       { question: "How is the travel crate chosen?", answer: "The crate must suit your pet's size, ventilation, natural posture, the travel option and the airline's specifications. We provide this guidance as part of the trip assessment." },
       ...sharedFaqs,
@@ -65,7 +65,7 @@ export const modalityContentEn: Record<ModalitySlug, ModalityContent> = {
     whatTitleHighlight: "route allows it",
     whatCards: [
       { title: "How it works", copy: "An airline-approved soft carrier or hard case, placed under the seat in front of the owner for the whole flight." },
-      { title: "When it is used", copy: "When your pet's weight plus the carrier stays within the airline's limit, usually between 8 and 10 kg, and the route accepts this option." },
+      { title: "When it is used", copy: "When your pet's weight plus the carrier stays within the airline's limit and the route accepts this option. The weight limit varies by airline; we check it during the analysis." },
       { title: "What the assessment covers", copy: "Size, weight, species, carrier dimensions, route, connections and the specific policy of the chosen airline." },
     ],
     whatImage: "/embarpet-viagem-cabine-cutout.webp",
@@ -79,13 +79,13 @@ export const modalityContentEn: Record<ModalitySlug, ModalityContent> = {
     decisionTitle: "When can the cabin be the",
     decisionTitleHighlight: "best option?",
     decisionPoints: [
-      { title: "Pets within the airline's limits", copy: "Your pet's weight plus the carrier usually needs to stay between 8 and 10 kg, depending on the airline." },
+      { title: "Pets within the airline's limits", copy: "The weight limit for your pet plus the carrier varies by airline; we check it during the analysis." },
       { title: "Compatible routes and connections", copy: "Not every route or connection accepts pets in the cabin, so we check this before booking." },
       { title: "An approved carrier", copy: "The carrier must fit the under-seat space defined by the airline." },
     ],
     faqs: [
       { question: "Can every small pet travel in the cabin?", answer: "No. Beyond size and weight, each airline sets its own criteria for carriers, species, routes and availability." },
-      { question: "What is the weight limit for cabin travel?", answer: "There is no single number. Most airlines add your pet's weight to the carrier and require a total between 8 and 10 kg, but the exact limit varies by airline and needs to be confirmed before booking." },
+      { question: "What is the weight limit for cabin travel?", answer: "There is no single number. The weight limit varies by airline, and your pet's weight is usually added to the carrier. We check your airline's limit during the analysis, before booking." },
       { question: "Can I use any type of pet carrier?", answer: "No. The soft carrier or hard case must fit the under-seat space defined by the chosen airline, which changes with the route and the aircraft." },
       ...sharedFaqs,
     ],
@@ -125,7 +125,7 @@ export const modalityContentEn: Record<ModalitySlug, ModalityContent> = {
     faqs: [
       { question: "Will my pet be close to me on the plane?", answer: "Your pet does not travel in the cabin with this option. It flies in a suitable compartment, on the same itinerary when the route and booking allow, physically separated from you but on the same flight." },
       { question: "Is it safe for my pet to travel in the hold while I am in the cabin?", answer: "The live animal area of the hold is pressurized and climate-controlled, within international temperature standards, and different from a regular cargo area. The greatest care goes into ground handling (loading, unloading, waiting on the tarmac), which is why the route, flight time and season are part of the assessment." },
-      { question: "Can short-nosed dogs travel as checked baggage?", answer: "Brachycephalic breeds (bulldogs, pugs, shih tzus, Persian cats) are restricted or need extra review with most airlines, because they are more sensitive to stress and heat when breathing. We check this before confirming the option." },
+      { question: "Can short-nosed dogs travel as checked baggage?", answer: "Brachycephalic breeds (bulldogs, pugs, shih tzus, Persian cats) are more sensitive to stress and heat when breathing, and many airlines have specific rules for short-nosed breeds. We check this during the analysis, before confirming the option." },
       ...sharedFaqs,
     ],
     seo: { title: "Checked Baggage (Accompanied) for Pets | Embarpet", description: "Learn how accompanied checked baggage works for international pet transport on the same flight as the owner." },
@@ -212,7 +212,7 @@ export const modalityPageCopyEn: ModalityPageCopy = {
   faqTitle: "Answers before you decide",
   faqSupportTitle: "Still have questions?",
   faqSupportCopy: (label) => `Talk to Maya directly on WhatsApp and get your questions about ${label.toLocaleLowerCase("en")} answered before you decide.`,
-  whatsappCta: "Talk to the team",
+  whatsappCta: "Chat with Maya",
   decisionMap: {
     eyebrow: "Decision map",
     title: "The right option comes when route, crate and timeline fit together",

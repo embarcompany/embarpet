@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowDown,
   ArrowRight,
   Award,
   CheckCircle2,
@@ -12,10 +11,8 @@ import {
   Play,
   HeartHandshake,
   Luggage,
-  PawPrint,
   Plane,
   ShieldCheck,
-  Sparkles,
   Stethoscope,
   Target,
 } from "lucide-react";
@@ -24,8 +21,8 @@ import { AdaptiveHeader } from "../../components/ui/navigation";
 import { SiteFooter } from "../../components/ui/footer";
 import { PreFooterCta } from "../../components/ui/pre-footer-cta";
 import { AnalysisModal } from "../../components/ui/analysis-modal";
+import { InternalLink } from "../../components/ui/buttons";
 import { setPageMetadata } from "../../lib/seo";
-import { openWhatsAppModal } from "../../components/ui/whatsapp-float";
 import { useLocale } from "../../i18n/locale";
 import { aboutContent, aboutContentLocale, aboutSeo, type AboutCaseId, type AboutContent } from "./about-content";
 
@@ -282,10 +279,6 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
     setAnalysisOpen(true);
   };
 
-  const openWhatsappModal = (route = {}) => {
-    openWhatsAppModal(route);
-  };
-
   return (
     <div className="ep-about-page-v2">
       <AnalysisModal
@@ -316,9 +309,7 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
               <button type="button" className="ep-button ep-button--primary" onClick={() => openAnalysis()}>
                 {content.hero.primaryCta} <ArrowRight size={16} aria-hidden="true" />
               </button>
-              <a href="#origem" className="ep-button ep-button--outline">
-                {content.hero.secondaryCta} <ArrowDown size={15} aria-hidden="true" />
-              </a>
+              <InternalLink href="#origem">{content.hero.secondaryCta}</InternalLink>
             </div>
           </div>
         </section>
@@ -329,7 +320,7 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
         <EmbarkationMarquee content={content.marquee} />
 
         {/* ==================================================================
-            3. A FUNDAÇÃO (2018): Split Screen Divididona (Foto 100% Largura Esquerda x Conteúdo Direita)
+            3. A FUNDAÇÃO: foto à esquerda, história à direita
             ================================================================== */}
         <section className="ep-about-split-origin" id="origem">
           <div className="ep-about-split-origin__grid">
@@ -390,7 +381,7 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
               {/* Propósito */}
               <div className="ep-about-pillar-card ep-about-pillar-card--highlight">
                 <div className="ep-about-pillar-card__icon">
-                  <Heart size={24} />
+                  <Heart size={24} aria-hidden="true" />
                 </div>
                 <span className="ep-about-pillar-card__label">{content.pillars.purpose.label}</span>
                 <h3>{content.pillars.purpose.title}</h3>
@@ -402,7 +393,7 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
               {/* Missão */}
               <div className="ep-about-pillar-card">
                 <div className="ep-about-pillar-card__icon">
-                  <Target size={24} />
+                  <Target size={24} aria-hidden="true" />
                 </div>
                 <span className="ep-about-pillar-card__label">{content.pillars.mission.label}</span>
                 <h3>{content.pillars.mission.title}</h3>
@@ -414,7 +405,7 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
               {/* Visão */}
               <div className="ep-about-pillar-card">
                 <div className="ep-about-pillar-card__icon">
-                  <Eye size={24} />
+                  <Eye size={24} aria-hidden="true" />
                 </div>
                 <span className="ep-about-pillar-card__label">{content.pillars.vision.label}</span>
                 <h3>{content.pillars.vision.title}</h3>
@@ -426,12 +417,12 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
               {/* Valores */}
               <div className="ep-about-pillar-card">
                 <div className="ep-about-pillar-card__icon">
-                  <Award size={24} />
+                  <Award size={24} aria-hidden="true" />
                 </div>
                 <span className="ep-about-pillar-card__label">{content.pillars.valuesLabel}</span>
                 <ul className="ep-about-pillar-values-list">
                   {content.pillars.values.map((value) => (
-                    <li key={value.name}><CheckCircle2 size={14} /> <strong>{value.name}</strong> {value.copy}</li>
+                    <li key={value.name}><CheckCircle2 size={14} aria-hidden="true" /> <strong>{value.name}</strong> {value.copy}</li>
                   ))}
                 </ul>
               </div>

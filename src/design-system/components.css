@@ -748,7 +748,7 @@ main[tabindex="-1"]:focus { outline:none; }
 
 /* CTA antes do rodapé: o mesmo em todas as páginas. Faixa clara, cartão arredondado e o pet recortado saindo do topo do cartão. */
 .ep-prefooter-cta { padding:clamp(56px,7vw,104px) 0 clamp(48px,6vw,88px); background:var(--ep-soft); }
-.ep-prefooter-cta__card { position:relative; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); align-items:center; min-height:340px; padding:clamp(32px,5vw,64px); border-radius:28px; background:linear-gradient(135deg,#bfeee9 0%,#d9efc4 100%); }
+.ep-prefooter-cta__card { position:relative; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); align-items:center; min-height:340px; padding:clamp(32px,5vw,64px); border-radius:28px; border:1px solid var(--ep-line); background:var(--ep-paper); }
 .ep-prefooter-cta__content { position:relative; z-index:1; max-width:520px; }
 .ep-prefooter-cta__content h2 { margin:0; color:var(--ep-teal); font-size:clamp(28px,calc(2vw + 16px),44px); font-weight:600; letter-spacing:-.02em; line-height:1.12; text-wrap:balance; }
 .ep-prefooter-cta__content h2 em { color:var(--ep-turq-text); font-style:italic; font-weight:600; }
@@ -835,3 +835,15 @@ body:has(.ep-petluxo-page) .ep-site-header { --ep-nav-background:#0a0c0a; border
 .ep-lead-proof li { display:inline; }
 .ep-lead-proof li + li::before { display:inline-block; vertical-align:middle; width:4px; height:4px; margin-right:10px; border-radius:50%; background:var(--ep-line); content:""; }
 .ep-lead-proof b { color:var(--ep-teal); font-weight:700; }
+
+/* Celular: área de toque mínima (cabeçalho 40px, rodapé e cookies 40px, redes 44px). */
+@media (max-width:620px) {
+  .ep-site-header .ep-nav-mobile-cta, .ep-site-header .ep-lang-switch, .ep-site-header button[aria-haspopup] { min-height:40px!important; }
+  .ep-nav-mobile-toggle { min-width:40px!important; min-height:40px!important; }
+  .ep-footer-nav a, .ep-footer-nav button, .ep-site-footer .ep-footer-link-button, .ep-site-footer .ep-footer-cookies { display:inline-flex; min-height:40px; align-items:center; }
+  .ep-footer-socials a { min-width:44px; min-height:44px; display:inline-grid; place-items:center; }
+  .ep-cookie-consent__accept, .ep-cookie-consent__secondary, .ep-cookie-consent__link { min-height:40px; }
+}
+
+/* Bloco final sem círculo decorativo (DESIGN.md: nada de enfeite atrás da foto). */
+.ep-prefooter-cta__visual::before { display:none; }

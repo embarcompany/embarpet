@@ -93,19 +93,6 @@ export type AboutContent = {
     photoAlt: string;
   };
   cases: Record<AboutCaseId, CaseCopy>;
-  final: {
-    imageAlt: string;
-    impactAriaLabel: string;
-    impactCount: string;
-    impactLine1: string;
-    impactLine2: string;
-    quoteBefore: string;
-    quoteStrong: string;
-    quoteAfter: string;
-    title: TitleParts;
-    copy: string;
-    cta: string;
-  };
 };
 
 export const aboutSeo: Record<ContentLocale, { title: string; description: string }> = {
@@ -202,10 +189,10 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
       steps: [
         { title: "Diagnóstico e mapeamento da rota", subtitle: "Análise estratégica de perfil e destino", copy: "Avaliamos a rota, a raça e as exigências oficiais para desenhar o plano ideal e antecipar qualquer necessidade com antecedência." },
         { title: "Planejamento cronológico de prazos", subtitle: "Sincronia e previsibilidade em cada etapa", copy: "Estruturamos todas as datas e prazos em um cronograma claro, respeitando o tempo de cada processo." },
-        { title: "Orientação clínica e bem-estar", subtitle: "Saúde e preparação tranquila", copy: "Orientamos veterinários de confiança para padronizar laudos e atestados, para seguir as exigências sanitárias." },
+        { title: "Orientação clínica e bem-estar", subtitle: "Saúde e preparação tranquila", copy: "Orientamos veterinários de confiança para que laudos e atestados sigam o mesmo padrão e cumpram as exigências sanitárias." },
         { title: "Reserva aérea e rota otimizada", subtitle: "Conexões pensadas para o pet", copy: "Intermediação formal com companhias aéreas internacionais, priorizando itinerários confortáveis e conexões climatizadas." },
-        { title: "Ambientação e caixa de transporte", subtitle: "Conforto e adequação biométrica", copy: "Dimensionamento correto da caixa nos padrões internacionais e orientação de adaptação positiva para o pet viajar calmo." },
-        { title: "Presença e acompanhamento na base GRU", subtitle: "Suporte físico no maior aeroporto do país", copy: "Nossa equipe de solo acompanha os procedimentos de fiscalização e acolhimento presencial na base de Guarulhos." },
+        { title: "Ambientação e caixa de transporte", subtitle: "Conforto e caixa do tamanho certo", copy: "Dimensionamento correto da caixa nos padrões internacionais e orientação de adaptação positiva para o pet viajar calmo." },
+        { title: "Acompanhamento no aeroporto de Guarulhos (GRU)", subtitle: "Equipe presente no maior aeroporto do país", copy: "Nossa equipe de solo acompanha a vistoria oficial do pet no aeroporto e recebe vocês pessoalmente na nossa base em Guarulhos." },
         { title: "Voo assistido e reencontro no destino", subtitle: "Tranquilidade até o primeiro abraço", copy: "Notícias nos momentos combinados durante o trajeto, com suporte contínuo até a família se abraçar no novo país." },
       ],
     },
@@ -214,7 +201,7 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
       title: { lead: "Estrutura própria e ", em: "base em Guarulhos" },
       leadBefore: "A Embarpet é a empresa especializada em transporte aéreo de animais do ",
       leadStrong: "Grupo Embarcompany",
-      leadAfter: ", grupo de mobilidade internacional. Nossa sede e equipe de solo estão estrategicamente posicionadas em Guarulhos / SP, a minutos do Aeroporto Internacional (GRU), com suporte presencial no MAPA e na fiscalização.",
+      leadAfter: ", grupo de mobilidade internacional. Nossa sede e equipe de solo ficam em Guarulhos (SP), a minutos do aeroporto internacional (GRU). Assim acompanhamos pessoalmente os trâmites no Ministério da Agricultura (MAPA) e a vistoria do pet no aeroporto.",
       mapTitle: "Localização Embarpet - Base Guarulhos",
       photoAlt: "Daiane Sarmento e Thamires Felix na sede do Grupo Embarcompany",
     },
@@ -223,19 +210,6 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
       "talles-magno": { subtitle: "Brasil → Estados Unidos", imageAlt: "Tutor com pet em Nova York" },
       "renato-paiva": { subtitle: "Jornada internacional com a Embarpet", imageAlt: "Renato Paiva com a equipe Embarpet" },
       kiliquinha: { subtitle: "Brasil → Estados Unidos", imageAlt: "Vídeo da Kiliquinha em contexto de viagem" },
-    },
-    final: {
-      imageAlt: "Avião Embarpet cruzando a tela",
-      impactAriaLabel: "Mais de dois mil embarques realizados",
-      impactCount: "+2.000",
-      impactLine1: "embarques",
-      impactLine2: "realizados",
-      quoteBefore: "“Documentos atravessam fronteiras. Aviões atravessam oceanos. Mas aquilo que realmente levamos de um lugar para outro é muito maior: ",
-      quoteStrong: "histórias, vínculos e famílias.",
-      quoteAfter: "”",
-      title: { lead: "O destino pode mudar. ", em: "A família vai junto" },
-      copy: "Conte o destino e os dados do seu pet. Nossa equipe começa a desenhar o plano de viagem de vocês hoje mesmo.",
-      cta: "Quero minha análise grátis",
     },
   },
 
@@ -316,7 +290,7 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
         { title: "Veterinary guidance and well-being", subtitle: "Health and calm preparation", copy: "We guide trusted veterinarians so reports and certificates follow the same standard and meet every health requirement." },
         { title: "Flight booking and route planning", subtitle: "Connections chosen with your pet in mind", copy: "We work directly with international airlines, prioritizing comfortable itineraries and climate-controlled connections." },
         { title: "Crate fitting and familiarization", subtitle: "Comfort and the right size", copy: "We size the crate to international standards and guide a positive adjustment period so your pet travels calmly." },
-        { title: "On-site support at our GRU base", subtitle: "In-person help at Brazil’s busiest airport", copy: "Our ground team accompanies inspection procedures and welcomes you in person at our Guarulhos base." },
+        { title: "On-site support at Guarulhos airport (GRU)", subtitle: "In-person help at Brazil’s busiest airport", copy: "Our ground team accompanies inspection procedures and welcomes you in person at our Guarulhos base." },
         { title: "Monitored flight and reunion", subtitle: "Peace of mind until the first hug", copy: "Updates at agreed moments during the journey, with ongoing support until your family is together again in the new country." },
       ],
     },
@@ -334,19 +308,6 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
       "talles-magno": { subtitle: "Brazil → United States", imageAlt: "Pet parent with their pet in New York" },
       "renato-paiva": { subtitle: "An international journey with Embarpet", imageAlt: "Renato Paiva with the Embarpet team" },
       kiliquinha: { subtitle: "Brazil → United States", imageAlt: "Video of Kiliquinha on her trip" },
-    },
-    final: {
-      imageAlt: "Embarpet airplane crossing the screen",
-      impactAriaLabel: "More than two thousand pet journeys completed",
-      impactCount: "2,000+",
-      impactLine1: "journeys",
-      impactLine2: "completed",
-      quoteBefore: "“Documents cross borders. Planes cross oceans. But what we really carry from one place to another is much bigger: ",
-      quoteStrong: "stories, bonds and families.",
-      quoteAfter: "”",
-      title: { lead: "The destination may change. ", em: "The family stays together" },
-      copy: "Tell us the destination and a few details about your pet. Our team will start shaping your travel plan today.",
-      cta: "Get my free assessment",
     },
   },
 
@@ -427,7 +388,7 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
         { title: "Orientación veterinaria y bienestar", subtitle: "Salud y una preparación tranquila", copy: "Orientamos a veterinarios de confianza para unificar informes y certificados y cumplir todos los requisitos sanitarios." },
         { title: "Reserva aérea y ruta optimizada", subtitle: "Conexiones pensadas para tu mascota", copy: "Gestionamos directamente con aerolíneas internacionales, priorizando itinerarios cómodos y conexiones climatizadas." },
         { title: "Transportín y adaptación", subtitle: "Comodidad y la medida adecuada", copy: "Dimensionamos el transportín según los estándares internacionales y orientamos una adaptación positiva para que tu mascota viaje tranquila." },
-        { title: "Acompañamiento en nuestra base de GRU", subtitle: "Apoyo presencial en el mayor aeropuerto de Brasil", copy: "Nuestro equipo de tierra acompaña los procedimientos de inspección y te recibe en persona en nuestra base de Guarulhos." },
+        { title: "Acompañamiento en el aeropuerto de Guarulhos (GRU)", subtitle: "Apoyo presencial en el mayor aeropuerto de Brasil", copy: "Nuestro equipo de tierra acompaña los procedimientos de inspección y te recibe en persona en nuestra base de Guarulhos." },
         { title: "Vuelo acompañado y reencuentro", subtitle: "Tranquilidad hasta el primer abrazo", copy: "Noticias en los momentos acordados durante el trayecto, con apoyo continuo hasta que la familia vuelva a abrazarse en el nuevo país." },
       ],
     },
@@ -445,19 +406,6 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
       "talles-magno": { subtitle: "Brasil → Estados Unidos", imageAlt: "Tutor con su mascota en Nueva York" },
       "renato-paiva": { subtitle: "Un viaje internacional con Embarpet", imageAlt: "Renato Paiva con el equipo de Embarpet" },
       kiliquinha: { subtitle: "Brasil → Estados Unidos", imageAlt: "Video de Kiliquinha durante su viaje" },
-    },
-    final: {
-      imageAlt: "Avión de Embarpet cruzando la pantalla",
-      impactAriaLabel: "Más de dos mil viajes realizados",
-      impactCount: "+2.000",
-      impactLine1: "viajes",
-      impactLine2: "realizados",
-      quoteBefore: "“Los documentos cruzan fronteras. Los aviones cruzan océanos. Pero lo que realmente llevamos de un lugar a otro es mucho más grande: ",
-      quoteStrong: "historias, vínculos y familias.",
-      quoteAfter: "”",
-      title: { lead: "El destino puede cambiar. ", em: "La familia viaja unida" },
-      copy: "Cuéntanos el destino y los datos de tu mascota. Nuestro equipo empezará hoy mismo a diseñar su plan de viaje.",
-      cta: "Quiero mi análisis gratis",
     },
   },
 
@@ -538,7 +486,7 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
         { title: "獣医学的なサポートと健康管理", subtitle: "健康と穏やかな準備のために", copy: "信頼できる獣医師と連携し、診断書や証明書の書式をそろえて衛生要件を確実に満たします。" },
         { title: "航空便の手配とルートの最適化", subtitle: "安全な乗り継ぎと短い移動時間", copy: "国際航空会社と正式にやり取りし、快適な旅程と空調の整った乗り継ぎを優先します。" },
         { title: "キャリー選びと慣らし", subtitle: "快適さと適切なサイズ", copy: "国際基準に合ったキャリーのサイズを選び、ペットが落ち着いて旅立てるよう前向きな慣らし方をご案内します。" },
-        { title: "GRU拠点での立ち会い", subtitle: "ブラジル最大の空港でのサポート", copy: "地上スタッフが検査手続きに立ち会い、グアルーリョスの拠点で直接お迎えします。" },
+        { title: "グアルーリョス国際空港（GRU）での立ち会い", subtitle: "ブラジル最大の空港でのサポート", copy: "地上スタッフが検査手続きに立ち会い、グアルーリョスの拠点で直接お迎えします。" },
         { title: "フライト中の見守りと再会", subtitle: "最初のハグまで安心を", copy: "移動中は事前に決めたタイミングで状況をお知らせし、新しい国でご家族が再会するまでサポートを続けます。" },
       ],
     },
@@ -556,19 +504,6 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
       "talles-magno": { subtitle: "ブラジル → アメリカ", imageAlt: "ニューヨークでペットと過ごす飼い主さま" },
       "renato-paiva": { subtitle: "Embarpetと歩んだ海外への旅", imageAlt: "Embarpetチームと一緒のRenato Paiva" },
       kiliquinha: { subtitle: "ブラジル → アメリカ", imageAlt: "旅の途中のKiliquinhaの動画" },
-    },
-    final: {
-      imageAlt: "画面を横切るEmbarpetの飛行機",
-      impactAriaLabel: "2,000件以上の渡航実績",
-      impactCount: "2,000+",
-      impactLine1: "件の",
-      impactLine2: "渡航実績",
-      quoteBefore: "「書類は国境を越え、飛行機は海を越えます。けれど、私たちが本当に運んでいるのはもっと大きなもの。",
-      quoteStrong: "それは物語であり、絆であり、家族です。",
-      quoteAfter: "」",
-      title: { lead: "行き先が変わっても、", em: "家族はいつも一緒です" },
-      copy: "渡航先とペットの情報をお知らせください。今日から、チームが旅の計画づくりを始めます。",
-      cta: "無料診断を受ける",
     },
   },
 };
