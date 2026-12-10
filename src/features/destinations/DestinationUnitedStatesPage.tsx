@@ -81,17 +81,17 @@ export function DestinationPage({ destination: baseDestination, isLp = false }: 
     <main className="ep-destination-lp">
       <HeroPlannerSection destination={destination} period={period} routeInverted={routeInverted} heroVisible={heroVisible} heroRef={heroRef} onPeriodChange={setPeriod} onToggleRoute={() => setRouteInverted((current) => !current)} onEditDestination={() => startPlanning("route_edit")} onStartPlanning={() => startPlanning()} />
       <AuthoritySection />
+      <MethodSection destination={destination} onStartPlanning={() => startPlanning("method")} />
       <ServicesSection destination={destination} onStartPlanning={() => startPlanning("services")} />
       <RiskSection />
       <AiWarningSection />
-      <MethodSection destination={destination} onStartPlanning={() => startPlanning("method")} />
-      <ModalitiesSection onStartPlanning={() => startPlanning("modalities")} />
       <GoogleReviewsSection onStartPlanning={() => startPlanning("google_reviews")} />
-      <WhatsappSupportSection onStartPlanning={() => startPlanning("whatsapp")} />
-      <ComparisonSection />
       <EmbarkationMosaicSection />
-      <PetLuxoSection />
+      <ComparisonSection />
+      <ModalitiesSection onStartPlanning={() => startPlanning("modalities")} />
+      <WhatsappSupportSection onStartPlanning={() => startPlanning("whatsapp")} />
       <DestinationContextSection destination={destination} onStartPlanning={() => startPlanning("context")} />
+      <PetLuxoSection />
       <FaqSection destination={destination} onStartPlanning={() => startPlanning("faq")} />
       <FinalCtaSection onStartPlanning={() => startPlanning("final")} />
     </main>

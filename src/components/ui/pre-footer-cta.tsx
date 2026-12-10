@@ -9,10 +9,11 @@ const ctaCopy: Record<ContentLocale, { lead: string; em: string; copy: string; b
 };
 
 /** CTA único antes do rodapé, igual em todas as páginas: cartão arredondado com texto, botão e a foto recortada do pet. */
-export function PreFooterCta({ onStart }: { onStart: () => void }) {
-  const c = ctaCopy[contentLocale(useLocale().locale)];
+/** `tone="luxury"` veste o cartão na submarca PetLuxo; `copy` troca título e texto (o botão continua o mesmo). */
+export function PreFooterCta({ onStart, tone, copy }: { onStart: () => void; tone?: "luxury"; copy?: { lead: string; em: string; copy: string } }) {
+  const c = { ...ctaCopy[contentLocale(useLocale().locale)], ...copy };
   return (
-    <section className="ep-prefooter-cta">
+    <section className={`ep-prefooter-cta${tone === "luxury" ? " ep-prefooter-cta--luxury" : ""}`}>
       <div className="ep-container">
         <div className="ep-prefooter-cta__card">
           <div className="ep-prefooter-cta__content">

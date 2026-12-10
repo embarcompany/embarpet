@@ -1,4 +1,5 @@
-import { Star } from "lucide-react";
+import { useState } from "react";
+import { Pause, Play, Star } from "lucide-react";
 import { AnalysisButton } from "../../../components/ui/buttons";
 import { useDestinationUi } from "../destination-ui";
 
@@ -14,9 +15,9 @@ const reviewers = [
 
 type Review = { name: string; avatar: string; quote: string };
 
-function ReviewCard({ review }: { review: Review }) {
+function ReviewCard({ review, hidden = false }: { review: Review; hidden?: boolean }) {
   const { reviews } = useDestinationUi();
-  return <article className="ep-us-google-reviews__card">
+  return <article className="ep-us-google-reviews__card" aria-hidden={hidden || undefined}>
     <div className="ep-us-google-reviews__card-head">
       <img src="/logo-google.svg" alt="Google" loading="lazy" decoding="async" />
       <span aria-label={reviews.starsAria}>{Array.from({ length: 5 }, (_, index) => <Star key={index} size={12} fill="currentColor" aria-hidden="true" />)}</span>
@@ -32,7 +33,7 @@ function ReviewTrack({ reviews, reverse = false }: { reviews: readonly Review[];
   const loopReviews = [...reviews, ...reviews];
   return <div className="ep-us-google-reviews__viewport">
     <div className={`ep-us-google-reviews__track${reverse ? " is-reverse" : ""}`}>
-      <div className="ep-us-google-reviews__set">{loopReviews.map((review, index) => <ReviewCard key={`${review.name}-${index}`} review={review} />)}</div>
+      <div className="ep-us-google-reviews__set">{loopReviews.map((review, index) => <ReviewCard key={`${review.name}-${index}`} review={review} hidden={index >= reviews.length} />)}</div>
       <div className="ep-us-google-reviews__set" aria-hidden="true">{loopReviews.map((review, index) => <ReviewCard key={`${review.name}-${index}`} review={review} />)}</div>
     </div>
   </div>;
@@ -41,6 +42,7 @@ function ReviewTrack({ reviews, reverse = false }: { reviews: readonly Review[];
 export function GoogleReviewsSection({ onStartPlanning }: { onStartPlanning: () => void }) {
   const ui = useDestinationUi();
   const { reviews } = ui;
+  const [isPaused, setIsPaused] = useState(false);
   const googleReviews = reviewers.map((reviewer, index) => ({ ...reviewer, quote: reviews.quotes[index] }));
   return <section className="ep-us-google-reviews" aria-labelledby="google-reviews-title">
     <div className="ep-container ep-us-google-reviews__heading">
@@ -48,7 +50,8 @@ export function GoogleReviewsSection({ onStartPlanning }: { onStartPlanning: () 
       <h2 id="google-reviews-title">{reviews.title}</h2>
       <p>{reviews.intro}</p>
     </div>
-    <div className="ep-us-google-reviews__tracks" aria-label={reviews.tracksAria}>
+    <div className={`ep-us-google-reviews__tracks${isPaused ? " is-paused" : ""}`} role="group" aria-label={reviews.tracksAria}>
+      <button type="button" className="ep-ds-icon-button ep-us-google-reviews__toggle" aria-label={isPaused ? reviews.playLabel : reviews.pauseLabel} aria-pressed={isPaused} onClick={() => setIsPaused((value) => !value)}>{isPaused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}</button>
       <ReviewTrack reviews={googleReviews.slice(0, 3)} />
       <ReviewTrack reviews={googleReviews.slice(3)} reverse />
     </div>

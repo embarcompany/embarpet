@@ -146,3 +146,6 @@
 .ep-modality-steps__icon-wrap{ margin-bottom:26px; }
 }
 
+
+/* Bloco PetLuxo compartilhado: mantém o dourado sobre o fundo escuro. */
+.ep-modality-page .ep-home-luxury .ep-eyebrow{ color:#f3d28e; }

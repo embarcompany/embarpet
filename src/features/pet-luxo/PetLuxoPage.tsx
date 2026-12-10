@@ -96,7 +96,7 @@ export default function PetLuxoPage({ isLp = false }: { isLp?: boolean }) {
         <div>{content.faqs.map(([question, answer]) => <details key={question}><summary>{question}<ChevronRight aria-hidden="true" /></summary><p>{answer}</p></details>)}</div>
       </div></section>
 
-      <PreFooterCta onStart={() => startPlanning("final")} />
+      <PreFooterCta tone="luxury" copy={{ lead: `${ui.final.titleLead} `, em: ui.final.titleHighlight, copy: ui.final.copy }} onStart={() => startPlanning("final")} />
     </main>
     <AnalysisModal open={analysisOpen} onClose={() => setAnalysisOpen(false)} initialRoute={analysisRoute} analyticsSource={analysisSource} />
     <SiteFooter onAnalysisClick={() => startPlanning("footer")} />

@@ -817,3 +817,21 @@ main[tabindex="-1"]:focus { outline:none; }
 
 /* Bandeira de país (CountryFlag): global, porque o chat da Maya, que tinha esta regra, só carrega quando abre. */
 .ep-wa-flag-icon { width:19px; height:auto; border-radius:2px; flex-shrink:0; }
+
+/* PetLuxo: cabeçalho e bloco final na submarca escura, sem o turquesa da página principal. */
+body:has(.ep-petluxo-page) .ep-site-header { --ep-nav-background:#0a0c0a; border-bottom:1px solid rgba(218,177,91,.28); }
+.ep-prefooter-cta--luxury { background:#101813; }
+.ep-prefooter-cta--luxury .ep-prefooter-cta__card { border:1px solid rgba(218,177,91,.46); background:#0a0c0a; }
+.ep-prefooter-cta--luxury .ep-prefooter-cta__content h2 { color:#fff9ec; }
+.ep-prefooter-cta--luxury .ep-prefooter-cta__content h2 em { color:#f3d28e; }
+.ep-prefooter-cta--luxury .ep-prefooter-cta__content p { color:#e9dfca; }
+.ep-prefooter-cta--luxury .ep-prefooter-cta__button { background:#f3d28e; color:#101813; }
+.ep-prefooter-cta--luxury .ep-prefooter-cta__button:hover { background:#e7c16d; }
+.ep-prefooter-cta--luxury .ep-prefooter-cta__button:focus-visible { outline-color:#f3d28e; }
+.ep-prefooter-cta--luxury .ep-prefooter-cta__visual::before { background:rgba(243,210,142,.14); }
+
+/* Etapa do WhatsApp: linha de prova curta, logo antes do consentimento. */
+.ep-lead-proof { display:flex; flex-wrap:wrap; gap:6px 14px; margin:10px 0 0; padding:0; list-style:none; color:var(--ep-muted); font-size:13px; line-height:1.4; }
+.ep-lead-proof li { display:inline; }
+.ep-lead-proof li + li::before { display:inline-block; vertical-align:middle; width:4px; height:4px; margin-right:10px; border-radius:50%; background:var(--ep-line); content:""; }
+.ep-lead-proof b { color:var(--ep-teal); font-weight:700; }

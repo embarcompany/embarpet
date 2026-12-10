@@ -1190,6 +1190,11 @@ export function DiagnosticFlow({
                 <b>Uma pessoa da equipe chama você em até 2 horas</b>, em horário comercial, com a leitura da sua rota. Sem propaganda.
               </span>
             </p>
+            <ul className="ep-lead-proof" aria-label="Por que confiar na Embarpet">
+              <li><b>+2.000</b> embarques</li>
+              <li><b>4,9</b> no Google</li>
+              <li>Membro da <b>IATA</b> e da <b>IPATA</b></li>
+            </ul>
             <p className="ep-lead-consent">
               {LEAD_CONSENT_TEXT.replace(/ v\d+$/, "")}
               {PRIVACY_POLICY_APPROVED ? <> <a href={path("/privacidade")} target="_blank" rel="noopener">Como usamos seus dados</a></> : null}
