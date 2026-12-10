@@ -39,6 +39,17 @@ export type AboutContent = {
     copy: string;
     primaryCta: string;
     secondaryCta: string;
+    photoAlt: string;
+    /** Linha de prova logo abaixo dos botões. Só fatos confirmados. */
+    proof: {
+      ariaLabel: string;
+      shippedValue: string;
+      shippedLabel: string;
+      ratingValue: string;
+      ratingLabel: string;
+      membershipValue: string;
+      membershipLabel: string;
+    };
   };
   origin: {
     photoAlt: string;
@@ -141,6 +152,8 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
       copy: "Segurança veterinária e logística aérea internacional para o seu pet viajar em paz ao seu lado.",
       primaryCta: "Quero minha análise grátis",
       secondaryCta: "Conhecer nossa história",
+      photoAlt: "Duas pessoas agachadas ao lado de caixas de transporte com pets no saguão de embarque do aeroporto",
+      proof: { ariaLabel: "Números da Embarpet", shippedValue: "+2.000", shippedLabel: "embarques", ratingValue: "4,9", ratingLabel: "no Google", membershipValue: "IATA e IPATA", membershipLabel: "membro" },
     },
     origin: {
       photoAlt: "Thamires Felix, Daiane Sarmento e cão no estúdio de TV na fundação da Embarpet",
@@ -239,6 +252,8 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
       copy: "Veterinary care and international air logistics so your pet can travel calmly, right alongside you.",
       primaryCta: "Get my free assessment",
       secondaryCta: "Read our story",
+      photoAlt: "Two people crouching beside pet travel crates in the airport departures hall",
+      proof: { ariaLabel: "Embarpet in numbers", shippedValue: "2,000+", shippedLabel: "pets flown", ratingValue: "4.9", ratingLabel: "on Google", membershipValue: "IATA & IPATA", membershipLabel: "member" },
     },
     origin: {
       photoAlt: "Thamires Felix, Daiane Sarmento and a dog in a TV studio when Embarpet was founded",
@@ -337,6 +352,8 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
       copy: "Seguridad veterinaria y logística aérea internacional para que tu mascota viaje tranquila a tu lado.",
       primaryCta: "Quiero mi análisis gratis",
       secondaryCta: "Conocer nuestra historia",
+      photoAlt: "Dos personas agachadas junto a jaulas de transporte con mascotas en la sala de embarque del aeropuerto",
+      proof: { ariaLabel: "Embarpet en números", shippedValue: "+2.000", shippedLabel: "embarques", ratingValue: "4,9", ratingLabel: "en Google", membershipValue: "IATA e IPATA", membershipLabel: "miembro" },
     },
     origin: {
       photoAlt: "Thamires Felix, Daiane Sarmento y un perro en un estudio de TV en la fundación de Embarpet",
@@ -435,6 +452,8 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
       copy: "獣医学に基づく安全管理と国際航空輸送で、ペットが安心してあなたと一緒に旅立てるようサポートします。",
       primaryCta: "無料診断を受ける",
       secondaryCta: "私たちの歩みを見る",
+      photoAlt: "空港の出発ロビーで、ペット輸送用クレートの横にしゃがむ2人",
+      proof: { ariaLabel: "数字で見るEmbarpet", shippedValue: "2,000+", shippedLabel: "件の輸送実績", ratingValue: "4.9", ratingLabel: "Google評価", membershipValue: "IATA・IPATA", membershipLabel: "加盟" },
     },
     origin: {
       photoAlt: "Embarpet創業時、テレビスタジオで犬と一緒に写るThamires FelixとDaiane Sarmento",

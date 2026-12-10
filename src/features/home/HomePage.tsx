@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { ConversionHero } from "../../design-system/patterns";
 import { ModalityRail, type RouteData } from "../../design-system/components";
 import { Button, SectionHeading } from "../../design-system/primitives";
-import { InternationalTransfer, type Region } from "../../components/ui/country-accordion";
 import { FAQItem } from "../../components/ui/system";
 import { ArrowRight, ClipboardCheck, FileText, Globe2, Headset, MapPin, Pause, Play } from "lucide-react";
 import { AdaptiveHeader } from "../../components/ui/navigation";
@@ -27,18 +26,27 @@ const images = {
   luxury: "/embarpet-pet-luxo.webp",
 };
 
-const regionCountries: Array<{ id: HomeRegionId; codes: HomeCountryCode[] }> = [
-  { id:"eua", codes:["us"] },
-  { id:"ue", codes:["pt","es","it","fr","de","nl"] },
-  { id:"mercosul", codes:["ar","uy","py"] },
+// Mesma ordem de prioridade que a home já usava para os destinos mais atendidos.
+const priorityDestinations: Array<{ code: HomeCountryCode; region: HomeRegionId }> = [
+  { code:"us", region:"eua" },
+  { code:"pt", region:"ue" },
+  { code:"es", region:"ue" },
+  { code:"it", region:"ue" },
+  { code:"ar", region:"mercosul" },
+  { code:"uy", region:"mercosul" },
+  { code:"py", region:"mercosul" },
 ];
 
 // Apenas pets em deslocamento, embarque ou cabine entram na sequência editorial.
 const embarkationGallery: readonly EmbarkationGallerySrc[] = embarkationGallerySrcs;
 
-function EmbarkationMarquee({ label, alts }: { label: string; alts: Record<EmbarkationGallerySrc, string> }) {
+function EmbarkationMarquee({ label, pauseLabel, alts }: { label: string; pauseLabel: string; alts: Record<EmbarkationGallerySrc, string> }) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  // Quem pede menos movimento já começa com a fila parada; pode soltar pelo botão.
+  const [paused, setPaused] = useState(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const pausedRef = useRef(paused);
+  useEffect(() => { pausedRef.current = paused; }, [paused]);
   // A segunda trilha é a cópia técnica do loop. A sequência-base é longa o
   // bastante para que as fotos não se repitam visualmente durante a navegação.
   const rails = [0, 1];
@@ -59,9 +67,11 @@ function EmbarkationMarquee({ label, alts }: { label: string; alts: Record<Embar
     let lastPointerTime = 0;
     let velocity = 0;
     let resumeAt = 0;
+    let isHovered = false;
     const speed = 46;
-    // Quem pede menos movimento vê a fila parada; arrastar continua funcionando.
+    // Pausa pelo botão, com o mouse em cima ou ao ativar "reduzir movimento"; arrastar continua funcionando.
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onReduceMotionChange = () => { if (reduceMotion.matches) setPaused(true); };
     const normalizeOffset = () => {
       if (railWidth <= 0) return;
       while (offset <= -railWidth) offset += railWidth;
@@ -74,7 +84,7 @@ function EmbarkationMarquee({ label, alts }: { label: string; alts: Record<Embar
         if (Math.abs(velocity) > .015) {
           offset += velocity * elapsed;
           velocity *= Math.pow(.9, elapsed / 16.67);
-        } else if (now >= resumeAt && !reduceMotion.matches) {
+        } else if (now >= resumeAt && !pausedRef.current && !isHovered) {
           velocity = 0;
           offset -= (elapsed / 1000) * speed;
         }
@@ -92,6 +102,8 @@ function EmbarkationMarquee({ label, alts }: { label: string; alts: Record<Embar
       lastFrame = performance.now();
     }, { threshold: 0.01 });
     const resetFrameTime = () => { lastFrame = performance.now(); };
+    const hoverOn = (event: PointerEvent) => { if (event.pointerType === "mouse") isHovered = true; };
+    const hoverOff = () => { isHovered = false; resumeAt = performance.now() + 200; };
     const startDrag = (event: PointerEvent) => {
       if (event.pointerType === "mouse" && event.button !== 0) return;
       isDragging = true;
@@ -131,6 +143,9 @@ function EmbarkationMarquee({ label, alts }: { label: string; alts: Record<Embar
     viewport.addEventListener("pointermove", moveDrag);
     viewport.addEventListener("pointerup", endDrag);
     viewport.addEventListener("pointercancel", endDrag);
+    viewport.addEventListener("pointerenter", hoverOn);
+    viewport.addEventListener("pointerleave", hoverOff);
+    reduceMotion.addEventListener("change", onReduceMotionChange);
     frame = window.requestAnimationFrame(render);
     return () => {
       window.cancelAnimationFrame(frame);
@@ -141,16 +156,18 @@ function EmbarkationMarquee({ label, alts }: { label: string; alts: Record<Embar
       viewport.removeEventListener("pointermove", moveDrag);
       viewport.removeEventListener("pointerup", endDrag);
       viewport.removeEventListener("pointercancel", endDrag);
+      viewport.removeEventListener("pointerenter", hoverOn);
+      viewport.removeEventListener("pointerleave", hoverOff);
+      reduceMotion.removeEventListener("change", onReduceMotionChange);
     };
   }, []);
 
-  return <section className="ep-embarkation-marquee" aria-label={label}><div className="ep-embarkation-marquee__viewport" ref={viewportRef}><div className="ep-embarkation-marquee__track" ref={trackRef}>{rails.map((rail) => <div className="ep-embarkation-marquee__rail" key={rail} aria-hidden={rail ? "true" : undefined}>{embarkationGallery.map((src) => <figure className="ep-embarkation-marquee__item" key={`${src}-${rail}`}><img src={src} alt={rail ? "" : alts[src]} loading="lazy" decoding="async" draggable="false" /></figure>)}</div>)}</div></div></section>;
+  return <section className="ep-embarkation-marquee" aria-label={label}><div className="ep-embarkation-marquee__viewport" ref={viewportRef}><div className="ep-embarkation-marquee__track" ref={trackRef}>{rails.map((rail) => <div className="ep-embarkation-marquee__rail" key={rail} aria-hidden={rail ? "true" : undefined}>{embarkationGallery.map((src) => <figure className="ep-embarkation-marquee__item" key={`${src}-${rail}`}><img src={src} alt={rail ? "" : alts[src]} loading="lazy" decoding="async" draggable="false" /></figure>)}</div>)}</div></div><button type="button" className="ep-embarkation-marquee__toggle" aria-label={pauseLabel} aria-pressed={paused} onClick={() => setPaused((value) => !value)}>{paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}</button></section>;
 }
 
 export default function EmbarpetHome({ isLp = false }: { isLp?: boolean }) {
   const { locale, text, path } = useLocale();
   const c = homeContent[contentLocale(locale)];
-  const regions: Region[] = regionCountries.map(({ id, codes }) => ({ id, label: c.destinations.regions[id], countries: codes.map((code) => ({ code, name: c.destinations.countries[code] })) }));
 
   const routeFromUrl = () => {
     const query = new URLSearchParams(window.location.search);
@@ -252,9 +269,12 @@ export default function EmbarpetHome({ isLp = false }: { isLp?: boolean }) {
       <AnalysisButton className="ep-hero-mobile-analysis" size="lg" fullWidth onClick={() => openAnalysis()}>{c.analysisCta}</AnalysisButton>
       <div className="ep-conversion-hero__form"><HeroRouteStarter /></div>
     </ConversionHero>
-    <EmbarkationMarquee label={c.marqueeLabel} alts={c.galleryAlts} />
+    <EmbarkationMarquee label={c.marqueeLabel} pauseLabel={c.marqueePause} alts={c.galleryAlts} />
 
-    <InternationalTransfer subtitle={c.destinations.subtitle} title={c.destinations.title} description={c.destinations.description} regions={regions} labels={c.destinations} onCountrySelect={(country) => startFromDestination(country.name)} onOtherDestination={() => startFromDestination()} />
+    <section className="ep-home-destinations ep-home-dest" id="destinos" aria-labelledby="home-destinations-title"><div className="ep-container">
+      <div className="ep-home-dest__intro"><p className="ep-eyebrow">{c.destinations.eyebrow}</p><h2 id="home-destinations-title" className="ep-title-lg">{c.destinations.title}</h2><p className="ep-copy">{c.destinations.description}</p></div>
+      <ul className="ep-home-dest__grid">{priorityDestinations.map(({ code, region }) => <li key={code}><button type="button" className="ep-home-dest__choice" onClick={() => startFromDestination(c.destinations.countries[code])}><img src={countryFlagSvg(code)} alt="" width="44" height="44" loading="lazy" /><span><strong>{c.destinations.countries[code]}</strong>{region === "eua" ? null : <small>{c.destinations.regions[region]}</small>}</span><ArrowRight size={18} aria-hidden="true" /></button></li>)}<li><button type="button" className="ep-home-dest__choice ep-home-dest__choice--other" onClick={() => startFromDestination()}><i aria-hidden="true"><Globe2 size={22} /></i><span><strong>{c.destinations.otherDestinations}</strong><small>{c.destinations.otherCopy}</small></span><ArrowRight size={18} aria-hidden="true" /></button></li></ul>
+    </div></section>
 
     <section className="ep-home-process-section" id="como-funciona"><div className="ep-container ep-home-process ep-home-process--framework"><div className="ep-home-process__intro"><p className="ep-eyebrow">{c.process.eyebrow}</p><h2 className="ep-title-lg">{c.process.title}</h2><p className="ep-copy">{c.process.copy}</p><AnalysisButton className="ep-home-process__start" size="lg" onClick={() => openAnalysis()}>{c.analysisCta}</AnalysisButton></div><div className="ep-home-process__framework" aria-label={c.process.frameworkLabel}><ol>{[
       { icon:Globe2, title:c.process.steps[0].title, copy:c.process.steps[0].copy, number:"01" },

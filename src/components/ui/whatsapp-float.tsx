@@ -46,6 +46,22 @@ function regionHasForegroundContent(rect: { left: number; top: number; right: nu
   return false;
 }
 
+// Formulários e planejadores da página (ex.: planejador do hero dos destinos). No celular o balão
+// ocupa quase a largura da tela, então não aparece enquanto qualquer um deles estiver visível.
+const PLANNER_SELECTOR = 'form, fieldset, input:not([type="hidden"]), select, textarea, [class*="__planner"], .ep-hero-route-starter';
+
+function plannerInView(): boolean {
+  if (typeof document === "undefined") return false;
+  const viewportHeight = window.innerHeight;
+  for (const el of document.querySelectorAll(PLANNER_SELECTOR)) {
+    if (el.closest(".ep-whatsapp-float, .ep-cookie-consent, [role='dialog']")) continue;
+    const rect = el.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) continue;
+    if (rect.bottom > 0 && rect.top < viewportHeight) return true;
+  }
+  return false;
+}
+
 function getRouteFromLocation(): { origin?: string; destination?: string; period?: string } {
   if (typeof window === "undefined") return {};
   const query = new URLSearchParams(window.location.search);
@@ -117,11 +133,21 @@ export function WhatsAppFloat({
     // No celular o balão ocupa boa parte da tela: some mais cedo e ao rolar.
     const isPhone = window.matchMedia("(max-width: 620px)").matches;
     let shownAtY: number | null = null;
+    // Some de vez: cancela também o timer do "digitando", senão a mensagem voltaria depois de escondida.
+    const dismissNudge = () => {
+      if (messageTimer) clearTimeout(messageTimer);
+      if (autoDismissTimer) clearTimeout(autoDismissTimer);
+      setNudgePhase("hidden");
+      window.removeEventListener("scroll", hideOnScroll);
+    };
+    let hideCheckFrame = 0;
     const hideOnScroll = () => {
-      if (shownAtY !== null && Math.abs(window.scrollY - shownAtY) > 160) {
-        setNudgePhase("hidden");
-        window.removeEventListener("scroll", hideOnScroll);
-      }
+      if (hideCheckFrame) return;
+      hideCheckFrame = window.requestAnimationFrame(() => {
+        hideCheckFrame = 0;
+        const scrolledAway = shownAtY !== null && Math.abs(window.scrollY - shownAtY) > 160;
+        if (scrolledAway || plannerInView()) dismissNudge();
+      });
     };
 
     const startTypingSequence = () => {
@@ -134,8 +160,13 @@ export function WhatsAppFloat({
         window.addEventListener("scroll", hideOnScroll, { passive: true });
       }
       messageTimer = setTimeout(() => {
+        // Se um formulário entrou na tela durante o "digitando", o balão some em vez de cobrir os campos.
+        if (isPhone && plannerInView()) {
+          dismissNudge();
+          return;
+        }
         setNudgePhase("message");
-        autoDismissTimer = setTimeout(() => setNudgePhase("hidden"), isPhone ? 6000 : 11000);
+        autoDismissTimer = setTimeout(dismissNudge, isPhone ? 6000 : 11000);
       }, 1400);
     };
 
@@ -151,6 +182,8 @@ export function WhatsAppFloat({
       const now = Date.now();
       if (now - lastCheckAt < 150) return;
       lastCheckAt = now;
+      // No celular, nunca aparece com um formulário ou planejador visível (nem quando forçado).
+      if (isPhone && plannerInView()) return;
       if (firstEligibleY === null) firstEligibleY = window.scrollY;
       // Depois de rolar 2 telas sem achar um ponto livre, mostra mesmo assim (nunca fica em silêncio pra sempre).
       const forceShow = window.scrollY - firstEligibleY > window.innerHeight * 2;
@@ -210,6 +243,7 @@ export function WhatsAppFloat({
       window.removeEventListener("popstate", handlePopState);
       if (messageTimer) clearTimeout(messageTimer);
       if (autoDismissTimer) clearTimeout(autoDismissTimer);
+      if (hideCheckFrame) window.cancelAnimationFrame(hideCheckFrame);
     };
   }, []);
 

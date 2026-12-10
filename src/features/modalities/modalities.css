@@ -146,3 +146,81 @@
 
 /* Bloco PetLuxo compartilhado: mantém o dourado sobre o fundo escuro. */
 .ep-modality-page .ep-home-luxury .ep-eyebrow{ color:#f3d28e; }
+
+/* Celular: mesma sequência de conteúdo, com respiro menor e cartões mais compactos.
+   As seções compartilhadas (destinos, PetLuxo) só são ajustadas dentro desta página. */
+@media (max-width:600px) {
+  .ep-modality-page .ep-section{ padding-block:40px; }
+  .ep-modality-page .ep-section > .ep-container{ width:100%; margin-inline:0; padding-inline:16px; }
+  .ep-modality-hero{ min-height:0; }
+
+  .ep-modality-hero__content-wrap{ padding:32px 20px 28px; }
+  .ep-modality-hero__content{ gap:16px; }
+  .ep-modality-hero__visual{ height:240px; }
+
+  .ep-modality-introduction__grid{ gap:24px; }
+  .ep-modality-introduction__content{ gap:14px; }
+  .ep-modality-introduction__cards{ gap:8px; margin-top:4px; }
+  .ep-modality-introduction__cards li{ align-items:flex-start; min-height:0; padding:14px 16px; }
+  .ep-modality-introduction__cards svg{ margin-top:1px; }
+  .ep-modality-introduction__cards h3{ margin-bottom:4px; }
+  .ep-modality-introduction__media{ min-height:0; height:220px; }
+  .ep-modality-introduction__media img{ max-height:88%; }
+
+  .ep-modality-steps{ gap:8px; margin-top:24px; }
+  .ep-modality-steps li,.ep-modality-steps li:nth-child(3){ min-height:0; padding:16px 18px; }
+  .ep-modality-steps__icon-wrap{ margin-bottom:10px; }
+  .ep-modality-steps h3{ font-size:19px; }
+  .ep-modality-steps p{ margin-top:6px; }
+  .ep-modality-page--bagagem-acompanhada .ep-modality-process .ep-container{ padding:0 16px; }
+  .ep-modality-page--bagagem-acompanhada .ep-modality-steps li{ min-height:0; padding:16px 18px; }
+  .ep-modality-page--bagagem-acompanhada .ep-modality-hero__visual{ min-height:0; height:260px; }
+
+  .ep-modality-reassurance__heading .ep-copy{ margin-top:8px; }
+  .ep-modality-reassurance__checklist{ gap:8px; margin-top:20px; }
+  .ep-modality-reassurance__checklist li{ gap:12px; padding:12px 14px; }
+  .ep-modality-reassurance__checklist-icon{ width:32px; height:32px; }
+  .ep-modality-reassurance__checklist p{ font-size:14px; }
+  .ep-modality-reassurance__cta{ margin-top:20px; padding-inline:16px; }
+
+  .ep-modality-decision__heading{ text-align:left; }
+  .ep-modality-decision__heading .ep-title-lg{ margin-left:0; }
+  .ep-modality-decision__points{ gap:8px; margin-top:20px; }
+  .ep-modality-decision__points li{ grid-template-columns:auto minmax(0,1fr); justify-items:start; align-items:start; gap:4px 14px; padding:16px; border:1px solid var(--ep-line); border-radius:var(--ep-radius-sm); background:var(--ep-paper); text-align:left; }
+  .ep-modality-decision__points svg{ grid-row:span 2; width:20px; height:20px; padding:11px; }
+  .ep-modality-decision__points h3{ font-size:16px; }
+  .ep-modality-decision__points p{ max-width:none; font-size:14px; line-height:1.5; }
+
+  .ep-modality-fit__grid{ gap:24px; }
+  .ep-modality-fit__cards{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .ep-modality-fit__cards article{ padding:14px; }
+  .ep-modality-fit__cards svg{ width:20px; height:20px; padding:8px; margin-bottom:12px; }
+  .ep-modality-fit__cards h3{ font-size:17px; letter-spacing:-.02em; line-height:1.15; }
+  .ep-modality-fit__cards p{ margin-top:8px; font-size:12px; }
+
+  .ep-modality-faq__grid{ row-gap:20px; }
+  .ep-modality-faq__question{ min-height:56px; gap:14px; padding:12px 16px; font-size:15px; line-height:1.35; }
+  .ep-modality-faq__answer-inner p{ padding:0 16px 16px; }
+  .ep-modality-faq__support{ gap:8px; padding:18px; }
+  .ep-modality-page--bagagem-acompanhada .ep-modality-faq{ padding-block:40px; }
+  .ep-modality-page--bagagem-acompanhada .ep-modality-faq__question{ min-height:56px; padding:12px 16px; font-size:15px; }
+
+  /* Seções compartilhadas, só nesta página. */
+  .ep-modality-page .ep-us-authority{ padding-block:40px; }
+  .ep-modality-page .ep-us-authority__grid{ gap:24px; }
+  .ep-modality-page .ep-us-authority__bento{ aspect-ratio:4 / 3; }
+  .ep-modality-page .ep-us-doubt{ padding-block:40px; }
+  .ep-modality-page .ep-us-doubt__content{ gap:20px; margin-top:20px; }
+  .ep-modality-page .ep-us-doubt__visual{ min-height:180px; }
+  .ep-modality-page .ep-us-doubt__visual img{ max-height:200px; width:auto; }
+  .ep-modality-page .ep-us-doubt__questions{ gap:8px; }
+  .ep-modality-page .ep-us-doubt__questions article{ grid-template-columns:24px minmax(0,1fr); gap:10px; min-height:0; padding:13px 14px; }
+  .ep-modality-page .ep-us-comparison{ padding-block:40px; }
+  .ep-modality-page .ep-us-comparison__table{ margin-top:20px; }
+  .ep-modality-page .ep-us-google-reviews{ padding-block:40px; }
+  .ep-modality-page .ep-home-luxury__grid{ gap:22px; padding-block:28px; }
+  .ep-modality-page .ep-home-luxury__image{ aspect-ratio:5 / 4; }
+  .ep-modality-page .ep-us-support{ padding-top:40px; }
+  .ep-modality-page .ep-us-support__grid{ gap:22px; }
+  .ep-modality-page .ep-us-support__visual{ height:230px; }
+}

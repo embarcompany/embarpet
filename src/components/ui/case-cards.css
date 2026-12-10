@@ -1,0 +1,21 @@
+/* Navegação dos cartões de casos sem arraste: botões anterior/próximo, foco e cartão atual.
+   Os estilos base (.ep-case-*) ficam em home.css; aqui só o que é novo ou sobrescrito. */
+
+.ep-case-canvas__nav { display:flex; align-items:center; justify-content:center; gap:var(--ep-space-1); margin-top:var(--ep-space-2); }
+.ep-case-canvas__nav-button { display:grid; width:44px; height:44px; place-items:center; padding:0; border:1px solid var(--ep-teal); border-radius:50%; background:var(--ep-paper); color:var(--ep-teal); cursor:pointer; transition:background .2s ease,color .2s ease,border-color .2s ease; }
+.ep-case-canvas__nav-button:hover { border-color:var(--ep-turq-deep); background:var(--ep-turq-deep); color:var(--ep-paper); }
+.ep-case-canvas__nav-button:focus-visible { outline:0; box-shadow:0 0 0 3px rgba(0,209,226,.3); }
+.ep-case-canvas__nav-count { min-width:44px; color:var(--ep-teal); font-size:var(--ep-font-size-sm); font-weight:var(--ep-weight-bold); font-variant-numeric:tabular-nums; text-align:center; }
+
+.ep-case-card:focus { outline:0; }
+.ep-case-card:focus-visible,
+.ep-case-card.is-current { border-color:var(--ep-turq-deep); box-shadow:0 0 0 3px rgba(0,209,226,.3); }
+.ep-case-card.is-current { animation:none!important; }
+
+.ep-case-carousel__viewport:focus { outline:0; }
+.ep-case-carousel__viewport:focus-visible { border-radius:22px; box-shadow:0 0 0 3px rgba(0,209,226,.3); }
+
+.ep-case-canvas .sr-only,
+.ep-case-carousel .sr-only { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+
+@media (prefers-reduced-motion:reduce) { .ep-case-canvas__nav-button { transition:none; } }

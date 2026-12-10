@@ -13,6 +13,7 @@ import {
   Luggage,
   Plane,
   ShieldCheck,
+  Star,
   Stethoscope,
   Target,
 } from "lucide-react";
@@ -292,10 +293,11 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
 
       <main className="ep-about-main">
         {/* ==================================================================
-            1. HERO: 100% Centralizada, Institucional e Sem Imagem Lateral
+            1. HERO: texto, prova (embarques, Google, IATA/IPATA) e foto real da operação
             ================================================================== */}
         <section className="ep-about-centered-hero" aria-label={content.hero.ariaLabel}>
           <div className="ep-container ep-about-centered-hero__container">
+            <div className="ep-about-centered-hero__text">
             <h1 className="ep-title-xl ep-about-centered-hero__title">
               {content.hero.titleLead}{content.hero.titleSeparator}
               <span className="ep-hero-highlight">{content.hero.titleHighlight}</span>
@@ -311,6 +313,31 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
               </button>
               <InternalLink href="#origem">{content.hero.secondaryCta}</InternalLink>
             </div>
+
+            <ul className="ep-about-hero-proof" aria-label={content.hero.proof.ariaLabel}>
+              {[
+                { Icon: Plane, value: content.hero.proof.shippedValue, label: content.hero.proof.shippedLabel },
+                { Icon: Star, value: content.hero.proof.ratingValue, label: content.hero.proof.ratingLabel },
+                { Icon: Award, value: content.hero.proof.membershipValue, label: content.hero.proof.membershipLabel },
+              ].map(({ Icon, value, label }) => (
+                <li key={value}>
+                  <Icon size={18} strokeWidth={2.1} aria-hidden="true" />
+                  <span><strong>{value}</strong> <small>{label}</small></span>
+                </li>
+              ))}
+            </ul>
+            </div>
+
+            <figure className="ep-about-centered-hero__photo">
+              <img
+                src="/embarpet-carga-viva-operacao.jpeg"
+                alt={content.hero.photoAlt}
+                width={960}
+                height={1280}
+                fetchPriority="high"
+                decoding="async"
+              />
+            </figure>
           </div>
         </section>
 

@@ -2147,3 +2147,43 @@ main.ep-home-main p { text-wrap:pretty; }
 
 /* FAQ: o último item leva o botão da análise grátis. */
 .ep-home-faq .ep-faq-item__action { margin-top:16px; }
+
+/* Destinos que mais atendemos: os países são o conteúdo principal; um clique abre a análise com a rota preenchida. */
+.ep-home-dest__intro { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.8fr); column-gap:var(--ep-layout-gap); align-items:end; padding-bottom:clamp(28px,3vw,40px); }
+.ep-home-dest__intro > .ep-eyebrow { grid-column:1; margin:0; }
+.ep-home-dest__intro > .ep-title-lg { grid-column:1; margin:var(--ep-stack-eyebrow-title) 0 0; }
+.ep-home-dest__intro > .ep-copy { grid-column:2; grid-row:1 / span 2; align-self:end; max-width:440px; margin:0; }
+.ep-home-dest__grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:0; padding:0; list-style:none; }
+.ep-home-dest__grid > li { display:flex; min-width:0; }
+.ep-home-dest__choice { display:flex; width:100%; min-height:84px; align-items:center; gap:14px; padding:16px 18px; border:1px solid var(--ep-line); border-radius:var(--ep-radius-lg); background:var(--ep-paper); color:var(--ep-teal); font:inherit; text-align:left; cursor:pointer; transition:border-color .2s ease,background-color .2s ease; }
+.ep-home-dest__choice:hover { border-color:var(--ep-turq-deep); background:var(--ep-soft); }
+.ep-home-dest__choice:focus-visible { outline:3px solid var(--ep-turq-deep); outline-offset:2px; }
+.ep-home-dest__choice > img { width:44px; height:44px; flex:0 0 auto; border-radius:50%; object-fit:contain; }
+.ep-home-dest__choice > i { display:grid; width:44px; height:44px; flex:0 0 auto; place-items:center; border-radius:50%; background:var(--ep-soft); color:var(--ep-turq-text); }
+.ep-home-dest__choice > span { display:flex; min-width:0; flex:1; flex-direction:column; gap:2px; }
+.ep-home-dest__choice strong { color:var(--ep-teal); font-size:16px; font-weight:700; line-height:1.25; }
+.ep-home-dest__choice small { color:var(--ep-muted); font-size:13px; font-weight:500; line-height:1.35; }
+.ep-home-dest__choice > svg { flex:0 0 auto; color:var(--ep-turq-text); transition:transform .2s ease; }
+.ep-home-dest__choice:hover > svg { transform:translateX(3px); }
+.ep-home-dest__choice--other { border-style:dashed; background:transparent; }
+@media (max-width:900px) {
+  .ep-home-dest__intro { grid-template-columns:minmax(0,1fr); }
+  .ep-home-dest__intro > .ep-copy { grid-column:1; grid-row:auto; margin-top:var(--ep-stack-title-copy); }
+  .ep-home-dest__grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:520px) {
+  .ep-home-dest__grid { gap:8px; }
+  .ep-home-dest__choice { min-height:68px; gap:10px; padding:12px; }
+  .ep-home-dest__choice > img,.ep-home-dest__choice > i { width:34px; height:34px; }
+  .ep-home-dest__choice strong { font-size:14px; }
+  .ep-home-dest__choice small { font-size:12px; }
+  .ep-home-dest__choice > svg { display:none; }
+}
+@media (prefers-reduced-motion:reduce) { .ep-home-dest__choice,.ep-home-dest__choice > svg { transition:none; } .ep-home-dest__choice:hover > svg { transform:none; } }
+
+/* Faixa de fotos: botão de pausa sempre à mão (WCAG 2.2.2). */
+.ep-embarkation-marquee { position:relative; }
+.ep-embarkation-marquee__toggle { position:absolute; right:clamp(10px,2vw,20px); bottom:22px; z-index:2; display:grid; width:40px; height:40px; place-items:center; padding:0; border:1px solid rgba(0,73,77,.16); border-radius:50%; background:var(--ep-paper); color:var(--ep-teal); cursor:pointer; box-shadow:0 4px 14px rgba(5,67,74,.16); }
+.ep-embarkation-marquee__toggle:hover { background:var(--ep-soft); }
+.ep-embarkation-marquee__toggle:focus-visible { outline:3px solid var(--ep-turq-deep); outline-offset:2px; }
+@media (max-width:620px) { .ep-embarkation-marquee__toggle { bottom:16px; width:36px; height:36px; } }

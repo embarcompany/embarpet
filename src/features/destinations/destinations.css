@@ -628,3 +628,77 @@
   :is(.ep-destination-lp,.ep-modality-page) .ep-us-comparison__row:not(.ep-us-comparison__row--head) > span:nth-child(2)::before { color:var(--ep-muted); }
   :is(.ep-destination-lp,.ep-modality-page) .ep-us-comparison__row:not(.ep-us-comparison__row--head) > span:last-child::before { color:var(--ep-turq-text); }
 }
+
+/* Celular compacto (2026-12-10): planejador na primeira tela e página mais curta.
+   Só a página de destino (.ep-destination-lp); a página de modalidade segue como estava. */
+@media (max-width:700px) {
+  /* Herói: título menor, planejador logo abaixo; selo de prova e texto de apoio descem para depois do planejador. */
+  .ep-destination-lp .ep-us-hero { padding-block:14px 34px; }
+  .ep-destination-lp .ep-us-hero__grid { display:flex; flex-direction:column; align-items:stretch; gap:0; }
+  .ep-destination-lp .ep-us-hero__copy { display:contents; }
+  .ep-destination-lp .ep-us-hero h1 { order:1; max-width:none; margin:0 auto; font-size:clamp(28px,7.9vw,34px); line-height:1.06; letter-spacing:-.045em; }
+  .ep-destination-lp .ep-us-hero h1 em { white-space:nowrap; }
+  .ep-destination-lp .ep-us-hero__planner-wrap { order:2; margin-top:4px; }
+  .ep-destination-lp .ep-us-hero__intro { order:3; margin:22px auto 0; font-size:15px; }
+  .ep-destination-lp .ep-us-proof { order:4; align-self:center; margin:18px 0 0; }
+  .ep-destination-lp .ep-us-planner__pet-documents { width:min(46%,180px); margin:0 auto -16px; }
+  .ep-destination-lp .ep-us-hero__planner { padding:18px 16px 16px; }
+  .ep-destination-lp .ep-us-planner__heading { min-height:0; }
+  .ep-destination-lp .ep-us-planner__heading h2 { font-size:18px; line-height:1.2; }
+  .ep-destination-lp .ep-us-planner__route { margin-block:14px; }
+  .ep-destination-lp .ep-us-planner__route > span { min-height:68px; }
+  .ep-destination-lp .ep-us-planner__field { margin-top:12px; }
+  .ep-destination-lp .ep-us-hero__planner .ep-ds-button { margin-top:16px!important; }
+
+  /* Espaço vertical das seções: menos respiro no celular, mesma ordem e conteúdo. */
+  .ep-destination-lp :is(.ep-us-authority,.ep-us-method,.ep-us-destination-context,.ep-destination-services,.ep-us-doubt,.ep-us-mosaic,.ep-us-comparison,.ep-us-faq) { padding-block:38px; }
+  .ep-destination-lp .ep-us-support { padding-top:38px; }
+  .ep-destination-lp .ep-us-google-reviews { padding-block:8px 38px; }
+  .ep-destination-lp .ep-home-modalities { padding-block:38px; }
+  .ep-destination-lp :is(.ep-us-section-cta,.ep-destination-services__cta,.ep-us-method__cta,.ep-us-google-reviews__cta,.ep-us-destination-context__closing .ep-ds-button,.ep-us-support__copy > .ep-ds-button,.ep-us-faq__cta--mobile) { margin-top:20px!important; }
+
+  /* Autoridade: fotos em faixa mais baixa. */
+  .ep-destination-lp .ep-us-authority__grid { gap:24px; }
+  .ep-destination-lp .ep-us-authority__bento { aspect-ratio:16 / 10; }
+
+  /* Método: ícone ao lado do título, card sem altura mínima. */
+  .ep-destination-lp .ep-us-method .ep-us-steps { margin-top:24px; gap:10px; }
+  .ep-destination-lp .ep-us-method .ep-us-steps li { display:grid; grid-template-columns:28px minmax(0,1fr); column-gap:12px; align-items:center; min-height:0; padding:16px; }
+  .ep-destination-lp .ep-us-method .ep-us-steps li > svg { grid-column:1; grid-row:1; width:24px; height:24px; }
+  .ep-destination-lp .ep-us-method .ep-us-steps h3 { grid-column:2; grid-row:1; max-width:none; margin:0; padding-right:28px; font-size:17px; }
+  .ep-destination-lp .ep-us-method .ep-us-steps p { grid-column:1 / -1; margin-top:8px; }
+
+  /* Regiões do país: foto mais baixa e sem repetir o nome (o título do card já diz). */
+  .ep-destination-lp .ep-us-destination-context__grid { margin-top:22px; gap:10px; }
+  .ep-destination-lp .ep-us-destination-context__visual { min-height:120px; }
+  .ep-destination-lp .ep-us-destination-context__visual span { display:none; }
+  .ep-destination-lp .ep-us-destination-context__card.is-no-photo .ep-us-destination-context__visual { display:none; }
+  .ep-destination-lp .ep-us-destination-context__copy { padding:16px; }
+  .ep-destination-lp .ep-us-destination-context__closing { margin-top:20px; gap:0; }
+
+  /* Serviços: os cards viram uma faixa de deslizar para o lado, com o próximo card aparecendo na borda. */
+  .ep-destination-lp .ep-destination-services__grid { display:flex; gap:12px; margin:24px -14px 0; padding:0 14px 6px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scroll-padding-inline:14px; scrollbar-width:none; }
+  .ep-destination-lp .ep-destination-services__grid::-webkit-scrollbar { display:none; }
+  .ep-destination-lp .ep-destination-services__card { flex:0 0 min(82%,320px); scroll-snap-align:start; }
+  /* O título já começa com "Nossos serviços": o selo repetia a mesma frase. */
+  html:not(:lang(ja)) .ep-destination-lp .ep-destination-services__heading .ep-us-kicker { display:none; }
+  html:not(:lang(ja)) .ep-destination-lp .ep-destination-services__heading h2 { margin-top:0; }
+
+  /* Risco: imagem menor e perguntas mais juntas. */
+  .ep-destination-lp .ep-us-doubt__content { gap:16px; margin-top:20px; }
+  .ep-destination-lp .ep-us-doubt__visual { min-height:0; height:190px; }
+  .ep-destination-lp .ep-us-doubt__visual img { width:auto; height:100%; max-width:100%; object-fit:contain; }
+  .ep-destination-lp .ep-us-doubt__questions article { grid-template-columns:22px minmax(0,1fr); align-items:start; gap:10px; padding:13px 14px; }
+  .ep-destination-lp .ep-us-doubt__questions article > svg { width:20px; height:20px; margin-top:2px; }
+  .ep-destination-lp .ep-us-doubt__ai-note { margin-top:16px; }
+
+  /* Embarques: mosaico mais baixo. */
+  .ep-destination-lp .ep-us-mosaic__grid { grid-template-rows:160px 110px 140px; margin-top:22px; }
+
+  /* Suporte no WhatsApp: imagem mais baixa. */
+  .ep-destination-lp .ep-us-support__grid { gap:22px; }
+  .ep-destination-lp .ep-us-support__visual { height:250px; }
+
+  /* Perguntas: menos espaço entre a introdução e a lista. */
+  .ep-destination-lp .ep-us-faq__grid { gap:22px; }
+}

@@ -18,6 +18,8 @@ export type PetLuxoUi = {
   pageNavigation: { why: string; how: string; eligibility: string };
   cta: string;
   heroVideoLabel: string;
+  /** Rótulo do botão que pausa e retoma o vídeo do herói (aria-pressed indica pausado). */
+  heroVideoPause: string;
   authority: { eyebrow: string; title: string; tripsValue: string; tripsLabel: string; ratingValue: string; ratingLabel: string; membership: string };
   casesSection: { eyebrow: string; title: string };
   faqSection: { eyebrow: string; title: string };
@@ -258,6 +260,7 @@ export const petLuxoUi: Record<ContentLocale, PetLuxoUi> = {
     pageNavigation: { why: "Por que delegar com um consultor", how: "Como funciona", eligibility: "Elegibilidade" },
     cta: "Avaliar meu caso",
     heroVideoLabel: "Consultora Embarpet acompanhando pets no aeroporto",
+    heroVideoPause: "Pausar vídeo",
     authority: { eyebrow: "Experiência comprovada", title: "Decisões mais seguras começam com quem vive a operação", tripsValue: "+2.000", tripsLabel: "embarques realizados", ratingValue: "4,9", ratingLabel: "avaliação no Google", membership: "Membro IPATA e IATA" },
     casesSection: { eyebrow: "Clientes Embarpet", title: "Famílias que já confiaram a viagem do pet à Embarpet" },
     faqSection: { eyebrow: "Dúvidas sobre o PetLuxo", title: "Respostas antes de decidir" },
@@ -267,6 +270,7 @@ export const petLuxoUi: Record<ContentLocale, PetLuxoUi> = {
     pageNavigation: { why: "Why use a consultant", how: "How it works", eligibility: "Eligibility" },
     cta: "Assess my case",
     heroVideoLabel: "Embarpet consultant accompanying pets at the airport",
+    heroVideoPause: "Pause video",
     authority: { eyebrow: "Proven experience", title: "Safer decisions start with the people who run the operation", tripsValue: "+2,000", tripsLabel: "pet trips completed", ratingValue: "4.9", ratingLabel: "Google rating", membership: "IPATA and IATA member" },
     casesSection: { eyebrow: "Embarpet clients", title: "Families who have trusted Embarpet with their pet's trip" },
     faqSection: { eyebrow: "Questions about PetLuxo", title: "Answers before you decide" },
@@ -276,6 +280,7 @@ export const petLuxoUi: Record<ContentLocale, PetLuxoUi> = {
     pageNavigation: { why: "Por qué delegar en un consultor", how: "Cómo funciona", eligibility: "Elegibilidad" },
     cta: "Evaluar mi caso",
     heroVideoLabel: "Consultora de Embarpet acompañando mascotas en el aeropuerto",
+    heroVideoPause: "Pausar video",
     authority: { eyebrow: "Experiencia comprobada", title: "Las decisiones más seguras empiezan con quien vive la operación", tripsValue: "+2.000", tripsLabel: "embarques realizados", ratingValue: "4,9", ratingLabel: "valoración en Google", membership: "Miembro de IPATA e IATA" },
     casesSection: { eyebrow: "Clientes de Embarpet", title: "Familias que ya confiaron el viaje de su mascota a Embarpet" },
     faqSection: { eyebrow: "Dudas sobre PetLuxo", title: "Respuestas antes de decidir" },
@@ -285,6 +290,7 @@ export const petLuxoUi: Record<ContentLocale, PetLuxoUi> = {
     pageNavigation: { why: "コンサルタントに任せる理由", how: "流れ", eligibility: "対象条件" },
     cta: "ケースを相談する",
     heroVideoLabel: "空港でペットに付き添うEmbarpetのコンサルタント",
+    heroVideoPause: "動画を一時停止",
     authority: { eyebrow: "確かな実績", title: "安心できる判断は、現場を知る人から始まります", tripsValue: "+2,000", tripsLabel: "件の渡航実績", ratingValue: "4.9", ratingLabel: "Google評価", membership: "IPATA・IATA会員" },
     casesSection: { eyebrow: "Embarpetのお客様", title: "ペットの渡航をEmbarpetに任せたご家族" },
     faqSection: { eyebrow: "PetLuxoについてのご質問", title: "ご検討の前にお答えします" },

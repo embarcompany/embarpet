@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { CalendarCheck, ChevronRight, CircleAlert, PawPrint, Route, ShieldCheck } from "lucide-react";
+import { CalendarCheck, ChevronRight, CircleAlert, PawPrint, Pause, Play, Route, ShieldCheck } from "lucide-react";
 import { AdaptiveHeader } from "../../components/ui/navigation";
 import { SiteFooter } from "../../components/ui/footer";
 import { PreFooterCta } from "../../components/ui/pre-footer-cta";
@@ -25,10 +25,38 @@ export default function PetLuxoPage({ isLp = false }: { isLp?: boolean }) {
 
   useEffect(() => setPageMetadata({ title: seo.title, description: seo.description, canonicalPath }), [seo, canonicalPath]);
 
-  // Respeita prefers-reduced-motion: o vídeo do herói fica parado no poster.
+  const [videoPaused, setVideoPaused] = useState(false);
+  const reducedMotionRef = useRef(false);
+  const userStartedVideoRef = useRef(false);
+
+  // Respeita prefers-reduced-motion: o vídeo do herói fica parado no poster até a pessoa pedir.
   useEffect(() => {
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) heroVideoRef.current?.pause();
+    reducedMotionRef.current = Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+    if (reducedMotionRef.current) {
+      heroVideoRef.current?.pause();
+      setVideoPaused(true);
+    }
   }, []);
+
+  const handleVideoPlay = () => {
+    // O autoplay pode disparar depois do efeito acima; sem pedido da pessoa, volta a pausar.
+    if (reducedMotionRef.current && !userStartedVideoRef.current) {
+      heroVideoRef.current?.pause();
+      return;
+    }
+    setVideoPaused(false);
+  };
+
+  const toggleHeroVideo = () => {
+    const video = heroVideoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      userStartedVideoRef.current = true;
+      void video.play().catch(() => setVideoPaused(true));
+    } else {
+      video.pause();
+    }
+  };
 
   const startPlanning = (placement = "hero") => {
     setAnalysisSource(`pet_luxo_${placement}`);
@@ -54,10 +82,13 @@ export default function PetLuxoPage({ isLp = false }: { isLp?: boolean }) {
             <ul className="ep-petluxo-hero__facts">{content.hero.heroFacts.map((fact) => <li key={fact}><ShieldCheck size={14} aria-hidden="true" />{fact}</li>)}</ul>
           </div>
           <div className="ep-petluxo-hero__media">
-            <video ref={heroVideoRef} poster="/embarpet-pet-luxo-real.jpeg" aria-label={ui.heroVideoLabel} autoPlay loop muted playsInline preload="metadata">
+            <video ref={heroVideoRef} poster="/embarpet-pet-luxo-real.jpeg" aria-label={ui.heroVideoLabel} autoPlay loop muted playsInline preload="metadata" onPlay={handleVideoPlay} onPause={() => setVideoPaused(true)}>
               <source src="/embarpet-petluxo-preview-5s.webm" type="video/webm" />
               <source src="/embarpet-petluxo-preview-5s.mp4" type="video/mp4" />
             </video>
+            <button type="button" className="ep-petluxo-hero__video-toggle" aria-label={ui.heroVideoPause} aria-pressed={videoPaused} title={ui.heroVideoPause} onClick={toggleHeroVideo}>
+              {videoPaused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
+            </button>
           </div>
         </div>
       </section>
@@ -69,7 +100,7 @@ export default function PetLuxoPage({ isLp = false }: { isLp?: boolean }) {
 
       <section className="ep-section ep-petluxo-process" id="processo"><div className="ep-container">
         <div className="ep-petluxo-heading"><p className="ep-eyebrow">{content.process.eyebrow}</p><h2 className="ep-title-lg">{content.process.title}</h2><p className="ep-copy">{content.process.copy}</p></div>
-        <ol className="ep-petluxo-process__steps">{content.process.steps.map((step) => <li key={step.number}><span>{step.number}</span><h3>{step.title}</h3><p>{step.copy}</p></li>)}</ol>
+        <ol className="ep-petluxo-process__steps">{content.process.steps.map((step) => <li key={step.number}><span className="ep-petluxo-process__marker" aria-hidden="true">{step.number}</span><h3>{step.title}</h3><p>{step.copy}</p></li>)}</ol>
       </div></section>
 
       <section className="ep-section ep-petluxo-eligibility" id="elegibilidade"><div className="ep-container ep-petluxo-eligibility__grid">
@@ -77,7 +108,7 @@ export default function PetLuxoPage({ isLp = false }: { isLp?: boolean }) {
         <ul>{content.eligibility.points.map((point, index) => { const PointIcon = eligibilityIcons[index]; return <li key={point}><PointIcon aria-hidden="true" /><span>{point}</span></li>; })}</ul>
       </div></section>
 
-      <section className="ep-section"><div className="ep-container">
+      <section className="ep-section ep-petluxo-authority"><div className="ep-container">
         <div className="ep-petluxo-heading"><p className="ep-eyebrow">{ui.authority.eyebrow}</p><h2 className="ep-title-lg">{ui.authority.title}</h2></div>
         <div className="ep-petluxo-authority__grid">
           <div><strong>{ui.authority.tripsValue}</strong><span>{ui.authority.tripsLabel}</span></div>

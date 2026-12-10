@@ -38,6 +38,7 @@ export type HomeContent = {
     rating: MetricCopy;
   };
   marqueeLabel: string;
+  marqueePause: string;
   galleryAlts: Record<EmbarkationGallerySrc, string>;
   modalities: {
     eyebrow: string;
@@ -79,17 +80,11 @@ export type HomeContent = {
   };
   cases: Record<HomeCaseId, { subtitle: string; imageAlt: string }>;
   destinations: {
-    subtitle: string;
+    eyebrow: string;
     title: string;
     description: string;
-    sectionLabel: string;
-    requirementsTitle: string;
-    requirementsCopy: string;
-    routeTitle: string;
-    routeCopy: string;
-    panelTitle: string;
-    panelCopy: string;
     otherDestinations: string;
+    otherCopy: string;
     regions: Record<HomeRegionId, string>;
     countries: Record<HomeCountryCode, string>;
   };
@@ -143,6 +138,7 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
       rating: { value: "4,9", lineOne: "avaliação", lineTwo: "no Google" },
     },
     marqueeLabel: "Embarques realizados pela Embarpet",
+    marqueePause: "Pausar fotos",
     galleryAlts: {
       "/embarpet-carrossel-checkin-familia.webp": "Família com dois filhos e o pet na caixa de transporte no check-in do aeroporto",
       "/embarpet-carrossel-miami-golden.webp": "Casal com um golden retriever de suporte emocional no aeroporto de Miami",
@@ -213,17 +209,11 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
       "renato-paiva": { subtitle: "Jornada internacional com a Embarpet", imageAlt: "Renato Paiva com a equipe Embarpet" },
     },
     destinations: {
-      subtitle: "O destino define os próximos passos",
-      title: "Para qual país você pretende levar seu pet?",
-      description: "Cada país exige documentos, prazos e procedimentos próprios para a entrada de animais. Escolha o destino para iniciarmos a leitura da rota e entendermos o que precisa ser planejado para a viagem.",
-      sectionLabel: "Destinos internacionais",
-      requirementsTitle: "Exigências do destino",
-      requirementsCopy: "Documentos e prazos mudam em cada país.",
-      routeTitle: "Análise da rota",
-      routeCopy: "Destino, perfil do pet e operação avaliados em conjunto.",
-      panelTitle: "Selecione o país de destino",
-      panelCopy: "Essa escolha inicia a análise da viagem.",
-      otherDestinations: "Outros destinos",
+      eyebrow: "Destinos",
+      title: "Destinos que mais atendemos",
+      description: "Escolha o país e a análise abre com a rota já preenchida, saindo do Brasil.",
+      otherDestinations: "Outro destino",
+      otherCopy: "Conte para onde o pet vai",
       regions: { eua: "Estados Unidos", ue: "União Europeia", mercosul: "Mercosul" },
       countries: { us: "Estados Unidos", pt: "Portugal", es: "Espanha", it: "Itália", fr: "França", de: "Alemanha", nl: "Países Baixos", ar: "Argentina", uy: "Uruguai", py: "Paraguai" },
     },
@@ -284,6 +274,7 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
       rating: { value: "4.9", lineOne: "rating", lineTwo: "on Google" },
     },
     marqueeLabel: "Pet journeys handled by Embarpet",
+    marqueePause: "Pause photos",
     galleryAlts: {
       "/embarpet-carrossel-checkin-familia.webp": "Family with two kids and their pet in a travel crate at airport check-in",
       "/embarpet-carrossel-miami-golden.webp": "Couple with an emotional support golden retriever at Miami airport",
@@ -354,17 +345,11 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
       "renato-paiva": { subtitle: "An international journey with Embarpet", imageAlt: "Renato Paiva with the Embarpet team" },
     },
     destinations: {
-      subtitle: "The destination shapes the next steps",
-      title: "Which country are you taking your pet to?",
-      description: "Every country has its own documents, timelines and procedures for bringing in animals. Choose the destination so we can start reviewing the route and understand what needs to be planned for the trip.",
-      sectionLabel: "International destinations",
-      requirementsTitle: "Destination requirements",
-      requirementsCopy: "Documents and timelines vary by country.",
-      routeTitle: "Route review",
-      routeCopy: "Destination, pet profile and operation reviewed together.",
-      panelTitle: "Select the destination country",
-      panelCopy: "This choice starts your trip assessment.",
-      otherDestinations: "Other destinations",
+      eyebrow: "Destinations",
+      title: "Destinations we handle most",
+      description: "Pick a country and the assessment opens with the route already filled in, departing from Brazil.",
+      otherDestinations: "Another destination",
+      otherCopy: "Tell us where your pet is going",
       regions: { eua: "United States", ue: "European Union", mercosul: "Mercosur" },
       countries: { us: "United States", pt: "Portugal", es: "Spain", it: "Italy", fr: "France", de: "Germany", nl: "Netherlands", ar: "Argentina", uy: "Uruguay", py: "Paraguay" },
     },
@@ -425,6 +410,7 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
       rating: { value: "4,9", lineOne: "valoración", lineTwo: "en Google" },
     },
     marqueeLabel: "Embarques realizados por Embarpet",
+    marqueePause: "Pausar fotos",
     galleryAlts: {
       "/embarpet-carrossel-checkin-familia.webp": "Familia con dos niños y su mascota en la caja de transporte en el check-in del aeropuerto",
       "/embarpet-carrossel-miami-golden.webp": "Pareja con un golden retriever de apoyo emocional en el aeropuerto de Miami",
@@ -495,17 +481,11 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
       "renato-paiva": { subtitle: "Un viaje internacional con Embarpet", imageAlt: "Renato Paiva con el equipo Embarpet" },
     },
     destinations: {
-      subtitle: "El destino define los próximos pasos",
-      title: "¿A qué país quieres llevar a tu mascota?",
-      description: "Cada país exige documentos, plazos y procedimientos propios para el ingreso de animales. Elige el destino para que empecemos a revisar la ruta y entender qué hay que planificar para el viaje.",
-      sectionLabel: "Destinos internacionales",
-      requirementsTitle: "Requisitos del destino",
-      requirementsCopy: "Los documentos y plazos cambian en cada país.",
-      routeTitle: "Análisis de la ruta",
-      routeCopy: "Destino, perfil de la mascota y operación evaluados en conjunto.",
-      panelTitle: "Selecciona el país de destino",
-      panelCopy: "Esta elección inicia el análisis del viaje.",
-      otherDestinations: "Otros destinos",
+      eyebrow: "Destinos",
+      title: "Destinos que más atendemos",
+      description: "Elige el país y el análisis se abre con la ruta ya completada, saliendo de Brasil.",
+      otherDestinations: "Otro destino",
+      otherCopy: "Cuéntanos a dónde va tu mascota",
       regions: { eua: "Estados Unidos", ue: "Unión Europea", mercosul: "Mercosur" },
       countries: { us: "Estados Unidos", pt: "Portugal", es: "España", it: "Italia", fr: "Francia", de: "Alemania", nl: "Países Bajos", ar: "Argentina", uy: "Uruguay", py: "Paraguay" },
     },
@@ -566,6 +546,7 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
       rating: { value: "4.9", lineOne: "Googleでの", lineTwo: "評価" },
     },
     marqueeLabel: "Embarpetがサポートした渡航",
+    marqueePause: "写真を一時停止",
     galleryAlts: {
       "/embarpet-carrossel-checkin-familia.webp": "空港のチェックインで、2人の子どもと輸送用クレートに入ったペットを連れた家族",
       "/embarpet-carrossel-miami-golden.webp": "マイアミ空港で、エモーショナルサポートのゴールデンレトリバーと一緒のカップル",
@@ -636,17 +617,11 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
       "renato-paiva": { subtitle: "Embarpetと歩んだ海外渡航", imageAlt: "EmbarpetのチームとRenato Paiva" },
     },
     destinations: {
-      subtitle: "目的地によって次のステップが決まります",
-      title: "ペットをどの国へ連れて行く予定ですか？",
-      description: "動物の入国に必要な書類、期限、手続きは国ごとに異なります。目的地を選んでいただければ、ルートの確認を始め、渡航に向けて何を計画すべきかを整理します。",
-      sectionLabel: "海外の渡航先",
-      requirementsTitle: "渡航先の要件",
-      requirementsCopy: "書類や期限は国ごとに異なります。",
-      routeTitle: "ルートの確認",
-      routeCopy: "目的地、ペットのプロフィール、オペレーションをあわせて確認します。",
-      panelTitle: "渡航先の国を選択",
-      panelCopy: "選択すると渡航の確認が始まります。",
+      eyebrow: "渡航先",
+      title: "よくご依頼いただく渡航先",
+      description: "国を選ぶと、ブラジル発のルートが入力された状態で確認フォームが開きます。",
       otherDestinations: "その他の渡航先",
+      otherCopy: "ペットの行き先をお知らせください",
       regions: { eua: "アメリカ", ue: "欧州連合", mercosul: "メルコスール" },
       countries: { us: "アメリカ", pt: "ポルトガル", es: "スペイン", it: "イタリア", fr: "フランス", de: "ドイツ", nl: "オランダ", ar: "アルゼンチン", uy: "ウルグアイ", py: "パラグアイ" },
     },
