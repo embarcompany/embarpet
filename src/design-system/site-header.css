@@ -54,7 +54,7 @@ body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-nav-mobil
 .ep-site-header.is-scrolled .ep-site-nav {
   pointer-events:auto;
   box-sizing:border-box;
-  width:min(1040px,calc(100% - 32px));
+  width:min(880px,calc(100% - 32px));
   height:52px;
   min-height:52px;
   margin:0 auto;
