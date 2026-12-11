@@ -72,7 +72,7 @@ export const modalityPageCopyPtBr: ModalityPageCopy = {
   decisionMap: {
     eyebrow: "Mapa da decisão",
     title: "A modalidade certa nasce quando rota, caixa e prazo se encaixam",
-    copy: "Bagagem acompanhada pode ser uma excelente alternativa, mas ela não é decidida só pelo desejo de ir no mesmo voo. Primeiro, a gente entende o contexto para reduzir improviso no aeroporto",
+    copy: "Ir no mesmo voo do pet é uma ótima opção, mas não basta querer: primeiro entendemos o contexto para evitar improviso no aeroporto",
     cta: "Ver se serve para minha rota",
     cards: [
       { title: "Tutor e pet no mesmo roteiro", copy: "A família segue no voo e a operação do pet precisa conversar com esse itinerário." },

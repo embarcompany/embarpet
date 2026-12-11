@@ -169,7 +169,7 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
       role: "Cofundadora da Embarpet",
       eyebrow: "Equipe própria da Embarpet",
       title: "Quem cuida do seu pet tem nome e endereço",
-      copy: ["À frente da Embarpet, Thamires conecta ", "atendimento, documentação e operação", " para transformar uma jornada complexa em próximos passos claros. Hoje lidera a ", "equipe da base de Guarulhos", ", dedicada a planejar cada embarque com o cuidado que o seu pet merece"],
+      copy: ["Thamires lidera a equipe da base de Guarulhos, que une atendimento, documentação e operação para planejar cada embarque com cuidado", "", "", "", ""],
       cta: "Conhecer a equipe Embarpet",
     },
     process: {
@@ -211,7 +211,7 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
     destinations: {
       eyebrow: "Destinos",
       title: "Destinos que mais atendemos",
-      description: "Escolha o país e a análise abre com a rota já preenchida, saindo do Brasil",
+      description: "Escolha o país e a análise abre com a rota já preenchida saindo do Brasil, ou toque em Outro destino se o seu não estiver aqui",
       otherDestinations: "Outro destino",
       otherCopy: "Conte para onde o pet vai",
       regions: { eua: "Estados Unidos", ue: "União Europeia", mercosul: "Mercosul" },
@@ -305,7 +305,7 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
       role: "Co-founder of Embarpet",
       eyebrow: "Embarpet's own team",
       title: "The people caring for your pet have names and an address",
-      copy: ["At the head of Embarpet, Thamires brings together ", "client care, documentation and operations", " to turn a complex journey into clear next steps. Today she leads the ", "team at the Guarulhos base", ", dedicated to planning every departure with the care your pet deserves"],
+      copy: ["Thamires leads the team at the Guarulhos base, bringing together client care, documentation and operations to plan every departure with care", "", "", "", ""],
       cta: "Meet the Embarpet team",
     },
     process: {
@@ -347,7 +347,7 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
     destinations: {
       eyebrow: "Destinations",
       title: "Destinations we handle most",
-      description: "Pick a country and the assessment opens with the route already filled in, departing from Brazil",
+      description: "Pick a country and the assessment opens with the route from Brazil already filled in, or tap Another destination if yours is not here",
       otherDestinations: "Another destination",
       otherCopy: "Tell us where your pet is going",
       regions: { eua: "United States", ue: "European Union", mercosul: "Mercosur" },
@@ -441,7 +441,7 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
       role: "Cofundadora de Embarpet",
       eyebrow: "Equipo propio de Embarpet",
       title: "Quien cuida a tu mascota tiene nombre y dirección",
-      copy: ["Al frente de Embarpet, Thamires une ", "atención, documentación y operación", " para convertir un proceso complejo en próximos pasos claros. Hoy lidera el ", "equipo de la base de Guarulhos", ", dedicado a planificar cada embarque con el cuidado que tu mascota merece"],
+      copy: ["Thamires lidera el equipo de la base de Guarulhos, que une atención, documentación y operación para planificar cada embarque con cuidado", "", "", "", ""],
       cta: "Conocer al equipo Embarpet",
     },
     process: {
@@ -483,7 +483,7 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
     destinations: {
       eyebrow: "Destinos",
       title: "Destinos que más atendemos",
-      description: "Elige el país y el análisis se abre con la ruta ya completada, saliendo de Brasil",
+      description: "Elige el país y el análisis se abre con la ruta desde Brasil ya completada, o toca Otro destino si el tuyo no está aquí",
       otherDestinations: "Otro destino",
       otherCopy: "Cuéntanos a dónde va tu mascota",
       regions: { eua: "Estados Unidos", ue: "Unión Europea", mercosul: "Mercosur" },
@@ -577,7 +577,7 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
       role: "Embarpet共同創業者",
       eyebrow: "Embarpetの自社チーム",
       title: "ペットを担当するのは、顔の見えるスタッフです",
-      copy: ["Embarpetを率いるThamiresは、", "ご相談対応、書類、オペレーション", "をつなぎ、複雑な渡航を分かりやすい次のステップに変えています。現在は", "グアルーリョス拠点のチーム", "を率い、ペットにふさわしい配慮をもって一つひとつの渡航を計画しています"],
+      copy: ["Thamiresが率いるグアルーリョス拠点のチームが、ご相談対応、書類、オペレーションをつなぎ、一つひとつの渡航を丁寧に計画します", "", "", "", ""],
       cta: "Embarpetのチームを見る",
     },
     process: {
@@ -619,7 +619,7 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
     destinations: {
       eyebrow: "渡航先",
       title: "よくご依頼いただく渡航先",
-      description: "国を選ぶと、ブラジル発のルートが入力された状態で確認フォームが開きます",
+      description: "国を選ぶと、ブラジル発のルートが入力された状態で確認フォームが開きます。ここにない国は「その他の渡航先」から選べます",
       otherDestinations: "その他の渡航先",
       otherCopy: "ペットの行き先をお知らせください",
       regions: { eua: "アメリカ", ue: "欧州連合", mercosul: "メルコスール" },

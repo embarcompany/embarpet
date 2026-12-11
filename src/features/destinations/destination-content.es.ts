@@ -107,8 +107,8 @@ export const destinationContentEs: Record<DestinationSlug, DestinationCopy> = {
     context: {
       title: "Principales rutas y regiones",
       titleHighlight: "en España",
-      intro: "Madrid, Barcelona y otras provincias tienen exigencias específicas de inspección veterinaria en el aeropuerto.",
-      introHighlight: "Estructuramos el trayecto más cómodo para tu compañero",
+      intro: "Madrid, Barcelona y otras provincias tienen reglas propias de inspección veterinaria en el aeropuerto, y",
+      introHighlight: "armamos el trayecto más cómodo para tu mascota",
       cards: [
         { place: "Madrid y Centro", label: "Hub principal", imageAlt: "Gran Vía y edificios históricos de Madrid al atardecer", copy: "El aeropuerto de Madrid-Barajas (MAD) es la principal puerta de entrada, con vuelos directos y puesto de control veterinario fronterizo (PIF).", route: "Rutas directas que facilitan un despacho rápido a la llegada." },
         { place: "Barcelona y Cataluña", label: "Costa mediterránea", imageAlt: "Vista aérea de las manzanas de Barcelona con la Sagrada Familia", copy: "Conexiones estructuradas al aeropuerto de El Prat (BCN) o traslado por carretera desde Madrid con acompañamiento completo.", route: "Planificación logística adaptada al destino final en Cataluña." },
@@ -166,7 +166,7 @@ export const destinationContentEs: Record<DestinationSlug, DestinationCopy> = {
     methodArrivalCopy: "Embarpet orienta y coordina el transporte aéreo de tu mascota a Argentina siguiendo las normas del Senasa y del Mercosur.",
     servicesHeading: "Nuestros servicios para el",
     servicesHeadingHighlight: "viaje de tu mascota a Argentina",
-    servicesIntro: "Un proceso simplificado por las normas del Mercosur, con planificación y apoyo del inicio al embarque.",
+    servicesIntro: "Un proceso simplificado por las normas del Mercosur, con planificación y apoyo del inicio al embarque",
     services: [
       { title: "Embarque internacional", copy: "Rutas directas a Buenos Aires y otras ciudades argentinas con tiempos de vuelo reducidos." },
       { title: "CVI y normas Senasa / Mercosur", copy: "Organizamos la documentación para el CVI, emitido por el MAPA, con certificado de salud, vacunas vigentes y tratamientos antiparasitarios." },
@@ -183,8 +183,8 @@ export const destinationContentEs: Record<DestinationSlug, DestinationCopy> = {
     context: {
       title: "Destinos y rutas",
       titleHighlight: "en Argentina",
-      intro: "Con vuelos cortos y reglas integradas por el Mercosur, viajar con tu mascota a Argentina es un proceso más corto, con nuestro equipo al lado.",
-      introHighlight: "Planificamos cada detalle del embarque.",
+      intro: "Con vuelos cortos y reglas del Mercosur, llevar a tu mascota a Argentina es más simple, y",
+      introHighlight: "nuestro equipo planifica cada detalle del embarque",
       cards: [
         { place: "Buenos Aires y Gran Buenos Aires", label: "Capital y alrededores", imageAlt: "Obelisco y Avenida 9 de Julio en Buenos Aires", copy: "Entrada por los aeropuertos de Ezeiza (EZE) o Aeroparque (AEP), con múltiples opciones de vuelos directos diarios desde Brasil.", route: "Vuelos rápidos de 3 horas con una llegada sencilla y acogedora." },
         { place: "Córdoba y Región Centro", label: "Interior argentino", imageAlt: "Sierras y paisaje natural de Córdoba, Argentina", copy: "Atención para ciudades universitarias y polos del interior, conectando vuelos con atención al confort térmico.", route: "Rutas directas o conexiones cortas para reducir la manipulación." },

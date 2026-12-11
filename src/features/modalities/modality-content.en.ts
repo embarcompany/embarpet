@@ -216,7 +216,7 @@ export const modalityPageCopyEn: ModalityPageCopy = {
   decisionMap: {
     eyebrow: "Decision map",
     title: "The right option comes when route, crate and timeline fit together",
-    copy: "Accompanied checked baggage can be an excellent option, but it is not chosen just because you want to be on the same flight. First, we understand the context to avoid last-minute surprises at the airport",
+    copy: "Flying on the same flight as your pet is a great option, but wanting it is not enough: first we understand the context to avoid surprises at the airport",
     cta: "See if it works for my route",
     cards: [
       { title: "Owner and pet on the same itinerary", copy: "Your family takes the flight, and your pet's operation has to match that itinerary." },

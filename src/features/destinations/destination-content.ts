@@ -186,8 +186,8 @@ export const spainDestination: DestinationLandingContent = {
   context: {
     title: "Principais rotas e regiões",
     titleHighlight: "na Espanha",
-    intro: "Madrid, Barcelona e outras províncias contam com exigências específicas de inspeção veterinária aeroportuária.",
-    introHighlight: "Estruturamos o trajeto mais confortável para o seu companheiro",
+    intro: "Madrid, Barcelona e outras províncias têm regras próprias de inspeção veterinária no aeroporto, e",
+    introHighlight: "montamos o trajeto mais confortável para o seu pet",
     cards: [
       { place: "Madrid e Centro", label: "Hub principal", image: "/destinos/madrid-e-centro.webp", imageAlt: "Avenida Gran Vía e prédios históricos de Madrid ao entardecer", copy: "O aeroporto de Madrid-Barajas (MAD) é a principal porta de entrada com voos diretos e posto alfandegário de controle veterinário (PIF).", route: "Rotas diretas que facilitam o desembaraço rápido na chegada.", tone: "city" },
       { place: "Barcelona e Catalunha", label: "Litoral mediterrâneo", image: "/destinos/barcelona-e-catalunha.webp", imageAlt: "Vista aérea dos quarteirões de Barcelona com a Sagrada Família", copy: "Conexões estruturadas para o aeroporto El Prat (BCN) ou transfer rodoviário a partir de Madrid com total acompanhamento.", route: "Planejamento logístico adaptado ao destino final na Catalunha.", tone: "sun" },
@@ -272,8 +272,8 @@ export const argentinaDestination: DestinationLandingContent = {
   context: {
     title: "Destinos e rotas",
     titleHighlight: "na Argentina",
-    intro: "Com voos curtos e regras integradas pelo Mercosul, viajar com seu pet para a Argentina é um processo mais curto, com a nossa equipe ao lado.",
-    introHighlight: "Planejamos cada detalhe do embarque",
+    intro: "Com voos curtos e regras do Mercosul, levar o pet para a Argentina é mais simples, e",
+    introHighlight: "a nossa equipe planeja cada detalhe do embarque",
     cards: [
       { place: "Buenos Aires e Grande Buenos Aires", label: "Capital e arredores", image: "/destinos/buenos-aires-e-grande-buenos-aires.webp", imageAlt: "Obelisco e Avenida 9 de Julho em Buenos Aires", copy: "Entrada pelos aeroportos de Ezeiza (EZE) ou Aeroparque (AEP), com múltiplas opções de voos diretos diários saindo do Brasil.", route: "Voos rápidos de 3 horas com desembarque simples e acolhedor.", tone: "city" },
       { place: "Córdoba e Região Central", label: "Interior argentino", imageAlt: "Serras e paisagem natural de Córdoba, Argentina", copy: "Atendimento para cidades universitárias e polos do interior, conectando voos com atenção ao conforto térmico.", route: "Rotas diretas ou conexões curtas para minimizar o manuseio.", tone: "sun" },
@@ -341,7 +341,7 @@ export const paraguayDestination: DestinationLandingContent = {
   methodArrivalCopy: "A Embarpet planeja cada etapa documental e de transporte para a chegada segura do seu pet ao Paraguai.",
   servicesHeading: "Nossos serviços para a",
   servicesHeadingHighlight: "viagem do seu pet para o Paraguai",
-  servicesIntro: "Do CVI às normas do Senacsa, cuidamos de toda a operação para a viagem seguir sem surpresa de prazo ou documento.",
+  servicesIntro: "Do CVI às normas do Senacsa, cuidamos de toda a operação para a viagem seguir sem surpresa de prazo ou documento",
   services: [
     { icon: "plane", title: "Embarque internacional", copy: "Voos regulares para Assunção com tempo reduzido de viagem." },
     { icon: "document", title: "Documentação Senacsa e CVI", copy: "Orientação e emissão do CVI de acordo com as exigências sanitárias do Paraguai." },
@@ -359,7 +359,7 @@ export const paraguayDestination: DestinationLandingContent = {
     title: "Rotas e cidades",
     titleHighlight: "no Paraguai",
     intro: "Conectamos sua cidade de origem no Brasil ao Paraguai com um plano feito para a sua rota.",
-    introHighlight: "Transporte planejado para o bem-estar do seu pet.",
+    introHighlight: "Transporte planejado para o bem-estar do seu pet",
     cards: [
       { place: "Assunção e Grande Assunção", label: "Capital", imageAlt: "Vista urbana de Assunção, Paraguai", copy: "Chegada pelo aeroporto internacional Silvio Pettirossi (ASU), com suporte operacional para a liberação aduaneira.", route: "Voos curtos com conexões diretas a partir de São Paulo e Curitiba.", tone: "city" },
       { place: "Ciudad del Este e Tríplice Fronteira", label: "Região de fronteira", imageAlt: "Ponte da Amizade e trânsito fronteiriço", copy: "Logística especializada para a região de fronteira, alinhando transporte aéreo e transfer terrestre com toda a documentação legal.", route: "Planejamento para trânsito terrestre ou conexões pelo aeroporto Guaraní (AGT).", tone: "sun" },

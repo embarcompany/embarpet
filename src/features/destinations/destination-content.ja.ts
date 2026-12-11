@@ -110,8 +110,8 @@ export const destinationContentJa: Record<DestinationSlug, DestinationCopy> = {
     context: {
       title: "スペインの",
       titleHighlight: "主なルートと地域",
-      intro: "マドリード、バルセロナなどの各地域では、空港での獣医検査に固有の要件があります。",
-      introHighlight: "大切なパートナーにとって最も快適な行程を組み立てます",
+      intro: "マドリード、バルセロナなどの各地域には空港での獣医検査に固有の規則があります。",
+      introHighlight: "ペットにとって最も快適な行程を組み立てます",
       cards: [
         { place: "マドリードと中央部", label: "主要ハブ", imageAlt: "夕暮れのマドリード、グラン・ビア通りと歴史的な建物", copy: "マドリード＝バラハス空港（MAD）は、直行便と国境獣医管理所（PIF）を備えた主要な玄関口です。", route: "到着時の手続きがスムーズな直行ルートをご提案します。" },
         { place: "バルセロナとカタルーニャ", label: "地中海沿岸", imageAlt: "サグラダ・ファミリアとバルセロナの街区の空撮", copy: "エル・プラット空港（BCN）への乗り継ぎや、マドリードからの陸路移動を一貫してサポートします。", route: "カタルーニャの最終目的地に合わせて手配を計画します。" },
@@ -169,7 +169,7 @@ export const destinationContentJa: Record<DestinationSlug, DestinationCopy> = {
     methodArrivalCopy: "Embarpetが、アルゼンチンへのペットの空輸をスムーズかつ規則どおりにご案内・調整します。",
     servicesHeading: "アルゼンチンへのペットの渡航を",
     servicesHeadingHighlight: "支えるサービス",
-    servicesIntro: "メルコスールの規則で簡素化された手続きを、スムーズな計画と万全のサポートで進めます。",
+    servicesIntro: "メルコスールの規則で簡素化された手続きを、スムーズな計画と万全のサポートで進めます",
     services: [
       { title: "国際線での搭乗", copy: "ブエノスアイレスなどアルゼンチン各都市へ、飛行時間の短い直行ルートをご提案します。" },
       { title: "CVIとSenasa / メルコスールの規則", copy: "健康証明書、有効なワクチン、寄生虫駆除の処置を整え、CVIをスムーズに発行します。" },
@@ -186,8 +186,8 @@ export const destinationContentJa: Record<DestinationSlug, DestinationCopy> = {
     context: {
       title: "アルゼンチンの",
       titleHighlight: "目的地とルート",
-      intro: "短いフライトとメルコスールの統一された規則により、ペットとのアルゼンチン渡航は安全でスムーズです。",
-      introHighlight: "搭乗のあらゆる細部まで計画します",
+      intro: "短いフライトとメルコスールの規則により、アルゼンチンへのペットの渡航はシンプルです。",
+      introHighlight: "搭乗のあらゆる細部まで私たちが計画します",
       cards: [
         { place: "ブエノスアイレスと首都圏", label: "首都とその周辺", imageAlt: "ブエノスアイレスのオベリスコと7月9日大通り", copy: "エセイサ空港（EZE）またはアエロパルケ空港（AEP）から入国でき、ブラジルからの直行便も毎日複数あります。", route: "約3時間の短いフライトで、到着もシンプルで安心です。" },
         { place: "コルドバと中部地方", label: "アルゼンチン内陸部", imageAlt: "アルゼンチン・コルドバの山並みと自然の風景", copy: "大学都市や内陸の拠点都市へ、安全と温度環境に配慮してフライトをつなぎます。", route: "取り扱いを最小限にする直行ルートや短い乗り継ぎをご提案します。" },

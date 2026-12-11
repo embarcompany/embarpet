@@ -90,7 +90,7 @@ export const destinationContentEn: Record<DestinationSlug, DestinationCopy> = {
     methodArrivalCopy: "Embarpet handles the entire technical and documentation journey so your pet lands in Spain with everything checked.",
     servicesHeading: "Our services for",
     servicesHeadingHighlight: "your pet’s trip to Spain",
-    servicesIntro: "From veterinary preparation to arrival in Madrid, Barcelona or other Spanish provinces.",
+    servicesIntro: "From veterinary preparation to arrival in Madrid, Barcelona or other Spanish provinces",
     services: [
       { title: "International boarding", copy: "Selection of the route and the airline with the best pet policy for Spain." },
       { title: "European Union documentation", copy: "Follow-up on the ISO microchip, rabies vaccination, titer test and CVI issuance." },
@@ -107,8 +107,8 @@ export const destinationContentEn: Record<DestinationSlug, DestinationCopy> = {
     context: {
       title: "Main routes and regions",
       titleHighlight: "in Spain",
-      intro: "Madrid, Barcelona and other provinces have specific airport veterinary inspection requirements.",
-      introHighlight: "We build the most comfortable route for your companion.",
+      intro: "Madrid, Barcelona and other provinces have their own airport veterinary inspection rules, and",
+      introHighlight: "we build the most comfortable route for your pet",
       cards: [
         { place: "Madrid and Central Spain", label: "Main hub", imageAlt: "Gran Vía and historic buildings in Madrid at sunset", copy: "Madrid-Barajas Airport (MAD) is the main gateway, with direct flights and a border veterinary control post (PIF).", route: "Direct routes planned for the clearance on arrival." },
         { place: "Barcelona and Catalonia", label: "Mediterranean coast", imageAlt: "Aerial view of Barcelona's city blocks and the Sagrada Família", copy: "Well-structured connections to El Prat Airport (BCN) or a road transfer from Madrid with full support.", route: "Logistics planning adapted to your final destination in Catalonia." },
@@ -166,7 +166,7 @@ export const destinationContentEn: Record<DestinationSlug, DestinationCopy> = {
     methodArrivalCopy: "Embarpet guides and coordinates your pet’s air transport to Argentina following Senasa and Mercosur rules.",
     servicesHeading: "Our services for",
     servicesHeadingHighlight: "your pet’s trip to Argentina",
-    servicesIntro: "A process simplified by Mercosur rules, with planning and support from start to boarding.",
+    servicesIntro: "A process simplified by Mercosur rules, with planning and support from start to boarding",
     services: [
       { title: "International boarding", copy: "Direct routes to Buenos Aires and other Argentine cities with shorter flight times." },
       { title: "CVI and Senasa / Mercosur rules", copy: "We organize the documents for the CVI, issued by MAPA, with health certificate, valid vaccines and antiparasitic treatments." },
@@ -183,8 +183,8 @@ export const destinationContentEn: Record<DestinationSlug, DestinationCopy> = {
     context: {
       title: "Destinations and routes",
       titleHighlight: "in Argentina",
-      intro: "With short flights and rules integrated through Mercosur, traveling with your pet to Argentina is a shorter process, with our team by your side.",
-      introHighlight: "We plan every detail of the boarding.",
+      intro: "With short flights and Mercosur rules, taking your pet to Argentina is simpler, and",
+      introHighlight: "our team plans every detail of the boarding",
       cards: [
         { place: "Buenos Aires and Greater Buenos Aires", label: "Capital and surroundings", imageAlt: "The Obelisk and 9 de Julio Avenue in Buenos Aires", copy: "Entry through Ezeiza (EZE) or Aeroparque (AEP) airports, with multiple daily direct flights from Brazil.", route: "Quick 3-hour flights with a simple, welcoming arrival." },
         { place: "Córdoba and Central Argentina", label: "Argentine interior", imageAlt: "Hills and natural landscape of Córdoba, Argentina", copy: "Service for university cities and inland hubs, connecting flights with safety and thermal comfort.", route: "Direct routes or short connections to minimize handling." },

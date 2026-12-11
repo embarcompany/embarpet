@@ -64,7 +64,7 @@ export const petLuxoContent: Record<ContentLocale, PetLuxoContent> = {
     pain: {
       eyebrow: "Antes de decidir",
       title: "Delegar a jornada não pode significar perder a presença",
-      copy: "Quando a família não pode acompanhar o pet no mesmo voo, a maior ansiedade não é documental. É não saber quem está com ele em cada etapa, ou sentir que ele virou apenas mais uma caixa dentro de uma operação",
+      copy: "Quando a família não pode ir no mesmo voo, a maior ansiedade é não saber quem está com o pet em cada etapa da viagem",
       points: [
         "Medo de o pet ficar sem uma pessoa de referência durante a viagem",
         "Insegurança sobre o que acontece entre a coleta e o embarque",
@@ -84,7 +84,7 @@ export const petLuxoContent: Record<ContentLocale, PetLuxoContent> = {
     eligibility: {
       eyebrow: "Para quem é",
       title: "Feito para famílias que não podem ir no mesmo voo",
-      copy: "O PetLuxo é indicado hoje para pets de porte pequeno e depende da leitura da rota, da companhia aérea e da análise do caso. Não é a modalidade padrão de embarque. É um serviço adicional de acompanhamento",
+      copy: "Hoje o PetLuxo atende pets de porte pequeno e depende da rota, da companhia aérea e da análise do caso. É um serviço adicional",
       points: [
         "Pets de porte pequeno, conforme critérios avaliados na análise",
         "Rota e companhia aérea confirmadas na análise do caso",
@@ -114,7 +114,7 @@ export const petLuxoContent: Record<ContentLocale, PetLuxoContent> = {
     pain: {
       eyebrow: "Before you decide",
       title: "Handing over the journey should not mean losing presence",
-      copy: "When the family cannot travel on the same flight as their pet, the biggest worry is not the paperwork. It is not knowing who is with them at each stage, or feeling they have become just another crate in an operation",
+      copy: "When the family cannot take the same flight, the biggest worry is not knowing who is with the pet at each stage of the trip",
       points: [
         "Fear that your pet will have no familiar person to rely on during the trip",
         "Uncertainty about what happens between pickup and boarding",
@@ -134,7 +134,7 @@ export const petLuxoContent: Record<ContentLocale, PetLuxoContent> = {
     eligibility: {
       eyebrow: "Who it is for",
       title: "Made for families who cannot take the same flight",
-      copy: "PetLuxo is currently suited to small pets and depends on the route, the airline and the assessment of your case. It is not the standard way to fly. It is an additional accompaniment service",
+      copy: "PetLuxo currently serves small pets and depends on the route, the airline and the assessment of your case. It is an additional service",
       points: [
         "Small pets, according to criteria reviewed in the assessment",
         "Route and airline confirmed in the assessment of your case",
@@ -164,7 +164,7 @@ export const petLuxoContent: Record<ContentLocale, PetLuxoContent> = {
     pain: {
       eyebrow: "Antes de decidir",
       title: "Delegar el viaje no tiene por qué significar perder la presencia",
-      copy: "Cuando la familia no puede acompañar a su mascota en el mismo vuelo, la mayor preocupación no es la documentación. Es no saber quién está con ella en cada etapa, o sentir que se ha convertido en una caja más dentro de una operación",
+      copy: "Cuando la familia no puede ir en el mismo vuelo, la mayor preocupación es no saber quién está con la mascota en cada etapa del viaje",
       points: [
         "Miedo a que tu mascota se quede sin una persona de referencia durante el viaje",
         "Incertidumbre sobre lo que ocurre entre la recogida y el embarque",
@@ -184,7 +184,7 @@ export const petLuxoContent: Record<ContentLocale, PetLuxoContent> = {
     eligibility: {
       eyebrow: "Para quién es",
       title: "Pensado para familias que no pueden ir en el mismo vuelo",
-      copy: "Hoy PetLuxo está indicado para mascotas de tamaño pequeño y depende de la ruta, de la aerolínea y de la evaluación del caso. No es la modalidad estándar de embarque. Es un servicio adicional de acompañamiento",
+      copy: "Hoy PetLuxo atiende mascotas de tamaño pequeño y depende de la ruta, de la aerolínea y de la evaluación del caso. Es un servicio adicional",
       points: [
         "Mascotas de tamaño pequeño, según los criterios revisados en la evaluación",
         "Ruta y aerolínea confirmadas en la evaluación del caso",
@@ -214,7 +214,7 @@ export const petLuxoContent: Record<ContentLocale, PetLuxoContent> = {
     pain: {
       eyebrow: "ご検討の前に",
       title: "任せることは、そばにいないことではありません",
-      copy: "ご家族がペットと同じ便に乗れないとき、いちばんの不安は書類ではありません。各段階で誰がそばにいるのか分からないこと、そして大きなオペレーションの中で「ただの荷物」になってしまうのではという気持ちです",
+      copy: "ご家族が同じ便に乗れないとき、いちばんの不安は、旅の各段階で誰がペットのそばにいるのか分からないことです",
       points: [
         "渡航中、ペットが頼れる人のいない状態になるのではという不安",
         "引き取りから搭乗までの間に何が起きるのか分からない心配",
@@ -234,7 +234,7 @@ export const petLuxoContent: Record<ContentLocale, PetLuxoContent> = {
     eligibility: {
       eyebrow: "対象となる方",
       title: "ペットと同じ便に乗れないご家族のためのサービスです",
-      copy: "PetLuxoは現在、小型のペットを対象としており、ルート、航空会社、ケースの確認結果によって提供可否が決まります。標準の輸送方法ではなく、追加の同行サービスです",
+      copy: "PetLuxoは現在、小型のペットが対象で、ルート、航空会社、ケースの確認結果によって提供可否が決まる追加サービスです",
       points: [
         "確認時の基準を満たす小型のペット",
         "ケースの確認で、ルートと航空会社が確定していること",

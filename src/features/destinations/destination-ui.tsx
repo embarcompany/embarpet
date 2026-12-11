@@ -133,7 +133,7 @@ const ptBR: DestinationUi = {
   authority: {
     kicker: "Seu pet em mãos seguras",
     title: "Seu pet vai viajar com uma equipe especialista em transporte internacional",
-    body: <>Com <strong>mais de 2.000 embarques</strong>, a Embarpet coordena importação e exportação com quem conhece cada etapa da rota. Como <strong>membro da IPATA e da IATA</strong>, conecta planejamento, documentação e operação para a viagem acontecer com contexto</>,
+    body: <>Com <strong>mais de 2.000 embarques</strong> e como <strong>membro da IPATA e da IATA</strong>, conectamos planejamento, documentação e operação em cada etapa da rota</>,
     credentialsAria: "Membro IPATA e IATA",
     ipataMember: "Membro IPATA",
     iataMember: "Membro IATA",
@@ -181,7 +181,7 @@ const ptBR: DestinationUi = {
   },
   reviews: {
     title: "Nota 4,9 no Google",
-    intro: "Histórias de famílias que confiaram a viagem internacional dos seus pets à Embarpet",
+    intro: "Histórias reais de famílias que confiaram à Embarpet a viagem internacional dos seus pets, contadas por elas mesmas no Google",
     tracksAria: "Avaliações de clientes no Google",
     pauseLabel: "Pausar avaliações",
     playLabel: "Continuar avaliações",
@@ -200,7 +200,7 @@ const ptBR: DestinationUi = {
     imageAlt: "Conversa pelo WhatsApp com a equipe Embarpet acompanhada por um pet",
     kicker: "Suporte pelo WhatsApp",
     title: <>Da sua primeira dúvida<br />ao embarque,<br />tudo pelo WhatsApp</>,
-    body: <>Você tem uma <strong>equipe especialista</strong> para orientar cada decisão da viagem do seu pet</>,
+    body: <>Uma equipe especialista orienta cada decisão da viagem do seu pet pelo WhatsApp, da primeira dúvida até o dia do embarque</>,
     benefits: ["Resposta em até 2 horas, em horário comercial", "Direto do seu WhatsApp", "Orientação até o embarque do seu pet"],
   },
   comparison: {
@@ -221,7 +221,7 @@ const ptBR: DestinationUi = {
   mosaic: {
     kicker: "Embarques reais",
     title: "Seu pet também pode chegar com você",
-    body: <>Pets embarcam com a Embarpet para <strong>encontrar suas famílias do outro lado da viagem</strong></>,
+    body: <>Cada foto é de um pet que embarcou com a Embarpet para encontrar a família do outro lado da viagem, com tudo planejado antes</>,
     gridAria: "Momentos reais de embarques internacionais realizados pela Embarpet",
     alts: ["Família e pet no aeroporto antes da viagem", "Cão viajando na cabine do avião", "Pet olhando a janela durante o voo", "Cão pequeno acomodado na cabine do avião", "Família reunida com seu pet após a viagem"],
   },
@@ -232,7 +232,7 @@ const ptBR: DestinationUi = {
   faq: {
     kicker: "Dúvidas comuns",
     title: "A viagem do seu pet não precisa estar toda resolvida",
-    intro: <>Você pode começar <strong>mesmo sem data fechada ou todos os documentos em mãos</strong></>,
+    intro: <>Você pode começar mesmo sem data fechada ou sem todos os documentos em mãos, e a equipe ajuda a organizar o que falta</>,
     general: [
       ["Como transportar meu animal de estimação em avião?", "O transporte aéreo de animais começa pela análise de origem, destino, prazo, espécie, porte e regras da companhia aérea. Com isso, avaliamos possibilidades como viagem na cabine, bagagem acompanhada ou compartimento de cargas, além do planejamento da documentação."],
       ["O deck inferior do avião é confortável para pets?", "Quando a modalidade é bagagem acompanhada ou compartimento de cargas, o pet viaja em compartimento apropriado da aeronave. As condições dependem da companhia aérea, rota, caixa de transporte e critérios operacionais; por isso cada embarque precisa ser avaliado individualmente."],
@@ -282,7 +282,7 @@ const en: DestinationUi = {
   authority: {
     kicker: "Your pet in safe hands",
     title: "Your pet will travel with a team that specializes in international transport",
-    body: <>With <strong>more than 2,000 pets flown</strong>, Embarpet coordinates imports and exports with people who know every stage of the route. As a <strong>member of IPATA and IATA</strong>, we connect planning, documentation and operations so the trip happens with full context</>,
+    body: <>With <strong>more than 2,000 pets flown</strong> and as a <strong>member of IPATA and IATA</strong>, we connect planning, documentation and operations at every stage of the route</>,
     credentialsAria: "IPATA and IATA member",
     ipataMember: "IPATA member",
     iataMember: "IATA member",
@@ -330,7 +330,7 @@ const en: DestinationUi = {
   },
   reviews: {
     title: "Rated 4.9 on Google",
-    intro: "Stories from families who trusted Embarpet with their pets’ international trips",
+    intro: "Real stories from families who trusted Embarpet with their pets’ international trips, told in their own words on Google",
     tracksAria: "Customer reviews on Google",
     pauseLabel: "Pause reviews",
     playLabel: "Play reviews",
@@ -349,7 +349,7 @@ const en: DestinationUi = {
     imageAlt: "WhatsApp conversation with the Embarpet team, with a pet alongside",
     kicker: "Support on WhatsApp",
     title: <>From your first question<br />to boarding day,<br />all on WhatsApp</>,
-    body: <>You have a <strong>specialist team</strong> to guide every decision about your pet’s trip</>,
+    body: <>A specialist team guides every decision about your pet’s trip on WhatsApp, from the first question to boarding day</>,
     benefits: ["Replies within 2 hours, during business hours", "Right from your WhatsApp", "Guidance until your pet boards"],
   },
   comparison: {
@@ -370,7 +370,7 @@ const en: DestinationUi = {
   mosaic: {
     kicker: "Real journeys",
     title: "Your pet can arrive with you too",
-    body: <>Pets fly with Embarpet to <strong>meet their families on the other side of the journey</strong></>,
+    body: <>Every photo shows a pet that flew with Embarpet to meet its family on the other side of the journey, with everything planned ahead</>,
     gridAria: "Real moments from international trips handled by Embarpet",
     alts: ["Family and pet at the airport before the trip", "Dog traveling in the aircraft cabin", "Pet looking out the window during the flight", "Small dog settled in the aircraft cabin", "Family reunited with their pet after the trip"],
   },
@@ -381,7 +381,7 @@ const en: DestinationUi = {
   faq: {
     kicker: "Common questions",
     title: "Your pet’s trip doesn’t need to be all figured out",
-    intro: <>You can start <strong>even without a fixed date or all the documents in hand</strong></>,
+    intro: <>You can start even without a fixed date or all the documents in hand, and the team helps you organize what is missing</>,
     general: [
       ["How do I transport my pet by plane?", "Air transport for animals starts with an analysis of the origin, destination, timeline, species, size and airline rules. From there, we assess options such as cabin travel, accompanied baggage or the cargo hold, along with planning the documentation."],
       ["Is the aircraft’s lower deck comfortable for pets?", "When the option is accompanied baggage or the cargo hold, the pet travels in an appropriate compartment of the aircraft. Conditions depend on the airline, route, travel crate and operational criteria, which is why each trip needs to be assessed individually."],
@@ -431,7 +431,7 @@ const es: DestinationUi = {
   authority: {
     kicker: "Tu mascota en buenas manos",
     title: "Tu mascota viajará con un equipo especializado en transporte internacional",
-    body: <>Con <strong>más de 2.000 embarques</strong>, Embarpet coordina importaciones y exportaciones con quienes conocen cada etapa de la ruta. Como <strong>miembro de IPATA e IATA</strong>, conecta planificación, documentación y operación para que el viaje se haga con contexto</>,
+    body: <>Con <strong>más de 2.000 embarques</strong> y como <strong>miembro de IPATA e IATA</strong>, conectamos planificación, documentación y operación en cada etapa de la ruta</>,
     credentialsAria: "Miembro de IPATA e IATA",
     ipataMember: "Miembro IPATA",
     iataMember: "Miembro IATA",
@@ -479,7 +479,7 @@ const es: DestinationUi = {
   },
   reviews: {
     title: "Nota 4,9 en Google",
-    intro: "Historias de familias que confiaron a Embarpet el viaje internacional de sus mascotas",
+    intro: "Historias reales de familias que confiaron a Embarpet el viaje internacional de sus mascotas, contadas por ellas mismas en Google",
     tracksAria: "Reseñas de clientes en Google",
     pauseLabel: "Pausar reseñas",
     playLabel: "Reanudar reseñas",
@@ -498,7 +498,7 @@ const es: DestinationUi = {
     imageAlt: "Conversación por WhatsApp con el equipo de Embarpet, con una mascota al lado",
     kicker: "Atención por WhatsApp",
     title: <>De tu primera duda<br />al embarque,<br />todo por WhatsApp</>,
-    body: <>Cuentas con un <strong>equipo especializado</strong> para orientar cada decisión del viaje de tu mascota</>,
+    body: <>Un equipo especializado orienta cada decisión del viaje de tu mascota por WhatsApp, desde la primera duda hasta el día del embarque</>,
     benefits: ["Respuesta en hasta 2 horas, en horario comercial", "Directo desde tu WhatsApp", "Orientación hasta el embarque de tu mascota"],
   },
   comparison: {
@@ -519,7 +519,7 @@ const es: DestinationUi = {
   mosaic: {
     kicker: "Embarques reales",
     title: "Tu mascota también puede llegar contigo",
-    body: <>Las mascotas embarcan con Embarpet para <strong>reencontrarse con sus familias al otro lado del viaje</strong></>,
+    body: <>Cada foto es de una mascota que viajó con Embarpet para reencontrarse con su familia al otro lado del viaje, con todo planificado antes</>,
     gridAria: "Momentos reales de embarques internacionales realizados por Embarpet",
     alts: ["Familia y mascota en el aeropuerto antes del viaje", "Perro viajando con seguridad en la cabina del avión", "Mascota mirando por la ventanilla durante el vuelo", "Perro pequeño acomodado en la cabina del avión", "Familia reunida con su mascota después del viaje"],
   },
@@ -530,7 +530,7 @@ const es: DestinationUi = {
   faq: {
     kicker: "Preguntas frecuentes",
     title: "El viaje de tu mascota no necesita estar resuelto del todo",
-    intro: <>Puedes empezar <strong>incluso sin fecha definida ni todos los documentos en mano</strong></>,
+    intro: <>Puedes empezar incluso sin fecha definida ni todos los documentos en mano, y el equipo te ayuda a organizar lo que falta</>,
     general: [
       ["¿Cómo transportar a mi mascota en avión?", "El transporte aéreo de animales empieza por el análisis de origen, destino, plazo, especie, tamaño y reglas de la aerolínea. Con eso, evaluamos posibilidades como el viaje en cabina, el equipaje acompañado o el compartimento de carga, además de planificar la documentación."],
       ["¿La bodega del avión es cómoda para las mascotas?", "Cuando la modalidad es equipaje acompañado o compartimento de carga, la mascota viaja en un compartimento apropiado de la aeronave. Las condiciones dependen de la aerolínea, la ruta, la caja de transporte y los criterios operativos; por eso cada embarque debe evaluarse de forma individual."],
@@ -580,7 +580,7 @@ const ja: DestinationUi = {
   authority: {
     kicker: "大切なペットを安心して任せられるチーム",
     title: "国際輸送の専門チームが、ペットの渡航をサポートします",
-    body: <><strong>2,000件以上の搭乗実績</strong>を持つEmbarpetは、ルートの各段階を熟知したチームとともに輸出入を調整します。<strong>IPATAおよびIATAの会員</strong>として、計画・書類・オペレーションをつなぎ、状況に即した渡航を実現します</>,
+    body: <><strong>2,000件以上の搭乗実績</strong>を持つ<strong>IPATAおよびIATAの会員</strong>として、ルートの各段階で計画・書類・オペレーションをつなぎます</>,
     credentialsAria: "IPATA・IATA会員",
     ipataMember: "IPATA会員",
     iataMember: "IATA会員",
@@ -628,7 +628,7 @@ const ja: DestinationUi = {
   },
   reviews: {
     title: "Google評価4.9",
-    intro: "ペットの国際渡航をEmbarpetに任せてくださったご家族の、実際の声です",
+    intro: "ペットの国際渡航をEmbarpetに任せてくださったご家族が、Googleに寄せてくださった実際の声です",
     tracksAria: "Googleのお客さまレビュー",
     pauseLabel: "レビューを一時停止",
     playLabel: "レビューを再生",
@@ -647,7 +647,7 @@ const ja: DestinationUi = {
     imageAlt: "ペットと一緒にEmbarpetのチームとWhatsAppでやり取りする様子",
     kicker: "WhatsAppでサポート",
     title: <>最初のご質問から<br />搭乗まで、<br />すべてWhatsAppで</>,
-    body: <><strong>専門チーム</strong>が、ペットの渡航に関するあらゆる判断をサポートします</>,
+    body: <>最初のご質問から搭乗日まで、専門チームがWhatsAppでペットの渡航に関するあらゆる判断をサポートします</>,
     benefits: ["営業時間内なら2時間以内にご返信", "お使いのWhatsAppから直接", "ペットの搭乗までしっかりご案内"],
   },
   comparison: {
@@ -668,7 +668,7 @@ const ja: DestinationUi = {
   mosaic: {
     kicker: "実際の渡航",
     title: "あなたのペットも、一緒にたどり着けます",
-    body: <>Embarpetとともに、多くのペットが<strong>旅の先で待つご家族のもとへ</strong>渡航しています</>,
+    body: <>どの写真も、事前の計画のもとEmbarpetとともに渡航し、旅の先で待つご家族のもとへ向かったペットです</>,
     gridAria: "Embarpetが手がけた国際渡航の実際の様子",
     alts: ["出発前に空港にいる家族とペット", "機内の客室で移動する犬", "フライト中に窓の外を見るペット", "機内の客室で落ち着いて過ごす小型犬", "渡航後にペットと再会した家族"],
   },
@@ -679,7 +679,7 @@ const ja: DestinationUi = {
   faq: {
     kicker: "よくある質問",
     title: "ペットの渡航準備は、すべて整っていなくても大丈夫です",
-    intro: <><strong>日程が決まっていなくても、書類がそろっていなくても</strong>相談を始められます</>,
+    intro: <>日程が決まっていなくても、書類がそろっていなくても相談を始められます。足りないものはチームが一緒に整理します</>,
     general: [
       ["ペットを飛行機で輸送するには、どうすればよいですか？", "動物の航空輸送は、出発地、目的地、時期、動物の種類、体の大きさ、航空会社の規則を確認するところから始まります。そのうえで、客室、同伴手荷物、貨物室といった選択肢を検討し、書類の準備を計画します。"],
       ["飛行機の貨物区画は、ペットにとって快適ですか？", "同伴手荷物や貨物室で移動する場合、ペットは機内の適切な区画に乗ります。環境は航空会社、ルート、クレート、運航上の基準によって異なるため、渡航ごとに個別の確認が必要です。"],

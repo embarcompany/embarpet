@@ -216,7 +216,7 @@ export const modalityPageCopyEs: ModalityPageCopy = {
   decisionMap: {
     eyebrow: "Mapa de decisión",
     title: "La modalidad adecuada surge cuando ruta, caja y plazo encajan",
-    copy: "El equipaje acompañado puede ser una excelente alternativa, pero no se decide solo por el deseo de ir en el mismo vuelo. Primero entendemos el contexto para evitar improvisaciones en el aeropuerto.",
+    copy: "Ir en el mismo vuelo que tu mascota es una gran opción, pero no basta con quererlo: primero entendemos el contexto para evitar improvisaciones en el aeropuerto",
     cta: "Ver si sirve para mi ruta",
     cards: [
       { title: "Tutor y mascota en el mismo itinerario", copy: "La familia toma el vuelo y la operación de la mascota debe ajustarse a ese itinerario." },
