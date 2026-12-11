@@ -272,7 +272,7 @@ export const argentinaDestination: DestinationLandingContent = {
   context: {
     title: "Destinos e rotas",
     titleHighlight: "na Argentina",
-    intro: "Com voos curtos e regras integradas pelo Mercosul, viajar com seu pet para a Argentina é um processo mais curto, com a nossa equipe ao lado",
+    intro: "Com voos curtos e regras integradas pelo Mercosul, viajar com seu pet para a Argentina é um processo mais curto, com a nossa equipe ao lado.",
     introHighlight: "Planejamos cada detalhe do embarque",
     cards: [
       { place: "Buenos Aires e Grande Buenos Aires", label: "Capital e arredores", image: "/destinos/buenos-aires-e-grande-buenos-aires.webp", imageAlt: "Obelisco e Avenida 9 de Julho em Buenos Aires", copy: "Entrada pelos aeroportos de Ezeiza (EZE) ou Aeroparque (AEP), com múltiplas opções de voos diretos diários saindo do Brasil.", route: "Voos rápidos de 3 horas com desembarque simples e acolhedor.", tone: "city" },

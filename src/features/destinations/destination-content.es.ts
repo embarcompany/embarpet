@@ -183,7 +183,7 @@ export const destinationContentEs: Record<DestinationSlug, DestinationCopy> = {
     context: {
       title: "Destinos y rutas",
       titleHighlight: "en Argentina",
-      intro: "Con vuelos cortos y reglas integradas por el Mercosur, viajar con tu mascota a Argentina es un proceso más corto, con nuestro equipo al lado",
+      intro: "Con vuelos cortos y reglas integradas por el Mercosur, viajar con tu mascota a Argentina es un proceso más corto, con nuestro equipo al lado.",
       introHighlight: "Planificamos cada detalle del embarque.",
       cards: [
         { place: "Buenos Aires y Gran Buenos Aires", label: "Capital y alrededores", imageAlt: "Obelisco y Avenida 9 de Julio en Buenos Aires", copy: "Entrada por los aeropuertos de Ezeiza (EZE) o Aeroparque (AEP), con múltiples opciones de vuelos directos diarios desde Brasil.", route: "Vuelos rápidos de 3 horas con una llegada sencilla y acogedora." },
