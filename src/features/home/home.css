@@ -2180,3 +2180,24 @@ main.ep-home-main p { text-wrap:pretty; }
 .ep-case-carousel__pagination:has(button:nth-child(9)) button { width:21px; }
 .ep-case-carousel__pagination:has(button:nth-child(9)) button.is-active { width:32px; }
 .ep-case-carousel__pagination:has(button:nth-child(9)) button.is-active::before { width:18px; }
+
+/* Histórias (pedido do Igor, 11/12/2026): os cartões flutuam sozinhos, cada um no seu ritmo,
+   e a pilha ganha profundidade. Os 4 primeiros (os mais famosos) ficam nítidos na frente;
+   os de trás desfocam um pouco e voltam ao normal ao passar o mouse, focar ou arrastar.
+   A flutuação usa "translate" para não brigar com a rotação do cartão. */
+@keyframes ep-case-float {
+  0%, 100% { translate:0 0; }
+  50% { translate:var(--ep-float-x,4px) var(--ep-float-y,-10px); }
+}
+.ep-home-cases .ep-case-card { animation:ep-case-float var(--ep-float-time,7s) ease-in-out infinite !important; transition:transform .16s ease,border-color .16s ease,filter .3s ease,opacity .3s ease; }
+.ep-home-cases .ep-case-card:nth-of-type(3n) { --ep-float-time:8.4s; --ep-float-x:-5px; --ep-float-y:-8px; }
+.ep-home-cases .ep-case-card:nth-of-type(3n+1) { --ep-float-time:6.6s; --ep-float-x:3px; --ep-float-y:-12px; }
+.ep-home-cases .ep-case-card:nth-of-type(4n) { --ep-float-time:9.2s; --ep-float-x:-3px; --ep-float-y:9px; }
+.ep-home-cases .ep-case-card:nth-of-type(5n+2) { --ep-float-time:7.8s; --ep-float-x:6px; --ep-float-y:7px; }
+.ep-home-cases .ep-case-card:nth-of-type(2n) { animation-delay:-2.6s !important; }
+.ep-home-cases .ep-case-card:nth-of-type(3n+2) { animation-delay:-5.1s !important; }
+.ep-home-cases .ep-case-card[data-depth="1"] { filter:blur(1.4px) saturate(.92); }
+.ep-home-cases .ep-case-card[data-depth="2"] { filter:blur(2.6px) saturate(.85); opacity:.92; }
+.ep-home-cases .ep-case-card:is(:hover, :focus-visible, .is-active, .is-top, .is-current) { filter:none; opacity:1; }
+.ep-home-cases .ep-case-card:is(.is-active, .is-current) { animation-play-state:paused !important; }
+@media (prefers-reduced-motion:reduce) { .ep-home-cases .ep-case-card { animation:none !important; } }
