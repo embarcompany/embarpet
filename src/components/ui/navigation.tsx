@@ -186,6 +186,15 @@ export function SiteHeader({
   const [open, setOpen] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileAccordion, setMobileAccordion] = useState<string | null>(null);
+  // Dois headers: no topo, transparente sobre o degradê; depois de rolar, cápsula flutuante.
+  // Liga em 120px e só desliga abaixo de 40px, para não piscar perto do limite.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const update = () => setScrolled((was) => (was ? window.scrollY > 40 : window.scrollY > 120));
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const touchFocusRef = useRef(false);
 
@@ -350,12 +359,13 @@ export function SiteHeader({
   return (
     <>
       <a className="ep-skip-link" href="#conteudo" onClick={skipToContent}>{text.skipToContent}</a>
-      <header className={cn("ep-site-header", overlay && "ep-site-header--overlay", !showMobileJourney && "ep-site-header--compact-mobile")}>
+      <header className={cn("ep-site-header", overlay && "ep-site-header--overlay", !showMobileJourney && "ep-site-header--compact-mobile", (scrolled || mobileOpen) && "is-scrolled")}>
         <nav className="ep-site-nav ep-container" aria-label={nav.mainNav}>
           {/* Left: Logo + Desktop Menu */}
           <div className="ep-site-nav__left">
             <a className="ep-site-logo" href={path("/")} title={nav.logoTitle}>
-              <img src={logoSrc} alt="Embarpet" />
+              <img className="ep-site-logo__light" src={logoSrc} alt="Embarpet" />
+              <img className="ep-site-logo__dark" src="/brand/embarpet_full_logo_word-gray_support-cyan_tagline-cyan.svg" alt="" aria-hidden="true" />
             </a>
 
             <div className="ep-site-nav__desktop">

@@ -1,0 +1,98 @@
+/*
+ * Dois headers (decisão do Igor, 11/12/2026).
+ * Topo: transparente, apoiado no degradê do topo da página, texto petróleo e logo escuro.
+ * Depois de rolar (classe .is-scrolled): cápsula flutuante petróleo, menor, com sombra leve.
+ * A caixa do header mantém sempre a mesma altura, então nada da página pula na troca.
+ * PetLuxo: o topo já é escuro, então fica com texto claro e a cápsula em preto e dourado.
+ */
+
+:root { --ep-header-h:73px; }
+@media (max-width:620px) { :root { --ep-header-h:65px; } }
+
+/* A caixa do header nunca pinta fundo: quem pinta é a cápsula. */
+.ep-site-header,
+.ep-site-header--overlay {
+  box-sizing:border-box;
+  height:var(--ep-header-h);
+  border-bottom:0 !important;
+  background:transparent !important;
+}
+
+/* O topo da página sobe para baixo do header e ganha uma borda transparente da mesma altura:
+   o degradê aparece atrás do header e o conteúdo fica exatamente onde estava. */
+.ep-site-header + main { margin-top:calc(-1 * var(--ep-header-h)); }
+.ep-site-header + main > :first-child {
+  border-top:var(--ep-header-h) solid transparent !important;
+  background-origin:border-box !important;
+}
+
+/* Logo: claro na cápsula, escuro no topo claro. */
+.ep-site-logo__dark { display:none !important; }
+
+/* ---------- Header de topo (páginas claras) ---------- */
+body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) { color:var(--ep-teal); }
+body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-site-logo__light { display:none !important; }
+body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-site-logo__dark { display:block !important; }
+body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-site-nav > * > .ep-nav-link,
+body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-site-nav__desktop .ep-nav-link,
+body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-language-selector > button,
+body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) button[aria-haspopup],
+body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-nav-menu-toggle,
+body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-site-nav button[aria-label] { color:var(--ep-teal); }
+body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-nav-cta,
+body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-nav-mobile-cta {
+  border-color:var(--ep-teal);
+  background:var(--ep-teal);
+  color:var(--ep-paper);
+}
+
+/* ---------- Cápsula flutuante ---------- */
+.ep-site-header .ep-site-nav {
+  transition:background-color .2s ease, box-shadow .2s ease, margin .2s ease, min-height .2s ease, border-radius .2s ease;
+}
+.ep-site-header.is-scrolled { pointer-events:none; }
+.ep-site-header.is-scrolled .ep-site-nav {
+  pointer-events:auto;
+  box-sizing:border-box;
+  width:min(var(--ep-content),calc(100% - 32px));
+  min-height:58px;
+  margin:8px auto 0;
+  padding-inline:22px 10px;
+  border-radius:999px;
+  background:var(--ep-nav-background);
+  color:var(--ep-paper);
+  box-shadow:0 10px 30px rgba(5,67,74,.18);
+}
+.ep-site-header.is-scrolled .ep-site-logo img { width:104px; }
+.ep-site-header.is-scrolled .ep-mobile-menu,
+.ep-site-header.is-scrolled .ep-mega-menu { pointer-events:auto; }
+
+@media (max-width:620px) {
+  .ep-site-header.is-scrolled .ep-site-nav.ep-container {
+    width:calc(100% - 16px);
+    height:52px;
+    min-height:52px;
+    margin:6px auto 0;
+    padding-inline:14px 6px;
+  }
+  .ep-site-header.is-scrolled .ep-site-logo img { width:78px; }
+}
+
+/* PetLuxo: cápsula preta com filete dourado. */
+body:has(.ep-petluxo-page) .ep-site-header.is-scrolled .ep-site-nav {
+  border:1px solid rgba(218,177,91,.4);
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .ep-site-header .ep-site-nav { transition:none; }
+}
+
+/* Topos com altura mínima e texto centralizado: a borda do header soma por fora da altura,
+   para o conteúdo ficar exatamente onde estava. */
+.ep-site-header + main > .ep-conversion-hero,
+.ep-site-header + main > .ep-modality-hero { box-sizing:content-box; }
+/* Destinos: o topo ocupa a tela inteira; a altura dele ganha a do header. */
+@media (min-width:901px) and (min-height:680px) {
+  .ep-site-header + main > .ep-us-hero { height:calc(100svh - 72px + var(--ep-header-h)); }
+}
