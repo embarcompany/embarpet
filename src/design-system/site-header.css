@@ -50,35 +50,39 @@ body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-nav-mobil
 .ep-site-header .ep-site-nav {
   transition:background-color .2s ease, box-shadow .2s ease, margin .2s ease, min-height .2s ease, border-radius .2s ease;
 }
-.ep-site-header.is-scrolled { pointer-events:none; }
+.ep-site-header.is-scrolled { pointer-events:none; padding-top:16px; }
 .ep-site-header.is-scrolled .ep-site-nav {
   pointer-events:auto;
   box-sizing:border-box;
-  width:min(var(--ep-content),calc(100% - 32px));
-  min-height:58px;
-  margin:18px auto 0;
-  padding-inline:22px 10px;
+  width:min(1040px,calc(100% - 32px));
+  height:52px;
+  min-height:52px;
+  margin:0 auto;
+  padding-inline:20px 7px;
   border-radius:999px;
   background:var(--ep-nav-background);
   color:var(--ep-paper);
   box-shadow:0 10px 30px rgba(5,67,74,.18);
 }
-.ep-site-header.is-scrolled .ep-site-logo img { width:104px; }
+.ep-site-header.is-scrolled .ep-site-logo img { width:96px; }
+.ep-site-header.is-scrolled .ep-nav-cta { min-height:38px; padding-block:0; }
 .ep-site-header.is-scrolled .ep-mobile-menu,
 .ep-site-header.is-scrolled .ep-mega-menu { pointer-events:auto; }
-/* A cápsula desce 18px: o menu aberto começa logo abaixo dela. */
-.ep-site-header.is-scrolled .ep-mobile-menu { top:86px; }
+/* A cápsula fica 16px abaixo do topo: o menu aberto começa logo abaixo dela. */
+.ep-site-header.is-scrolled .ep-mobile-menu { top:76px; }
 
 @media (max-width:620px) {
   .ep-site-header.is-scrolled .ep-site-nav.ep-container {
-    width:calc(100% - 16px);
-    height:52px;
-    min-height:52px;
-    margin:12px auto 0;
-    padding-inline:14px 6px;
+    width:calc(100% - 24px);
+    height:46px;
+    min-height:46px;
+    margin:0 auto;
+    padding-inline:14px 5px;
   }
-  .ep-site-header.is-scrolled .ep-site-logo img { width:78px; }
-  .ep-site-header.is-scrolled .ep-mobile-menu { top:72px; }
+  .ep-site-header.is-scrolled { padding-top:10px; }
+  .ep-site-header.is-scrolled .ep-site-logo img { width:74px; }
+  .ep-site-header.is-scrolled .ep-nav-mobile-cta { min-height:34px !important; }
+  .ep-site-header.is-scrolled .ep-mobile-menu { top:64px; }
 }
 
 /* PetLuxo: cápsula preta com filete dourado. */
