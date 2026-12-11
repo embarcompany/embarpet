@@ -65,3 +65,9 @@ body { background:var(--ep-page); }
 
 /* 4. PetLuxo: fundo escuro contínuo, sem as faixas levemente mais claras. */
 .ep-petluxo-page .ep-section { background:transparent !important; }
+
+/* Rodapé faz parte do fundo contínuo e não há linha dividindo as seções (pedido do Igor, 11/12/2026). */
+.ep-site-footer,
+body:has(.ep-petluxo-page) .ep-site-footer { background:transparent !important; border-top:0 !important; }
+body:has(.ep-petluxo-page) { background:#101813; }
+.ep-petluxo-pain { border-top:0 !important; border-bottom:0 !important; }
