@@ -26,5 +26,11 @@ jobs:
       - name: TypeScript Check
         run: npx tsc --noEmit
 
+      - name: TypeScript Check (API)
+        run: npx tsc --noEmit -p api
+
       - name: Production & SSG Prerender Build
         run: npm run build
+
+      - name: Bundle and image size guard
+        run: npm run check:bundle

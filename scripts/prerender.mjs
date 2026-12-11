@@ -20,12 +20,12 @@ const pages = {
   "destinos/argentina": { path: "/destinos/argentina", lang: "pt-BR", title: "Transporte Internacional de Pets para a Argentina | Embarpet", description: "Planeje a viagem do seu pet para a Argentina com regras Senasa / Mercosul, vacinação, atestado de saúde e CVI." },
   "destinos/uruguai": { path: "/destinos/uruguai", lang: "pt-BR", title: "Transporte Internacional de Pets para o Uruguai | Embarpet", description: "Planeje a viagem do seu pet para o Uruguai com análise de normas sanitárias MGAP, vacinas, CVI e logística de transporte." },
   "destinos/paraguai": { path: "/destinos/paraguai", lang: "pt-BR", title: "Transporte Internacional de Pets para o Paraguai | Embarpet", description: "Planeje o transporte internacional do seu pet para o Paraguai com suporte em documentação Mercosul, CVI e análise de rota." },
-  "sobre": { path: "/sobre", lang: "pt-BR", title: "Quem Somos | Sobre a Embarpet — Especialistas em Transporte Internacional de Pets", description: "Conheça a Embarpet: empresa do Grupo Embarcompany especializada em mobilidade aérea internacional de animais. Conheça nossa base em Guarulhos, equipe, valores e credenciais." },
+  "sobre": { path: "/sobre", lang: "pt-BR", title: "Quem Somos | Embarpet: especialistas em transporte internacional de pets", description: "Conheça a Embarpet: empresa do Grupo Embarcompany especializada em mobilidade aérea internacional de animais. Conheça nossa base em Guarulhos, equipe, valores e credenciais." },
   "modalidades/viagem-na-cabine": { path: "/modalidades/viagem-na-cabine", lang: "pt-BR", title: "Viagem de Pet na Cabine | Embarpet", description: "Saiba quando um pet pode viajar na cabine e entenda os critérios de porte, rota, caixa de transporte e documentação internacional." },
   "modalidades/bagagem-acompanhada": { path: "/modalidades/bagagem-acompanhada", lang: "pt-BR", title: "Bagagem Acompanhada para Pets | Embarpet", description: "Entenda como funciona a bagagem acompanhada para transporte internacional de pets no mesmo voo do tutor." },
   "modalidades/compartimento-de-cargas": { path: "/modalidades/compartimento-de-cargas", lang: "pt-BR", title: "Compartimento de Cargas para Pets | Embarpet", description: "Entenda como funciona o transporte internacional de pets em compartimento de cargas e receba uma análise da rota, do pet e da documentação." },
   "modalidades/suporte-emocional": { path: "/modalidades/suporte-emocional", lang: "pt-BR", title: "Suporte Emocional e Viagem com Pets | Embarpet", description: "Entenda como a Embarpet orienta casos de suporte emocional em viagens internacionais com pets, sem promessas de aprovação." },
-  "pet-luxo": { path: "/pet-luxo", lang: "pt-BR", title: "PetLuxo | Acompanhamento Dedicado para a Viagem do seu Pet | Embarpet", description: "Conheça o PetLuxo: um consultor especializado acompanha o seu pet do planejamento até o encontro com a família, em cada marco da viagem internacional." },
+  "pet-luxo": { path: "/pet-luxo", lang: "pt-BR", title: "PetLuxo | Acompanhamento Dedicado para a Viagem do seu Pet | Embarpet", description: "Conheça o PetLuxo: um consultor especializado coordena a viagem do seu pet do planejamento até o encontro com a família, com acompanhamento nos marcos combinados na análise." },
 };
 
 const { render, pageSeo } = await import(pathToFileURL(resolve(serverOutput, "entry-server.js")).href);
@@ -58,8 +58,8 @@ const alternatesFor = (bare) => {
   return [...versions.map((page) => `<link rel="alternate" hreflang="${page.lang}" href="${siteUrl}${page.path}" />`), `<link rel="alternate" hreflang="x-default" href="${siteUrl}${ptBR.path}" />`].join("\n    ");
 };
 
-function renderPage(page) {
-  const renderedRoot = `<div id="root">${render(page.lang, page.path)}</div>`;
+async function renderPage(page) {
+  const renderedRoot = `<div id="root">${await render(page.lang, page.path)}</div>`;
   if (!template.includes('<div id="root"></div>')) throw new Error("Could not find the application root for prerendering.");
   const title = escapeAttr(page.title);
   const description = escapeAttr(page.description);
@@ -80,7 +80,7 @@ function renderPage(page) {
 for (const page of all) {
   const destination = page.path === "/" ? templatePath : resolve(dist, page.path.replace(/^\/|\/$/g, ""), "index.html");
   await mkdir(dirname(destination), { recursive: true });
-  await writeFile(destination, renderPage(page), "utf8");
+  await writeFile(destination, await renderPage(page), "utf8");
 }
 
 const priority = (page) => (page.bare === "/" ? (page.lang === "pt-BR" ? "1.0" : "0.8") : page.lang === "pt-BR" ? "0.9" : "0.7");

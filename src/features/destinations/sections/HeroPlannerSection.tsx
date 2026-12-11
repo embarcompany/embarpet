@@ -1,4 +1,4 @@
-import type { RefObject } from "react";
+import { useId, useRef, useState, type RefObject } from "react";
 import { ArrowLeftRight, CalendarDays, Check, Pencil } from "lucide-react";
 import { AnalysisButton } from "../../../components/ui/buttons";
 import type { DestinationLandingContent } from "../destination-content";
@@ -29,6 +29,18 @@ export function HeroPlannerSection({
 }: HeroPlannerSectionProps) {
   const ui = useDestinationUi();
   const { hero } = ui;
+  const [periodMissing, setPeriodMissing] = useState(false);
+  const periodRowRef = useRef<HTMLDivElement>(null);
+  const periodErrorId = useId();
+  // Sem prazo, a análise abriria de novo na etapa da rota: pede o prazo aqui mesmo.
+  const start = () => {
+    if (!period) {
+      setPeriodMissing(true);
+      periodRowRef.current?.querySelector("button")?.focus();
+      return;
+    }
+    onStartPlanning();
+  };
   const brazil = { country: ui.brazil, flag: "/flags/br.svg", alt: ui.brazilFlagAlt };
   const abroad = { country: destination.country, flag: destination.flag, alt: ui.flagAlt(destination.countryOf) };
   const origin = routeInverted ? abroad : brazil;
@@ -42,7 +54,7 @@ export function HeroPlannerSection({
         <p className="ep-us-hero__intro">{destination.hero.intro}{ui.space}<strong>{destination.hero.introHighlight}</strong></p>
       </div>
       <div className="ep-us-hero__planner-wrap">
-        <img className="ep-us-planner__pet-documents" src="/embarpet-pet-documentos-formulario.png" alt={hero.petDocumentsAlt} />
+        <img className="ep-us-planner__pet-documents" src="/embarpet-pet-documentos-formulario.webp" width="720" height="450" alt={hero.petDocumentsAlt} fetchPriority="high" decoding="async" />
         <div className="ep-us-hero__planner">
           <div className="ep-us-planner__heading"><div><h2>{hero.plannerTitle}</h2></div></div>
           <div className="ep-us-planner__route">
@@ -50,8 +62,8 @@ export function HeroPlannerSection({
             <span><img src={routeDestination.flag} alt={routeDestination.alt} /><span><small>{hero.destination}</small><b>{routeDestination.country}</b></span><button className="ep-us-planner__route-edit" type="button" onClick={onEditDestination} aria-label={hero.editDestination} title={hero.editDestination}><Pencil size={14} aria-hidden="true" /></button></span>
             <button className="ep-us-planner__route-swap" type="button" onClick={onToggleRoute} aria-label={hero.swapRoute} title={hero.swapRoute} aria-pressed={routeInverted}><ArrowLeftRight size={16} aria-hidden="true" /></button>
           </div>
-          <fieldset className="ep-us-planner__field"><legend><span><CalendarDays size={16} aria-hidden="true" /></span>{hero.periodLegend}</legend><div className="ep-us-choice-row">{travelPeriodValues.map((item) => <button type="button" key={item} className={period === item ? "is-selected" : ""} aria-pressed={period === item} onClick={() => onPeriodChange(item)}>{period === item ? <Check size={14} aria-hidden="true" /> : null}{hero.periods[item]}</button>)}</div></fieldset>
-          <AnalysisButton size="lg" fullWidth onClick={onStartPlanning}>{ui.analysisCta}</AnalysisButton>
+          <fieldset className={periodMissing ? "ep-us-planner__field is-invalid" : "ep-us-planner__field"} aria-describedby={periodMissing ? periodErrorId : undefined}><legend><span><CalendarDays size={16} aria-hidden="true" /></span>{hero.periodLegend}</legend><div className="ep-us-choice-row" ref={periodRowRef}>{travelPeriodValues.map((item) => <button type="button" key={item} className={period === item ? "is-selected" : ""} aria-pressed={period === item} onClick={() => { setPeriodMissing(false); onPeriodChange(item); }}>{period === item ? <Check size={14} aria-hidden="true" /> : null}{hero.periods[item]}</button>)}</div>{periodMissing ? <p className="ep-us-planner__error" id={periodErrorId} role="alert">{hero.periodRequired}</p> : null}</fieldset>
+          <AnalysisButton size="lg" fullWidth onClick={start}>{ui.analysisCta}</AnalysisButton>
           <p className="ep-us-planner__note">{hero.plannerNote}</p>
         </div>
       </div>

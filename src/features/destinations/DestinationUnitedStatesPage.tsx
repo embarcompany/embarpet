@@ -5,7 +5,6 @@ import { setPageMetadata } from "../../lib/seo";
 import { contentLocale, useLocale } from "../../i18n/locale";
 import { AnalysisModal, type AnalysisRouteContext } from "../../components/ui/analysis-modal";
 import { openWhatsAppModal } from "../../components/ui/whatsapp-float";
-import { AiWarningSection } from "./sections/AiWarningSection";
 import { AuthoritySection } from "./sections/AuthoritySection";
 import { ComparisonSection } from "./sections/ComparisonSection";
 import { DestinationContextSection } from "./sections/DestinationContextSection";
@@ -80,20 +79,19 @@ export function DestinationPage({ destination: baseDestination, isLp = false }: 
     <AdaptiveHeader logoSrc="/brand/embarpet_full_logo_word-white_support-cyan_tagline-cyan.svg" isLp={isLp} sections={pageNavigation} ctaLabel={ui.analysisCta} onCtaClick={() => startPlanning("header")} />
     <main className="ep-destination-lp">
       <HeroPlannerSection destination={destination} period={period} routeInverted={routeInverted} heroVisible={heroVisible} heroRef={heroRef} onPeriodChange={setPeriod} onToggleRoute={() => setRouteInverted((current) => !current)} onEditDestination={() => startPlanning("route_edit")} onStartPlanning={() => startPlanning()} />
-      <AuthoritySection onStartPlanning={() => startPlanning("authority")} />
-      <ServicesSection destination={destination} onStartPlanning={() => startPlanning("services")} />
-      <RiskSection />
-      <AiWarningSection />
+      <AuthoritySection />
       <MethodSection destination={destination} onStartPlanning={() => startPlanning("method")} />
-      <ModalitiesSection onStartPlanning={() => startPlanning("modalities")} />
-      <GoogleReviewsSection onStartPlanning={() => startPlanning("google_reviews")} />
-      <WhatsappSupportSection onStartPlanning={() => startPlanning("whatsapp")} />
-      <ComparisonSection onStartPlanning={() => startPlanning("comparison")} />
-      <EmbarkationMosaicSection onStartPlanning={() => startPlanning("embarkations")} />
-      <PetLuxoSection />
       <DestinationContextSection destination={destination} onStartPlanning={() => startPlanning("context")} />
+      <ServicesSection destination={destination} />
+      <RiskSection withAiNote />
+      <GoogleReviewsSection />
+      <EmbarkationMosaicSection />
+      <ComparisonSection />
+      <ModalitiesSection onStartPlanning={() => startPlanning("modalities")} />
+      <WhatsappSupportSection onStartPlanning={() => startPlanning("whatsapp")} />
       <FaqSection destination={destination} onStartPlanning={() => startPlanning("faq")} />
-      <FinalCtaSection onStartPlanning={() => startPlanning("final_cta")} />
+      <PetLuxoSection />
+      <FinalCtaSection onStartPlanning={() => startPlanning("final")} />
     </main>
     <AnalysisModal open={analysisOpen} onClose={() => setAnalysisOpen(false)} initialRoute={analysisRoute} analyticsSource={analysisSource} />
     <SiteFooter onAnalysisClick={() => startPlanning("footer")} />

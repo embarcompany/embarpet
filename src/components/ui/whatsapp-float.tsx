@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import type { PublicLead } from "../../lead-contract";
 import { trackConversionEvent } from "../../lib/analytics";
-import { WhatsAppChatModal } from "./whatsapp-chat-modal";
+// O chat da Maya (fluxo, base de espécies, estilos) só é baixado quando alguém abre o chat.
+const WhatsAppChatModal = lazy(() => import("./whatsapp-chat-modal").then((module) => ({ default: module.WhatsAppChatModal })));
 
 export type LeadContext = Omit<PublicLead, "consent">;
 
@@ -41,6 +42,22 @@ function regionHasForegroundContent(rect: { left: number; top: number; right: nu
       if (el.closest(".ep-whatsapp-float")) continue;
       if (BALLOON_TEXT_TAGS.has(el.tagName) && (el.textContent || "").trim().length > 0) return true;
     }
+  }
+  return false;
+}
+
+// Formulários e planejadores da página (ex.: planejador do hero dos destinos). No celular o balão
+// ocupa quase a largura da tela, então não aparece enquanto qualquer um deles estiver visível.
+const PLANNER_SELECTOR = 'form, fieldset, input:not([type="hidden"]), select, textarea, [class*="__planner"], .ep-hero-route-starter';
+
+function plannerInView(): boolean {
+  if (typeof document === "undefined") return false;
+  const viewportHeight = window.innerHeight;
+  for (const el of document.querySelectorAll(PLANNER_SELECTOR)) {
+    if (el.closest(".ep-whatsapp-float, .ep-cookie-consent, [role='dialog']")) continue;
+    const rect = el.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) continue;
+    if (rect.bottom > 0 && rect.top < viewportHeight) return true;
   }
   return false;
 }
@@ -90,6 +107,7 @@ export function WhatsAppFloat({
   const [nudgePhase, setNudgePhase] = useState<"hidden" | "typing" | "message">("hidden");
   const [personaRevealed, setPersonaRevealed] = useState(false);
   const [chatModalOpen, setChatModalOpen] = useState(false);
+  const [tucked, setTucked] = useState(false);
   const triggerWrapRef = useRef<HTMLSpanElement>(null);
   const [activeRoute, setActiveRoute] = useState<{ origin?: string; destination?: string; period?: string }>({
     origin: context.origin,
@@ -112,26 +130,60 @@ export function WhatsAppFloat({
     let messageTimer: ReturnType<typeof setTimeout> | undefined;
     let autoDismissTimer: ReturnType<typeof setTimeout> | undefined;
     let hasTriggered = false;
+    // No celular o balão ocupa boa parte da tela: some mais cedo e ao rolar.
+    const isPhone = window.matchMedia("(max-width: 620px)").matches;
+    let shownAtY: number | null = null;
+    // Some de vez: cancela também o timer do "digitando", senão a mensagem voltaria depois de escondida.
+    const dismissNudge = () => {
+      if (messageTimer) clearTimeout(messageTimer);
+      if (autoDismissTimer) clearTimeout(autoDismissTimer);
+      setNudgePhase("hidden");
+      window.removeEventListener("scroll", hideOnScroll);
+    };
+    let hideCheckFrame = 0;
+    const hideOnScroll = () => {
+      if (hideCheckFrame) return;
+      hideCheckFrame = window.requestAnimationFrame(() => {
+        hideCheckFrame = 0;
+        const scrolledAway = shownAtY !== null && Math.abs(window.scrollY - shownAtY) > 160;
+        if (scrolledAway || plannerInView()) dismissNudge();
+      });
+    };
 
     const startTypingSequence = () => {
       if (hasTriggered) return;
       hasTriggered = true;
       setPersonaRevealed(true);
       setNudgePhase("typing");
+      if (isPhone) {
+        shownAtY = window.scrollY;
+        window.addEventListener("scroll", hideOnScroll, { passive: true });
+      }
       messageTimer = setTimeout(() => {
+        // Se um formulário entrou na tela durante o "digitando", o balão some em vez de cobrir os campos.
+        if (isPhone && plannerInView()) {
+          dismissNudge();
+          return;
+        }
         setNudgePhase("message");
-        autoDismissTimer = setTimeout(() => setNudgePhase("hidden"), 11000);
+        autoDismissTimer = setTimeout(dismissNudge, isPhone ? 6000 : 11000);
       }, 1400);
     };
 
-    // "A dobra" = uma tela inteira rolada, não só um leve scroll.
+    // Na home o balão espera o Método (#como-funciona) chegar ao meio da tela, para não disputar
+    // a primeira dobra com o botão de análise. Nas outras páginas vale a dobra: uma tela rolada.
+    // Com o diagnóstico aberto, nunca aparece.
     let firstEligibleY: number | null = null;
     let lastCheckAt = 0;
     const revealOnScroll = () => {
-      if (window.scrollY <= window.innerHeight) return;
+      if (document.querySelector(".ep-analysis-modal")) return;
+      const method = document.getElementById("como-funciona");
+      if (method ? method.getBoundingClientRect().top > window.innerHeight * 0.5 : window.scrollY <= window.innerHeight) return;
       const now = Date.now();
       if (now - lastCheckAt < 150) return;
       lastCheckAt = now;
+      // No celular, nunca aparece com um formulário ou planejador visível (nem quando forçado).
+      if (isPhone && plannerInView()) return;
       if (firstEligibleY === null) firstEligibleY = window.scrollY;
       // Depois de rolar 2 telas sem achar um ponto livre, mostra mesmo assim (nunca fica em silêncio pra sempre).
       const forceShow = window.scrollY - firstEligibleY > window.innerHeight * 2;
@@ -185,11 +237,34 @@ export function WhatsAppFloat({
 
     return () => {
       window.removeEventListener("scroll", revealOnScroll);
+      window.removeEventListener("scroll", hideOnScroll);
       window.removeEventListener("embarp:open-whatsapp", handleGlobalOpen);
       window.removeEventListener("embarp:open-analysis", handleAnalysisOpen);
       window.removeEventListener("popstate", handlePopState);
       if (messageTimer) clearTimeout(messageTimer);
       if (autoDismissTimer) clearTimeout(autoDismissTimer);
+      if (hideCheckFrame) window.cancelAnimationFrame(hideCheckFrame);
+    };
+  }, []);
+
+  // No celular o botão cobre cards e bandeiras: recolhe enquanto a pessoa rola para baixo, volta ao subir ou parar.
+  useEffect(() => {
+    const mobile = window.matchMedia("(max-width:620px)");
+    let lastY = window.scrollY;
+    let idleTimer: ReturnType<typeof setTimeout> | undefined;
+    const onScroll = () => {
+      if (!mobile.matches) return;
+      const y = window.scrollY;
+      if (y > lastY + 4) setTucked(true);
+      else if (y < lastY - 4) setTucked(false);
+      lastY = y;
+      if (idleTimer) clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => setTucked(false), 1200);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (idleTimer) clearTimeout(idleTimer);
     };
   }, []);
 
@@ -231,14 +306,14 @@ export function WhatsAppFloat({
 
   return (
     <>
-      <aside className="ep-whatsapp-float" aria-label="Atendimento pelo WhatsApp">
+      <aside className={`ep-whatsapp-float${tucked && nudgePhase === "hidden" ? " is-tucked" : ""}`} aria-label="Conversa com a Maya aqui no site">
         {nudgePhase !== "hidden" && !chatModalOpen ? (
           <div
             className={`ep-whatsapp-balloon ${nudgePhase === "typing" ? "ep-whatsapp-balloon--typing" : "ep-whatsapp-balloon--message"}`}
             onClick={handleStart}
             role="button"
             tabIndex={0}
-            aria-label="Abrir atendimento pelo WhatsApp"
+            aria-label="Conversar com a Maya aqui no site"
           >
             {nudgePhase === "typing" ? (
               <div className="ep-whatsapp-balloon__typing">
@@ -261,7 +336,7 @@ export function WhatsAppFloat({
           <button
             className={`ep-whatsapp-trigger ${personaRevealed ? "ep-whatsapp-trigger--persona" : ""}`}
             type="button"
-            aria-label={personaRevealed ? "Abrir conversa com a Maya no WhatsApp" : "Abrir ajuda pelo WhatsApp"}
+            aria-label="Conversar com a Maya aqui no site"
             aria-expanded={chatModalOpen}
             onClick={handleDirectTrigger}
           >
@@ -278,7 +353,7 @@ export function WhatsAppFloat({
         </span>
       </aside>
 
-      <WhatsAppChatModal
+      {chatModalOpen ? <Suspense fallback={null}><WhatsAppChatModal
         open={chatModalOpen}
         onClose={() => setChatModalOpen(false)}
         initialRoute={{
@@ -287,7 +362,7 @@ export function WhatsAppFloat({
           period: activeRoute.period,
         }}
         analyticsSource="whatsapp_floating_widget"
-      />
+      /></Suspense> : null}
     </>
   );
 }

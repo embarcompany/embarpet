@@ -144,7 +144,7 @@ export function LanguageSelector({ compact = false }: { compact?: boolean }) {
                 onClick={close}
               >
                 <span>
-                  <img src={option.flagSrc} alt="" aria-hidden="true" />
+                  <img loading="lazy" decoding="async" src={option.flagSrc} alt="" aria-hidden="true" />
                 </span>
                 <b>{option.label}</b>
                 {locale === option.code ? <Check size={14} aria-hidden="true" /> : null}
@@ -186,6 +186,29 @@ export function SiteHeader({
   const [open, setOpen] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileAccordion, setMobileAccordion] = useState<string | null>(null);
+  // Dois headers: no topo, transparente sobre o degradê; depois de rolar, cápsula flutuante.
+  // Liga em 120px e só desliga abaixo de 40px, para não piscar perto do limite.
+  const [scrolled, setScrolled] = useState(false);
+  // A cápsula só aparece quando a pessoa rola para cima e já passou da primeira dobra
+  // (pedido do Igor, 11/12/2026). Rolando para baixo, ou ainda na primeira tela, ela some.
+  const [revealed, setRevealed] = useState(false);
+  const [atTop, setAtTop] = useState(true);
+  useEffect(() => {
+    let lastY = window.scrollY;
+    const update = () => {
+      const y = window.scrollY;
+      setScrolled((was) => (was ? y > 40 : y > 120));
+      setAtTop(y <= 40);
+      const delta = y - lastY;
+      if (y <= window.innerHeight) setRevealed(false);
+      else if (delta < -4) setRevealed(true);
+      else if (delta > 4) setRevealed(false);
+      if (Math.abs(delta) > 4) lastY = y;
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const touchFocusRef = useRef(false);
 
@@ -250,7 +273,7 @@ export function SiteHeader({
           title: text.destPromoTitle,
           description: text.destPromoDesc,
           buttonLabel: text.destPromoButton,
-          imageSrc: "/embarpet-megamenu-destinos.jpg",
+          imageSrc: "/embarpet-megamenu-destinos.webp",
         },
       },
       {
@@ -299,7 +322,7 @@ export function SiteHeader({
           title: text.modPromoTitle,
           description: text.modPromoDesc,
           buttonLabel: text.modPromoButton,
-          imageSrc: "/embarpet-megamenu-modalidades.jpg",
+          imageSrc: "/embarpet-megamenu-modalidades.webp",
         },
       },
       {
@@ -350,12 +373,13 @@ export function SiteHeader({
   return (
     <>
       <a className="ep-skip-link" href="#conteudo" onClick={skipToContent}>{text.skipToContent}</a>
-      <header className={cn("ep-site-header", overlay && "ep-site-header--overlay", !showMobileJourney && "ep-site-header--compact-mobile")}>
+      <header className={cn("ep-site-header", overlay && "ep-site-header--overlay", !showMobileJourney && "ep-site-header--compact-mobile", (scrolled || mobileOpen) && "is-scrolled", !atTop && !revealed && !mobileOpen && !open && "is-hidden")}>
         <nav className="ep-site-nav ep-container" aria-label={nav.mainNav}>
           {/* Left: Logo + Desktop Menu */}
           <div className="ep-site-nav__left">
             <a className="ep-site-logo" href={path("/")} title={nav.logoTitle}>
-              <img src={logoSrc} alt="Embarpet" />
+              <img className="ep-site-logo__light" src={logoSrc} alt="Embarpet" />
+              <img className="ep-site-logo__dark" src="/brand/embarpet_full_logo_word-gray_support-cyan_tagline-cyan.svg" alt="" aria-hidden="true" />
             </a>
 
             <div className="ep-site-nav__desktop">
@@ -440,7 +464,7 @@ export function SiteHeader({
                                     >
                                       <span className={cn("ep-mega-menu__icon", isLuxury && "ep-mega-menu__icon--luxury")}>
                                         {child.flagSrc ? (
-                                          <img src={child.flagSrc} alt="" aria-hidden="true" />
+                                          <img loading="lazy" decoding="async" src={child.flagSrc} alt="" aria-hidden="true" />
                                         ) : (
                                           <ChildIcon size={18} />
                                         )}
@@ -482,7 +506,7 @@ export function SiteHeader({
                                   <div className="ep-mega-menu__promo-top">
                                     {item.promoAction.imageSrc ? (
                                       <div className="ep-mega-menu__promo-media">
-                                        <img src={item.promoAction.imageSrc} alt="" />
+                                        <img loading="lazy" decoding="async" src={item.promoAction.imageSrc} alt="" />
                                       </div>
                                     ) : null}
                                     <div className="ep-mega-menu__badges-wrap">
@@ -550,7 +574,7 @@ export function SiteHeader({
               }}
             >
               <span>{resolvedCta.label}</span>
-              <img className="ep-nav-cta__plane" src="/embarpet-cta-plane-top.webp" alt="" aria-hidden="true" />
+              <img loading="lazy" decoding="async" className="ep-nav-cta__plane" src="/embarpet-cta-plane-top.webp" alt="" aria-hidden="true" />
             </a>
           </div>
 
@@ -631,7 +655,7 @@ export function SiteHeader({
                               >
                                 <span className={cn("ep-mobile-menu__child-icon", isLuxury && "ep-mobile-menu__child-icon--luxury")}>
                                   {child.flagSrc ? (
-                                    <img src={child.flagSrc} alt="" aria-hidden="true" />
+                                    <img loading="lazy" decoding="async" src={child.flagSrc} alt="" aria-hidden="true" />
                                   ) : (
                                     <ChildIcon size={14} />
                                   )}

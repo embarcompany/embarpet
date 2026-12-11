@@ -1,0 +1,75 @@
+/*
+ * Fundo infinito (decisão do Igor, 10/12/2026).
+ * O site tem UM fundo só, o da página (--ep-page). Seção clara não tem fundo próprio:
+ * a separação vem do espaço, dos títulos e dos cartões. O que é escuro vira cartão
+ * arredondado dentro da página, na largura do conteúdo, como o bloco final do gato.
+ * Carregado por último para valer sobre os CSS de cada página.
+ * A checagem `npm run check:backgrounds` acusa se alguma faixa de fundo voltar.
+ */
+
+body { background:var(--ep-page); }
+
+/* 1. Páginas e seções claras: transparentes, o fundo da página aparece contínuo. */
+.ep-destination-lp,
+.ep-modality-page,
+.ep-thank-you-page,
+.ep-home-process-section,
+.ep-home-cases,
+.ep-case-canvas,
+.ep-home-modalities,
+.ep-home-press,
+.ep-us-authority,
+.ep-us-method,
+.ep-us-destination-context,
+.ep-destination-services,
+.ep-us-doubt,
+.ep-us-google-reviews,
+.ep-us-mosaic,
+.ep-us-comparison,
+.ep-us-support,
+.ep-us-faq,
+.ep-modality-introduction,
+.ep-modality-reassurance,
+.ep-modality-decision,
+.ep-modality-faq,
+.ep-about-split-origin,
+.ep-about-methodology-section,
+.ep-about-split-authority {
+  background:transparent !important;
+}
+
+/* 2. Topo das páginas: o degradê da marca vai clareando até virar o fundo, sem linha de corte. */
+.ep-conversion-hero,
+.ep-about-centered-hero,
+.ep-modality-hero,
+.ep-us-hero {
+  background:linear-gradient(180deg,rgba(247,251,251,0) 45%,var(--ep-page) 100%),var(--ep-gradient-idv) !important;
+  background-size:100% 100%,135% 135% !important;
+}
+
+/* 3. Faixas escuras viram cartões na largura do conteúdo. */
+.ep-home-service,
+.ep-home-luxury,
+.ep-about-pillars-section {
+  width:min(var(--ep-content),calc(100% - 64px)) !important;
+  margin:clamp(24px,4vw,48px) auto !important;
+  overflow:hidden;
+  border-radius:18px !important;
+}
+.ep-home-luxury::before { border-radius:12px; }
+@media (max-width:800px) {
+  .ep-home-service,
+  .ep-home-luxury,
+  .ep-about-pillars-section { width:calc(100% - 32px) !important; }
+}
+
+/* 4. PetLuxo: fundo escuro contínuo, sem as faixas levemente mais claras. */
+.ep-petluxo-page .ep-section { background:transparent !important; }
+
+/* Rodapé faz parte do fundo contínuo e não há linha dividindo as seções (pedido do Igor, 11/12/2026). */
+.ep-site-footer,
+body:has(.ep-petluxo-page) .ep-site-footer { background:transparent !important; border-top:0 !important; }
+body:has(.ep-petluxo-page) { background:#101813; }
+.ep-petluxo-pain { border-top:0 !important; border-bottom:0 !important; }
+.ep-footer-bottom,
+body:has(.ep-petluxo-page) .ep-footer-bottom { border-top:0 !important; }

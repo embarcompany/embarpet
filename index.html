@@ -15,12 +15,12 @@
     <meta property="og:title" content="Transporte Internacional de Pets | Embarpet" />
     <meta property="og:description" content="Planeje o transporte internacional do seu pet com análise de rota, documentação e possibilidades de embarque." />
     <meta property="og:url" content="https://www.embarpet.com.br/" />
-    <meta property="og:image" content="https://www.embarpet.com.br/og-embarpet-pet-travel.png" />
+    <meta property="og:image" content="https://www.embarpet.com.br/og-embarpet-pet-travel.jpg" />
     <meta property="og:image:alt" content="Cachorro ao lado de uma caixa de transporte em aeroporto internacional" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Transporte Internacional de Pets | Embarpet" />
     <meta name="twitter:description" content="Planeje o transporte internacional do seu pet com análise de rota, documentação e possibilidades de embarque." />
-    <meta name="twitter:image" content="https://www.embarpet.com.br/og-embarpet-pet-travel.png" />
+    <meta name="twitter:image" content="https://www.embarpet.com.br/og-embarpet-pet-travel.jpg" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -33,7 +33,7 @@
             "logo": "https://www.embarpet.com.br/brand/embarpet_full_logo_word-white_support-cyan_tagline-cyan.svg",
             "description": "Especialista em transporte aéreo internacional de animais, com suporte em documentação, rota, modalidades de embarque, importação, exportação e acompanhamento do pet.",
             "sameAs": [
-              "https://www.instagram.com/embarpet/",
+              "https://www.instagram.com/embar.pet/",
               "https://www.facebook.com/embarpet/",
               "https://br.linkedin.com/company/embarpet",
               "https://www.youtube.com/@embarpet",
@@ -50,30 +50,25 @@
         ]
       }
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-      <!-- Google Tag Manager + Meta Pixel: o mesmo snippet de www.embarpet.com.br, para domínio e subdomínio dividirem o mesmo contêiner. Carrega na primeira interação. -->
+    <link rel="preload" href="/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+      <!-- Google Tag Manager + Meta Pixel: o mesmo snippet de www.embarpet.com.br. Só carrega depois do aceite de cookies
+           (LGPD): com aceite salvo, na primeira interação; sem escolha, quando a pessoa clica em Aceitar no aviso. -->
     <script>
   (function() {
     if (!window.location.protocol.startsWith('http')) return;
-    let loaded = false;
-
-    function initMarketing() {
-      if (loaded) return;
-      loaded = true;
-      
-      events.forEach(e => window.removeEventListener(e, initMarketing, { passive: true }));
-
-      // 1. Google Tag Manager (Disparo Imediato)
+    // Escolha por categoria: medição (Google Tag Manager) e anúncios (Meta Pixel).
+    var gtmLoaded = false, pixelLoaded = false;
+    function loadGtm() {
+      if (gtmLoaded) return; gtmLoaded = true;
       (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
       new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
       j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
       })(window,document,'script','dataLayer','GTM-59RCBLT');
-
-      // 2. Facebook Pixel (Escalonado em Tempo Ocioso para Evitar Long Tasks de CPU)
-      var loadMeta = function() {
+    }
+    function loadPixel() {
+      if (pixelLoaded) return; pixelLoaded = true;
+      var run = function() {
         !function(f,b,e,v,n,t,s)
         {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
         n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -85,19 +80,33 @@
         fbq('init', '775989102768970');
         fbq('track', 'PageView');
       };
-
-      if ('requestIdleCallback' in window) {
-        window.requestIdleCallback(loadMeta, { timeout: 1500 });
-      } else {
-        setTimeout(loadMeta, 250);
-      }
+      // Em tempo ocioso, para não disputar a CPU com a primeira tela.
+      if ('requestIdleCallback' in window) window.requestIdleCallback(run, { timeout: 1500 });
+      else setTimeout(run, 250);
     }
-
-    const events = ['scroll', 'touchstart', 'mousemove', 'keydown', 'click'];
-    events.forEach(e => window.addEventListener(e, initMarketing, { once: true, passive: true }));
+    // O aviso de cookies chama esta função com a escolha da pessoa.
+    window.__embarpLoadMarketing = function(choice) {
+      if (choice && choice.analytics) loadGtm();
+      if (choice && choice.ads) loadPixel();
+    };
+    var stored = null;
+    try {
+      var raw = window.localStorage.getItem('embarp:cookie-consent');
+      stored = raw === 'granted' ? { analytics: true, ads: true } : raw === 'denied' ? { analytics: false, ads: false } : raw ? JSON.parse(raw) : null;
+    } catch (error) { stored = null; /* storage bloqueado ou valor inválido: sem aceite */ }
+    if (stored && (stored.analytics || stored.ads)) {
+      window.__embarpConsentGranted = !!stored.analytics;
+      // Com aceite salvo, carrega na primeira interação (não pesa no carregamento da página).
+      var events = ['scroll', 'touchstart', 'mousemove', 'keydown', 'click'];
+      var start = function() {
+        events.forEach(function(e) { window.removeEventListener(e, start); });
+        window.__embarpLoadMarketing(stored);
+      };
+      events.forEach(function(e) { window.addEventListener(e, start, { once: true, passive: true }); });
+    }
   })();
   </script>
   </head>
   <body>
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-59RCBLT" height="0" width="0" style="display:none;visibility:hidden" loading="lazy"></iframe></noscript><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
+    <div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
 </html>
