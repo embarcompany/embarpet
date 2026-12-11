@@ -88,3 +88,11 @@ main .ep-home-final .ep-container.ep-home-final__panel,
   main .ep-home-final .ep-container.ep-home-final__panel,
   .ep-home-final .ep-home-final__panel { padding:36px 24px !important; }
 }
+
+/* 9. Bloco da Thamires: o painel azul claro encosta na borda esquerda do bloco escuro
+   (pedido do Igor, 11/12/2026). Os cantos da esquerda seguem os do bloco (18px). */
+@media (min-width:801px) {
+  main .ep-home-service > .ep-container.ep-home-service__grid { width:calc(100% - 32px) !important; margin-left:0 !important; margin-right:32px !important; }
+  .ep-home-service .ep-home-ceo,
+  .ep-home-service .ep-home-ceo::before { border-top-left-radius:18px !important; border-bottom-left-radius:18px !important; }
+}

@@ -1,7 +1,8 @@
 /*
  * Dois headers (decisão do Igor, 11/12/2026).
  * Topo: transparente, apoiado no degradê do topo da página, texto petróleo e logo escuro.
- * Depois de rolar (classe .is-scrolled): cápsula flutuante petróleo, menor, com sombra leve.
+ * Depois de rolar (classe .is-scrolled): cápsula flutuante branca, menor, com sombra leve.
+ * A cápsula só aparece rolando para cima depois da primeira dobra (classe .is-hidden esconde).
  * A caixa do header mantém sempre a mesma altura, então nada da página pula na troca.
  * PetLuxo: o topo já é escuro, então fica com texto claro e a cápsula em preto e dourado.
  */
@@ -29,18 +30,19 @@
 /* Logo: claro na cápsula, escuro no topo claro. */
 .ep-site-logo__dark { display:none !important; }
 
-/* ---------- Header de topo (páginas claras) ---------- */
-body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) { color:var(--ep-teal); }
-body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-site-logo__light { display:none !important; }
-body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-site-logo__dark { display:block !important; }
-body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-site-nav > * > .ep-nav-link,
-body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-site-nav__desktop .ep-nav-link,
-body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-language-selector > button,
-body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) button[aria-haspopup],
-body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-nav-menu-toggle,
-body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-site-nav button[aria-label] { color:var(--ep-teal); }
-body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-nav-cta,
-body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-nav-mobile-cta {
+/* ---------- Header de topo e cápsula (páginas claras) ----------
+   Desde 11/12/2026 a cápsula também é branca (pedido do Igor): mesmas cores do topo. */
+body:not(:has(.ep-petluxo-page)) .ep-site-header { color:var(--ep-teal); }
+body:not(:has(.ep-petluxo-page)) .ep-site-header .ep-site-logo__light { display:none !important; }
+body:not(:has(.ep-petluxo-page)) .ep-site-header .ep-site-logo__dark { display:block !important; }
+body:not(:has(.ep-petluxo-page)) .ep-site-header .ep-site-nav > * > .ep-nav-link,
+body:not(:has(.ep-petluxo-page)) .ep-site-header .ep-site-nav__desktop .ep-nav-link,
+body:not(:has(.ep-petluxo-page)) .ep-site-header .ep-language-selector > button,
+body:not(:has(.ep-petluxo-page)) .ep-site-header button[aria-haspopup],
+body:not(:has(.ep-petluxo-page)) .ep-site-header .ep-nav-menu-toggle,
+body:not(:has(.ep-petluxo-page)) .ep-site-header .ep-site-nav button[aria-label] { color:var(--ep-teal); }
+body:not(:has(.ep-petluxo-page)) .ep-site-header .ep-nav-cta,
+body:not(:has(.ep-petluxo-page)) .ep-site-header .ep-nav-mobile-cta {
   border-color:var(--ep-teal);
   background:var(--ep-teal);
   color:var(--ep-paper);
@@ -122,3 +124,17 @@ body:has(.ep-petluxo-page) .ep-site-header.is-scrolled .ep-site-nav {
 
 /* Título da home: a segunda frase ("A Embarpet organiza tudo") começa numa linha própria, no mesmo tamanho do título. */
 .ep-conversion-hero .ep-hero-title-after { display:block; }
+
+/* Cápsula branca (pedido do Igor, 11/12/2026): borda na cor Linha e sombra suave. */
+body:not(:has(.ep-petluxo-page)) .ep-site-header.is-scrolled .ep-site-nav {
+  border:1px solid var(--ep-line);
+  background:var(--ep-paper);
+  color:var(--ep-teal);
+  box-shadow:0 10px 30px rgba(5,67,74,.12);
+}
+
+/* Some rolando para baixo e na primeira tela; volta rolando para cima ou com foco do teclado. */
+.ep-site-header .ep-site-nav { transition:background-color .2s ease, box-shadow .2s ease, margin .2s ease, min-height .2s ease, border-radius .2s ease, transform .32s cubic-bezier(.2,.8,.2,1), opacity .2s ease; }
+.ep-site-header.is-hidden .ep-site-nav { transform:translateY(calc(-100% - 28px)); opacity:0; pointer-events:none; }
+.ep-site-header.is-hidden:focus-within .ep-site-nav { transform:none; opacity:1; pointer-events:auto; }
+@media (prefers-reduced-motion:reduce) { .ep-site-header .ep-site-nav { transition:opacity .2s ease; } .ep-site-header.is-hidden .ep-site-nav { transform:none; } }

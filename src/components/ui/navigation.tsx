@@ -189,8 +189,22 @@ export function SiteHeader({
   // Dois headers: no topo, transparente sobre o degradê; depois de rolar, cápsula flutuante.
   // Liga em 120px e só desliga abaixo de 40px, para não piscar perto do limite.
   const [scrolled, setScrolled] = useState(false);
+  // A cápsula só aparece quando a pessoa rola para cima e já passou da primeira dobra
+  // (pedido do Igor, 11/12/2026). Rolando para baixo, ou ainda na primeira tela, ela some.
+  const [revealed, setRevealed] = useState(false);
+  const [atTop, setAtTop] = useState(true);
   useEffect(() => {
-    const update = () => setScrolled((was) => (was ? window.scrollY > 40 : window.scrollY > 120));
+    let lastY = window.scrollY;
+    const update = () => {
+      const y = window.scrollY;
+      setScrolled((was) => (was ? y > 40 : y > 120));
+      setAtTop(y <= 40);
+      const delta = y - lastY;
+      if (y <= window.innerHeight) setRevealed(false);
+      else if (delta < -4) setRevealed(true);
+      else if (delta > 4) setRevealed(false);
+      if (Math.abs(delta) > 4) lastY = y;
+    };
     update();
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
@@ -359,7 +373,7 @@ export function SiteHeader({
   return (
     <>
       <a className="ep-skip-link" href="#conteudo" onClick={skipToContent}>{text.skipToContent}</a>
-      <header className={cn("ep-site-header", overlay && "ep-site-header--overlay", !showMobileJourney && "ep-site-header--compact-mobile", (scrolled || mobileOpen) && "is-scrolled")}>
+      <header className={cn("ep-site-header", overlay && "ep-site-header--overlay", !showMobileJourney && "ep-site-header--compact-mobile", (scrolled || mobileOpen) && "is-scrolled", !atTop && !revealed && !mobileOpen && !open && "is-hidden")}>
         <nav className="ep-site-nav ep-container" aria-label={nav.mainNav}>
           {/* Left: Logo + Desktop Menu */}
           <div className="ep-site-nav__left">

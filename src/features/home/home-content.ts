@@ -156,10 +156,10 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
       copy: "Cabine, bagagem acompanhada, cargas e suporte emocional funcionam de formas diferentes, e a análise mostra qual faz sentido para o seu pet e a sua rota",
       ctaLabel: "Avaliar modalidade",
       items: {
-        cabin: { title: "Viagem na cabine", copy: "Seu pet viaja com você dentro da cabine, acomodado em uma bolsa ou caixa aprovada pela companhia aérea. É a alternativa que mantém vocês mais próximos durante o voo quando porte, peso e rota atendem aos critérios.", imageAlt: "Cachorro pequeno dentro de uma bolsa de transporte na cabine do avião, olhando para a janela" },
-        luggage: { title: "Bagagem acompanhada", copy: "Seu pet embarca no mesmo voo que você, em uma caixa de transporte adequada, e segue no compartimento apropriado da aeronave. Organizamos os requisitos para que pet e família cumpram o itinerário de forma coordenada.", imageAlt: "Cachorro dentro de uma caixa de transporte rígida em um saguão de check-in de aeroporto" },
-        cargo: { title: "Compartimento de cargas", copy: "Uma operação aérea dedicada ao transporte de animais vivos, com reserva, documentação e logística próprias. É uma alternativa flexível para diferentes portes e rotas e pode tornar a jornada mais prática e econômica.", imageAlt: "Cachorro dentro de uma caixa de transporte aprovada sendo posicionada na pista, com o avião ao fundo" },
-        emotional: { title: "Suporte emocional", copy: "Uma possibilidade para casos com necessidade comprovada de apoio emocional, sujeita às regras da companhia e às autorizações aplicáveis. Avaliamos a documentação e orientamos cada etapa para um embarque responsável.", imageAlt: "Cachorro usando colete de suporte emocional sendo acariciado em uma sala de embarque" },
+        cabin: { title: "Viagem na cabine", copy: "Seu pet vai com você na cabine, numa bolsa aprovada pela companhia, quando porte, peso e rota permitem.", imageAlt: "Cachorro pequeno dentro de uma bolsa de transporte na cabine do avião, olhando para a janela" },
+        luggage: { title: "Bagagem acompanhada", copy: "Seu pet vai no mesmo voo que você, numa caixa adequada, no compartimento próprio da aeronave.", imageAlt: "Cachorro dentro de uma caixa de transporte rígida em um saguão de check-in de aeroporto" },
+        cargo: { title: "Compartimento de cargas", copy: "Operação aérea própria para animais, flexível para diferentes portes e rotas e que pode sair mais em conta.", imageAlt: "Cachorro dentro de uma caixa de transporte aprovada sendo posicionada na pista, com o avião ao fundo" },
+        emotional: { title: "Suporte emocional", copy: "Para quem tem necessidade comprovada de apoio emocional, conforme as regras da companhia e as autorizações exigidas.", imageAlt: "Cachorro usando colete de suporte emocional sendo acariciado em uma sala de embarque" },
       },
     },
     service: {
@@ -292,10 +292,10 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
       copy: "Cabin, accompanied baggage, cargo and emotional support work differently, and the assessment shows which one makes sense for your pet and your route",
       ctaLabel: "Explore this option",
       items: {
-        cabin: { title: "In-cabin travel", copy: "Your pet flies with you in the cabin, in a bag or carrier approved by the airline. It keeps you closest during the flight when size, weight and route meet the criteria.", imageAlt: "Small dog in a travel bag in the aircraft cabin, looking out of the window" },
-        luggage: { title: "Checked baggage (accompanied)", copy: "Your pet boards the same flight as you, in a suitable travel crate, and travels in the appropriate compartment of the aircraft. We organize the requirements so that pet and family follow the itinerary together.", imageAlt: "Dog inside a rigid travel crate in an airport check-in hall" },
-        cargo: { title: "Air cargo", copy: "A dedicated air operation for transporting live animals, with its own booking, documentation and logistics. It is a flexible option for different sizes and routes and can make the journey more practical and cost-effective.", imageAlt: "Dog inside an approved travel crate being positioned on the tarmac, with the aircraft in the background" },
-        emotional: { title: "Emotional support", copy: "An option for cases with a documented need for emotional support, subject to airline rules and the applicable authorizations. We review the documentation and guide each step toward a responsible departure.", imageAlt: "Dog wearing an emotional support vest being petted in a departure lounge" },
+        cabin: { title: "In-cabin travel", copy: "Your pet flies with you in the cabin, in an airline-approved bag, when size, weight and route allow.", imageAlt: "Small dog in a travel bag in the aircraft cabin, looking out of the window" },
+        luggage: { title: "Checked baggage (accompanied)", copy: "Your pet takes the same flight as you, in a suitable crate, in the aircraft’s dedicated compartment.", imageAlt: "Dog inside a rigid travel crate in an airport check-in hall" },
+        cargo: { title: "Air cargo", copy: "A dedicated air operation for animals, flexible for different sizes and routes, and it can cost less.", imageAlt: "Dog inside an approved travel crate being positioned on the tarmac, with the aircraft in the background" },
+        emotional: { title: "Emotional support", copy: "For a documented need for emotional support, following airline rules and the required authorizations.", imageAlt: "Dog wearing an emotional support vest being petted in a departure lounge" },
       },
     },
     service: {
@@ -428,10 +428,10 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
       copy: "Cabina, equipaje acompañado, carga y apoyo emocional funcionan de forma distinta, y el análisis muestra cuál tiene sentido para tu mascota y tu ruta",
       ctaLabel: "Evaluar modalidad",
       items: {
-        cabin: { title: "Viaje en cabina", copy: "Tu mascota viaja contigo dentro de la cabina, en un bolso o transportín aprobado por la aerolínea. Es la opción que los mantiene más cerca durante el vuelo cuando el tamaño, el peso y la ruta cumplen los criterios.", imageAlt: "Perro pequeño dentro de un bolso de transporte en la cabina del avión, mirando por la ventanilla" },
-        luggage: { title: "Equipaje acompañado", copy: "Tu mascota embarca en el mismo vuelo que tú, en un transportín adecuado, y viaja en el compartimento apropiado de la aeronave. Organizamos los requisitos para que mascota y familia cumplan el itinerario de forma coordinada.", imageAlt: "Perro dentro de un transportín rígido en el área de check-in de un aeropuerto" },
-        cargo: { title: "Carga aérea", copy: "Una operación aérea dedicada al transporte de animales vivos, con reserva, documentación y logística propias. Es una opción flexible para distintos tamaños y rutas y puede hacer el viaje más práctico y económico.", imageAlt: "Perro dentro de un transportín aprobado colocado en la pista, con el avión al fondo" },
-        emotional: { title: "Apoyo emocional", copy: "Una posibilidad para casos con necesidad acreditada de apoyo emocional, sujeta a las reglas de la aerolínea y a las autorizaciones aplicables. Revisamos la documentación y orientamos cada etapa para un embarque responsable.", imageAlt: "Perro con chaleco de apoyo emocional recibiendo caricias en una sala de embarque" },
+        cabin: { title: "Viaje en cabina", copy: "Tu mascota va contigo en la cabina, en un bolso aprobado por la aerolínea, cuando tamaño, peso y ruta lo permiten.", imageAlt: "Perro pequeño dentro de un bolso de transporte en la cabina del avión, mirando por la ventanilla" },
+        luggage: { title: "Equipaje acompañado", copy: "Tu mascota va en el mismo vuelo que tú, en una caja adecuada, en el compartimento propio de la aeronave.", imageAlt: "Perro dentro de un transportín rígido en el área de check-in de un aeropuerto" },
+        cargo: { title: "Carga aérea", copy: "Operación aérea propia para animales, flexible para distintos tamaños y rutas, y que puede salir más económica.", imageAlt: "Perro dentro de un transportín aprobado colocado en la pista, con el avión al fondo" },
+        emotional: { title: "Apoyo emocional", copy: "Para quien tiene una necesidad comprobada de apoyo emocional, según las reglas de la aerolínea y las autorizaciones exigidas.", imageAlt: "Perro con chaleco de apoyo emocional recibiendo caricias en una sala de embarque" },
       },
     },
     service: {
@@ -564,10 +564,10 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
       copy: "客室、同伴手荷物、貨物室、情緒サポートはそれぞれ仕組みが異なり、確認を通じてペットとルートに合う方法をご提案します",
       ctaLabel: "詳しく見る",
       items: {
-        cabin: { title: "機内持ち込み", copy: "航空会社が認めるバッグやキャリーに入り、ペットは飼い主と一緒に客室で過ごします。体の大きさ、体重、ルートが条件を満たす場合、フライト中もいちばん近くにいられる方法です。", imageAlt: "飛行機の客室でキャリーバッグに入り、窓の外を見ている小型犬" },
-        luggage: { title: "受託手荷物（同伴）", copy: "ペットは適切なクレートに入り、飼い主と同じ便の専用区画で渡航します。ペットとご家族が同じ行程で移動できるよう、必要な要件を整理します。", imageAlt: "空港のチェックインカウンター付近で、硬質クレートに入っている犬" },
-        cargo: { title: "貨物輸送", copy: "生きた動物の輸送に特化した航空オペレーションで、予約、書類、物流がそれぞれ専用に手配されます。さまざまな体格やルートに対応しやすく、渡航をより実用的で経済的にできる場合があります。", imageAlt: "飛行機を背景に、駐機場へ運ばれる承認済みクレートに入った犬" },
-        emotional: { title: "エモーショナルサポート", copy: "精神的なサポートの必要性が証明されている場合に検討できる方法で、航空会社の規定と必要な許可に従います。書類を確認し、責任ある搭乗に向けて各ステップをご案内します。", imageAlt: "搭乗ラウンジでエモーショナルサポートのベストを着てなでられている犬" },
+        cabin: { title: "機内持ち込み", copy: "体の大きさ、体重、ルートが条件を満たせば、航空会社が認めたバッグに入って客室で一緒に移動できます。", imageAlt: "飛行機の客室でキャリーバッグに入り、窓の外を見ている小型犬" },
+        luggage: { title: "受託手荷物（同伴）", copy: "適切なクレートに入り、飼い主と同じ便の専用区画で移動します。", imageAlt: "空港のチェックインカウンター付近で、硬質クレートに入っている犬" },
+        cargo: { title: "貨物輸送", copy: "動物専用の航空輸送で、さまざまな体格やルートに対応し、費用を抑えられる場合があります。", imageAlt: "飛行機を背景に、駐機場へ運ばれる承認済みクレートに入った犬" },
+        emotional: { title: "エモーショナルサポート", copy: "情緒サポートの必要性が証明されている場合に、航空会社の規則と必要な許可に沿って利用できます。", imageAlt: "搭乗ラウンジでエモーショナルサポートのベストを着てなでられている犬" },
       },
     },
     service: {
