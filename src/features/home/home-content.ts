@@ -153,7 +153,7 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
     modalities: {
       eyebrow: "A decisão começa pela rota",
       title: "Entenda como seu pet pode viajar de avião",
-      copy: "Cabine, bagagem acompanhada, compartimento de cargas e suporte emocional funcionam de maneiras diferentes. Conheça cada modalidade antes de avaliarmos qual pode fazer sentido para o seu pet, a sua rota e a sua família.",
+      copy: "Cabine, bagagem acompanhada, cargas e suporte emocional funcionam de formas diferentes, e a análise mostra qual faz sentido para o seu pet e a sua rota",
       ctaLabel: "Avaliar modalidade",
       items: {
         cabin: { title: "Viagem na cabine", copy: "Seu pet viaja com você dentro da cabine, acomodado em uma bolsa ou caixa aprovada pela companhia aérea. É a alternativa que mantém vocês mais próximos durante o voo quando porte, peso e rota atendem aos critérios.", imageAlt: "Cachorro pequeno dentro de uma bolsa de transporte na cabine do avião, olhando para a janela" },
@@ -289,7 +289,7 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
     modalities: {
       eyebrow: "The decision starts with the route",
       title: "How your pet can travel by air",
-      copy: "In-cabin, checked baggage (accompanied), air cargo and emotional support each work differently. Get to know each option before we assess which one may suit your pet, your route and your family.",
+      copy: "Cabin, accompanied baggage, cargo and emotional support work differently, and the assessment shows which one makes sense for your pet and your route",
       ctaLabel: "Explore this option",
       items: {
         cabin: { title: "In-cabin travel", copy: "Your pet flies with you in the cabin, in a bag or carrier approved by the airline. It keeps you closest during the flight when size, weight and route meet the criteria.", imageAlt: "Small dog in a travel bag in the aircraft cabin, looking out of the window" },
@@ -425,7 +425,7 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
     modalities: {
       eyebrow: "La decisión empieza por la ruta",
       title: "Cómo puede viajar tu mascota en avión",
-      copy: "En cabina, equipaje acompañado, carga aérea y apoyo emocional funcionan de maneras distintas. Conoce cada modalidad antes de que evaluemos cuál puede tener sentido para tu mascota, tu ruta y tu familia.",
+      copy: "Cabina, equipaje acompañado, carga y apoyo emocional funcionan de forma distinta, y el análisis muestra cuál tiene sentido para tu mascota y tu ruta",
       ctaLabel: "Evaluar modalidad",
       items: {
         cabin: { title: "Viaje en cabina", copy: "Tu mascota viaja contigo dentro de la cabina, en un bolso o transportín aprobado por la aerolínea. Es la opción que los mantiene más cerca durante el vuelo cuando el tamaño, el peso y la ruta cumplen los criterios.", imageAlt: "Perro pequeño dentro de un bolso de transporte en la cabina del avión, mirando por la ventanilla" },
@@ -561,7 +561,7 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
     modalities: {
       eyebrow: "判断はルートから始まります",
       title: "ペットが飛行機で渡航する方法",
-      copy: "機内持ち込み、受託手荷物（同伴）、貨物輸送、エモーショナルサポートは、それぞれ仕組みが異なります。ペット、ルート、ご家族に合う方法を一緒に検討する前に、まずはそれぞれの特徴をご確認ください。",
+      copy: "客室、同伴手荷物、貨物室、情緒サポートはそれぞれ仕組みが異なり、確認を通じてペットとルートに合う方法をご提案します",
       ctaLabel: "詳しく見る",
       items: {
         cabin: { title: "機内持ち込み", copy: "航空会社が認めるバッグやキャリーに入り、ペットは飼い主と一緒に客室で過ごします。体の大きさ、体重、ルートが条件を満たす場合、フライト中もいちばん近くにいられる方法です。", imageAlt: "飛行機の客室でキャリーバッグに入り、窓の外を見ている小型犬" },

@@ -128,7 +128,7 @@ const ptBR: DestinationUi = {
     periodLegend: "Quando vocês pretendem viajar?",
     periodRequired: "Escolha quando vocês pretendem viajar para continuar.",
     periods: { "Em até 30 dias": "Em até 30 dias", "1 a 3 meses": "1 a 3 meses", "3 a 6 meses": "3 a 6 meses", "Mais de 6 meses ou sem data": "6+ meses ou sem data" },
-    plannerNote: "Sem compromisso. Você recebe uma orientação inicial para a sua rota.",
+    plannerNote: "Sem compromisso: você conta sobre a viagem e recebe da equipe uma orientação inicial para a rota do seu pet",
   },
   authority: {
     kicker: "Seu pet em mãos seguras",
@@ -155,7 +155,7 @@ const ptBR: DestinationUi = {
   aiWarning: {
     aria: "Limite de informações isoladas para planejar uma viagem com pet",
     title: "Uma informação isolada do ChatGPT pode fazer seu pet não embarcar",
-    copy: "Exigências mudam por rota, companhia aérea e data. Nossa equipe confere tudo junto, com as regras em vigor, antes de qualquer decisão.",
+    copy: "Exigências mudam por rota, companhia aérea e data. Nossa equipe confere tudo junto, com as regras em vigor, antes de qualquer decisão",
   },
   method: {
     kicker: "Como a Embarpet ajuda",
@@ -170,7 +170,7 @@ const ptBR: DestinationUi = {
   modalities: {
     eyebrow: "Modalidades de embarque",
     title: "Entenda como seu pet pode viajar de avião",
-    copy: "Cabine, bagagem acompanhada, compartimento de cargas e suporte emocional funcionam de maneiras diferentes. Conheça cada modalidade antes de avaliarmos qual pode fazer sentido para o seu pet, a sua rota e a sua família.",
+    copy: "Cabine, bagagem acompanhada, cargas e suporte emocional funcionam de formas diferentes, e a análise mostra qual faz sentido para o seu pet e a sua rota",
     ctaLabel: "Avaliar modalidade",
     items: [
       { title: "Viagem na cabine", copy: "Seu pet viaja com você dentro da cabine, acomodado em uma bolsa ou caixa aprovada pela companhia aérea. É a alternativa que mantém vocês mais próximos durante o voo quando porte, peso e rota atendem aos critérios.", imageAlt: "Cachorro observando a paisagem pela janela durante uma viagem na cabine" },
@@ -277,7 +277,7 @@ const en: DestinationUi = {
     periodLegend: "When are you planning to travel?",
     periodRequired: "Choose when you plan to travel to continue.",
     periods: { "Em até 30 dias": "Within 30 days", "1 a 3 meses": "1 to 3 months", "3 a 6 meses": "3 to 6 months", "Mais de 6 meses ou sem data": "6+ months or no date" },
-    plannerNote: "No commitment. You get initial guidance for your route.",
+    plannerNote: "No commitment: tell us about the trip and the team sends you initial guidance for your pet’s route",
   },
   authority: {
     kicker: "Your pet in safe hands",
@@ -304,7 +304,7 @@ const en: DestinationUi = {
   aiWarning: {
     aria: "The limits of isolated information when planning a trip with a pet",
     title: "A single piece of information from ChatGPT could keep your pet from boarding",
-    copy: "Requirements change by route, airline and date. Our team checks everything together, against the rules in force, before any decision.",
+    copy: "Requirements change by route, airline and date. Our team checks everything together, against the rules in force, before any decision",
   },
   method: {
     kicker: "How Embarpet helps",
@@ -319,7 +319,7 @@ const en: DestinationUi = {
   modalities: {
     eyebrow: "Travel options",
     title: "Understand how your pet can travel by air",
-    copy: "Cabin, accompanied baggage, cargo hold and emotional support work in different ways. Get to know each option before we assess which may suit your pet, your route and your family.",
+    copy: "Cabin, accompanied baggage, cargo and emotional support work differently, and the assessment shows which one makes sense for your pet and your route",
     ctaLabel: "Assess this option",
     items: [
       { title: "Cabin travel", copy: "Your pet travels with you in the cabin, settled in a bag or carrier approved by the airline. It’s the option that keeps you closest during the flight when size, weight and route meet the criteria.", imageAlt: "Dog looking at the view through the window during a cabin trip" },
@@ -426,7 +426,7 @@ const es: DestinationUi = {
     periodLegend: "¿Cuándo piensan viajar?",
     periodRequired: "Elige cuándo piensan viajar para continuar.",
     periods: { "Em até 30 dias": "En hasta 30 días", "1 a 3 meses": "1 a 3 meses", "3 a 6 meses": "3 a 6 meses", "Mais de 6 meses ou sem data": "6+ meses o sin fecha" },
-    plannerNote: "Sin compromiso. Recibes una orientación inicial para tu ruta.",
+    plannerNote: "Sin compromiso: cuéntanos sobre el viaje y el equipo te envía una orientación inicial para la ruta de tu mascota",
   },
   authority: {
     kicker: "Tu mascota en buenas manos",
@@ -468,7 +468,7 @@ const es: DestinationUi = {
   modalities: {
     eyebrow: "Modalidades de embarque",
     title: "Entiende cómo tu mascota puede viajar en avión",
-    copy: "Cabina, equipaje acompañado, compartimento de carga y apoyo emocional funcionan de maneras distintas. Conoce cada modalidad antes de que evaluemos cuál puede tener sentido para tu mascota, tu ruta y tu familia.",
+    copy: "Cabina, equipaje acompañado, carga y apoyo emocional funcionan de forma distinta, y el análisis muestra cuál tiene sentido para tu mascota y tu ruta",
     ctaLabel: "Evaluar modalidad",
     items: [
       { title: "Viaje en cabina", copy: "Tu mascota viaja contigo dentro de la cabina, en un bolso o transportín aprobado por la aerolínea. Es la alternativa que los mantiene más cerca durante el vuelo cuando tamaño, peso y ruta cumplen los criterios.", imageAlt: "Perro mirando el paisaje por la ventanilla durante un viaje en cabina" },
@@ -575,7 +575,7 @@ const ja: DestinationUi = {
     periodLegend: "渡航予定はいつ頃ですか？",
     periodRequired: "続けるには渡航予定の時期を選んでください。",
     periods: { "Em até 30 dias": "30日以内", "1 a 3 meses": "1〜3か月以内", "3 a 6 meses": "3〜6か月以内", "Mais de 6 meses ou sem data": "6か月以上先・未定" },
-    plannerNote: "ご相談だけでも大丈夫です。ルートに合わせた最初のご案内をお届けします。",
+    plannerNote: "ご相談だけでも大丈夫です。旅の内容をお聞かせいただければ、ペットのルートに合わせた最初のご案内をお届けします",
   },
   authority: {
     kicker: "大切なペットを安心して任せられるチーム",
@@ -602,7 +602,7 @@ const ja: DestinationUi = {
   aiWarning: {
     aria: "断片的な情報だけでペットの渡航を計画するリスク",
     title: "ChatGPTの断片的な情報だけで、ペットが搭乗できなくなることがあります",
-    copy: "要件はルート、航空会社、時期によって変わります。私たちのチームが最新のルールに沿って、決定の前にすべてをまとめて確認します。",
+    copy: "要件はルート、航空会社、時期によって変わります。私たちのチームが最新のルールに沿って、決定の前にすべてをまとめて確認します",
   },
   method: {
     kicker: "Embarpetのサポート",
@@ -617,7 +617,7 @@ const ja: DestinationUi = {
   modalities: {
     eyebrow: "輸送方法",
     title: "ペットが飛行機で移動する方法を知りましょう",
-    copy: "客室、同伴手荷物、貨物室、情緒サポートは、それぞれ仕組みが異なります。各方法を知っていただいたうえで、ペット、ルート、ご家族に合う選択肢を一緒に検討します。",
+    copy: "客室、同伴手荷物、貨物室、情緒サポートはそれぞれ仕組みが異なり、確認を通じてペットとルートに合う方法をご提案します",
     ctaLabel: "この方法を相談する",
     items: [
       { title: "客室での移動", copy: "航空会社が認めたバッグまたはキャリーに入り、ペットは飼い主さまと一緒に客室で移動します。体の大きさ、体重、ルートが条件を満たす場合に、フライト中もっとも近くにいられる方法です。", imageAlt: "客室での移動中、窓の外を眺める犬" },
