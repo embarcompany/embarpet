@@ -118,7 +118,7 @@ const ptBR: DestinationUi = {
   ratingLabel: "Nota no Google",
   hero: {
     proofAria: "Mais de dois mil embarques realizados e avaliação 4,9 no Google",
-    titleTail: "com um plano feito para a sua rota",
+    titleTail: "com um plano para a sua rota",
     petDocumentsAlt: "Cachorro com documentos internacionais de viagem e visto aprovado",
     plannerTitle: "Comece sua análise em menos de 2 minutos",
     origin: "Origem",
@@ -267,7 +267,7 @@ const en: DestinationUi = {
   ratingLabel: "Google rating",
   hero: {
     proofAria: "More than 2,000 pets flown and a 4.9 rating on Google",
-    titleTail: "with a plan built for your route",
+    titleTail: "with a plan for your route",
     petDocumentsAlt: "Dog with international travel documents and an approved visa",
     plannerTitle: "Start your assessment in under 2 minutes",
     origin: "Origin",
@@ -416,7 +416,7 @@ const es: DestinationUi = {
   ratingLabel: "Nota en Google",
   hero: {
     proofAria: "Más de dos mil embarques realizados y calificación de 4,9 en Google",
-    titleTail: "con un plan hecho para tu ruta",
+    titleTail: "con un plan para tu ruta",
     petDocumentsAlt: "Perro con documentos internacionales de viaje y visado aprobado",
     plannerTitle: "Comienza tu análisis en menos de 2 minutos",
     origin: "Origen",

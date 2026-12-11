@@ -119,3 +119,6 @@ body:has(.ep-petluxo-page) .ep-site-header.is-scrolled .ep-site-nav {
 
 /* Botão da hero da home: cantos de 12px, iguais aos campos de origem e destino (pedido do Igor). */
 .ep-conversion-hero .ep-hero-route-starter__submit { border-radius:12px; }
+
+/* Título da home: a segunda frase ("A gente planeja a rota.") fica numa linha própria, um pouco menor. */
+.ep-conversion-hero .ep-hero-title-after { display:block; margin-top:.12em; font-size:.62em; line-height:1.15; color:var(--ep-teal); }

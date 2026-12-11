@@ -46,7 +46,7 @@ export const destinationContentEs: Record<DestinationSlug, DestinationCopy> = {
     hero: {
       titleLead: "Lleva a tu mascota a",
       titleHighlight: "Portugal",
-      intro: "Planifica el viaje de tu mascota a Portugal con análisis de ruta, documentación de la Unión Europea, serología de rabia y emisión del CVI.",
+      intro: "Planifica el viaje de tu mascota a Portugal: ruta, documentación de la Unión Europea, serología de rabia y CVI.",
       introHighlight: "Cuéntanos sobre tu mascota y tu viaje.",
     },
     methodArrivalCopy: "Embarpet planifica y coordina cada etapa para que tu mascota llegue a Portugal con todo revisado.",
@@ -84,7 +84,7 @@ export const destinationContentEs: Record<DestinationSlug, DestinationCopy> = {
     hero: {
       titleLead: "Lleva a tu mascota a",
       titleHighlight: "España",
-      intro: "Planifica el transporte internacional de tu mascota a España con análisis de ruta, microchip ISO, serología y emisión del CVI.",
+      intro: "Planifica el viaje de tu mascota a España: ruta, microchip ISO, serología y documentación para el CVI.",
       introHighlight: "Cuéntanos sobre tu mascota y tu viaje.",
     },
     methodArrivalCopy: "Embarpet se ocupa de todo el recorrido técnico y documental para que tu mascota llegue a España con todo revisado.",
@@ -122,7 +122,7 @@ export const destinationContentEs: Record<DestinationSlug, DestinationCopy> = {
     hero: {
       titleLead: "Lleva a tu mascota a",
       titleHighlight: "Italia",
-      intro: "Planifica el viaje de tu mascota a Italia con apoyo en documentación UE, serología de rabia, rutas e inspección a la llegada.",
+      intro: "Planifica el viaje de tu mascota a Italia: documentación UE, serología de rabia, ruta y llegada.",
       introHighlight: "Cuéntanos sobre tu mascota y tu viaje.",
     },
     methodArrivalCopy: "Embarpet planifica la mejor ruta y se ocupa de todas las exigencias sanitarias para que tu mascota llegue bien a Italia.",
@@ -160,7 +160,7 @@ export const destinationContentEs: Record<DestinationSlug, DestinationCopy> = {
     hero: {
       titleLead: "Lleva a tu mascota a",
       titleHighlight: "Argentina",
-      intro: "Planifica el transporte internacional de tu mascota a Argentina con análisis de ruta, normas del Mercosur, CVI y una llegada segura.",
+      intro: "Planifica el viaje de tu mascota a Argentina: ruta, normas del Mercosur, CVI y llegada.",
       introHighlight: "Cuéntanos sobre tu mascota y tu viaje.",
     },
     methodArrivalCopy: "Embarpet orienta y coordina el transporte aéreo de tu mascota a Argentina siguiendo las normas del Senasa y del Mercosur.",

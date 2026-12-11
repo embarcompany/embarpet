@@ -120,7 +120,7 @@ export const portugalDestination: DestinationLandingContent = {
   hero: {
     titleLead: "Leve seu pet para",
     titleHighlight: "Portugal",
-    intro: "Planeje a viagem do seu pet para Portugal com análise de rota, documentação da União Europeia, sorologia de raiva e a documentação para o CVI.",
+    intro: "Planeje a viagem do seu pet para Portugal: rota, documentação da União Europeia, sorologia de raiva e CVI.",
     introHighlight: "Conte sobre seu pet e a sua viagem.",
   },
   methodArrivalCopy: "A Embarpet planeja e coordena cada etapa para que o seu pet desembarque em Portugal com tudo conferido.",
@@ -163,7 +163,7 @@ export const spainDestination: DestinationLandingContent = {
   hero: {
     titleLead: "Leve seu pet para a",
     titleHighlight: "Espanha",
-    intro: "Planeje o transporte internacional do seu pet para a Espanha com análise de rota, microchip ISO, sorologia e a documentação para o CVI.",
+    intro: "Planeje a viagem do seu pet para a Espanha: rota, microchip ISO, sorologia e documentação para o CVI.",
     introHighlight: "Conte sobre seu pet e a sua viagem.",
   },
   methodArrivalCopy: "A Embarpet cuida de toda a jornada técnica e documental para o desembarque seguro do seu pet na Espanha.",
@@ -206,7 +206,7 @@ export const italyDestination: DestinationLandingContent = {
   hero: {
     titleLead: "Leve seu pet para a",
     titleHighlight: "Itália",
-    intro: "Planeje a viagem do seu pet para a Itália com suporte em documentação UE, sorologia de raiva, rotas e inspeção de desembarque.",
+    intro: "Planeje a viagem do seu pet para a Itália: documentação UE, sorologia de raiva, rota e desembarque.",
     introHighlight: "Conte sobre seu pet e a sua viagem.",
   },
   methodArrivalCopy: "A Embarpet planeja a melhor rota e cuida de todas as exigências sanitárias para seu pet chegar bem à Itália.",
@@ -249,7 +249,7 @@ export const argentinaDestination: DestinationLandingContent = {
   hero: {
     titleLead: "Leve seu pet para a",
     titleHighlight: "Argentina",
-    intro: "Planeje o transporte internacional do seu pet para a Argentina com análise de rota, normas do Mercosul, CVI e desembarque seguro.",
+    intro: "Planeje a viagem do seu pet para a Argentina: rota, normas do Mercosul, CVI e desembarque.",
     introHighlight: "Conte sobre seu pet e a sua viagem.",
   },
   methodArrivalCopy: "A Embarpet orienta e coordena o transporte aéreo do seu pet para a Argentina seguindo as regras do Senasa e do Mercosul.",

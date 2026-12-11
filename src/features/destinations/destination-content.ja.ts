@@ -49,7 +49,7 @@ export const destinationContentJa: Record<DestinationSlug, DestinationCopy> = {
     hero: {
       titleLead: "ペットと一緒に",
       titleHighlight: "ポルトガルへ",
-      intro: "ルート分析、EUの書類、狂犬病抗体検査、CVIの発行まで、ポルトガルへのペットの渡航を計画します。",
+      intro: "ルート、EUの書類、狂犬病抗体検査、CVIまで、ポルトガルへのペットの渡航を計画します。",
       introHighlight: "ペットと渡航予定について教えてください。",
     },
     methodArrivalCopy: "Embarpetが各段階を計画・調整し、ペットが安心・安全にポルトガルへ到着できるようにします。",
@@ -87,7 +87,7 @@ export const destinationContentJa: Record<DestinationSlug, DestinationCopy> = {
     hero: {
       titleLead: "ペットと一緒に",
       titleHighlight: "スペインへ",
-      intro: "ルート分析、ISO規格マイクロチップ、抗体検査、CVIの発行まで、スペインへのペットの国際輸送を計画します。",
+      intro: "ルート、ISOマイクロチップ、抗体検査、CVIの書類まで、スペインへのペットの渡航を計画します。",
       introHighlight: "ペットと渡航予定について教えてください。",
     },
     methodArrivalCopy: "Embarpetが技術面・書類面のすべてを担い、ペットがスペインに安全に到着できるようにします。",
@@ -125,7 +125,7 @@ export const destinationContentJa: Record<DestinationSlug, DestinationCopy> = {
     hero: {
       titleLead: "ペットと一緒に",
       titleHighlight: "イタリアへ",
-      intro: "EUの書類、狂犬病抗体検査、ルート、到着時の検査まで、イタリアへのペットの渡航を計画します。",
+      intro: "EUの書類、狂犬病抗体検査、ルート、到着まで、イタリアへのペットの渡航を計画します。",
       introHighlight: "ペットと渡航予定について教えてください。",
     },
     methodArrivalCopy: "Embarpetが最適なルートを計画し、すべての衛生要件に対応して、ペットが無事にイタリアへ到着できるようにします。",
@@ -163,7 +163,7 @@ export const destinationContentJa: Record<DestinationSlug, DestinationCopy> = {
     hero: {
       titleLead: "ペットと一緒に",
       titleHighlight: "アルゼンチンへ",
-      intro: "ルート分析、メルコスールの規則、CVI、安全な到着まで、アルゼンチンへのペットの国際輸送を計画します。",
+      intro: "ルート、メルコスールの規則、CVI、到着まで、アルゼンチンへのペットの渡航を計画します。",
       introHighlight: "ペットと渡航予定について教えてください。",
     },
     methodArrivalCopy: "Embarpetが、アルゼンチンへのペットの空輸をスムーズかつ規則どおりにご案内・調整します。",

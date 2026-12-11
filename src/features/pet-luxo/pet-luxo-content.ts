@@ -58,7 +58,7 @@ export const petLuxoContent: Record<ContentLocale, PetLuxoContent> = {
       eyebrow: "Acompanhamento especializado",
       titleLead: "Alguém acompanha o seu pet",
       titleHighlight: "como você acompanharia",
-      copy: "Você não precisa correr atrás de documento nem reserva. No PetLuxo, um consultor especializado coordena a viagem do seu pet e está com ele nos marcos combinados na análise, do planejamento até o encontro com a família.",
+      copy: "No PetLuxo, um consultor coordena a viagem do seu pet e está com ele nos marcos combinados, do planejamento ao encontro com a família.",
       heroFacts: ["Consultor dedicado", "Coordenação ponta a ponta", "Elegibilidade condicionada à análise"],
     },
     pain: {
@@ -108,7 +108,7 @@ export const petLuxoContent: Record<ContentLocale, PetLuxoContent> = {
       eyebrow: "Specialist accompaniment",
       titleLead: "Someone stays with your pet",
       titleHighlight: "the way you would",
-      copy: "You do not have to chase paperwork or bookings. With PetLuxo, a specialist consultant coordinates your pet's trip and is with them at the milestones agreed in the assessment, from planning to the reunion with your family.",
+      copy: "With PetLuxo, a consultant coordinates your pet's trip and is with them at the agreed milestones, from planning to the reunion with your family.",
       heroFacts: ["Dedicated consultant", "End-to-end coordination", "Eligibility subject to assessment"],
     },
     pain: {
@@ -158,7 +158,7 @@ export const petLuxoContent: Record<ContentLocale, PetLuxoContent> = {
       eyebrow: "Acompañamiento especializado",
       titleLead: "Alguien acompaña a tu mascota",
       titleHighlight: "como lo harías tú",
-      copy: "No tienes que correr detrás de documentos ni reservas. Con PetLuxo, un consultor especializado coordina el viaje de tu mascota y está con ella en los momentos acordados en la evaluación, desde la planificación hasta el reencuentro con la familia.",
+      copy: "Con PetLuxo, un consultor coordina el viaje de tu mascota y está con ella en los momentos acordados, de la planificación al reencuentro con la familia.",
       heroFacts: ["Consultor dedicado", "Coordinación de principio a fin", "Elegibilidad sujeta a evaluación"],
     },
     pain: {
@@ -208,7 +208,7 @@ export const petLuxoContent: Record<ContentLocale, PetLuxoContent> = {
       eyebrow: "専任スタッフによる同行",
       titleLead: "あなたと同じように、",
       titleHighlight: "ペットに寄り添う人がいます",
-      copy: "書類や予約に追われる必要はありません。PetLuxoでは、専任コンサルタントがペットの渡航を調整し、確認の際に決めた節目でペットのそばに付き添います。計画からご家族との再会までお任せください。",
+      copy: "PetLuxoでは、コンサルタントがペットの渡航を調整し、計画からご家族との再会まで、決めた節目でペットに付き添います。",
       heroFacts: ["専任コンサルタント", "最初から最後まで一貫した調整", "対象可否は個別の確認で判断"],
     },
     pain: {

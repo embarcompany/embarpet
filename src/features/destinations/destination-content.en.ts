@@ -46,7 +46,7 @@ export const destinationContentEn: Record<DestinationSlug, DestinationCopy> = {
     hero: {
       titleLead: "Take your pet to",
       titleHighlight: "Portugal",
-      intro: "Plan your pet’s trip to Portugal with route analysis, European Union documentation, rabies titer testing and CVI issuance.",
+      intro: "Plan your pet’s trip to Portugal: route, European Union documents, rabies titer test and CVI.",
       introHighlight: "Tell us about your pet and your trip.",
     },
     methodArrivalCopy: "Embarpet plans and coordinates every stage so your pet lands in Portugal with everything checked.",
@@ -84,7 +84,7 @@ export const destinationContentEn: Record<DestinationSlug, DestinationCopy> = {
     hero: {
       titleLead: "Take your pet to",
       titleHighlight: "Spain",
-      intro: "Plan your pet’s international transport to Spain with route analysis, ISO microchip, titer testing and CVI issuance.",
+      intro: "Plan your pet’s trip to Spain: route, ISO microchip, titer test and CVI documents.",
       introHighlight: "Tell us about your pet and your trip.",
     },
     methodArrivalCopy: "Embarpet handles the entire technical and documentation journey so your pet lands in Spain with everything checked.",
@@ -122,7 +122,7 @@ export const destinationContentEn: Record<DestinationSlug, DestinationCopy> = {
     hero: {
       titleLead: "Take your pet to",
       titleHighlight: "Italy",
-      intro: "Plan your pet’s trip to Italy with support on EU documentation, rabies titer testing, routes and arrival inspection.",
+      intro: "Plan your pet’s trip to Italy: EU documents, rabies titer test, route and arrival.",
       introHighlight: "Tell us about your pet and your trip.",
     },
     methodArrivalCopy: "Embarpet plans the best route and takes care of every health requirement so your pet arrives well in Italy.",
@@ -160,7 +160,7 @@ export const destinationContentEn: Record<DestinationSlug, DestinationCopy> = {
     hero: {
       titleLead: "Take your pet to",
       titleHighlight: "Argentina",
-      intro: "Plan your pet’s international transport to Argentina with route analysis, Mercosur rules, CVI and a planned arrival.",
+      intro: "Plan your pet’s trip to Argentina: route, Mercosur rules, CVI and arrival.",
       introHighlight: "Tell us about your pet and your trip.",
     },
     methodArrivalCopy: "Embarpet guides and coordinates your pet’s air transport to Argentina following Senasa and Mercosur rules.",
