@@ -42,18 +42,7 @@ function EmbarkationMarquee({ content }: { content: AboutContent["marquee"] }) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const rails = [0, 1];
-  const [isPaused, setIsPaused] = useState(false);
-  const pausedRef = useRef(false);
-  const hoverRef = useRef(false);
-
-  useEffect(() => {
-    pausedRef.current = isPaused;
-  }, [isPaused]);
-
-  useEffect(() => {
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (motionQuery.matches) setIsPaused(true);
-  }, []);
+  // Carrossel infinito nunca pausa (decisão do Igor, 11/12/2026): sem botão e sem parar no mouse.
 
   useEffect(() => {
     const viewport = viewportRef.current;
@@ -77,7 +66,7 @@ function EmbarkationMarquee({ content }: { content: AboutContent["marquee"] }) {
     const render = (now: number) => {
       const elapsed = Math.min(now - lastFrame, 40);
       lastFrame = now;
-      if (isVisible && !document.hidden && railWidth > 0 && !pausedRef.current && !hoverRef.current) {
+      if (isVisible && !document.hidden && railWidth > 0) {
         offset -= (elapsed / 1000) * speed;
         normalizeOffset();
         track.style.transform = `translate3d(${offset}px,0,0)`;
@@ -109,18 +98,7 @@ function EmbarkationMarquee({ content }: { content: AboutContent["marquee"] }) {
       className="ep-embarkation-marquee"
       aria-label={content.ariaLabel}
       ref={viewportRef}
-      onPointerEnter={(event) => { if (event.pointerType === "mouse") hoverRef.current = true; }}
-      onPointerLeave={() => { hoverRef.current = false; }}
     >
-      <button
-        type="button"
-        className="ep-ds-icon-button ep-ds-icon-button--lg ep-embarkation-marquee__toggle"
-        aria-label={isPaused ? content.playLabel : content.pauseLabel}
-        aria-pressed={isPaused}
-        onClick={() => setIsPaused((value) => !value)}
-      >
-        {isPaused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
-      </button>
       <div className="ep-embarkation-marquee__track" ref={trackRef}>
         {rails.map((railIndex) => (
           <div key={railIndex} className="ep-embarkation-marquee__rail" aria-hidden={railIndex === 1}>

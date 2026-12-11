@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Pause, Play, Star } from "lucide-react";
+import { Star } from "lucide-react";
 import { AnalysisButton } from "../../../components/ui/buttons";
 import { useDestinationUi } from "../destination-ui";
 
@@ -43,7 +43,6 @@ function ReviewTrack({ reviews, reverse = false }: { reviews: readonly Review[];
 export function GoogleReviewsSection({ onStartPlanning }: { onStartPlanning?: () => void }) {
   const ui = useDestinationUi();
   const { reviews } = ui;
-  const [isPaused, setIsPaused] = useState(false);
   const googleReviews = reviewers.map((reviewer, index) => ({ ...reviewer, quote: reviews.quotes[index] }));
   return <section className="ep-us-google-reviews" aria-labelledby="google-reviews-title">
     <div className="ep-container ep-us-google-reviews__heading">
@@ -51,8 +50,7 @@ export function GoogleReviewsSection({ onStartPlanning }: { onStartPlanning?: ()
       <h2 id="google-reviews-title">{reviews.title}</h2>
       <p>{reviews.intro}</p>
     </div>
-    <div className={`ep-us-google-reviews__tracks${isPaused ? " is-paused" : ""}`} role="group" aria-label={reviews.tracksAria}>
-      <button type="button" className="ep-ds-icon-button ep-us-google-reviews__toggle" aria-label={isPaused ? reviews.playLabel : reviews.pauseLabel} aria-pressed={isPaused} onClick={() => setIsPaused((value) => !value)}>{isPaused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}</button>
+    <div className="ep-us-google-reviews__tracks" role="group" aria-label={reviews.tracksAria}>
       <ReviewTrack reviews={googleReviews.slice(0, 3)} />
       <ReviewTrack reviews={googleReviews.slice(3)} reverse />
     </div>

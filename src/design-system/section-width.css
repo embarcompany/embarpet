@@ -60,3 +60,16 @@ main .ep-section.ep-container {
   width:100% !important;
   margin-inline:0 !important;
 }
+
+/* 6. Carrossel infinito (decisão do Igor, 11/12/2026): nunca pausa (nem com o mouse em cima,
+   nem com foco) e as pontas somem num degradê leve, como se as fotos saíssem do fundo. */
+.ep-us-google-reviews__card:hover,
+.ep-us-google-reviews__viewport:focus-within .ep-us-google-reviews__track,
+.ep-us-google-reviews__tracks .ep-us-google-reviews__track { animation-play-state:running !important; }
+.ep-embarkation-marquee,
+.ep-us-google-reviews__tracks {
+  --ep-fade:clamp(32px,8%,120px);
+  border-radius:0;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--ep-fade),#000 calc(100% - var(--ep-fade)),transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 var(--ep-fade),#000 calc(100% - var(--ep-fade)),transparent 100%);
+}

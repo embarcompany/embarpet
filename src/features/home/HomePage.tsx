@@ -41,13 +41,10 @@ const priorityDestinations: Array<{ code: HomeCountryCode; region: HomeRegionId 
 // Apenas pets em deslocamento, embarque ou cabine entram na sequência editorial.
 const embarkationGallery: readonly EmbarkationGallerySrc[] = embarkationGallerySrcs;
 
-function EmbarkationMarquee({ label, pauseLabel, alts }: { label: string; pauseLabel: string; alts: Record<EmbarkationGallerySrc, string> }) {
+function EmbarkationMarquee({ label, alts }: { label: string; alts: Record<EmbarkationGallerySrc, string> }) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  // Quem pede menos movimento já começa com a fila parada; pode soltar pelo botão.
-  const [paused, setPaused] = useState(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  const pausedRef = useRef(paused);
-  useEffect(() => { pausedRef.current = paused; }, [paused]);
+  // Carrossel infinito nunca pausa (decisão do Igor, 11/12/2026): sem botão e sem parar no mouse.
   // A segunda trilha é a cópia técnica do loop. A sequência-base é longa o
   // bastante para que as fotos não se repitam visualmente durante a navegação.
   const rails = [0, 1];
@@ -68,11 +65,8 @@ function EmbarkationMarquee({ label, pauseLabel, alts }: { label: string; pauseL
     let lastPointerTime = 0;
     let velocity = 0;
     let resumeAt = 0;
-    let isHovered = false;
     const speed = 46;
-    // Pausa pelo botão, com o mouse em cima ou ao ativar "reduzir movimento"; arrastar continua funcionando.
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const onReduceMotionChange = () => { if (reduceMotion.matches) setPaused(true); };
+    // Arrastar continua funcionando; depois de soltar, a faixa volta a andar sozinha.
     const normalizeOffset = () => {
       if (railWidth <= 0) return;
       while (offset <= -railWidth) offset += railWidth;
@@ -85,7 +79,7 @@ function EmbarkationMarquee({ label, pauseLabel, alts }: { label: string; pauseL
         if (Math.abs(velocity) > .015) {
           offset += velocity * elapsed;
           velocity *= Math.pow(.9, elapsed / 16.67);
-        } else if (now >= resumeAt && !pausedRef.current && !isHovered) {
+        } else if (now >= resumeAt) {
           velocity = 0;
           offset -= (elapsed / 1000) * speed;
         }
@@ -103,8 +97,6 @@ function EmbarkationMarquee({ label, pauseLabel, alts }: { label: string; pauseL
       lastFrame = performance.now();
     }, { threshold: 0.01 });
     const resetFrameTime = () => { lastFrame = performance.now(); };
-    const hoverOn = (event: PointerEvent) => { if (event.pointerType === "mouse") isHovered = true; };
-    const hoverOff = () => { isHovered = false; resumeAt = performance.now() + 200; };
     const startDrag = (event: PointerEvent) => {
       if (event.pointerType === "mouse" && event.button !== 0) return;
       isDragging = true;
@@ -144,9 +136,6 @@ function EmbarkationMarquee({ label, pauseLabel, alts }: { label: string; pauseL
     viewport.addEventListener("pointermove", moveDrag);
     viewport.addEventListener("pointerup", endDrag);
     viewport.addEventListener("pointercancel", endDrag);
-    viewport.addEventListener("pointerenter", hoverOn);
-    viewport.addEventListener("pointerleave", hoverOff);
-    reduceMotion.addEventListener("change", onReduceMotionChange);
     frame = window.requestAnimationFrame(render);
     return () => {
       window.cancelAnimationFrame(frame);
@@ -157,13 +146,10 @@ function EmbarkationMarquee({ label, pauseLabel, alts }: { label: string; pauseL
       viewport.removeEventListener("pointermove", moveDrag);
       viewport.removeEventListener("pointerup", endDrag);
       viewport.removeEventListener("pointercancel", endDrag);
-      viewport.removeEventListener("pointerenter", hoverOn);
-      viewport.removeEventListener("pointerleave", hoverOff);
-      reduceMotion.removeEventListener("change", onReduceMotionChange);
     };
   }, []);
 
-  return <section className="ep-embarkation-marquee" aria-label={label}><div className="ep-embarkation-marquee__viewport" ref={viewportRef}><div className="ep-embarkation-marquee__track" ref={trackRef}>{rails.map((rail) => <div className="ep-embarkation-marquee__rail" key={rail} aria-hidden={rail ? "true" : undefined}>{embarkationGallery.map((src) => <figure className="ep-embarkation-marquee__item" key={`${src}-${rail}`}><img src={src} alt={rail ? "" : alts[src]} loading="lazy" decoding="async" draggable="false" /></figure>)}</div>)}</div></div><button type="button" className="ep-embarkation-marquee__toggle" aria-label={pauseLabel} aria-pressed={paused} onClick={() => setPaused((value) => !value)}>{paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}</button></section>;
+  return <section className="ep-embarkation-marquee" aria-label={label}><div className="ep-embarkation-marquee__viewport" ref={viewportRef}><div className="ep-embarkation-marquee__track" ref={trackRef}>{rails.map((rail) => <div className="ep-embarkation-marquee__rail" key={rail} aria-hidden={rail ? "true" : undefined}>{embarkationGallery.map((src) => <figure className="ep-embarkation-marquee__item" key={`${src}-${rail}`}><img src={src} alt={rail ? "" : alts[src]} loading="lazy" decoding="async" draggable="false" /></figure>)}</div>)}</div></div></section>;
 }
 
 export default function EmbarpetHome({ isLp = false }: { isLp?: boolean }) {
@@ -264,7 +250,7 @@ export default function EmbarpetHome({ isLp = false }: { isLp?: boolean }) {
       <AnalysisButton className="ep-hero-mobile-analysis" size="lg" fullWidth onClick={() => openAnalysis()}>{c.analysisCta}</AnalysisButton>
       <div className="ep-conversion-hero__form"><HeroRouteStarter /></div>
     </ConversionHero>
-    <EmbarkationMarquee label={c.marqueeLabel} pauseLabel={c.marqueePause} alts={c.galleryAlts} />
+    <EmbarkationMarquee label={c.marqueeLabel} alts={c.galleryAlts} />
 
     <section className="ep-home-destinations ep-home-dest" id="destinos" aria-labelledby="home-destinations-title"><div className="ep-container">
       <div className="ep-home-dest__intro"><p className="ep-eyebrow">{c.destinations.eyebrow}</p><h2 id="home-destinations-title" className="ep-title-lg">{c.destinations.title}</h2><p className="ep-copy">{c.destinations.description}</p></div>
