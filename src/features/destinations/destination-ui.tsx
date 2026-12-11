@@ -173,10 +173,10 @@ const ptBR: DestinationUi = {
     copy: "Cabine, bagagem acompanhada, cargas e suporte emocional funcionam de formas diferentes, e a análise mostra qual faz sentido para o seu pet e a sua rota",
     ctaLabel: "Avaliar modalidade",
     items: [
-      { title: "Viagem na cabine", copy: "Seu pet vai com você na cabine, numa bolsa aprovada pela companhia, quando porte, peso e rota permitem.", imageAlt: "Cachorro observando a paisagem pela janela durante uma viagem na cabine" },
-      { title: "Bagagem acompanhada", copy: "Seu pet vai no mesmo voo que você, numa caixa adequada, no compartimento próprio da aeronave.", imageAlt: "Consultora Embarpet acompanhando pets em aeroporto" },
-      { title: "Compartimento de cargas", copy: "Operação aérea própria para animais, flexível para diferentes portes e rotas e que pode sair mais em conta.", imageAlt: "Pet em caixa de transporte na esteira operacional do aeroporto" },
-      { title: "Suporte emocional", copy: "Para quem tem necessidade comprovada de apoio emocional, conforme as regras da companhia e as autorizações exigidas.", imageAlt: "Família com pet em voo durante uma viagem" },
+      { title: "Viagem na cabine", copy: "Seu pet vai com você na cabine, numa bolsa aprovada pela companhia, quando porte, peso e rota permitem", imageAlt: "Cachorro observando a paisagem pela janela durante uma viagem na cabine" },
+      { title: "Bagagem acompanhada", copy: "Seu pet vai no mesmo voo que você, numa caixa adequada, no compartimento próprio da aeronave", imageAlt: "Consultora Embarpet acompanhando pets em aeroporto" },
+      { title: "Compartimento de cargas", copy: "Operação aérea própria para animais, flexível para diferentes portes e rotas e que pode sair mais em conta", imageAlt: "Pet em caixa de transporte na esteira operacional do aeroporto" },
+      { title: "Suporte emocional", copy: "Para quem tem necessidade comprovada de apoio emocional, conforme as regras da companhia e as autorizações exigidas", imageAlt: "Família com pet em voo durante uma viagem" },
     ],
   },
   reviews: {
@@ -322,10 +322,10 @@ const en: DestinationUi = {
     copy: "Cabin, accompanied baggage, cargo and emotional support work differently, and the assessment shows which one makes sense for your pet and your route",
     ctaLabel: "Assess this option",
     items: [
-      { title: "Cabin travel", copy: "Your pet flies with you in the cabin, in an airline-approved bag, when size, weight and route allow.", imageAlt: "Dog looking at the view through the window during a cabin trip" },
-      { title: "Accompanied baggage", copy: "Your pet takes the same flight as you, in a suitable crate, in the aircraft’s dedicated compartment.", imageAlt: "Embarpet consultant with pets at the airport" },
-      { title: "Cargo hold", copy: "A dedicated air operation for animals, flexible for different sizes and routes, and it can cost less.", imageAlt: "Pet in a travel crate on the airport’s operations conveyor" },
-      { title: "Emotional support", copy: "For a documented need for emotional support, following airline rules and the required authorizations.", imageAlt: "Family with a pet on a flight" },
+      { title: "Cabin travel", copy: "Your pet flies with you in the cabin, in an airline-approved bag, when size, weight and route allow", imageAlt: "Dog looking at the view through the window during a cabin trip" },
+      { title: "Accompanied baggage", copy: "Your pet takes the same flight as you, in a suitable crate, in the aircraft’s dedicated compartment", imageAlt: "Embarpet consultant with pets at the airport" },
+      { title: "Cargo hold", copy: "A dedicated air operation for animals, flexible for different sizes and routes, and it can cost less", imageAlt: "Pet in a travel crate on the airport’s operations conveyor" },
+      { title: "Emotional support", copy: "For a documented need for emotional support, following airline rules and the required authorizations", imageAlt: "Family with a pet on a flight" },
     ],
   },
   reviews: {
@@ -471,10 +471,10 @@ const es: DestinationUi = {
     copy: "Cabina, equipaje acompañado, carga y apoyo emocional funcionan de forma distinta, y el análisis muestra cuál tiene sentido para tu mascota y tu ruta",
     ctaLabel: "Evaluar modalidad",
     items: [
-      { title: "Viaje en cabina", copy: "Tu mascota va contigo en la cabina, en un bolso aprobado por la aerolínea, cuando tamaño, peso y ruta lo permiten.", imageAlt: "Perro mirando el paisaje por la ventanilla durante un viaje en cabina" },
-      { title: "Equipaje acompañado", copy: "Tu mascota va en el mismo vuelo que tú, en una caja adecuada, en el compartimento propio de la aeronave.", imageAlt: "Consultora de Embarpet acompañando mascotas en el aeropuerto" },
-      { title: "Compartimento de carga", copy: "Operación aérea propia para animales, flexible para distintos tamaños y rutas, y que puede salir más económica.", imageAlt: "Mascota en caja de transporte en la cinta operativa del aeropuerto" },
-      { title: "Apoyo emocional", copy: "Para quien tiene una necesidad comprobada de apoyo emocional, según las reglas de la aerolínea y las autorizaciones exigidas.", imageAlt: "Familia con mascota durante un vuelo" },
+      { title: "Viaje en cabina", copy: "Tu mascota va contigo en la cabina, en un bolso aprobado por la aerolínea, cuando tamaño, peso y ruta lo permiten", imageAlt: "Perro mirando el paisaje por la ventanilla durante un viaje en cabina" },
+      { title: "Equipaje acompañado", copy: "Tu mascota va en el mismo vuelo que tú, en una caja adecuada, en el compartimento propio de la aeronave", imageAlt: "Consultora de Embarpet acompañando mascotas en el aeropuerto" },
+      { title: "Compartimento de carga", copy: "Operación aérea propia para animales, flexible para distintos tamaños y rutas, y que puede salir más económica", imageAlt: "Mascota en caja de transporte en la cinta operativa del aeropuerto" },
+      { title: "Apoyo emocional", copy: "Para quien tiene una necesidad comprobada de apoyo emocional, según las reglas de la aerolínea y las autorizaciones exigidas", imageAlt: "Familia con mascota durante un vuelo" },
     ],
   },
   reviews: {
@@ -620,10 +620,10 @@ const ja: DestinationUi = {
     copy: "客室、同伴手荷物、貨物室、情緒サポートはそれぞれ仕組みが異なり、確認を通じてペットとルートに合う方法をご提案します",
     ctaLabel: "この方法を相談する",
     items: [
-      { title: "客室での移動", copy: "体の大きさ、体重、ルートが条件を満たせば、航空会社が認めたバッグに入って客室で一緒に移動できます。", imageAlt: "客室での移動中、窓の外を眺める犬" },
-      { title: "同伴手荷物", copy: "適切なクレートに入り、飼い主と同じ便の専用区画で移動します。", imageAlt: "空港でペットに付き添うEmbarpetのコンサルタント" },
-      { title: "貨物室", copy: "動物専用の航空輸送で、さまざまな体格やルートに対応し、費用を抑えられる場合があります。", imageAlt: "空港の作業用コンベアに載ったクレート内のペット" },
-      { title: "情緒サポート", copy: "情緒サポートの必要性が証明されている場合に、航空会社の規則と必要な許可に沿って利用できます。", imageAlt: "フライト中のペットとご家族" },
+      { title: "客室での移動", copy: "体の大きさ、体重、ルートが条件を満たせば、航空会社が認めたバッグに入って客室で一緒に移動できます", imageAlt: "客室での移動中、窓の外を眺める犬" },
+      { title: "同伴手荷物", copy: "適切なクレートに入り、飼い主と同じ便の専用区画で移動します", imageAlt: "空港でペットに付き添うEmbarpetのコンサルタント" },
+      { title: "貨物室", copy: "動物専用の航空輸送で、さまざまな体格やルートに対応し、費用を抑えられる場合があります", imageAlt: "空港の作業用コンベアに載ったクレート内のペット" },
+      { title: "情緒サポート", copy: "情緒サポートの必要性が証明されている場合に、航空会社の規則と必要な許可に沿って利用できます", imageAlt: "フライト中のペットとご家族" },
     ],
   },
   reviews: {
