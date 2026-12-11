@@ -78,7 +78,7 @@ export type DestinationUi = {
     kicker: string;
     title: ReactNode;
     body: ReactNode;
-    benefits: readonly [string, string, string];
+    benefits: readonly [readonly [string, string], readonly [string, string], readonly [string, string]];
   };
   comparison: {
     kicker: string;
@@ -199,9 +199,9 @@ const ptBR: DestinationUi = {
   whatsapp: {
     imageAlt: "Conversa pelo WhatsApp com a equipe Embarpet acompanhada por um pet",
     kicker: "Suporte pelo WhatsApp",
-    title: <>Da sua primeira dúvida<br />ao embarque,<br />tudo pelo WhatsApp</>,
-    body: <>Uma equipe especialista orienta cada decisão da viagem do seu pet pelo WhatsApp, da primeira dúvida até o dia do embarque</>,
-    benefits: ["Resposta em até 2 horas, em horário comercial", "Direto do seu WhatsApp", "Orientação até o embarque do seu pet"],
+    title: "Da primeira dúvida ao embarque, tudo pelo WhatsApp",
+    body: <>Você fala com quem conhece a rota do seu pet, e cada decisão sobre documentos, prazos e modalidade fica clara antes de avançar</>,
+    benefits: [["Até 2 horas", "para a primeira resposta, em horário comercial"], ["No seu WhatsApp", "sem baixar nenhum aplicativo novo"], ["Equipe especialista", "mais de 2.000 embarques realizados"]],
   },
   comparison: {
     kicker: "Como escolher",
@@ -348,9 +348,9 @@ const en: DestinationUi = {
   whatsapp: {
     imageAlt: "WhatsApp conversation with the Embarpet team, with a pet alongside",
     kicker: "Support on WhatsApp",
-    title: <>From your first question<br />to boarding day,<br />all on WhatsApp</>,
-    body: <>A specialist team guides every decision about your pet’s trip on WhatsApp, from the first question to boarding day</>,
-    benefits: ["Replies within 2 hours, during business hours", "Right from your WhatsApp", "Guidance until your pet boards"],
+    title: "From the first question to boarding, all on WhatsApp",
+    body: <>You talk to people who know your pet’s route, and every decision on documents, timing and travel option is clear before moving on</>,
+    benefits: [["Within 2 hours", "for the first reply, during business hours"], ["On your WhatsApp", "no new app to download"], ["Specialist team", "more than 2,000 pets flown"]],
   },
   comparison: {
     kicker: "How to choose",
@@ -497,9 +497,9 @@ const es: DestinationUi = {
   whatsapp: {
     imageAlt: "Conversación por WhatsApp con el equipo de Embarpet, con una mascota al lado",
     kicker: "Atención por WhatsApp",
-    title: <>De tu primera duda<br />al embarque,<br />todo por WhatsApp</>,
-    body: <>Un equipo especializado orienta cada decisión del viaje de tu mascota por WhatsApp, desde la primera duda hasta el día del embarque</>,
-    benefits: ["Respuesta en hasta 2 horas, en horario comercial", "Directo desde tu WhatsApp", "Orientación hasta el embarque de tu mascota"],
+    title: "De la primera duda al embarque, todo por WhatsApp",
+    body: <>Hablas con quien conoce la ruta de tu mascota, y cada decisión sobre documentos, plazos y modalidad queda clara antes de avanzar</>,
+    benefits: [["Hasta 2 horas", "para la primera respuesta, en horario comercial"], ["En tu WhatsApp", "sin descargar ninguna aplicación nueva"], ["Equipo especializado", "más de 2.000 embarques realizados"]],
   },
   comparison: {
     kicker: "Cómo elegir",
@@ -646,9 +646,9 @@ const ja: DestinationUi = {
   whatsapp: {
     imageAlt: "ペットと一緒にEmbarpetのチームとWhatsAppでやり取りする様子",
     kicker: "WhatsAppでサポート",
-    title: <>最初のご質問から<br />搭乗まで、<br />すべてWhatsAppで</>,
-    body: <>最初のご質問から搭乗日まで、専門チームがWhatsAppでペットの渡航に関するあらゆる判断をサポートします</>,
-    benefits: ["営業時間内なら2時間以内にご返信", "お使いのWhatsAppから直接", "ペットの搭乗までしっかりご案内"],
+    title: "最初のご質問から搭乗まで、すべてWhatsAppで",
+    body: <>ペットのルートを知る専門チームが対応し、書類・時期・輸送方法の判断を一つずつ明確にしてから進めます</>,
+    benefits: [["2時間以内", "営業時間内の最初のご返信"], ["いつものWhatsAppで", "新しいアプリは不要"], ["専門チーム", "2,000件以上の搭乗実績"]],
   },
   comparison: {
     kicker: "会社の選び方",

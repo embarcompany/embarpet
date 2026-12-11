@@ -687,3 +687,29 @@
 /* Risco é dor: fica em vermelho (decisão do Igor, 10/12/2026). Selo e destaque no mesmo tom dos cards. */
 .ep-us-doubt__heading .ep-us-kicker { color:#8b202b; }
 .ep-us-doubt h2 em { color:var(--ep-danger); }
+
+/* Suporte pelo WhatsApp (redesenho, 11/12/2026, pela skill impeccable):
+   título em duas linhas, texto curto, os três ganhos numa faixa de três colunas com filete
+   (sem caixas soltas) e o botão logo abaixo. A foto do celular continua apoiada no rodapé. */
+section.ep-us-support .ep-us-support__grid { grid-template-columns:minmax(280px,.8fr) minmax(0,1.2fr); align-items:center; column-gap:clamp(36px,6vw,88px); }
+section.ep-us-support .ep-us-support__visual { align-self:end; }
+section.ep-us-support .ep-us-support__copy { display:flex; flex-direction:column; align-items:flex-start; padding-block:clamp(24px,4vw,56px); }
+section.ep-us-support .ep-us-support__copy h2 { max-width:none; margin:0; text-wrap:balance; }
+section.ep-us-support .ep-us-support__copy > p:not(.ep-us-kicker) { max-width:52ch; margin:18px 0 0; }
+section.ep-us-support .ep-us-support__benefits { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; width:100%; margin:32px 0 0; padding:0; list-style:none; border-top:1px solid var(--ep-line); }
+section.ep-us-support .ep-us-support__benefits li { display:grid; grid-template-columns:auto; align-content:start; gap:4px; min-height:0; margin:0; padding:20px 20px 4px 0; border:0; border-radius:0; background:none; box-shadow:none; backdrop-filter:none; transform:none; transition:none; }
+section.ep-us-support .ep-us-support__benefits li + li { padding-left:20px; border-left:1px solid var(--ep-line); }
+section.ep-us-support .ep-us-support__benefits li:hover { background:none; box-shadow:none; transform:none; }
+section.ep-us-support .ep-us-support__benefits li svg { width:22px; height:22px; margin-bottom:8px; color:var(--ep-turq-deep); transform:none; }
+section.ep-us-support .ep-us-support__benefits strong { color:var(--ep-teal); font-size:16px; font-weight:700; letter-spacing:-.02em; line-height:1.2; }
+section.ep-us-support .ep-us-support__benefits span { color:var(--ep-muted); font-size:13px; font-weight:500; line-height:1.4; }
+section.ep-us-support .ep-us-support__copy > .ep-ds-button { margin-top:28px !important; }
+@media (max-width:900px) {
+  section.ep-us-support .ep-us-support__grid { grid-template-columns:minmax(0,1fr); }
+  section.ep-us-support .ep-us-support__copy { align-items:center; padding-block:0; text-align:center; }
+  section.ep-us-support .ep-us-support__copy h2 { max-width:18ch; }
+  section.ep-us-support .ep-us-support__benefits { grid-template-columns:minmax(0,1fr); margin-top:24px; text-align:left; }
+  section.ep-us-support .ep-us-support__benefits li { grid-template-columns:auto 1fr; column-gap:12px; padding:14px 0; }
+  section.ep-us-support .ep-us-support__benefits li + li { padding-left:0; border-left:0; border-top:1px solid var(--ep-line); }
+  section.ep-us-support .ep-us-support__benefits li svg { grid-row:span 2; margin:2px 0 0; }
+}
