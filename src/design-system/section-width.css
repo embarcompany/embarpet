@@ -1,0 +1,62 @@
+/*
+ * Largura única de seção (decisão do Igor, 11/12/2026).
+ * Todo conteúdo do site cabe na mesma coluna: 1280px no máximo, 32px de folga de cada lado
+ * no computador e 20px no celular. Nada encosta na borda da tela: faixas de foto, carrosséis
+ * e painéis com foto viram cartões dentro dessa coluna.
+ * Carregado por último para valer sobre os CSS de cada página.
+ */
+
+:root { --ep-column:min(var(--ep-content),calc(100% - 64px)); }
+@media (max-width:620px) { :root { --ep-column:calc(100% - 40px); } }
+
+/* 1. Colunas internas: mesma largura em todas as páginas (o header tem regra própria). */
+main .ep-container:not(.ep-site-nav),
+.ep-destination-lp .ep-container,
+.ep-modality-page .ep-section > .ep-container,
+main .ep-section.ep-container {
+  box-sizing:border-box;
+  width:var(--ep-column) !important;
+  max-width:none !important;
+  margin-inline:auto !important;
+  padding-inline:0 !important;
+}
+
+/* 2. Painéis com foto do Sobre: cartões na coluna, não faixas de ponta a ponta. */
+.ep-about-split-origin__grid,
+.ep-about-split-authority__grid {
+  width:var(--ep-column);
+  margin-inline:auto;
+  overflow:hidden;
+  border-radius:18px;
+}
+
+/* 3. Topo das modalidades: texto e foto alinhados à coluna; a foto vira cartão. */
+.ep-modality-hero__grid {
+  width:var(--ep-column);
+  margin-inline:auto;
+  gap:clamp(32px,5vw,72px);
+}
+.ep-modality-hero__content-wrap { padding-inline:0 !important; }
+.ep-modality-hero__visual { overflow:hidden; border-radius:18px; }
+@media (min-width:901px) {
+  .ep-modality-hero__visual { margin-block:clamp(24px,3vw,40px); }
+}
+
+/* 4. Faixas que rolam sozinhas e carrosséis: dentro da coluna, com as pontas suaves. */
+.ep-embarkation-marquee,
+.ep-us-google-reviews__tracks,
+.ep-case-carousel,
+.ep-case-canvas {
+  box-sizing:border-box;
+  width:var(--ep-column) !important;
+  max-width:none !important;
+  margin-inline:auto !important;
+  overflow:hidden;
+  border-radius:18px;
+}
+
+/* 5. Seções das modalidades tinham margem própria (6 a 10px) que empurrava a coluna. */
+.ep-modality-page > .ep-section {
+  width:100% !important;
+  margin-inline:0 !important;
+}

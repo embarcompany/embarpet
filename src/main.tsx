@@ -12,6 +12,7 @@ import "./features/modalities/modalities.css";
 import "./features/pet-luxo/pet-luxo.css";
 import "./design-system/page-background.css";
 import "./design-system/site-header.css";
+import "./design-system/section-width.css";
 import { App } from "./app/App";
 import { captureAttribution } from "./lib/attribution";
 

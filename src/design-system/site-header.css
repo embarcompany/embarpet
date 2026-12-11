@@ -56,7 +56,7 @@ body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-nav-mobil
   box-sizing:border-box;
   width:min(var(--ep-content),calc(100% - 32px));
   min-height:58px;
-  margin:8px auto 0;
+  margin:18px auto 0;
   padding-inline:22px 10px;
   border-radius:999px;
   background:var(--ep-nav-background);
@@ -66,16 +66,19 @@ body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-nav-mobil
 .ep-site-header.is-scrolled .ep-site-logo img { width:104px; }
 .ep-site-header.is-scrolled .ep-mobile-menu,
 .ep-site-header.is-scrolled .ep-mega-menu { pointer-events:auto; }
+/* A cápsula desce 18px: o menu aberto começa logo abaixo dela. */
+.ep-site-header.is-scrolled .ep-mobile-menu { top:86px; }
 
 @media (max-width:620px) {
   .ep-site-header.is-scrolled .ep-site-nav.ep-container {
     width:calc(100% - 16px);
     height:52px;
     min-height:52px;
-    margin:6px auto 0;
+    margin:12px auto 0;
     padding-inline:14px 6px;
   }
   .ep-site-header.is-scrolled .ep-site-logo img { width:78px; }
+  .ep-site-header.is-scrolled .ep-mobile-menu { top:72px; }
 }
 
 /* PetLuxo: cápsula preta com filete dourado. */
@@ -96,3 +99,7 @@ body:has(.ep-petluxo-page) .ep-site-header.is-scrolled .ep-site-nav {
 @media (min-width:901px) and (min-height:680px) {
   .ep-site-header + main > .ep-us-hero { height:calc(100svh - 72px + var(--ep-header-h)); }
 }
+
+/* "hidden" no invólucro da página prendia o header (deixa de acompanhar a rolagem).
+   "clip" corta o que vaza para os lados do mesmo jeito, sem prender o header. */
+.ep-about-page-v2 { overflow-x:clip !important; overflow-y:visible !important; }
