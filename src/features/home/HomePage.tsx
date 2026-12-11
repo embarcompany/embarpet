@@ -11,6 +11,7 @@ import { trackConversionEvent } from "../../lib/analytics";
 import { DEFAULT_EMBARPET_WHATSAPP, openWhatsApp } from "../../lib/whatsapp";
 import { HeroRouteStarter } from "../../components/ui/hero-route-starter";
 import { CaseDragCards } from "../../components/ui/case-drag-cards";
+import { partnerCases } from "./partners";
 import { countryFlagSvg } from "../../lib/country-flag";
 import { AnalysisModal } from "../../components/ui/analysis-modal";
 import { AnalysisButton, InternalLink } from "../../components/ui/buttons";
@@ -266,9 +267,10 @@ export default function EmbarpetHome({ isLp = false }: { isLp?: boolean }) {
 
     <section className="ep-home-cases" id="historias"><CaseDragCards cases={[
       { id:"leandro-hassum", title:"Leandro Hassum", subtitle:c.cases["leandro-hassum"].subtitle, instagramHandle:"@leandrohassum", instagramUrl:"https://www.instagram.com/leandrohassum/", imageSrc:"/case-leandro-hassum.webp", imageAlt:c.cases["leandro-hassum"].imageAlt },
-      { id:"talles-magno", title:"Talles Magno", subtitle:c.cases["talles-magno"].subtitle, instagramHandle:"@talles_magno", instagramUrl:"https://www.instagram.com/talles_magno/", imageSrc:"/case-talles-magno.jpg", imageAlt:c.cases["talles-magno"].imageAlt },
       { id:"kiliquinha", title:"Kiliquinha", subtitle:c.cases["kiliquinha"].subtitle, instagramHandle:"@kiliquinha", instagramUrl:"https://www.instagram.com/kiliquinha/", imageSrc:images.service, videoSrc:"/case-kiliquinha-preview-5s.mp4", previewWebmSrc:"/case-kiliquinha-preview-5s.webm", fullVideoSrc:"/case-kiliquinha-540.mp4", imageAlt:c.cases["kiliquinha"].imageAlt },
+      { id:"talles-magno", title:"Talles Magno", subtitle:c.cases["talles-magno"].subtitle, instagramHandle:"@talles_magno", instagramUrl:"https://www.instagram.com/talles_magno/", imageSrc:"/case-talles-magno.jpg", imageAlt:c.cases["talles-magno"].imageAlt },
       { id:"renato-paiva", title:"Renato Paiva", subtitle:c.cases["renato-paiva"].subtitle, instagramHandle:"@renatopaiva009", instagramUrl:"https://www.instagram.com/renatopaiva009/", imageSrc:"/case-renato-paiva.jpeg", imageAlt:c.cases["renato-paiva"].imageAlt },
+      ...partnerCases(contentLocale(locale)),
     ]} showProof={false} /></section>
 
     <PetLuxoSection />

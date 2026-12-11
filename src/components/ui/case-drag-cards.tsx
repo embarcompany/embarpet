@@ -26,6 +26,14 @@ type Position = { x: number; y: number };
 // Margem inicial considera a rotação dos cartões; eles já nascem inteiros dentro do canvas.
 const positions: Position[] = [{ x: 7, y: 9 }, { x: 9, y: 48 }, { x: 74, y: 9 }, { x: 71, y: 48 }, { x: 17, y: 60 }];
 const rotations = [-7, 5, 7, -5, 3];
+// Com mais de 5 cartões (home com as parcerias, 11/12/2026): três faixas de cada lado do texto central,
+// alternando esquerda e direita. Os primeiros da lista ficam por cima da pilha.
+const manyPositions: Position[] = [
+  { x: 4, y: 6 }, { x: 77, y: 6 }, { x: 5, y: 61 }, { x: 76, y: 61 }, { x: 15, y: 34 }, { x: 68, y: 34 },
+  { x: 29, y: 3 }, { x: 53, y: 3 }, { x: 29, y: 62 }, { x: 53, y: 62 }, { x: 17, y: 4 }, { x: 65, y: 4 },
+  { x: 17, y: 62 }, { x: 65, y: 62 }, { x: 3, y: 34 }, { x: 77, y: 34 },
+];
+const manyRotations = [-6, 5, 4, -5, 3, -3, 6, -4, -5, 4, 5, -6, -3, 3, -4, 5];
 
 function CaseVideo({ item, unmuted, loop = false }: { item: CaseCard; unmuted: boolean; loop?: boolean }) {
   const useFullVideo = unmuted && Boolean(item.fullVideoSrc);
@@ -38,6 +46,9 @@ function CaseVideo({ item, unmuted, loop = false }: { item: CaseCard; unmuted: b
 
 export function CaseDragCards({ cases, showProof = true }: { cases: CaseCard[]; showProof?: boolean }) {
   const c = casesCopy[contentLocale(useLocale().locale)];
+  const many = cases.length > positions.length;
+  const layout = many ? manyPositions : positions;
+  const tilts = many ? manyRotations : rotations;
   // Começa igual no servidor e no cliente; o media query só atualiza após hidratar.
   const [isMobile, setIsMobile] = useState(false);
   const [mobileIndex, setMobileIndex] = useState(0);
@@ -85,7 +96,7 @@ export function CaseDragCards({ cases, showProof = true }: { cases: CaseCard[]; 
     let xPixels = Math.max(inset, Math.min(bounds.width - card.width - inset, event.clientX - bounds.left - card.width / 2));
     let yPixels = Math.max(inset, Math.min(bounds.height - card.height - inset, event.clientY - bounds.top - card.height / 2));
     const caseIndex = cases.findIndex((caseItem) => caseItem.id === item.id);
-    const startsOnLeft = (positions[caseIndex]?.x ?? 50) < 50;
+    const startsOnLeft = (layout[caseIndex]?.x ?? 50) < 50;
     const centerGap = 30;
     if (startsOnLeft) xPixels = Math.min(xPixels, Math.max(inset, bounds.width / 2 - centerGap - card.width));
     else xPixels = Math.max(xPixels, Math.min(bounds.width - card.width - inset, bounds.width / 2 + centerGap));
@@ -164,7 +175,7 @@ export function CaseDragCards({ cases, showProof = true }: { cases: CaseCard[]; 
     </div>
     <div className="ep-case-canvas" ref={areaRef} aria-label={c.canvas}>
       <div className="ep-case-canvas__center">{showProof ? <div className="ep-case-canvas__proof"><p className="ep-eyebrow"><strong>+2.000</strong> {c.trips}</p><span className="ep-case-google"><img loading="lazy" decoding="async" src="/logo-google.svg" alt="Google" /><b>4,9</b><span aria-label={c.rating}><Star size={9} fill="currentColor" /><Star size={9} fill="currentColor" /><Star size={9} fill="currentColor" /><Star size={9} fill="currentColor" /><Star size={9} fill="currentColor" /></span></span></div> : null}<h2>{c.titleA}<br />{c.titleB}</h2><p>{c.drag}</p><InternalLink href={INSTAGRAM} external>{c.more}</InternalLink></div>
-      {cases.map((item, index) => { const position = currentPositions[item.id] ?? positions[index]; return <article ref={(node) => { cardRefs.current[item.id] = node; }} data-case-id={item.id} className={`ep-case-card${active === item.id ? " is-active" : ""}${keyboardNav && currentIndex === index ? " is-current" : ""}`} key={item.id} tabIndex={0} aria-label={`${item.title}, ${item.subtitle.replace(" → ", ` ${c.to} `)}, ${index + 1} ${c.of} ${cases.length}`} onKeyDown={(event) => onCardKeyDown(event, index)} onFocus={(event) => { if (event.target === event.currentTarget) { setCurrentIndex(index); setTopCard(item.id); } }} style={{ left: `${position.x}%`, top: `${position.y}%`, "--ep-case-rotation": `${rotations[index]}deg`, zIndex: topCard === item.id ? 20 : index + 1 } as CSSProperties} onPointerDown={(event) => { setKeyboardNav(false); setCurrentIndex(index); startDrag(event, item); }} onPointerMove={(event) => active === item.id && moveCard(event, item)} onPointerUp={() => setActive(null)} onPointerCancel={() => setActive(null)}>
+      {cases.map((item, index) => { const position = currentPositions[item.id] ?? layout[index]; return <article ref={(node) => { cardRefs.current[item.id] = node; }} data-case-id={item.id} className={`ep-case-card${active === item.id ? " is-active" : ""}${keyboardNav && currentIndex === index ? " is-current" : ""}`} key={item.id} tabIndex={0} aria-label={`${item.title}, ${item.subtitle.replace(" → ", ` ${c.to} `)}, ${index + 1} ${c.of} ${cases.length}`} onKeyDown={(event) => onCardKeyDown(event, index)} onFocus={(event) => { if (event.target === event.currentTarget) { setCurrentIndex(index); setTopCard(item.id); } }} style={{ left: `${position.x}%`, top: `${position.y}%`, "--ep-case-rotation": `${tilts[index]}deg`, zIndex: topCard === item.id ? 20 : many ? cases.length - index : index + 1 } as CSSProperties} onPointerDown={(event) => { setKeyboardNav(false); setCurrentIndex(index); startDrag(event, item); }} onPointerMove={(event) => active === item.id && moveCard(event, item)} onPointerUp={() => setActive(null)} onPointerCancel={() => setActive(null)}>
         {item.videoSrc && loadedVideos[item.id] ? <CaseVideo item={item} unmuted={Boolean(unmutedVideos[item.id])} loop /> : <img className="ep-case-card__image" src={item.imageSrc} alt={item.imageAlt} draggable={false} loading="lazy" decoding="async" />}{item.videoSrc ? <button type="button" className="ep-case-card__sound" onPointerDown={(event) => event.stopPropagation()} onClick={() => toggleVideoSound(item)}>{unmutedVideos[item.id] ? <VolumeX size={12} /> : <Volume2 size={12} />}{unmutedVideos[item.id] ? c.mute : c.unmute}</button> : null}<span><b>{item.title}</b><small>{routeLabel(item.subtitle, c.to)}</small>{item.instagramHandle && item.instagramUrl ? <a className="ep-case-card__instagram" href={item.instagramUrl} target="_blank" rel="noreferrer" onPointerDown={(event) => event.stopPropagation()}><span className="ep-case-card__instagram-icon" aria-hidden="true" />{item.instagramHandle}</a> : null}</span>
       </article>; })}
     </div>

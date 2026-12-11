@@ -2173,3 +2173,10 @@ main.ep-home-main p { text-wrap:pretty; }
 .ep-embarkation-marquee__toggle:focus-visible { outline:3px solid var(--ep-turq-deep); outline-offset:2px; }
 @media (max-width:620px) { .ep-embarkation-marquee__toggle { bottom:16px; width:36px; height:36px; } }
 
+
+
+/* Histórias com as parcerias (11/12/2026): 15 cartões no celular. As bolinhas ficam mais juntas
+   para caber na largura da tela (335px), mantendo 44px de altura de toque. */
+.ep-case-carousel__pagination:has(button:nth-child(9)) button { width:21px; }
+.ep-case-carousel__pagination:has(button:nth-child(9)) button.is-active { width:32px; }
+.ep-case-carousel__pagination:has(button:nth-child(9)) button.is-active::before { width:18px; }
