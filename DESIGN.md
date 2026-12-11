@@ -194,13 +194,14 @@ Uma paleta fria e limpa, ancorada no petróleo e iluminada por turquesa e lima, 
 **Character:** Uma família geométrica e amigável usada em tudo. A hierarquia vem do tamanho, do peso 700 e do tracking negativo, nunca de uma segunda fonte.
 
 ### Hierarchy
-- **Display** (700, clamp 56 a 66px, entrelinha 0,98): só o H1 do topo de cada página. Frase curta, com a parte final em Turquesa de Texto.
-- **Headline** (700, clamp 40 a 48px, entrelinha 1,02): o título de cada seção, com `text-wrap: balance`.
-- **Title** (700, clamp 22 a 26px): títulos de cards grandes e blocos.
-- **Title Small** (700, clamp 17 a 20px): títulos de cards de modalidade, passos e itens de lista.
-- **Lead** (400, clamp 17 a 21px, entrelinha 1,55): subtítulo do topo.
-- **Body** (400, 16px, entrelinha 1,55, máximo 62ch): parágrafos. No celular cai para 14px.
-- **Label** (600, 12px): selos de seção (texto puro, sem caixa) acima dos títulos e microtextos de prova.
+Escala única, um tamanho por papel, que cresce de forma contínua do celular (390px) ao computador (1440px). Os valores ficam em `src/design-system/type-scale.css` (tokens `--ep-type-*`), carregado por último e em camada própria. Nenhuma seção define tamanho de título ou subtítulo por conta própria.
+- **Display** (700, 36 a 60px, entrelinha 1,0): só o H1 do topo de cada página. Na home, em tela baixa (até 880px de altura), encolhe até 6,3vh para o botão de análise caber.
+- **Headline** (700, 30 a 44px, entrelinha 1,08): o título de cada seção (H2), inclusive o bloco final.
+- **Title** (700, 18 a 20px, entrelinha 1,25): todo título de cartão, passo ou item (H3).
+- **Lead** (400, 17 a 19px, entrelinha 1,5): subtítulo do topo.
+- **Subtitle** (400, 16 a 17px, entrelinha 1,55): o texto logo abaixo do título de seção.
+- **Card text** (400, 14 a 15px, entrelinha 1,5): o texto logo abaixo do título de cartão.
+- **Label** (700, 12px): selos de seção acima dos títulos.
 
 ### Named Rules
 **The Color Highlight Rule (Regra do Destaque em Cor).** Destaque dentro de título é só cor de texto (Turquesa de Texto ou lima sobre escuro). Nunca marca-texto, fundo ou sublinhado.
