@@ -201,7 +201,7 @@ Escala única, um tamanho por papel, que cresce de forma contínua do celular (3
 - **Lead** (400, 17 a 19px, entrelinha 1,5): subtítulo do topo.
 - **Subtitle** (400, 16 a 17px, entrelinha 1,55): o texto logo abaixo do título de seção.
 - **Card text** (400, 14 a 15px, entrelinha 1,5): o texto logo abaixo do título de cartão.
-- **Label** (700, 12px): selos de seção acima dos títulos.
+- **Label** (700, 12px): só rótulos de cartão acima de um H3 (Etapa 01, Nossa missão). Título do topo e de seção não levam selo acima (decisão de 11/12/2026).
 
 ### Named Rules
 **The Color Highlight Rule (Regra do Destaque em Cor).** Destaque dentro de título é só cor de texto (Turquesa de Texto ou lima sobre escuro). Nunca marca-texto, fundo ou sublinhado.

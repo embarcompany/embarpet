@@ -94,3 +94,16 @@ main :is(.ep-eyebrow, .ep-us-kicker, [class*="__eyebrow"], [class*="__kicker"]) 
   main .ep-conversion-hero h1 + p { font-size: var(--ep-type-subtitle) !important; }
 }
 }
+
+/*
+  Sem selo acima do título (pedido do Igor, 11/12/2026, recomendação do Impeccable).
+  O título de seção e o do topo falam sozinhos. Ficam de fora:
+  - os rótulos de cartão acima de um H3 (Etapa 01, Nossa missão), que carregam informação;
+  - a nota do Google com o logo, que é prova e não selo;
+  - o "+2.000 embarques realizados", que não fica acima de título;
+  - os rótulos de etapa do formulário de análise.
+*/
+main :is(.ep-eyebrow, .ep-us-kicker:not(.ep-us-google-reviews__trust), .ep-thank-you-hero__eyebrow):has(+ :is(h1, h2)),
+.ep-home-final :is(.ep-eyebrow, .ep-us-kicker):has(+ h2) {
+  display: none !important;
+}
