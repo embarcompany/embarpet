@@ -107,3 +107,16 @@ main :is(.ep-eyebrow, .ep-us-kicker:not(.ep-us-google-reviews__trust), .ep-thank
 .ep-home-final :is(.ep-eyebrow, .ep-us-kicker):has(+ h2) {
   display: none !important;
 }
+
+/*
+  Subtítulo sem negrito (pedido do Igor, 11/12/2026). O destaque da seção é a cor no fim do título;
+  negrito no subtítulo cria um segundo ponto de atenção e picota a frase.
+  Exceção: a prova concreta do bloco de autoridade (mais de 2.000 embarques, membro da IPATA e da IATA).
+*/
+@layer ep-type-scale {
+  main :is(h1, h2) ~ p :is(strong, b):not(.ep-us-authority *),
+  .ep-home-final h2 ~ p :is(strong, b) {
+    font-weight: inherit !important;
+    color: inherit !important;
+  }
+}
