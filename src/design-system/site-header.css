@@ -95,10 +95,10 @@ body:has(.ep-petluxo-page) .ep-site-header.is-scrolled .ep-site-nav {
   .ep-site-header .ep-site-nav { transition:none; }
 }
 
-/* Topos com altura mínima e texto centralizado: a borda do header soma por fora da altura,
-   para o conteúdo ficar exatamente onde estava. */
+/* Topos com altura de uma tela: o espaço do menu conta dentro da altura, então a hero ocupa
+   exatamente uma tela e o conteúdo fica centralizado no espaço abaixo do menu. */
 .ep-site-header + main > .ep-conversion-hero,
-.ep-site-header + main > .ep-modality-hero { box-sizing:content-box; }
+.ep-site-header + main > .ep-modality-hero { box-sizing:border-box; }
 /* Destinos: o topo ocupa a tela inteira; a altura dele ganha a do header. */
 @media (min-width:901px) and (min-height:680px) {
   .ep-site-header + main > .ep-us-hero { height:calc(100svh - 72px + var(--ep-header-h)); }
@@ -107,3 +107,15 @@ body:has(.ep-petluxo-page) .ep-site-header.is-scrolled .ep-site-nav {
 /* "hidden" no invólucro da página prendia o header (deixa de acompanhar a rolagem).
    "clip" corta o que vaza para os lados do mesmo jeito, sem prender o header. */
 .ep-about-page-v2 { overflow-x:clip !important; overflow-y:visible !important; }
+
+/* Home em telas baixas (notebook 1366x768, 1280x720): título e espaços um pouco menores,
+   para o botão da análise caber com folga na primeira tela. */
+@media (min-width:901px) and (max-height:880px) {
+  .ep-conversion-hero .ep-title-xl { font-size:min(57px,6.3vh); }
+  .ep-conversion-hero .ep-hero-route-intro { margin-top:12px; }
+  .ep-conversion-hero .ep-conversion-hero__form { margin-top:18px; }
+  .ep-conversion-hero .ep-hero-route-starter { gap:8px; }
+}
+
+/* Botão da hero da home: cantos de 12px, iguais aos campos de origem e destino (pedido do Igor). */
+.ep-conversion-hero .ep-hero-route-starter__submit { border-radius:12px; }
