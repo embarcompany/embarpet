@@ -77,3 +77,14 @@ main .ep-section.ep-container {
 /* 7. Histórias de quem confiou: container sem linha em volta (pedido do Igor, 11/12/2026). */
 .ep-case-canvas,
 .ep-case-carousel { border:0 !important; box-shadow:none !important; }
+
+/* 8. Bloco final (CTA): o painel mantém a largura da coluna, mas precisa de respiro interno.
+   A regra de largura única zerava o padding lateral do .ep-container e o texto encostava na borda. */
+main .ep-home-final .ep-container.ep-home-final__panel,
+.ep-home-final .ep-home-final__panel {
+  padding:clamp(44px,5.5vw,72px) clamp(28px,5.5vw,80px) !important;
+}
+@media (max-width:620px) {
+  main .ep-home-final .ep-container.ep-home-final__panel,
+  .ep-home-final .ep-home-final__panel { padding:36px 24px !important; }
+}
