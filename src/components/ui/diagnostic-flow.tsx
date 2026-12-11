@@ -831,7 +831,7 @@ export function DiagnosticFlow({
           <p className="ep-flow-kicker">Sobre a viagem</p>
           <h2 className="ep-flow-title">Para onde <em>vocês vão?</em></h2>
           <p className="ep-flow-intro">
-            A rota e o prazo já ajudam a abrir a conversa certa.
+            A rota e o prazo já ajudam a abrir a conversa certa
           </p>
           {route.origin && route.destination && !hasValidInternationalRoute() ? (
             <p className="ep-flow-international-notice" role="alert">

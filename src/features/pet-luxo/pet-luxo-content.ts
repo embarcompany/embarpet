@@ -58,13 +58,13 @@ export const petLuxoContent: Record<ContentLocale, PetLuxoContent> = {
       eyebrow: "Acompanhamento especializado",
       titleLead: "Alguém acompanha o seu pet",
       titleHighlight: "como você acompanharia",
-      copy: "No PetLuxo, um consultor coordena a viagem do seu pet e está com ele nos marcos combinados, do planejamento ao encontro com a família.",
+      copy: "No PetLuxo, um consultor coordena a viagem do seu pet e está com ele nos marcos combinados, do planejamento ao encontro com a família",
       heroFacts: ["Consultor dedicado", "Coordenação ponta a ponta", "Elegibilidade condicionada à análise"],
     },
     pain: {
       eyebrow: "Antes de decidir",
       title: "Delegar a jornada não pode significar perder a presença",
-      copy: "Quando a família não pode acompanhar o pet no mesmo voo, a maior ansiedade não é documental. É não saber quem está com ele em cada etapa, ou sentir que ele virou apenas mais uma caixa dentro de uma operação.",
+      copy: "Quando a família não pode acompanhar o pet no mesmo voo, a maior ansiedade não é documental. É não saber quem está com ele em cada etapa, ou sentir que ele virou apenas mais uma caixa dentro de uma operação",
       points: [
         "Medo de o pet ficar sem uma pessoa de referência durante a viagem",
         "Insegurança sobre o que acontece entre a coleta e o embarque",
@@ -74,7 +74,7 @@ export const petLuxoContent: Record<ContentLocale, PetLuxoContent> = {
     process: {
       eyebrow: "Como funciona o acompanhamento",
       title: "Presença combinada em cada etapa da jornada",
-      copy: "O consultor não substitui a documentação e a operação já validadas, ele soma presença física nos marcos que mais geram ansiedade à distância.",
+      copy: "O consultor não substitui a documentação e a operação já validadas, ele soma presença física nos marcos que mais geram ansiedade à distância",
       steps: [
         { number: "01", title: "Planejamento individual", copy: "Uma leitura própria da rota, do pet e da rotina da família antes de qualquer coleta." },
         { number: "02", title: "Presença especializada", copy: "O consultor está com o pet nos marcos definidos na análise, como a coleta e o check-in." },
@@ -84,7 +84,7 @@ export const petLuxoContent: Record<ContentLocale, PetLuxoContent> = {
     eligibility: {
       eyebrow: "Para quem é",
       title: "Feito para famílias que não podem ir no mesmo voo",
-      copy: "O PetLuxo é indicado hoje para pets de porte pequeno e depende da leitura da rota, da companhia aérea e da análise do caso. Não é a modalidade padrão de embarque. É um serviço adicional de acompanhamento.",
+      copy: "O PetLuxo é indicado hoje para pets de porte pequeno e depende da leitura da rota, da companhia aérea e da análise do caso. Não é a modalidade padrão de embarque. É um serviço adicional de acompanhamento",
       points: [
         "Pets de porte pequeno, conforme critérios avaliados na análise",
         "Rota e companhia aérea confirmadas na análise do caso",
@@ -108,13 +108,13 @@ export const petLuxoContent: Record<ContentLocale, PetLuxoContent> = {
       eyebrow: "Specialist accompaniment",
       titleLead: "Someone stays with your pet",
       titleHighlight: "the way you would",
-      copy: "With PetLuxo, a consultant coordinates your pet's trip and is with them at the agreed milestones, from planning to the reunion with your family.",
+      copy: "With PetLuxo, a consultant coordinates your pet's trip and is with them at the agreed milestones, from planning to the reunion with your family",
       heroFacts: ["Dedicated consultant", "End-to-end coordination", "Eligibility subject to assessment"],
     },
     pain: {
       eyebrow: "Before you decide",
       title: "Handing over the journey should not mean losing presence",
-      copy: "When the family cannot travel on the same flight as their pet, the biggest worry is not the paperwork. It is not knowing who is with them at each stage, or feeling they have become just another crate in an operation.",
+      copy: "When the family cannot travel on the same flight as their pet, the biggest worry is not the paperwork. It is not knowing who is with them at each stage, or feeling they have become just another crate in an operation",
       points: [
         "Fear that your pet will have no familiar person to rely on during the trip",
         "Uncertainty about what happens between pickup and boarding",
@@ -124,7 +124,7 @@ export const petLuxoContent: Record<ContentLocale, PetLuxoContent> = {
     process: {
       eyebrow: "How the accompaniment works",
       title: "Agreed presence at every stage of the journey",
-      copy: "The consultant does not replace the documentation and logistics already validated. They add physical presence at the milestones that cause the most worry from a distance.",
+      copy: "The consultant does not replace the documentation and logistics already validated. They add physical presence at the milestones that cause the most worry from a distance",
       steps: [
         { number: "01", title: "Individual planning", copy: "A dedicated review of the route, your pet and your family's routine before any pickup." },
         { number: "02", title: "Specialist presence", copy: "The consultant is with your pet at the milestones set in the assessment, such as pickup and check-in." },
@@ -134,7 +134,7 @@ export const petLuxoContent: Record<ContentLocale, PetLuxoContent> = {
     eligibility: {
       eyebrow: "Who it is for",
       title: "Made for families who cannot take the same flight",
-      copy: "PetLuxo is currently suited to small pets and depends on the route, the airline and the assessment of your case. It is not the standard way to fly. It is an additional accompaniment service.",
+      copy: "PetLuxo is currently suited to small pets and depends on the route, the airline and the assessment of your case. It is not the standard way to fly. It is an additional accompaniment service",
       points: [
         "Small pets, according to criteria reviewed in the assessment",
         "Route and airline confirmed in the assessment of your case",
@@ -158,13 +158,13 @@ export const petLuxoContent: Record<ContentLocale, PetLuxoContent> = {
       eyebrow: "Acompañamiento especializado",
       titleLead: "Alguien acompaña a tu mascota",
       titleHighlight: "como lo harías tú",
-      copy: "Con PetLuxo, un consultor coordina el viaje de tu mascota y está con ella en los momentos acordados, de la planificación al reencuentro con la familia.",
+      copy: "Con PetLuxo, un consultor coordina el viaje de tu mascota y está con ella en los momentos acordados, de la planificación al reencuentro con la familia",
       heroFacts: ["Consultor dedicado", "Coordinación de principio a fin", "Elegibilidad sujeta a evaluación"],
     },
     pain: {
       eyebrow: "Antes de decidir",
       title: "Delegar el viaje no tiene por qué significar perder la presencia",
-      copy: "Cuando la familia no puede acompañar a su mascota en el mismo vuelo, la mayor preocupación no es la documentación. Es no saber quién está con ella en cada etapa, o sentir que se ha convertido en una caja más dentro de una operación.",
+      copy: "Cuando la familia no puede acompañar a su mascota en el mismo vuelo, la mayor preocupación no es la documentación. Es no saber quién está con ella en cada etapa, o sentir que se ha convertido en una caja más dentro de una operación",
       points: [
         "Miedo a que tu mascota se quede sin una persona de referencia durante el viaje",
         "Incertidumbre sobre lo que ocurre entre la recogida y el embarque",
@@ -174,7 +174,7 @@ export const petLuxoContent: Record<ContentLocale, PetLuxoContent> = {
     process: {
       eyebrow: "Cómo funciona el acompañamiento",
       title: "Presencia acordada en cada etapa del viaje",
-      copy: "El consultor no sustituye la documentación ni la operación ya validadas: suma presencia física en los momentos que más preocupan a distancia.",
+      copy: "El consultor no sustituye la documentación ni la operación ya validadas: suma presencia física en los momentos que más preocupan a distancia",
       steps: [
         { number: "01", title: "Planificación individual", copy: "Un análisis propio de la ruta, de la mascota y de la rutina de la familia antes de cualquier recogida." },
         { number: "02", title: "Presencia especializada", copy: "El consultor está con la mascota en los momentos definidos en la evaluación, como la recogida y el check-in." },
@@ -184,7 +184,7 @@ export const petLuxoContent: Record<ContentLocale, PetLuxoContent> = {
     eligibility: {
       eyebrow: "Para quién es",
       title: "Pensado para familias que no pueden ir en el mismo vuelo",
-      copy: "Hoy PetLuxo está indicado para mascotas de tamaño pequeño y depende de la ruta, de la aerolínea y de la evaluación del caso. No es la modalidad estándar de embarque. Es un servicio adicional de acompañamiento.",
+      copy: "Hoy PetLuxo está indicado para mascotas de tamaño pequeño y depende de la ruta, de la aerolínea y de la evaluación del caso. No es la modalidad estándar de embarque. Es un servicio adicional de acompañamiento",
       points: [
         "Mascotas de tamaño pequeño, según los criterios revisados en la evaluación",
         "Ruta y aerolínea confirmadas en la evaluación del caso",
@@ -208,13 +208,13 @@ export const petLuxoContent: Record<ContentLocale, PetLuxoContent> = {
       eyebrow: "専任スタッフによる同行",
       titleLead: "あなたと同じように、",
       titleHighlight: "ペットに寄り添う人がいます",
-      copy: "PetLuxoでは、コンサルタントがペットの渡航を調整し、計画からご家族との再会まで、決めた節目でペットに付き添います。",
+      copy: "PetLuxoでは、コンサルタントがペットの渡航を調整し、計画からご家族との再会まで、決めた節目でペットに付き添います",
       heroFacts: ["専任コンサルタント", "最初から最後まで一貫した調整", "対象可否は個別の確認で判断"],
     },
     pain: {
       eyebrow: "ご検討の前に",
       title: "任せることは、そばにいないことではありません",
-      copy: "ご家族がペットと同じ便に乗れないとき、いちばんの不安は書類ではありません。各段階で誰がそばにいるのか分からないこと、そして大きなオペレーションの中で「ただの荷物」になってしまうのではという気持ちです。",
+      copy: "ご家族がペットと同じ便に乗れないとき、いちばんの不安は書類ではありません。各段階で誰がそばにいるのか分からないこと、そして大きなオペレーションの中で「ただの荷物」になってしまうのではという気持ちです",
       points: [
         "渡航中、ペットが頼れる人のいない状態になるのではという不安",
         "引き取りから搭乗までの間に何が起きるのか分からない心配",
@@ -224,7 +224,7 @@ export const petLuxoContent: Record<ContentLocale, PetLuxoContent> = {
     process: {
       eyebrow: "同行サービスの流れ",
       title: "渡航の各段階で、事前に決めた形でそばにいます",
-      copy: "コンサルタントは、確認済みの書類手続きや輸送手配に代わるものではありません。離れていると特に不安を感じやすい節目に、実際に付き添う役割を担います。",
+      copy: "コンサルタントは、確認済みの書類手続きや輸送手配に代わるものではありません。離れていると特に不安を感じやすい節目に、実際に付き添う役割を担います",
       steps: [
         { number: "01", title: "個別の計画", copy: "引き取りの前に、ルート、ペットの様子、ご家族の生活リズムを個別に確認します。" },
         { number: "02", title: "専門スタッフの同行", copy: "引き取りやチェックインなど、確認の際に決めた節目でコンサルタントがペットに付き添います。" },
@@ -234,7 +234,7 @@ export const petLuxoContent: Record<ContentLocale, PetLuxoContent> = {
     eligibility: {
       eyebrow: "対象となる方",
       title: "ペットと同じ便に乗れないご家族のためのサービスです",
-      copy: "PetLuxoは現在、小型のペットを対象としており、ルート、航空会社、ケースの確認結果によって提供可否が決まります。標準の輸送方法ではなく、追加の同行サービスです。",
+      copy: "PetLuxoは現在、小型のペットを対象としており、ルート、航空会社、ケースの確認結果によって提供可否が決まります。標準の輸送方法ではなく、追加の同行サービスです",
       points: [
         "確認時の基準を満たす小型のペット",
         "ケースの確認で、ルートと航空会社が確定していること",
@@ -264,7 +264,7 @@ export const petLuxoUi: Record<ContentLocale, PetLuxoUi> = {
     authority: { eyebrow: "Experiência comprovada", title: "Decisões mais seguras começam com quem vive a operação", tripsValue: "+2.000", tripsLabel: "embarques realizados", ratingValue: "4,9", ratingLabel: "avaliação no Google", membership: "Membro IPATA e IATA" },
     casesSection: { eyebrow: "Clientes Embarpet", title: "Famílias que já confiaram a viagem do pet à Embarpet" },
     faqSection: { eyebrow: "Dúvidas sobre o PetLuxo", title: "Respostas antes de decidir" },
-    final: { eyebrow: "Próximo passo", titleLead: "Conte a sua rota. A elegibilidade do PetLuxo", titleHighlight: "começa pela análise", copy: "Em poucos passos, reunimos as informações que ajudam a avaliar se o PetLuxo faz sentido para o seu pet e a sua viagem." },
+    final: { eyebrow: "Próximo passo", titleLead: "A elegibilidade do PetLuxo", titleHighlight: "começa pela análise da sua rota", copy: "Em poucos passos, reunimos as informações que ajudam a avaliar se o PetLuxo faz sentido para o seu pet e a sua viagem" },
   },
   en: {
     pageNavigation: { why: "Why use a consultant", how: "How it works", eligibility: "Eligibility" },
@@ -274,7 +274,7 @@ export const petLuxoUi: Record<ContentLocale, PetLuxoUi> = {
     authority: { eyebrow: "Proven experience", title: "Safer decisions start with the people who run the operation", tripsValue: "+2,000", tripsLabel: "pet trips completed", ratingValue: "4.9", ratingLabel: "Google rating", membership: "IPATA and IATA member" },
     casesSection: { eyebrow: "Embarpet clients", title: "Families who have trusted Embarpet with their pet's trip" },
     faqSection: { eyebrow: "Questions about PetLuxo", title: "Answers before you decide" },
-    final: { eyebrow: "Next step", titleLead: "Tell us your route. PetLuxo eligibility", titleHighlight: "starts with the assessment", copy: "In a few steps, we gather the information that helps us assess whether PetLuxo is right for your pet and your trip." },
+    final: { eyebrow: "Next step", titleLead: "PetLuxo eligibility", titleHighlight: "starts with assessing your route", copy: "In a few steps, we gather the information that helps us assess whether PetLuxo is right for your pet and your trip" },
   },
   es: {
     pageNavigation: { why: "Por qué delegar en un consultor", how: "Cómo funciona", eligibility: "Elegibilidad" },
@@ -284,7 +284,7 @@ export const petLuxoUi: Record<ContentLocale, PetLuxoUi> = {
     authority: { eyebrow: "Experiencia comprobada", title: "Las decisiones más seguras empiezan con quien vive la operación", tripsValue: "+2.000", tripsLabel: "embarques realizados", ratingValue: "4,9", ratingLabel: "valoración en Google", membership: "Miembro de IPATA e IATA" },
     casesSection: { eyebrow: "Clientes de Embarpet", title: "Familias que ya confiaron el viaje de su mascota a Embarpet" },
     faqSection: { eyebrow: "Dudas sobre PetLuxo", title: "Respuestas antes de decidir" },
-    final: { eyebrow: "Próximo paso", titleLead: "Cuéntanos tu ruta. La elegibilidad de PetLuxo", titleHighlight: "empieza por la evaluación", copy: "En pocos pasos, reunimos la información que ayuda a evaluar si PetLuxo tiene sentido para tu mascota y tu viaje." },
+    final: { eyebrow: "Próximo paso", titleLead: "La elegibilidad de PetLuxo", titleHighlight: "empieza por la evaluación de tu ruta", copy: "En pocos pasos, reunimos la información que ayuda a evaluar si PetLuxo tiene sentido para tu mascota y tu viaje" },
   },
   ja: {
     pageNavigation: { why: "コンサルタントに任せる理由", how: "流れ", eligibility: "対象条件" },
@@ -294,6 +294,6 @@ export const petLuxoUi: Record<ContentLocale, PetLuxoUi> = {
     authority: { eyebrow: "確かな実績", title: "安心できる判断は、現場を知る人から始まります", tripsValue: "+2,000", tripsLabel: "件の渡航実績", ratingValue: "4.9", ratingLabel: "Google評価", membership: "IPATA・IATA会員" },
     casesSection: { eyebrow: "Embarpetのお客様", title: "ペットの渡航をEmbarpetに任せたご家族" },
     faqSection: { eyebrow: "PetLuxoについてのご質問", title: "ご検討の前にお答えします" },
-    final: { eyebrow: "次のステップ", titleLead: "ルートを教えてください。PetLuxoの対象可否は", titleHighlight: "ケースの確認から始まります", copy: "いくつかの質問にお答えいただくだけで、PetLuxoがペットと渡航計画に合うかを判断するための情報をお預かりします。" },
+    final: { eyebrow: "次のステップ", titleLead: "PetLuxoの対象可否は", titleHighlight: "ルートの確認から始まります", copy: "いくつかの質問にお答えいただくだけで、PetLuxoがペットと渡航計画に合うかを判断するための情報をお預かりします" },
   },
 };

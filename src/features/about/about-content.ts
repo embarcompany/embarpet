@@ -146,10 +146,10 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
     },
     hero: {
       ariaLabel: "Apresentação institucional da Embarpet",
-      titleLead: "Mais do que transportar animais.",
+      titleLead: "Mais do que transportar animais,",
       titleSeparator: " ",
-      titleHighlight: "Conectamos famílias pelo mundo",
-      copy: "Segurança veterinária e logística aérea internacional para o seu pet viajar em paz ao seu lado.",
+      titleHighlight: "conectamos famílias pelo mundo",
+      copy: "Segurança veterinária e logística aérea internacional para o seu pet viajar em paz ao seu lado",
       primaryCta: "Quero minha análise grátis",
       secondaryCta: "Conhecer nossa história",
       photoAlt: "Duas pessoas agachadas ao lado de caixas de transporte com pets no saguão de embarque do aeroporto",
@@ -169,7 +169,7 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
     pillars: {
       eyebrow: "Identidade e princípios",
       title: { lead: "O que guia cada decisão na ", em: "Embarpet" },
-      intro: "Nossos valores não são apenas palavras em uma parede. São as diretrizes inegociáveis que garantem o bem-estar do seu pet do primeiro contato ao desembarque.",
+      intro: "Nossos valores não são apenas palavras em uma parede. São as diretrizes inegociáveis que garantem o bem-estar do seu pet do primeiro contato ao desembarque",
       purpose: {
         label: "Propósito inegociável",
         title: "Manter famílias unidas em qualquer lugar do mundo",
@@ -196,7 +196,7 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
     methodology: {
       eyebrow: "Metodologia Embarpet",
       title: { lead: "Do diagnóstico inicial ao ", em: "abraço no destino" },
-      intro: "Conheça a jornada completa que conecta inteligência de rota, controle de prazos e acompanhamento presencial para reduzir imprevistos na viagem.",
+      intro: "Conheça a jornada completa que conecta inteligência de rota, controle de prazos e acompanhamento presencial para reduzir imprevistos na viagem",
       stepLabel: "Etapa",
       cta: "Quero minha análise grátis",
       steps: [
@@ -214,7 +214,7 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
       title: { lead: "Estrutura própria e ", em: "base em Guarulhos" },
       leadBefore: "A Embarpet é a empresa especializada em transporte aéreo de animais do ",
       leadStrong: "Grupo Embarcompany",
-      leadAfter: ", grupo de mobilidade internacional. Nossa sede e equipe de solo ficam em Guarulhos (SP), a minutos do aeroporto internacional (GRU). Assim acompanhamos pessoalmente os trâmites no Ministério da Agricultura (MAPA) e a vistoria do pet no aeroporto.",
+      leadAfter: ", grupo de mobilidade internacional. Nossa sede e equipe de solo ficam em Guarulhos (SP), a minutos do aeroporto internacional (GRU). Assim acompanhamos pessoalmente os trâmites no Ministério da Agricultura (MAPA) e a vistoria do pet no aeroporto",
       mapTitle: "Localização Embarpet - Base Guarulhos",
       photoAlt: "Daiane Sarmento e Thamires Felix na sede do Grupo Embarcompany",
     },
@@ -246,10 +246,10 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
     },
     hero: {
       ariaLabel: "About Embarpet",
-      titleLead: "More than moving animals.",
+      titleLead: "More than moving animals,",
       titleSeparator: " ",
-      titleHighlight: "We bring families together around the world",
-      copy: "Veterinary care and international air logistics so your pet can travel calmly, right alongside you.",
+      titleHighlight: "we bring families together around the world",
+      copy: "Veterinary care and international air logistics so your pet can travel calmly, right alongside you",
       primaryCta: "Get my free assessment",
       secondaryCta: "Read our story",
       photoAlt: "Two people crouching beside pet travel crates in the airport departures hall",
@@ -269,7 +269,7 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
     pillars: {
       eyebrow: "Identity and principles",
       title: { lead: "What guides every decision at ", em: "Embarpet" },
-      intro: "Our values are more than words on a wall. They are the firm commitments that protect your pet’s well-being from the first conversation to arrival.",
+      intro: "Our values are more than words on a wall. They are the firm commitments that protect your pet’s well-being from the first conversation to arrival",
       purpose: {
         label: "Our purpose",
         title: "Keeping families together, wherever they go",
@@ -296,7 +296,7 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
     methodology: {
       eyebrow: "The Embarpet method",
       title: { lead: "From the first assessment to the ", em: "reunion at the destination" },
-      intro: "See the full journey, combining route planning, deadline control and in-person support to reduce surprises on the trip.",
+      intro: "See the full journey, combining route planning, deadline control and in-person support to reduce surprises on the trip",
       stepLabel: "Step",
       cta: "Get my free assessment",
       steps: [
@@ -314,7 +314,7 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
       title: { lead: "Our own structure, a local base and ", em: "international experience" },
       leadBefore: "Embarpet is the animal air transport company of the ",
       leadStrong: "Embarcompany Group",
-      leadAfter: ", a leading international mobility group. Our office and ground team are based in Guarulhos, São Paulo, minutes from the international airport (GRU), so we can provide in-person support with MAPA (Brazil’s Ministry of Agriculture) and inspections as they happen.",
+      leadAfter: ", a leading international mobility group. Our office and ground team are based in Guarulhos, São Paulo, minutes from the international airport (GRU), so we can provide in-person support with MAPA (Brazil’s Ministry of Agriculture) and inspections as they happen",
       mapTitle: "Embarpet location - Guarulhos base",
       photoAlt: "Daiane Sarmento and Thamires Felix at the Embarcompany Group headquarters",
     },
@@ -346,10 +346,10 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
     },
     hero: {
       ariaLabel: "Presentación institucional de Embarpet",
-      titleLead: "Mucho más que transportar animales.",
+      titleLead: "Mucho más que transportar animales,",
       titleSeparator: " ",
-      titleHighlight: "Conectamos familias en todo el mundo",
-      copy: "Seguridad veterinaria y logística aérea internacional para que tu mascota viaje tranquila a tu lado.",
+      titleHighlight: "conectamos familias en todo el mundo",
+      copy: "Seguridad veterinaria y logística aérea internacional para que tu mascota viaje tranquila a tu lado",
       primaryCta: "Quiero mi análisis gratis",
       secondaryCta: "Conocer nuestra historia",
       photoAlt: "Dos personas agachadas junto a jaulas de transporte con mascotas en la sala de embarque del aeropuerto",
@@ -369,7 +369,7 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
     pillars: {
       eyebrow: "Identidad y principios",
       title: { lead: "Lo que guía cada decisión en ", em: "Embarpet" },
-      intro: "Nuestros valores no son solo palabras en una pared. Son los compromisos innegociables que protegen el bienestar de tu mascota desde el primer contacto hasta la llegada.",
+      intro: "Nuestros valores no son solo palabras en una pared. Son los compromisos innegociables que protegen el bienestar de tu mascota desde el primer contacto hasta la llegada",
       purpose: {
         label: "Nuestro propósito",
         title: "Mantener a las familias unidas en cualquier lugar del mundo",
@@ -396,7 +396,7 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
     methodology: {
       eyebrow: "Metodología Embarpet",
       title: { lead: "Del análisis inicial al ", em: "abrazo en el destino" },
-      intro: "Conoce el recorrido completo que une planificación de ruta, control de plazos y acompañamiento presencial para reducir imprevistos en el viaje.",
+      intro: "Conoce el recorrido completo que une planificación de ruta, control de plazos y acompañamiento presencial para reducir imprevistos en el viaje",
       stepLabel: "Etapa",
       cta: "Quiero mi análisis gratis",
       steps: [
@@ -414,7 +414,7 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
       title: { lead: "Estructura propia, base operativa y ", em: "experiencia internacional" },
       leadBefore: "Embarpet es la empresa especializada en transporte aéreo de animales del ",
       leadStrong: "Grupo Embarcompany",
-      leadAfter: ", referente en movilidad internacional. Nuestra sede y nuestro equipo de tierra están en Guarulhos (São Paulo), a pocos minutos del Aeropuerto Internacional (GRU), lo que nos permite ofrecer apoyo presencial ante el MAPA (Ministerio de Agricultura de Brasil) y en las inspecciones.",
+      leadAfter: ", referente en movilidad internacional. Nuestra sede y nuestro equipo de tierra están en Guarulhos (São Paulo), a pocos minutos del Aeropuerto Internacional (GRU), lo que nos permite ofrecer apoyo presencial ante el MAPA (Ministerio de Agricultura de Brasil) y en las inspecciones",
       mapTitle: "Ubicación de Embarpet - Base Guarulhos",
       photoAlt: "Daiane Sarmento y Thamires Felix en la sede del Grupo Embarcompany",
     },
@@ -449,7 +449,7 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
       titleLead: "動物を運ぶだけでなく、",
       titleSeparator: "",
       titleHighlight: "世界中の家族をつなぎます",
-      copy: "獣医学に基づく安全管理と国際航空輸送で、ペットが安心してあなたと一緒に旅立てるようサポートします。",
+      copy: "獣医学に基づく安全管理と国際航空輸送で、ペットが安心してあなたと一緒に旅立てるようサポートします",
       primaryCta: "無料診断を受ける",
       secondaryCta: "私たちの歩みを見る",
       photoAlt: "空港の出発ロビーで、ペット輸送用クレートの横にしゃがむ2人",
@@ -469,7 +469,7 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
     pillars: {
       eyebrow: "私たちの理念",
       title: { lead: "Embarpetのすべての判断を", em: "支えるもの" },
-      intro: "私たちの価値観は、壁に掲げるだけの言葉ではありません。最初のご相談から到着まで、ペットの健やかさを守るための揺るがない指針です。",
+      intro: "私たちの価値観は、壁に掲げるだけの言葉ではありません。最初のご相談から到着まで、ペットの健やかさを守るための揺るがない指針です",
       purpose: {
         label: "存在意義",
         title: "世界のどこにいても、家族が一緒にいられるように",
@@ -496,7 +496,7 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
     methodology: {
       eyebrow: "Embarpetのサポートの流れ",
       title: { lead: "最初のご相談から", em: "到着先での再会まで" },
-      intro: "ルート設計、スケジュール管理、現地での立ち会いを組み合わせ、予期せぬトラブルを減らすための一連の流れをご紹介します。",
+      intro: "ルート設計、スケジュール管理、現地での立ち会いを組み合わせ、予期せぬトラブルを減らすための一連の流れをご紹介します",
       stepLabel: "ステップ",
       cta: "無料診断を受ける",
       steps: [
@@ -514,7 +514,7 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
       title: { lead: "自社の体制と拠点、そして", em: "国際的な経験" },
       leadBefore: "Embarpetは、国際的なモビリティ事業を展開する",
       leadStrong: "Embarcompanyグループ",
-      leadAfter: "の一員として、動物の航空輸送を専門に行っています。本社と地上スタッフはサンパウロ州グアルーリョスにあり、国際空港（GRU）から数分の距離です。そのため、MAPA（ブラジル農牧供給省）での手続きや検査にもその場で対応できます。",
+      leadAfter: "の一員として、動物の航空輸送を専門に行っています。本社と地上スタッフはサンパウロ州グアルーリョスにあり、国際空港（GRU）から数分の距離です。そのため、MAPA（ブラジル農牧供給省）での手続きや検査にもその場で対応できます",
       mapTitle: "Embarpetの所在地 - グアルーリョス拠点",
       photoAlt: "Embarcompanyグループ本社でのDaiane SarmentoとThamires Felix",
     },
