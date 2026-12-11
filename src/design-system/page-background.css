@@ -71,3 +71,5 @@ body { background:var(--ep-page); }
 body:has(.ep-petluxo-page) .ep-site-footer { background:transparent !important; border-top:0 !important; }
 body:has(.ep-petluxo-page) { background:#101813; }
 .ep-petluxo-pain { border-top:0 !important; border-bottom:0 !important; }
+.ep-footer-bottom,
+body:has(.ep-petluxo-page) .ep-footer-bottom { border-top:0 !important; }
