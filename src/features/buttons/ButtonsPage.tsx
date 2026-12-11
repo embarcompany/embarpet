@@ -44,7 +44,7 @@ export default function ButtonsPage() {
     <header className="ep-buttons-page__hero">
       <a href="/">← Voltar ao site</a>
       <p>Embarpet Design System</p>
-      <h1>Botões com função clara.</h1>
+      <h1>Botões com função clara</h1>
       <span>Catálogo isolado, derivado dos padrões já aprovados na index. O site é a referência visual; esta página documenta função e comportamento.</span>
     </header>
     <section className="ep-buttons-page__content">

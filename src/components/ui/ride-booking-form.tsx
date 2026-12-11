@@ -31,7 +31,7 @@ export const RideBookingForm = React.forwardRef<HTMLDivElement, RideBookingFormP
       <div className="grid grid-cols-1 lg:grid-cols-2 items-stretch overflow-hidden rounded-ember border border-embarpets-deep bg-card">
         <div className="p-5 sm:p-8 lg:p-10">
           <p className="mb-6 flex items-center gap-2 text-xs font-semibold text-embarpets-muted"><LocateFixed className="h-4 w-4 text-embarpets-deep" />VocÃª parte de {city}? <button type="button" className="font-bold text-embarpets-teal underline underline-offset-4">Alterar cidade</button></p>
-          <div className="mb-7"><p className="text-xs font-extrabold uppercase tracking-[.15em] text-embarpets-deep">DiagnÃ³stico de viagem</p><h2 className="mt-2 text-4xl font-bold tracking-tight text-embarpets-teal sm:text-5xl">Vamos entender a rota do seu pet.</h2></div>
+          <div className="mb-7"><p className="text-xs font-extrabold uppercase tracking-[.15em] text-embarpets-deep">DiagnÃ³stico de viagem</p><h2 className="mt-2 text-4xl font-bold tracking-tight text-embarpets-teal sm:text-5xl">Vamos entender a rota do seu pet</h2></div>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="relative border border-border bg-muted/50 p-3 sm:p-4">
               <span className="absolute bottom-10 left-7 top-10 border-l border-dashed border-embarpets-deep" aria-hidden="true" />

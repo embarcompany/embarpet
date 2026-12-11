@@ -249,7 +249,7 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
     },
     finalCta: {
       titleBefore: "A dúvida que sobrou, a gente responde ",
-      titleEm: "olhando o caso do seu pet.",
+      titleEm: "olhando o caso do seu pet",
       titleAfter: "",
       copy: "Conte origem, destino e o perfil do seu pet. Nossa equipe avalia documentos, prazos e a melhor forma de embarque antes de qualquer decisão.",
       proof: "Análise grátis · Resposta em até 2 horas, em horário comercial",
@@ -385,7 +385,7 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
     },
     finalCta: {
       titleBefore: "Still have a question? We answer it ",
-      titleEm: "by looking at your pet’s case.",
+      titleEm: "by looking at your pet’s case",
       titleAfter: "",
       copy: "Tell us the origin, destination and your pet’s profile. Our team reviews documents, timelines and the best way to fly before any decision.",
       proof: "Free assessment · Reply within 2 hours, during business hours",
@@ -521,7 +521,7 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
     },
     finalCta: {
       titleBefore: "¿Te quedó alguna duda? La respondemos ",
-      titleEm: "mirando el caso de tu mascota.",
+      titleEm: "mirando el caso de tu mascota",
       titleAfter: "",
       copy: "Cuéntanos origen, destino y el perfil de tu mascota. Nuestro equipo evalúa documentos, plazos y la mejor forma de embarque antes de cualquier decisión.",
       proof: "Análisis gratis · Respuesta en hasta 2 horas, en horario comercial",
@@ -658,7 +658,7 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
     finalCta: {
       titleBefore: "",
       titleEm: "ペットのケース",
-      titleAfter: "を見ながら、残った疑問にお答えします。",
+      titleAfter: "を見ながら、残った疑問にお答えします",
       copy: "出発地、渡航先、ペットのプロフィールをお知らせください。チームが書類、スケジュール、最適な搭乗方法を確認してからご提案します。",
       proof: "無料診断 · 営業時間内なら2時間以内に返信",
       whatsappLead: "先に相談したいですか？",

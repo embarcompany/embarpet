@@ -154,7 +154,7 @@ const ptBR: DestinationUi = {
   },
   aiWarning: {
     aria: "Limite de informações isoladas para planejar uma viagem com pet",
-    title: "Uma informação isolada do ChatGPT pode fazer seu pet não embarcar.",
+    title: "Uma informação isolada do ChatGPT pode fazer seu pet não embarcar",
     copy: "Exigências mudam por rota, companhia aérea e data. Nossa equipe confere tudo junto, com as regras em vigor, antes de qualquer decisão.",
   },
   method: {
@@ -303,7 +303,7 @@ const en: DestinationUi = {
   },
   aiWarning: {
     aria: "The limits of isolated information when planning a trip with a pet",
-    title: "A single piece of information from ChatGPT could keep your pet from boarding.",
+    title: "A single piece of information from ChatGPT could keep your pet from boarding",
     copy: "Requirements change by route, airline and date. Our team checks everything together, against the rules in force, before any decision.",
   },
   method: {
@@ -452,7 +452,7 @@ const es: DestinationUi = {
   },
   aiWarning: {
     aria: "Límites de la información aislada para planificar un viaje con mascota",
-    title: "Un dato aislado de ChatGPT puede hacer que tu mascota no embarque.",
+    title: "Un dato aislado de ChatGPT puede hacer que tu mascota no embarque",
     copy: "Los requisitos cambian según la ruta, la aerolínea y la fecha. Nuestro equipo revisa todo junto, con las reglas vigentes, antes de cualquier decisión.",
   },
   method: {
@@ -601,7 +601,7 @@ const ja: DestinationUi = {
   },
   aiWarning: {
     aria: "断片的な情報だけでペットの渡航を計画するリスク",
-    title: "ChatGPTの断片的な情報だけで、ペットが搭乗できなくなることがあります。",
+    title: "ChatGPTの断片的な情報だけで、ペットが搭乗できなくなることがあります",
     copy: "要件はルート、航空会社、時期によって変わります。私たちのチームが最新のルールに沿って、決定の前にすべてをまとめて確認します。",
   },
   method: {
