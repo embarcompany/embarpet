@@ -62,3 +62,19 @@ def smooth(pts,t=0.5):
         c2=(p2[0]-(p3[0]-p1[0])*t/3,p2[1]-(p3[1]-p1[1])*t/3)
         d+=f"C{f(c1[0])} {f(c1[1])} {f(c2[0])} {f(c2[1])} {f(p2[0])} {f(p2[1])}"
     return d+"Z"
+def mirrored_bust(segs, start):
+    """segs: right half as [(c1,c2,end)] from top-center `start` clockwise to bottom-center.
+    Returns a closed symmetric path (left half mirrored on x=12)."""
+    m=lambda p:(24-p[0],p[1])
+    d=f"M{f(start[0])} {f(start[1])}"
+    for c1,c2,e in segs: d+=f"C{f(c1[0])} {f(c1[1])} {f(c2[0])} {f(c2[1])} {f(e[0])} {f(e[1])}"
+    pts=[start]+[s[2] for s in segs]
+    for i in range(len(segs)-1,-1,-1):
+        c1,c2,e=segs[i]; prev=pts[i]
+        a,b,c=m(c2),m(c1),m(prev)
+        d+=f"C{f(a[0])} {f(a[1])} {f(b[0])} {f(b[1])} {f(c[0])} {f(c[1])}"
+    return d+"Z"
+def L(a,b):
+    """straight segment as cubic"""
+    return ((a[0]+(b[0]-a[0])/3,a[1]+(b[1]-a[1])/3),(a[0]+2*(b[0]-a[0])/3,a[1]+2*(b[1]-a[1])/3),b)
+def mirror_x(pts): return [(24-x,y) for x,y in pts]
