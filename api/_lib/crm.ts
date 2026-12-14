@@ -200,18 +200,31 @@ export async function sendToCrm(lead: CrmLead): Promise<CrmResult> {
 
   const base = (env("SMBOT_API_URL") || "https://api.mz-wlpartners.com/v2").replace(/\/+$/, "");
   const channel = { id: botNumber, type: env("SMBOT_BOT_TYPE") || "WHATSAPP" };
+  // Nomes de integração dos campos customizados do smbot (Configurações > Campos Customizados).
+  // A JADI lê esses campos como contexto, então ela não pergunta de novo o que o site já pegou.
+  const petCount = (lead.species ?? "").split(",").map((item) => item.trim()).filter(Boolean).length;
+  const attribution = (lead.attribution ?? {}) as Record<string, unknown>;
+  const leadOrigin = ["Site", lead.source, attribution.utm_source, attribution.utm_campaign]
+    .filter(Boolean)
+    .join(" | ");
+  const notes = [
+    lead.period && `Período: ${lead.period}`,
+    lead.species && `Pet: ${lead.species}`,
+    lead.breed && `Raça: ${lead.breed}`,
+    lead.size && `Peso/porte: ${lead.size}`,
+    lead.urgent ? "URGENTE (embarque em até 30 dias)" : undefined,
+    `Lead do site: ${lead.leadId}`,
+  ]
+    .filter(Boolean)
+    .join(" | ");
   const fieldValues: Record<string, string | undefined> = {
     email: lead.email,
-    origem: lead.origin,
-    destino: lead.destination,
-    quando: lead.period,
-    pet: lead.species,
-    raca: lead.breed,
-    nome_do_pet: lead.pet_name,
-    peso_kg: lead.size,
-    urgente: lead.urgent ? "sim" : "não",
-    ponto_do_site: lead.source,
-    id_lead_site: lead.leadId,
+    origemDaViagem: lead.origin,
+    pasDeDestino: lead.destination,
+    nomeDosPets: lead.pet_name,
+    quantidadeDePets: petCount ? String(petCount) : undefined,
+    origemDoLead: leadOrigin,
+    observacoes: notes,
   };
   const fields = Object.entries(fieldValues)
     .filter(([, value]) => value)
