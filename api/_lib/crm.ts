@@ -95,7 +95,7 @@ function petText(lead: CrmLead) {
   return `do seu *${breedName || kind}*`;
 }
 
-export function firstMessage(lead: CrmLead) {
+export function firstMessage(lead: CrmLead, withJadi = false) {
   // Mensagem do caso (pedido do Igor, 14/12/2026): mostra que a equipe recebeu ESTE caso,
   // com pet, rota, data e uma frase do destino. Negrito do WhatsApp (*texto*) e um emoji.
   const firstName = lead.name.split(/\s+/)[0];
@@ -115,7 +115,11 @@ export function firstMessage(lead: CrmLead) {
     `Oi, ${firstName}! \u{1F43E} Aqui é a equipe da *Embarpet*.`,
     caseLine,
     destinationLine(lead.destination, lead.urgent === true || when.includes("30 dias")),
-    "Uma especialista vai te chamar por aqui *em até 2 horas*, em horário comercial, com os próximos passos.",
+    // Com a JADI, a conversa continua na hora: termina com a 1ª pergunta da qualificação em vez
+    // de prometer que uma pessoa vai chamar (senão o cliente responde "fico no aguardo").
+    withJadi
+      ? `Pra adiantar a sua análise, me conta: ${(lead.pet_name ?? "").split(",")[0]?.trim() ? `o *${(lead.pet_name ?? "").split(",")[0].trim()}*` : "o seu pet"} já tem microchip?`
+      : "Uma especialista vai te chamar por aqui *em até 2 horas*, em horário comercial, com os próximos passos.",
   ]
     .filter(Boolean)
     .join("\n\n");
@@ -310,7 +314,7 @@ export async function sendToCrm(lead: CrmLead): Promise<CrmResult> {
         description: "Primeira mensagem para quem pediu a análise no site",
         startAt,
         createFollowUp: false,
-        messages: [{ type: "TEXT", text: firstMessage(lead) }],
+        messages: [{ type: "TEXT", text: firstMessage(lead, jadiTest) }],
         recurrence: { type: "NO_REPEAT" },
         reminder: { type: "MINUTE", value: 1 },
       });
