@@ -122,7 +122,7 @@ body:has(.ep-petluxo-page) .ep-site-header.is-scrolled .ep-site-nav {
 /* Botão da hero da home: cantos de 12px, iguais aos campos de origem e destino (pedido do Igor). */
 .ep-conversion-hero .ep-hero-route-starter__submit { border-radius:12px; }
 
-/* Título da home: a segunda frase ("A Embarpet organiza tudo") começa numa linha própria, no mesmo tamanho do título. */
+/* Título da home: a segunda frase ("Nós organizamos tudo") começa numa linha própria, no mesmo tamanho do título. */
 .ep-conversion-hero .ep-hero-title-after { display:block; }
 
 /* Cápsula branca (pedido do Igor, 11/12/2026): borda na cor Linha e sombra suave. */

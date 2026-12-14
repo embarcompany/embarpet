@@ -33,6 +33,7 @@ import {
 import { trackConversionEvent } from "../../lib/analytics";
 import { CountryFlag } from "./country-flag";
 import { useLocale } from "../../i18n/locale";
+import { ACCEPT_ALL, ONLY_NECESSARY, readConsent, saveConsent } from "../../lib/consent";
 
 type Step = 1 | 2 | 3 | 4;
 type PetKind = "Cachorro" | "Gato" | "Hamster" | "Exótico" | "Outro";
@@ -718,6 +719,7 @@ export function DiagnosticFlow({
             back={routeFirst ? () => go(2) : undefined}
             next={advancePets}
             nextLabel="Continuar"
+            cookieNote={!routeFirst}
             disabled={
               hasMultiplePets
                 ? Object.values(petCounts).every((count) => !count)
@@ -913,6 +915,7 @@ export function DiagnosticFlow({
             back={routeFirst ? undefined : () => go(1)}
             next={advanceRoute}
             nextLabel="Continuar"
+            cookieNote={routeFirst}
             disabled={!hasValidInternationalRoute() || !route.period}
             message={routeProblem()}
           />
@@ -1204,6 +1207,7 @@ export function DiagnosticFlow({
             back={() => go(3)}
             next={complete}
             nextLabel="Enviar para a equipe"
+            cookieNote
             busy={submitting}
             busyLabel="Enviando para a equipe…"
             disabled={!contact.name.trim() || !phoneIsComplete}
@@ -1512,6 +1516,7 @@ function FlowActions({
   message,
   busy = false,
   busyLabel,
+  cookieNote = false,
 }: {
   back?: () => void;
   next: () => void;
@@ -1521,8 +1526,14 @@ function FlowActions({
   /** Envio em andamento: o botão diz o que está acontecendo e não aceita outro clique. */
   busy?: boolean;
   busyLabel?: string;
+  /** Primeiro e último passo: aviso de cookies junto ao botão (pedido do Igor, 14/12/2026). */
+  cookieNote?: boolean;
 }) {
   const [showValidation, setShowValidation] = useState(false);
+  const [consentPending, setConsentPending] = useState(false);
+  useEffect(() => {
+    if (cookieNote) setConsentPending(readConsent() === null);
+  }, [cookieNote]);
   const actionsRef = useRef<HTMLDivElement>(null);
   // Corrigiu a etapa? O alerta some sem precisar clicar de novo.
   useEffect(() => {
@@ -1554,6 +1565,8 @@ function FlowActions({
       return;
     }
     setShowValidation(false);
+    // Seguir com o aviso de cookies na tela, sem ter recusado, é o aceite.
+    if (cookieNote && readConsent() === null) saveConsent(ACCEPT_ALL);
     next();
   };
   return (
@@ -1587,6 +1600,12 @@ function FlowActions({
         {busy ? <Loader2 className="ep-flow-spinner" size={16} aria-hidden="true" /> : <ArrowRight size={16} />}
       </button>
       <span className="sr-only" role="status">{busy ? busyLabel : ""}</span>
+      {cookieNote && consentPending ? (
+        <p className="ep-flow-cookie-note">
+          Ao seguir, você aceita os cookies que medem nossas campanhas.{" "}
+          <button type="button" onClick={() => { saveConsent(ONLY_NECESSARY); setConsentPending(false); }}>Prefiro só os necessários</button>
+        </p>
+      ) : null}
     </div>
   );
 }

@@ -888,3 +888,10 @@ body:has(.ep-petluxo-page) .ep-site-header { --ep-nav-background:#0a0c0a; border
 .ep-faq-link:hover span, .ep-faq-link:focus-visible span { text-decoration:underline; text-decoration-color:rgba(0,157,172,.45); text-underline-offset:4px; }
 .ep-faq-link:hover svg, .ep-faq-link:focus-visible svg { transform:translateX(3px); }
 @media (prefers-reduced-motion:reduce) { .ep-faq-link svg { transition:none; } .ep-faq-link:hover svg, .ep-faq-link:focus-visible svg { transform:none; } }
+
+/* Aviso de cookies junto ao botão do primeiro e do último passo da análise. */
+.ep-flow-actions:has(.ep-flow-cookie-note) { flex-wrap:wrap; }
+.ep-flow-cookie-note { order:10; flex-basis:100%; margin:4px 0 0; color:var(--ep-muted); font-size:12px; line-height:1.45; text-align:right; }
+.ep-flow-actions--single .ep-flow-cookie-note { text-align:center; }
+.ep-flow-cookie-note button { display:inline; padding:0; border:0; background:none; color:var(--ep-teal); font:inherit; font-weight:600; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+@media (max-width:600px) { .ep-flow-cookie-note { order:-1; text-align:center; } }

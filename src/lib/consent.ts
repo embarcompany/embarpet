@@ -8,6 +8,7 @@ export type CookieConsent = { analytics: boolean; ads: boolean };
 
 const STORAGE_KEY = "embarp:cookie-consent";
 export const OPEN_CONSENT_EVENT = "embarp:open-cookie-consent";
+export const CONSENT_SAVED_EVENT = "embarp:cookie-consent-saved";
 export const ACCEPT_ALL: CookieConsent = { analytics: true, ads: true };
 export const ONLY_NECESSARY: CookieConsent = { analytics: false, ads: false };
 
@@ -38,6 +39,7 @@ export function saveConsent(choice: CookieConsent) {
   }
   window.__embarpConsentGranted = choice.analytics;
   window.__embarpLoadMarketing?.(choice);
+  window.dispatchEvent(new Event(CONSENT_SAVED_EVENT));
 }
 
 /** Reabre o aviso (link "Cookies" do rodapé). */

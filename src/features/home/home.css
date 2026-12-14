@@ -2243,12 +2243,11 @@ main.ep-home-main p { text-wrap:pretty; }
   .ep-hero-vsl__toggle { right:10px; bottom:12px; width:34px; height:34px; }
 }
 
-/* Referência Travelly (pedido do Igor, 14/12/2026), item 1: no computador a hero vira um cartão
-   arredondado com margem da página; o cabeçalho fica fora dele, no fundo da página. */
+/* Referência Travelly (pedido do Igor, 14/12/2026): o cartão com contorno saiu a pedido dele; a hero
+   fica direto no fundo, mas mantém o respiro novo e cresce com o conteúdo. */
 @media (min-width:901px) {
-  main .ep-conversion-hero { height:auto!important; min-height:100svh; max-height:none!important; padding-bottom:28px; background:none!important; isolation:isolate; }
-  main .ep-conversion-hero::before { position:absolute; z-index:-1; inset:10px 16px 16px; border:1px solid rgba(0,73,77,.08); border-radius:28px; background:radial-gradient(circle at 88% 18%, rgba(102,204,204,.22), transparent 42%), linear-gradient(135deg,#e4faf7 0%,#eff6d7 100%); content:""; }
-  main .ep-conversion-hero .ep-conversion-hero__inner { height:auto!important; min-height:calc(100svh - 101px); padding-top:40px; padding-bottom:24px; align-items:center; }
+  main .ep-conversion-hero { height:auto!important; min-height:100svh; max-height:none!important; }
+  main .ep-conversion-hero .ep-conversion-hero__inner { height:auto!important; min-height:calc(100svh - 73px); padding-top:40px; padding-bottom:24px; align-items:center; }
 }
 
 /* Item 2: no computador largo, origem, destino e o botão numa barra só, como uma busca de voo.
@@ -2269,8 +2268,8 @@ main.ep-home-main p { text-wrap:pretty; }
 @media (min-width:1180px) {
   .ep-conversion-hero .ep-conversion-hero__form { width:min(100%,680px)!important; max-width:680px!important; }
   .ep-conversion-hero .ep-hero-route-starter { width:100%!important; max-width:680px!important; }
-  .ep-conversion-hero .ep-hero-route-starter__field { grid-template-columns:minmax(0,1fr)!important; padding:8px 14px!important; }
-  .ep-conversion-hero .ep-hero-route-starter__field-icon { display:none!important; }
+  .ep-conversion-hero .ep-hero-route-starter__field { grid-template-columns:20px minmax(0,1fr)!important; gap:8px!important; padding:8px 12px!important; }
+  .ep-conversion-hero .ep-hero-route-starter__field-icon { width:20px!important; height:20px!important; color:var(--ep-turq-deep); }
 }
 .ep-hero-route-starter__label-short { display:none; }
 @media (min-width:1180px) {
@@ -2283,4 +2282,13 @@ main.ep-home-main p { text-wrap:pretty; }
 }
 @media (min-width:1180px) {
   .ep-conversion-hero .ep-hero-route-starter__options { left:0!important; right:auto!important; width:280px!important; min-width:280px; top:calc(100% + 12px)!important; }
+}
+@media (min-width:1180px) {
+  /* Mais largura para o título ("Nós organizamos tudo" numa linha) e para a barra do formulário. */
+  main .ep-conversion-hero .ep-conversion-hero__copy { padding-right:8px!important; }
+  main .ep-conversion-hero .ep-conversion-hero__copy h1 { max-width:none!important; }
+}
+@media (min-width:1180px) {
+  main .ep-conversion-hero .ep-conversion-hero__inner { grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr)!important; }
+  .ep-conversion-hero .ep-hero-vsl { width:min(100%,520px); margin-left:auto; }
 }

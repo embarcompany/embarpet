@@ -1,7 +1,7 @@
 import { useEffect, useId, useState } from "react";
 import { PRIVACY_POLICY_APPROVED } from "../../features/privacy/privacy-policy";
 import { useLocale, type Locale } from "../../i18n/locale";
-import { ACCEPT_ALL, ONLY_NECESSARY, OPEN_CONSENT_EVENT, readConsent, saveConsent, type CookieConsent } from "../../lib/consent";
+import { ACCEPT_ALL, ONLY_NECESSARY, OPEN_CONSENT_EVENT, CONSENT_SAVED_EVENT, readConsent, saveConsent, type CookieConsent } from "../../lib/consent";
 
 type Copy = {
   text: string; acceptAll: string; necessary: string; customize: string; save: string; policy: string; alwaysOn: string;
@@ -70,6 +70,10 @@ export function CookieConsentBanner() {
     let removeScroll = () => {};
     if (readConsent() === null) {
       const check = () => {
+        if (readConsent() !== null) {
+          removeScroll();
+          return;
+        }
         const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
         const threshold = Math.min(window.innerHeight * 2, maxScroll * 0.8);
         if (window.scrollY >= threshold) {
@@ -93,10 +97,17 @@ export function CookieConsentBanner() {
       setCustomizing(true);
       setOpen(true);
     };
+    // Escolha feita no formulário da análise: o aviso fecha sozinho.
+    const onSaved = () => {
+      removeScroll();
+      setOpen(false);
+    };
     window.addEventListener(OPEN_CONSENT_EVENT, reopen);
+    window.addEventListener(CONSENT_SAVED_EVENT, onSaved);
     return () => {
       removeScroll();
       window.removeEventListener(OPEN_CONSENT_EVENT, reopen);
+      window.removeEventListener(CONSENT_SAVED_EVENT, onSaved);
     };
   }, []);
 
