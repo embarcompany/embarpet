@@ -2218,30 +2218,27 @@ main.ep-home-main p { text-wrap:pretty; }
 }
 @media (max-width:700px) { .ep-home-cases .ep-case-canvas__center::before { display:none; } }
 
-/* VSL da hero (pedido do Igor, 14/12/2026): vídeo vertical inteiro, moldura com cantos turquesa,
-   "Clique para ouvir" no centro e o aviso de som embaixo. */
-.ep-hero-vsl { display:flex; flex-direction:column; align-items:center; gap:14px; width:min(100%,326px); margin:0; }
-.ep-hero-vsl__frame { position:relative; width:100%; padding:14px; }
-.ep-hero-vsl__corner { position:absolute; width:26px; height:26px; border:0 solid var(--ep-turq-deep); pointer-events:none; }
-.ep-hero-vsl__corner--tl { top:0; left:0; border-top-width:2px; border-left-width:2px; border-top-left-radius:6px; }
-.ep-hero-vsl__corner--tr { top:0; right:0; border-top-width:2px; border-right-width:2px; border-top-right-radius:6px; }
-.ep-hero-vsl__corner--bl { bottom:0; left:0; border-bottom-width:2px; border-left-width:2px; border-bottom-left-radius:6px; }
-.ep-hero-vsl__corner--br { right:0; bottom:0; border-right-width:2px; border-bottom-width:2px; border-bottom-right-radius:6px; }
-.ep-hero-vsl__screen { position:relative; overflow:hidden; aspect-ratio:9 / 16; border-radius:18px; background:var(--ep-teal); box-shadow:0 24px 56px -22px rgba(2,35,39,.45); }
-.ep-hero-vsl__screen :is(video,img) { display:block; width:100%; height:100%; object-fit:cover; }
-.ep-hero-vsl__listen { position:absolute; top:50%; left:50%; display:flex; flex-direction:column; align-items:center; gap:10px; width:min(68%,190px); padding:20px 16px 18px; border:1px solid rgba(255,255,255,.22); border-radius:16px; background:rgba(5,67,74,.9); color:var(--ep-paper); font:inherit; font-size:19px; font-weight:700; line-height:1.2; text-align:center; cursor:pointer; transform:translate(-50%,-50%); box-shadow:0 18px 40px -16px rgba(0,0,0,.55); animation:ep-hero-vsl-pulse 2.4s ease-in-out infinite; }
+/* VSL da hero (pedido do Igor, 14/12/2026): sem moldura, 1:1 grande no computador e 16:9 no celular.
+   O vídeo é vertical; o recorte segue o rosto. O aviso de som fica só em cima do vídeo. */
+.ep-hero-vsl { display:block; width:min(100%,560px); margin:0; }
+.ep-hero-vsl__frame { position:relative; width:100%; }
+.ep-hero-vsl__screen { position:relative; overflow:hidden; aspect-ratio:1 / 1; border-radius:22px; background:var(--ep-teal); box-shadow:0 28px 64px -26px rgba(2,35,39,.45); }
+.ep-hero-vsl__screen :is(video,img) { display:block; width:100%; height:100%; object-fit:cover; object-position:center 22%; }
+.ep-hero-vsl__listen { position:absolute; top:50%; left:50%; display:flex; flex-direction:column; align-items:center; gap:10px; width:min(52%,210px); padding:20px 16px 18px; border:1px solid rgba(255,255,255,.22); border-radius:16px; background:rgba(5,67,74,.9); color:var(--ep-paper); font:inherit; font-size:20px; font-weight:700; line-height:1.2; text-align:center; cursor:pointer; transform:translate(-50%,-50%); box-shadow:0 18px 40px -16px rgba(0,0,0,.55); animation:ep-hero-vsl-pulse 2.4s ease-in-out infinite; }
 .ep-hero-vsl__listen svg { color:var(--ep-turq); }
 .ep-hero-vsl__listen:hover, .ep-hero-vsl__listen:focus-visible { background:var(--ep-teal); }
 .ep-hero-vsl__listen:focus-visible { outline:2px solid var(--ep-turq); outline-offset:3px; }
 @keyframes ep-hero-vsl-pulse { 0%,100% { transform:translate(-50%,-50%) scale(1); } 50% { transform:translate(-50%,-50%) scale(1.04); } }
-.ep-hero-vsl__toggle { position:absolute; right:12px; bottom:16px; display:grid; width:36px; height:36px; place-items:center; padding:0; border:1px solid rgba(255,255,255,.3); border-radius:50%; background:rgba(5,67,74,.72); color:var(--ep-paper); cursor:pointer; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+.ep-hero-vsl__toggle { position:absolute; right:14px; bottom:18px; display:grid; width:38px; height:38px; place-items:center; padding:0; border:1px solid rgba(255,255,255,.3); border-radius:50%; background:rgba(5,67,74,.72); color:var(--ep-paper); cursor:pointer; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
 .ep-hero-vsl__progress { position:absolute; right:0; bottom:0; left:0; height:4px; background:rgba(255,255,255,.22); }
 .ep-hero-vsl__progress > span { display:block; height:100%; background:var(--ep-turq); transform-origin:left center; transition:transform .25s linear; }
-.ep-hero-vsl__caption { display:inline-flex; align-items:center; gap:8px; color:var(--ep-muted); font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
-.ep-hero-vsl__caption svg { color:var(--ep-turq-deep); }
 @media (prefers-reduced-motion:reduce) { .ep-hero-vsl__listen { animation:none; } .ep-hero-vsl__progress > span { transition:none; } }
-@media (min-width:901px) and (max-width:1120px) { .ep-hero-vsl { width:min(100%,290px); } }
 @media (max-width:900px) {
-  .ep-conversion-hero__aside { height:auto!important; margin:32px auto 8px!important; }
-  .ep-hero-vsl { width:min(calc(100% - 24px),300px); margin-inline:auto; }
+  .ep-conversion-hero__aside { height:auto!important; margin:28px auto 8px!important; }
+  .ep-hero-vsl { width:calc(100% - 40px); max-width:560px; margin-inline:auto; }
+  .ep-hero-vsl__screen { aspect-ratio:16 / 9; border-radius:18px; }
+  .ep-hero-vsl__screen :is(video,img) { object-position:center 24%; }
+  .ep-hero-vsl__listen { flex-direction:row; gap:10px; width:auto; padding:12px 16px; font-size:16px; white-space:nowrap; }
+  .ep-hero-vsl__listen svg { width:22px; height:22px; }
+  .ep-hero-vsl__toggle { right:10px; bottom:12px; width:34px; height:34px; }
 }

@@ -34,7 +34,6 @@ export type HomeContent = {
     posterButtonLabel: string;
     posterAlt: string;
     vslListen: string;
-    vslSoundCheck: string;
     proofLabel: string;
     trips: MetricCopy;
     rating: MetricCopy;
@@ -136,7 +135,6 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
       posterButtonLabel: "Reproduzir vídeo sobre a Embarpet",
       posterAlt: "Thamires Félix apresentando a operação da Embarpet",
       vslListen: "Clique para ouvir",
-      vslSoundCheck: "Confira se o som está ligado",
       proofLabel: "Mais de dois mil embarques realizados e avaliação 4,9 no Google",
       trips: { value: "+2.000", lineOne: "embarques", lineTwo: "realizados" },
       rating: { value: "4,9", lineOne: "avaliação", lineTwo: "no Google" },
@@ -274,7 +272,6 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
       posterButtonLabel: "Play the video about Embarpet",
       posterAlt: "Thamires Félix introducing how Embarpet works",
       vslListen: "Tap to listen",
-      vslSoundCheck: "Make sure your sound is on",
       proofLabel: "More than two thousand pet journeys completed and a 4.9 rating on Google",
       trips: { value: "2,000+", lineOne: "journeys", lineTwo: "completed" },
       rating: { value: "4.9", lineOne: "rating", lineTwo: "on Google" },
@@ -412,7 +409,6 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
       posterButtonLabel: "Reproducir el video sobre Embarpet",
       posterAlt: "Thamires Félix presentando la operación de Embarpet",
       vslListen: "Toca para escuchar",
-      vslSoundCheck: "Verifica que el sonido esté activado",
       proofLabel: "Más de dos mil embarques realizados y valoración de 4,9 en Google",
       trips: { value: "+2.000", lineOne: "embarques", lineTwo: "realizados" },
       rating: { value: "4,9", lineOne: "valoración", lineTwo: "en Google" },
@@ -550,7 +546,6 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
       posterButtonLabel: "Embarpetの紹介動画を再生",
       posterAlt: "Embarpetの業務を紹介するThamires Félix",
       vslListen: "タップして音声を聞く",
-      vslSoundCheck: "音声がオンになっているか確認してください",
       proofLabel: "2,000件以上の渡航実績とGoogleでの評価4.9",
       trips: { value: "2,000+", lineOne: "件の", lineTwo: "渡航実績" },
       rating: { value: "4.9", lineOne: "Googleでの", lineTwo: "評価" },

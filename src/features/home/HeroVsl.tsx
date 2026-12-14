@@ -1,15 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { Pause, Play, VolumeX } from "lucide-react";
 
 type HeroVslCopy = {
   label: string;
   listen: string;
-  soundCheck: string;
   play: string;
   pause: string;
 };
 
-/* VSL da hero (pedido do Igor, 14/12/2026): vídeo vertical numa moldura com cantos marcados.
+/* VSL da hero (pedido do Igor, 14/12/2026): 1:1 grande no computador, 16:9 no celular, sem moldura.
    Começa com um trecho leve de 8 s, mudo e em loop; o vídeo inteiro (5,7 MB) só carrega no clique,
    volta ao início e toca com som. */
 export function HeroVsl({ copy }: { copy: HeroVslCopy }) {
@@ -45,10 +44,6 @@ export function HeroVsl({ copy }: { copy: HeroVslCopy }) {
   return (
     <figure className="ep-hero-vsl" aria-label={copy.label}>
       <div className="ep-hero-vsl__frame">
-        <i className="ep-hero-vsl__corner ep-hero-vsl__corner--tl" aria-hidden="true" />
-        <i className="ep-hero-vsl__corner ep-hero-vsl__corner--tr" aria-hidden="true" />
-        <i className="ep-hero-vsl__corner ep-hero-vsl__corner--bl" aria-hidden="true" />
-        <i className="ep-hero-vsl__corner ep-hero-vsl__corner--br" aria-hidden="true" />
         <div className="ep-hero-vsl__screen">
           {full ? (
             <>
@@ -88,10 +83,6 @@ export function HeroVsl({ copy }: { copy: HeroVslCopy }) {
           )}
         </div>
       </div>
-      <figcaption className="ep-hero-vsl__caption">
-        <Volume2 size={15} aria-hidden="true" />
-        {copy.soundCheck}
-      </figcaption>
     </figure>
   );
 }
