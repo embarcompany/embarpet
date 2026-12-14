@@ -1304,6 +1304,20 @@ export function WhatsAppChatFlow({
                     </span>
                   )}
                 </div>
+
+                {/* "Vamos começar" dentro da primeira mensagem da Maya, como botão de mensagem do WhatsApp. */}
+                {index === 0 && msg.sender === "maya" && currentStep === "greeting" && !hasStarted && !isBotDelivering ? (
+                  <div className="ep-wa-start">
+                    <button type="button" className="ep-wa-start__button" onClick={handleStartChat}>
+                      <span>Vamos começar</span>
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </button>
+                    <p className="ep-wa-start__note">
+                      Ao continuar, você concorda com a{" "}
+                      {PRIVACY_POLICY_APPROVED ? <a href={path("/privacidade")} target="_blank" rel="noopener">Política de Privacidade</a> : "Política de Privacidade"}
+                    </p>
+                  </div>
+                ) : null}
               </div>
             </div>
           );
@@ -1331,19 +1345,6 @@ export function WhatsAppChatFlow({
         {/* ACTIVE IN-STREAM TURN (Only revealed once bot finishes delivering) */}
         {!isBotDelivering && !isTyping && !thinkingText && currentStep !== "complete" && (
           <div className="ep-wa-stream-actions">
-            {currentStep === "greeting" && !hasStarted && (
-              <div className="ep-wa-start">
-                <button type="button" className="ep-wa-start__button" onClick={handleStartChat}>
-                  <span>Vamos começar</span>
-                  <ArrowRight size={16} aria-hidden="true" />
-                </button>
-                <p className="ep-wa-start__note">
-                  Ao continuar, você concorda com a{" "}
-                  {PRIVACY_POLICY_APPROVED ? <a href={path("/privacidade")} target="_blank" rel="noopener">Política de Privacidade</a> : "Política de Privacidade"}
-                </p>
-              </div>
-            )}
-
             {/* Step 1: Species Selection */}
             {currentStep === "greeting" && hasStarted && !isMultiPetMode && (
               <div className="ep-wa-quick-replies">
