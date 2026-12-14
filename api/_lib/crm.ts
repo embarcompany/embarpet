@@ -31,6 +31,8 @@ export type CrmLead = {
   pet_name?: string;
   urgent?: boolean;
   source: string;
+  page?: string;
+  attribution?: Record<string, unknown>;
 };
 
 export type CrmResult = { status: "enviado" | "erro" | "desligado"; response?: unknown };
@@ -108,6 +110,50 @@ export function firstMessage(lead: CrmLead) {
   ]
     .filter(Boolean)
     .join("\n\n");
+}
+
+// Etiquetas do smbot (códigos copiados do painel em 14/12/2026; a API não lista etiquetas).
+const TAG = {
+  atendimentoInicial: "368dc9dc-480a-4e32-9c57-da8b2db242b0",
+  altaPrioridade: "0080f83c-162c-4f21-9e54-4ef0f24afada",
+  radarFuturo: "b0114c32-1002-4b66-b0ac-8cf4584fa71b",
+  adsGoogle: "f9ad3ec4-e943-4129-a011-75ce9a9b37c2",
+  campanha: "81c34c0c-3455-44a8-b305-58cc89a31a8f",
+  australia: "dbdc789e-8be3-44b3-83b3-fa262a5e681b",
+  nacional: "8e40adfb-19c7-43d4-8d21-6357882c4485",
+  importacao: "6ae9339a-72bc-4fee-af3d-188314137e8f",
+  braquicefalico: "cbaa4193-9e28-406f-8d44-77ae15fb561e",
+  exotico: "0570098c-bd58-47db-803e-e39ab069d3f2",
+  petLuxo: "12fb5055-8c2d-4dd0-9363-81ab7c903323",
+  suporteEmocional: "35618dd1-6cba-457e-abfd-8103298172f9",
+};
+const BRACHY = ["pug", "bulldog", "buldogue", "shih", "lhasa", "boxer", "boston", "pequines", "pekingese", "cavalier", "persa", "exotico de pelo curto", "himalaia", "dogue de bordeaux", "chow"];
+
+export function tagsFor(lead: CrmLead) {
+  const tags = new Set<string>([TAG.atendimentoInicial]);
+  const period = plain(lead.period);
+  if (lead.urgent || period.includes("30 dias")) tags.add(TAG.altaPrioridade);
+  if (period.includes("6+") || period.includes("mais de 6") || period.includes("6 a 12")) tags.add(TAG.radarFuturo);
+
+  const attribution = (lead.attribution ?? {}) as Record<string, unknown>;
+  const utmSource = plain(String(attribution.utm_source ?? ""));
+  if (attribution.gclid || utmSource.includes("google")) tags.add(TAG.adsGoogle);
+  else if (attribution.fbclid || /\b(facebook|instagram|meta|fb|ig)\b/.test(utmSource) || attribution.utm_campaign) tags.add(TAG.campanha);
+
+  const origin = plain(lead.origin);
+  const destination = plain(lead.destination);
+  if (destination.includes("australia")) tags.add(TAG.australia);
+  if (destination.includes("brasil")) tags.add(origin && !origin.includes("brasil") ? TAG.importacao : TAG.nacional);
+
+  const breed = plain(lead.breed);
+  if (breed && BRACHY.some((name) => breed.includes(name))) tags.add(TAG.braquicefalico);
+  const species = plain(lead.species).split(",").map((item) => item.trim()).filter(Boolean);
+  if (species.some((item) => !["cachorro", "cao", "gato", "dog", "cat", "perro", "gato"].includes(item))) tags.add(TAG.exotico);
+
+  const where = plain(`${lead.source} ${lead.page ?? ""}`);
+  if (where.includes("petluxo") || where.includes("pet-luxo") || where.includes("luxury")) tags.add(TAG.petLuxo);
+  if (where.includes("suporte-emocional") || where.includes("suporte_emocional") || where.includes("emotional")) tags.add(TAG.suporteEmocional);
+  return [...tags];
 }
 
 function tripNote(lead: CrmLead) {
@@ -217,6 +263,11 @@ export async function sendToCrm(lead: CrmLead): Promise<CrmResult> {
         (error) => ({ ok: false, http: 0, body: String(error) }),
       );
 
+      // Etiquetas do caso (destino, prioridade, origem do anúncio, raça...).
+      const tags = await post(`${base}/tickets/${ticketUuid}/tags`, token, tagsFor(lead).map((uuid) => ({ uuid }))).catch(
+        (error) => ({ ok: false, http: 0, body: String(error) }),
+      );
+
       // Primeira mensagem: o envio direto exige o plano API Completa, então agenda a mensagem
       // no atendimento para daqui a 1 minuto (a mensagem programada não tem essa trava).
       const startAt = new Date(Date.now() + 60_000).toISOString().replace(/\.\d{3}Z$/, ".000Z");
@@ -231,7 +282,7 @@ export async function sendToCrm(lead: CrmLead): Promise<CrmResult> {
       });
       return {
         status: scheduled.ok ? "enviado" : "erro",
-        response: { contato: contact, atendimento: ticket, anotacao: note, mensagem: scheduled },
+        response: { contato: contact, atendimento: ticket, anotacao: note, etiquetas: tags, mensagem: scheduled },
       };
     }
 
