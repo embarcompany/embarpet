@@ -38,14 +38,15 @@ export type CrmResult = { status: "enviado" | "erro" | "desligado"; response?: u
 const TIMEOUT_MS = 6000;
 
 export function firstMessage(lead: CrmLead) {
-  // Opção 1 escolhida pelo Igor (14/12/2026).
+  // Opção 1 escolhida pelo Igor (14/12/2026), com negrito do WhatsApp (*texto*) e um emoji.
   const firstName = lead.name.split(/\s+/)[0];
   const pet = (lead.species || "pet").toLowerCase();
   const route = [lead.origin, lead.destination].filter(Boolean).join(" para ");
   return (
-    `Oi, ${firstName}! Aqui é a equipe da Embarpet. Recebemos a análise da viagem do seu ${pet}` +
+    `Oi, ${firstName}! \u{1F43E} Aqui é a equipe da *Embarpet*.\n\n` +
+    `Recebemos a *análise da viagem do seu ${pet}*` +
     (route ? ` (${route})` : "") +
-    `. Uma especialista vai te chamar por aqui em até 2 horas, em horário comercial, com os próximos passos.`
+    `.\n\nUma especialista vai te chamar por aqui *em até 2 horas*, em horário comercial, com os próximos passos.`
   );
 }
 
