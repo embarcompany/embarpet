@@ -54,7 +54,7 @@ create index if not exists leads_crm_status_idx    on public.leads (crm_status) 
 alter table public.leads enable row level security;
 
 create or replace function public.leads_touch_updated_at() returns trigger
-language plpgsql as $$
+language plpgsql set search_path = '' as $$
 begin
   new.updated_at := now();
   return new;
