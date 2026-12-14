@@ -183,3 +183,7 @@ body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-mega-menu
   .ep-site-header.is-scrolled .ep-site-nav { padding-inline:10px 7px; }
   .ep-site-header.is-scrolled .ep-language-selector__menu { top:calc(100% + 16px); right:0; left:auto; transform:none; }
 }
+
+/* Item da página atual em cápsula, como na referência (pedido do Igor, 14/12/2026). */
+body:not(:has(.ep-petluxo-page)) .ep-site-header .ep-site-nav__desktop .ep-nav-link.is-active { box-shadow:inset 0 0 0 1px rgba(5,67,74,.2); background:rgba(255,255,255,.7); font-weight:700; }
+body:has(.ep-petluxo-page) .ep-site-header .ep-site-nav__desktop .ep-nav-link.is-active { box-shadow:inset 0 0 0 1px rgba(231,193,109,.45); }

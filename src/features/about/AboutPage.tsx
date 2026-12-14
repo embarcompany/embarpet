@@ -267,7 +267,7 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
         analyticsSource="about_modal"
       />
 
-      <AdaptiveHeader overlay logoSrc="/brand/embarpet_full_logo_word-white_support-cyan_tagline-cyan.svg" activeLabel={content.navActiveLabel} isLp={isLp} sections={pageNavigation} ctaLabel={content.headerCta} onCtaClick={() => openAnalysis()} />
+      <AdaptiveHeader overlay logoSrc="/brand/embarpet_full_logo_word-white_support-cyan_tagline-cyan.svg" isLp={isLp} sections={pageNavigation} ctaLabel={content.headerCta} onCtaClick={() => openAnalysis()} />
 
       <main className="ep-about-main">
         {/* ==================================================================

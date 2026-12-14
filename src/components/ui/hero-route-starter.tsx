@@ -92,6 +92,13 @@ export function HeroRouteStarter() {
   );
 }
 
+/* Rótulo curto da barra de busca no computador largo (pedido do Igor, 14/12/2026). */
+function shortRouteLabel(locale: string, field: "origin" | "destination") {
+  const labels: Record<string, [string, string]> = { pt: ["Saindo de", "Indo para"], en: ["From", "To"], es: ["Desde", "Hacia"], ja: ["出発国", "到着国"] };
+  const pair = labels[locale.slice(0, 2)] ?? labels.pt!;
+  return field === "origin" ? pair[0] : pair[1];
+}
+
 function RouteField({ label, field, value, active, invalid, onChange, onFocus, onBlur, onResolve, counterpartCode, placeholder }: {
   label: string;
   field: "origin" | "destination";
@@ -136,7 +143,7 @@ function RouteField({ label, field, value, active, invalid, onChange, onFocus, o
 
   return <label className={`ep-hero-route-starter__field${invalid ? " is-invalid" : ""}`}>
     <span className="ep-hero-route-starter__field-icon" aria-hidden="true">{field === "origin" ? <PlaneTakeoff /> : <MapPin />}</span>
-    <span className="ep-hero-route-starter__field-content"><span>{label}</span><input data-hero-route-field={field} maxLength={70} value={value} onChange={(event) => { onChange(event.target.value); setActiveIndex(-1); }} onKeyDown={onKeyDown} onFocus={onFocus} onBlur={onBlur} placeholder={invalid ? requiredMessage : placeholder} autoComplete="off" role="combobox" aria-autocomplete="list" aria-invalid={invalid} aria-expanded={showOptions} aria-controls={`hero-${field}-options`} aria-activedescendant={highlighted >= 0 ? optionId(highlighted) : undefined} /></span>
+    <span className="ep-hero-route-starter__field-content"><span><span className="ep-hero-route-starter__label-full">{label}</span><span className="ep-hero-route-starter__label-short" aria-hidden="true">{shortRouteLabel(locale, field)}</span></span><input data-hero-route-field={field} maxLength={70} value={value} onChange={(event) => { onChange(event.target.value); setActiveIndex(-1); }} onKeyDown={onKeyDown} onFocus={onFocus} onBlur={onBlur} placeholder={invalid ? requiredMessage : placeholder} autoComplete="off" role="combobox" aria-autocomplete="list" aria-invalid={invalid} aria-expanded={showOptions} aria-controls={`hero-${field}-options`} aria-activedescendant={highlighted >= 0 ? optionId(highlighted) : undefined} /></span>
     {showOptions ? <span className="ep-hero-route-starter__options" id={`hero-${field}-options`} role="listbox">
       {suggestions.map((suggestion, index) => <button type="button" key={suggestion.code} id={optionId(index)} role="option" tabIndex={-1} aria-selected={index === highlighted} className={index === highlighted ? "is-active" : undefined} onMouseDown={(event) => event.preventDefault()} onClick={() => chooseSuggestion(suggestion)}>
         <CountryFlag code={suggestion.code} name={suggestion.name} width={24} height={24} /><b>{suggestion.name}</b><small>{suggestion.code}</small>

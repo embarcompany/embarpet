@@ -332,6 +332,18 @@ export function SiteHeader({
   );
 
   const navigationItems = items ?? standardItems;
+  // Item da página atual em cápsula (pedido do Igor, 14/12/2026): sem activeLabel, descobre pelo endereço.
+  const [pathActiveLabel, setPathActiveLabel] = useState<string | undefined>(undefined);
+  useEffect(() => {
+    const current = window.location.pathname.replace(/\/$/, "");
+    const matches = (href: string) => {
+      const target = href.split(/[?#]/)[0]!.replace(/\/$/, "");
+      return Boolean(target) && target !== path("/").replace(/\/$/, "") && current === target;
+    };
+    const found = navigationItems.find((item) => matches(item.href) || [...(item.children ?? []), ...(item.featuredChildren ?? [])].some((child) => matches(child.href)));
+    setPathActiveLabel(found?.label);
+  }, [navigationItems, path]);
+  const currentActiveLabel = activeLabel ?? pathActiveLabel;
   const resolvedCta = cta ?? { label: text.analyze, href: path("/analise") };
   const isHome = typeof window !== "undefined" && window.location.pathname === path("/");
 
@@ -388,7 +400,7 @@ export function SiteHeader({
                   return (
                     <a
                       key={item.label}
-                      className={cn("ep-nav-link", activeLabel === item.label && "is-active")}
+                      className={cn("ep-nav-link", currentActiveLabel === item.label && "is-active")}
                       href={item.href}
                     >
                       {item.label}
@@ -421,7 +433,7 @@ export function SiteHeader({
                   >
                     <button
                       type="button"
-                      className={cn("ep-nav-link", activeLabel === item.label && "is-active", isOpen && "is-open")}
+                      className={cn("ep-nav-link", currentActiveLabel === item.label && "is-active", isOpen && "is-open")}
                       aria-expanded={isOpen}
                       onClick={() => (isOpen ? closeMenuImmediately() : handleMenuEnter(item.label))}
                     >
