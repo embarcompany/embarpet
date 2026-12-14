@@ -330,6 +330,12 @@ export async function sendToCrm(lead: CrmLead): Promise<CrmResult> {
       let jadi: unknown;
       if (jadiTest && scheduled.ok) {
         await new Promise((resolve) => setTimeout(resolve, JADI_HANDOFF_DELAY_MS));
+        // Se o atendimento já tem a etiqueta (o smbot reaproveita atendimento aberto), a automação
+        // não dispara: tira a etiqueta antes de pôr de novo.
+        await fetch(`${base}/tickets/${ticketUuid}/tags/${TAG_PASSAR_PARA_JADI}`, {
+          method: "DELETE",
+          headers: { "client-token": token },
+        }).catch(() => undefined);
         jadi = await post(`${base}/tickets/${ticketUuid}/tags`, token, [{ uuid: TAG_PASSAR_PARA_JADI }]).catch(
           (error) => ({ ok: false, http: 0, body: String(error) }),
         );
