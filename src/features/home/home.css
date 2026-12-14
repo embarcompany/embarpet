@@ -2201,3 +2201,19 @@ main.ep-home-main p { text-wrap:pretty; }
 .ep-home-cases .ep-case-card:is(:hover, :focus-visible, .is-active, .is-top, .is-current) { filter:none; opacity:1; }
 .ep-home-cases .ep-case-card:is(.is-active, .is-current) { animation-play-state:paused !important; }
 @media (prefers-reduced-motion:reduce) { .ep-home-cases .ep-case-card { animation:none !important; } }
+
+/* Histórias (pedido do Igor, 14/12/2026): brilho fraco atrás do título, na frente dos cartões.
+   Uma névoa na cor do fundo da página com um toque turquesa: os cartões que passam por trás
+   do texto ficam velados, o título ganha leitura e a pilha ganha profundidade. */
+.ep-home-cases .ep-case-canvas__center { isolation:isolate; }
+.ep-home-cases .ep-case-canvas__center::before {
+  position:absolute;
+  z-index:-1;
+  inset:-38% -22%;
+  border-radius:50%;
+  background:radial-gradient(closest-side, rgba(247,251,251,.94) 0%, rgba(247,251,251,.82) 38%, rgba(224,246,247,.5) 64%, rgba(224,246,247,0) 100%);
+  filter:blur(10px);
+  content:"";
+  pointer-events:none;
+}
+@media (max-width:700px) { .ep-home-cases .ep-case-canvas__center::before { display:none; } }
