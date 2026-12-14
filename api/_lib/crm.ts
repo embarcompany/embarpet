@@ -62,14 +62,11 @@ function destinationLine(destination: string | undefined, urgent: boolean) {
   const place = plain(destination);
   if (!place) return "";
   if (EU_COUNTRIES.some((country) => place.includes(country))) {
-    const rule =
-      "Por ser um destino da União Europeia, o processo pede sorologia da raiva e um prazo de 90 dias, e costuma levar de 4 a 5 meses.";
-    return urgent ? `${rule} Como a sua data está próxima, vamos ver com você o melhor caminho.` : `${rule} Por isso, começar cedo faz diferença.`;
+    const rule = "Para a União Europeia o processo leva de 4 a 5 meses, por causa da sorologia da raiva.";
+    return urgent ? `${rule} Como a data está próxima, vamos ver o caminho mais rápido.` : rule;
   }
-  if (place.includes("argentina")) {
-    return "Para a Argentina não há quarentena de sorologia, e o processo costuma ficar pronto em 30 a 45 dias.";
-  }
-  return "Já estamos olhando as regras de entrada do destino para o seu caso.";
+  if (place.includes("argentina")) return "Para a Argentina o processo costuma ficar pronto em 30 a 45 dias.";
+  return "";
 }
 
 function periodText(period?: string) {
@@ -103,31 +100,28 @@ function docPet(lead: CrmLead) {
 }
 
 export function firstMessage(lead: CrmLead, withJadi = false) {
-  // Mensagem do caso (pedido do Igor, 14/12/2026): mostra que a equipe recebeu ESTE caso,
-  // com pet, rota, data e uma frase do destino. Negrito do WhatsApp (*texto*) e um emoji.
+  // Pedido do Igor (14/12/2026): a Maya (assistente do comercial) já se apresenta na mensagem do
+  // site, curta e personalizada, e termina com uma pergunta (CTA) para a pessoa responder.
+  // Negrito do WhatsApp (*texto*) e um emoji.
   const firstName = lead.name.split(/\s+/)[0];
   const route =
     lead.origin && lead.destination
-      ? `*${lead.origin} para ${lead.destination}*`
+      ? `de *${lead.origin} para ${lead.destination}*`
       : lead.destination
         ? `para *${lead.destination}*`
         : "";
   const when = periodText(lead.period);
   const caseLine =
-    `Recebemos a análise da viagem ${petText(lead)}` +
-    (route ? `, na rota ${route}` : "") +
+    `Passando pra avisar que recebi a análise da viagem ${petText(lead)}` +
+    (route ? `, ${route}` : "") +
     (when ? `, ${when}` : "") +
     ".";
   return [
-    `Oi, ${firstName}! \u{1F43E} Aqui é a equipe da *Embarpet*.`,
-    caseLine,
-    destinationLine(lead.destination, lead.urgent === true || when.includes("30 dias")),
-    // Com a JADI, a conversa continua na hora: termina com a 1ª pergunta da qualificação em vez
-    // de prometer que uma pessoa vai chamar (senão o cliente responde "fico no aguardo").
-    // Pedido do Igor (14/12/2026): toda boas-vindas termina com uma pergunta (CTA) para a
-    // pessoa já responder.
-    withJadi ? "" : "Uma especialista vai te chamar por aqui *em até 2 horas*, em horário comercial, com os próximos passos.",
-    `${withJadi ? "Pra já adiantar" : "Enquanto isso"}, me diz: você já tem algum documento para a viagem ${docPet(lead)}? Pode ser vacina, microchip ou atestado.`,
+    `Oi, ${firstName}! Aqui é a Maya, da *Embarpet* \u{1F43E}`,
+    [caseLine, destinationLine(lead.destination, lead.urgent === true || when.includes("30 dias"))].filter(Boolean).join(" "),
+    // Sem a Maya no número (fluxo atual), avisa que uma pessoa chama; com a Maya a conversa segue na hora.
+    withJadi ? "" : "Uma especialista te chama por aqui *em até 2 horas*, no horário comercial.",
+    `Pra já adiantar: você já tem algum documento para a viagem ${docPet(lead)}? Pode ser vacina, microchip ou atestado.`,
   ]
     .filter(Boolean)
     .join("\n\n");
