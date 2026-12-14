@@ -95,6 +95,13 @@ function petText(lead: CrmLead) {
   return `do seu *${breedName || kind}*`;
 }
 
+function docPet(lead: CrmLead) {
+  const names = (lead.pet_name ?? "").split(",").map((item) => item.trim()).filter(Boolean);
+  if (names.length === 1) return `de *${names[0]}*`;
+  if (names.length > 1) return "dos seus pets";
+  return "do seu pet";
+}
+
 export function firstMessage(lead: CrmLead, withJadi = false) {
   // Mensagem do caso (pedido do Igor, 14/12/2026): mostra que a equipe recebeu ESTE caso,
   // com pet, rota, data e uma frase do destino. Negrito do WhatsApp (*texto*) e um emoji.
@@ -117,9 +124,10 @@ export function firstMessage(lead: CrmLead, withJadi = false) {
     destinationLine(lead.destination, lead.urgent === true || when.includes("30 dias")),
     // Com a JADI, a conversa continua na hora: termina com a 1ª pergunta da qualificação em vez
     // de prometer que uma pessoa vai chamar (senão o cliente responde "fico no aguardo").
-    withJadi
-      ? `Pra adiantar a sua análise, me conta: ${(lead.pet_name ?? "").split(",")[0]?.trim() ? `o *${(lead.pet_name ?? "").split(",")[0].trim()}*` : "o seu pet"} já tem microchip?`
-      : "Uma especialista vai te chamar por aqui *em até 2 horas*, em horário comercial, com os próximos passos.",
+    // Pedido do Igor (14/12/2026): toda boas-vindas termina com uma pergunta (CTA) para a
+    // pessoa já responder.
+    withJadi ? "" : "Uma especialista vai te chamar por aqui *em até 2 horas*, em horário comercial, com os próximos passos.",
+    `${withJadi ? "Pra já adiantar" : "Enquanto isso"}, me diz: você já tem algum documento para a viagem ${docPet(lead)}? Pode ser vacina, microchip ou atestado.`,
   ]
     .filter(Boolean)
     .join("\n\n");
