@@ -110,7 +110,14 @@ export async function sendToCrm(lead: CrmLead): Promise<CrmResult> {
           template: {
             name: template,
             language: env("SMBOT_TEMPLATE_LANGUAGE") || "pt_BR",
-            body: { parameters: [{ index: 1, value: lead.name.split(/\s+/)[0] }] },
+            // Modelo "analise_recebida" (opção 1): {{1}} primeiro nome, {{2}} pet, {{3}} rota.
+            body: {
+              parameters: [
+                { index: 1, value: lead.name.split(/\s+/)[0] },
+                { index: 2, value: (lead.species || "pet").toLowerCase() },
+                { index: 3, value: [lead.origin, lead.destination].filter(Boolean).join(" para ") || "rota internacional" },
+              ],
+            },
           },
         },
       ],
