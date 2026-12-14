@@ -188,3 +188,13 @@ body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-mega-menu
 
 /* Menu nunca marca a página ativa com pílula (regra do Igor, 14/12/2026). */
 .ep-site-header .ep-site-nav__desktop .ep-nav-link.is-active { box-shadow:none!important; background:transparent!important; }
+
+/* Menu de idiomas segue a mesma lógica de fundo do megamenu (pedido do Igor, 14/12/2026):
+   no topo, fosco translúcido no tom da hero; rolado, igual ao megamenu da cápsula. */
+body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-language-selector__menu {
+  border-color:rgba(255,255,255,.7);
+  background:linear-gradient(135deg, rgba(228,250,247,.72) 0%, rgba(239,246,215,.72) 100%);
+  -webkit-backdrop-filter:blur(22px) saturate(1.15);
+  backdrop-filter:blur(22px) saturate(1.15);
+  box-shadow:0 24px 60px -18px rgba(2,35,39,.18);
+}
