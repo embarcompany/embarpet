@@ -1,4 +1,4 @@
-import { Route, ShieldCheck, UsersRound } from "lucide-react";
+import { Route, ShieldCheck, UsersRound } from "../../../design-system/embarpet-icons";
 import { AnalysisButton } from "../../../components/ui/buttons";
 import type { DestinationLandingContent } from "../destination-content";
 import { useDestinationUi } from "../destination-ui";

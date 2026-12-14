@@ -1,0 +1,6 @@
+{"name":"embarpet-solid","grid":24,"live":20,"paint":"fill","minBar":1.8,
+ "stroke":{"width":2,"linecap":"round","linejoin":"round"},"radius":{"outer":3,"inner":1.2},"prefix":"ep-ic",
+ "tones":{"glyph":{"fallbackOpacity":1}},
+ "palette":{"light":{"default":{"glyph":{"hex":"#05434A","token":"--ep-teal"}}}},
+ "sizes":[14,16,24],"context":{"font":"Montserrat, Arial, sans-serif","radius":10,"brand":"#05434A","onBrand":"#FFFFFF","surface":"#FFFFFF","sidebar":"#F4FAF8","text":"#193F43","border":"#D8E8E5","surfaceDark":"#05434A","sidebarDark":"#0B5B62","textDark":"#FFFFFF","borderDark":"#0B5B62"},
+ "rationale":[{"decision":"solid, one color, cut-out details, very round","because":"Igor approved the solid reference style (14/12/2026)","source":"chat"}]}

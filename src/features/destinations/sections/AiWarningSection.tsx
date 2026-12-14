@@ -1,4 +1,4 @@
-import { AlertTriangle } from "lucide-react";
+import { AlertTriangle } from "../../../design-system/embarpet-icons";
 import { useDestinationUi } from "../destination-ui";
 
 export function AiWarningSection() {

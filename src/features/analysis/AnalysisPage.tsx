@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { ArrowLeft, CalendarDays, MapPin, Plane } from "lucide-react";
+import { ArrowLeft, CalendarDays, MapPin, Plane } from "../../design-system/embarpet-icons";
 import { DiagnosticFlow } from "../../components/ui/diagnostic-flow";
 import { useLocale } from "../../i18n/locale";
 import { setPageMetadata } from "../../lib/seo";

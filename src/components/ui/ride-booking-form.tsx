@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import * as React from "react";
-import { Calendar, LocateFixed, MapPin, Route, ShieldCheck } from "lucide-react";
+import { Calendar, LocateFixed, MapPin, Route, ShieldCheck } from "../../design-system/embarpet-icons";
 import { cn } from "../../lib/utils";
 
 export interface RideBookingFormProps extends React.HTMLAttributes<HTMLDivElement> {

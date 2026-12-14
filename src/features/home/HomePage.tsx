@@ -3,7 +3,7 @@ import { ConversionHero } from "../../design-system/patterns";
 import { ModalityRail, type RouteData } from "../../design-system/components";
 import { Button, SectionHeading } from "../../design-system/primitives";
 import { FAQItem } from "../../components/ui/system";
-import { ArrowRight, ClipboardCheck, FileText, Globe2, Headset, MapPin, Pause, Play } from "lucide-react";
+import { ArrowRight, ClipboardCheck, FileText, Globe2, Headset, MapPin, Pause, Play } from "../../design-system/embarpet-icons";
 import { AdaptiveHeader } from "../../components/ui/navigation";
 import { SiteFooter } from "../../components/ui/footer";
 import { openWhatsAppModal } from "../../components/ui/whatsapp-float";

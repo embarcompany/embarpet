@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Crown, HeartHandshake, ShieldCheck, Volume2, VolumeX } from "lucide-react";
+import { Crown, HeartHandshake, ShieldCheck, Volume2, VolumeX } from "../../design-system/embarpet-icons";
 import { InternalLink } from "./buttons";
 import { contentLocale, useLocale, type ContentLocale } from "../../i18n/locale";
 

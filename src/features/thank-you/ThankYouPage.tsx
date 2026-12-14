@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from "react";
-import { ArrowRight, CheckCircle2, MessageCircle, Play, ShieldCheck, Star } from "lucide-react";
+import { ArrowRight, CheckCircle2, MessageCircle, Play, ShieldCheck, Star } from "../../design-system/embarpet-icons";
 import { trackConversionEvent } from "../../lib/analytics";
 import { setPageMetadata } from "../../lib/seo";
 import { useLocale } from "../../i18n/locale";

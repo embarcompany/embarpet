@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ChevronLeft, ChevronRight, Star, Volume2, VolumeX } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Star, Volume2, VolumeX } from "../../design-system/embarpet-icons";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import { InternalLink } from "./buttons";
 import { contentLocale, useLocale, type ContentLocale } from "../../i18n/locale";

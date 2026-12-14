@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play, VolumeX } from "lucide-react";
+import { Pause, Play, VolumeX } from "../../design-system/embarpet-icons";
 
 type HeroVslCopy = {
   label: string;

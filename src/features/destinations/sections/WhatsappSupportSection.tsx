@@ -1,4 +1,4 @@
-import { Clock3, PawPrint, Smartphone } from "lucide-react";
+import { Clock3, PawPrint, Smartphone } from "../../../design-system/embarpet-icons";
 import { AnalysisButton } from "../../../components/ui/buttons";
 import { useDestinationUi } from "../destination-ui";
 

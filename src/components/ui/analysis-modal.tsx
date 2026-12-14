@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { X } from "lucide-react";
+import { X } from "../../design-system/embarpet-icons";
 import { useLocale } from "../../i18n/locale";
 import { DiagnosticFlow } from "./diagnostic-flow";
 
