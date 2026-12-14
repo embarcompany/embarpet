@@ -264,9 +264,20 @@ export async function sendToCrm(lead: CrmLead): Promise<CrmResult> {
       );
 
       // Etiquetas do caso (destino, prioridade, origem do anúncio, raça...).
-      const tags = await post(`${base}/tickets/${ticketUuid}/tags`, token, tagsFor(lead).map((uuid) => ({ uuid }))).catch(
-        (error) => ({ ok: false, http: 0, body: String(error) }),
+      // Uma por vez: se uma etiqueta já está no atendimento, o smbot recusa o pacote inteiro
+      // ("Tag already exists on ticket"), então cada uma vai sozinha e essa recusa é ignorada.
+      const tagResults = await Promise.all(
+        tagsFor(lead).map((uuid) =>
+          post(`${base}/tickets/${ticketUuid}/tags`, token, [{ uuid }])
+            .then((result) => ({
+              uuid,
+              ok: result.ok || /already exists/i.test(JSON.stringify(result.body)),
+              http: result.http,
+            }))
+            .catch((error) => ({ uuid, ok: false, http: 0, error: String(error) })),
+        ),
       );
+      const tags = { ok: tagResults.every((item) => item.ok), itens: tagResults };
 
       // Primeira mensagem: o envio direto exige o plano API Completa, então agenda a mensagem
       // no atendimento para daqui a 1 minuto (a mensagem programada não tem essa trava).
