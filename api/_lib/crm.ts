@@ -39,6 +39,15 @@ export type CrmResult = { status: "enviado" | "erro" | "desligado"; response?: u
 
 const TIMEOUT_MS = 6000;
 
+// Teste da JADI (pedido do Igor, 14/12/2026): só o número dele, com source "teste_jadi", usa o
+// WhatsApp da CVI Fácil (onde o bot de teste da JADI está ligado). Depois que as boas-vindas
+// saem, põe a etiqueta PASSAR PARA JADI; a automação do smbot encerra o atendimento e a resposta
+// do cliente cai na JADI. Clientes reais não passam por aqui.
+const JADI_TEST = { phone: "5511917456373", source: "teste_jadi", botNumber: "5511942452218" };
+const TAG_PASSAR_PARA_JADI = "1228cf73-5955-4b06-8f13-6c5c66ea67ac";
+const JADI_HANDOFF_DELAY_MS = 110_000;
+const isJadiTest = (lead: CrmLead) => lead.phone === JADI_TEST.phone && lead.source === JADI_TEST.source;
+
 // Frase do destino, só com o que as páginas de destino do site já dizem (nada inventado).
 const EU_COUNTRIES = [
   "portugal", "espanha", "italia", "franca", "alemanha", "holanda", "paises baixos", "belgica", "irlanda",
@@ -199,7 +208,8 @@ export async function sendToCrm(lead: CrmLead): Promise<CrmResult> {
   if (!token || !botNumber) return { status: "desligado" };
 
   const base = (env("SMBOT_API_URL") || "https://api.mz-wlpartners.com/v2").replace(/\/+$/, "");
-  const channel = { id: botNumber, type: env("SMBOT_BOT_TYPE") || "WHATSAPP" };
+  const jadiTest = isJadiTest(lead);
+  const channel = { id: jadiTest ? JADI_TEST.botNumber : botNumber, type: env("SMBOT_BOT_TYPE") || "WHATSAPP" };
   // Nomes de integração dos campos customizados do smbot (Configurações > Campos Customizados).
   // A JADI lê esses campos como contexto, então ela não pergunta de novo o que o site já pegou.
   const petCount = (lead.species ?? "").split(",").map((item) => item.trim()).filter(Boolean).length;
@@ -304,9 +314,17 @@ export async function sendToCrm(lead: CrmLead): Promise<CrmResult> {
         recurrence: { type: "NO_REPEAT" },
         reminder: { type: "MINUTE", value: 1 },
       });
+      // Teste da JADI: espera as boas-vindas saírem e passa o atendimento para a JADI.
+      let jadi: unknown;
+      if (jadiTest && scheduled.ok) {
+        await new Promise((resolve) => setTimeout(resolve, JADI_HANDOFF_DELAY_MS));
+        jadi = await post(`${base}/tickets/${ticketUuid}/tags`, token, [{ uuid: TAG_PASSAR_PARA_JADI }]).catch(
+          (error) => ({ ok: false, http: 0, body: String(error) }),
+        );
+      }
       return {
         status: scheduled.ok ? "enviado" : "erro",
-        response: { contato: contact, atendimento: ticket, anotacao: note, etiquetas: tags, mensagem: scheduled },
+        response: { contato: contact, atendimento: ticket, anotacao: note, etiquetas: tags, mensagem: scheduled, jadi },
       };
     }
 

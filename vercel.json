@@ -5,6 +5,9 @@
   "outputDirectory": "dist",
   "installCommand": "npm ci",
   "cleanUrls": true,
+  "functions": {
+    "api/public/leads.ts": { "maxDuration": 300 }
+  },
   "headers": [
     {
       "source": "/assets/(.*)",
