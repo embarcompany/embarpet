@@ -1,4 +1,4 @@
-import { CheckCircle2, X } from "lucide-react";
+import { CheckCircle2, X } from "../../../design-system/embarpet-icons";
 import { useDestinationUi } from "../destination-ui";
 
 /** No celular a tabela vira cartões com rolagem lateral manual (sem avanço automático). */

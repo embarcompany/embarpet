@@ -16,7 +16,7 @@ import {
   Star,
   Stethoscope,
   Target,
-} from "lucide-react";
+} from "../../design-system/embarpet-icons";
 import { CaseDragCards } from "../../components/ui/case-drag-cards";
 import { AdaptiveHeader } from "../../components/ui/navigation";
 import { SiteFooter } from "../../components/ui/footer";

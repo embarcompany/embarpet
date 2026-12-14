@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type KeyboardEvent } from "react";
-import { ArrowLeftRight, MapPin, PlaneTakeoff } from "lucide-react";
+import { ArrowLeftRight, MapPin, PlaneTakeoff } from "../../design-system/embarpet-icons";
 import { resolveCountryCode, useCountrySuggestions } from "../../hooks/use-country-suggestions";
 import { useLocale } from "../../i18n/locale";
 import { CountryFlag } from "./country-flag";

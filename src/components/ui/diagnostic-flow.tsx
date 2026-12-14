@@ -21,8 +21,8 @@ import {
   Plus,
   Rabbit,
   UserRound,
-  type LucideIcon,
-} from "lucide-react";
+  type EpIcon,
+} from "../../design-system/embarpet-icons";
 import { LEAD_CONSENT_TEXT, submitLead, type PublicLead } from "../../lead-contract";
 import { getAttribution } from "../../lib/attribution";
 import { PRIVACY_POLICY_APPROVED } from "../../features/privacy/privacy-policy";
@@ -101,7 +101,7 @@ const dialFromOrigin = (origin: string) =>
     origin.toLocaleLowerCase().includes(country.name.toLocaleLowerCase()),
   ) ?? phoneCountries[0];
 
-const petKinds: { label: PetKind; icon: LucideIcon }[] = [
+const petKinds: { label: PetKind; icon: EpIcon }[] = [
   { label: "Cachorro", icon: Dog },
   { label: "Gato", icon: Cat },
   { label: "Hamster", icon: Rabbit },

@@ -1,5 +1,5 @@
 import { useId, useRef, useState, type RefObject } from "react";
-import { ArrowLeftRight, CalendarDays, Check, Pencil } from "lucide-react";
+import { ArrowLeftRight, CalendarDays, Check, Pencil } from "../../../design-system/embarpet-icons";
 import { AnalysisButton } from "../../../components/ui/buttons";
 import type { DestinationLandingContent } from "../destination-content";
 import { travelPeriodValues, useDestinationUi } from "../destination-ui";

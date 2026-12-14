@@ -1,4 +1,4 @@
-import { ArrowRight, Heart, Plus, X } from "lucide-react";
+import { ArrowRight, Heart, Plus, X } from "../../design-system/embarpet-icons";
 import { AnalysisButton, BackButton, CircleIconButton, InterfaceButton, InternalLink } from "../../components/ui/buttons";
 import "./buttons-page.css";
 

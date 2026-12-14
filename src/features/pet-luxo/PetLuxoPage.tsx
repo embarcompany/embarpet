@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { CalendarCheck, ChevronRight, CircleAlert, PawPrint, Pause, Play, Route, ShieldCheck } from "lucide-react";
+import { CalendarCheck, ChevronRight, CircleAlert, PawPrint, Pause, Play, Route, ShieldCheck } from "../../design-system/embarpet-icons";
 import { AdaptiveHeader } from "../../components/ui/navigation";
 import { SiteFooter } from "../../components/ui/footer";
 import { PreFooterCta } from "../../components/ui/pre-footer-cta";

@@ -16,7 +16,7 @@ import {
   ChevronDown,
   Check,
   RotateCcw,
-} from "lucide-react";
+} from "../../design-system/embarpet-icons";
 import { LEAD_CONSENT_TEXT, submitLead, type PublicLead } from "../../lead-contract";
 import { PRIVACY_POLICY_APPROVED } from "../../features/privacy/privacy-policy";
 import { useLocale } from "../../i18n/locale";

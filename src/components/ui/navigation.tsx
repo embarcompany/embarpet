@@ -23,8 +23,8 @@ import {
   Stethoscope,
   Users,
   X,
-  type LucideIcon,
-} from "lucide-react";
+  type EpIcon,
+} from "../../design-system/embarpet-icons";
 import { cn } from "../../lib/utils";
 import { contentLocale, languageOptions, localizePath, useLocale, type ContentLocale } from "../../i18n/locale";
 
@@ -40,7 +40,7 @@ export type NavigationLink = {
   label: string;
   href: string;
   description?: string;
-  icon?: LucideIcon;
+  icon?: EpIcon;
   flagSrc?: string;
   badge?: string;
   badges?: string[];
@@ -54,7 +54,7 @@ export type NavigationItem = NavigationLink & {
   promoAction?: {
     badge?: string;
     badges?: string[];
-    icon?: LucideIcon;
+    icon?: EpIcon;
     title: string;
     description: string;
     buttonLabel: string;

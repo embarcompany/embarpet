@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, type LucideIcon } from "lucide-react";
+import { ArrowLeft, ArrowRight, type EpIcon } from "../../design-system/embarpet-icons";
 import { cn } from "../../lib/utils";
 
 export type ButtonSize = "sm" | "md" | "lg";
@@ -44,7 +44,7 @@ export function InternalLink({ children, className, fullWidth, size = "md", href
   </a>;
 }
 
-export function InterfaceButton({ children, className, fullWidth, size = "md", tone = "primary", leadingIcon: LeadingIcon, trailingIcon: TrailingIcon, ...props }: SharedProps & ButtonHTMLAttributes<HTMLButtonElement> & { tone?: ButtonTone; leadingIcon?: LucideIcon; trailingIcon?: LucideIcon }) {
+export function InterfaceButton({ children, className, fullWidth, size = "md", tone = "primary", leadingIcon: LeadingIcon, trailingIcon: TrailingIcon, ...props }: SharedProps & ButtonHTMLAttributes<HTMLButtonElement> & { tone?: ButtonTone; leadingIcon?: EpIcon; trailingIcon?: EpIcon }) {
   return <button className={cn("ep-ds-button ep-ds-button--interface", `ep-ds-button--${tone}`, `ep-ds-button--${size}`, LeadingIcon && "ep-ds-button--has-leading", TrailingIcon && "ep-ds-button--has-trailing", fullWidth && "ep-ds-button--full", className)} {...props}>
     {LeadingIcon ? <LeadingIcon aria-hidden="true" /> : null}<span>{children}</span>{TrailingIcon ? <TrailingIcon aria-hidden="true" /> : null}
   </button>;
@@ -54,7 +54,7 @@ export function BackButton({ children = "Voltar", className, size = "md", ...pro
   return <InterfaceButton className={className} size={size} tone="ghost" leadingIcon={ArrowLeft} {...props}>{children}</InterfaceButton>;
 }
 
-export function CircleIconButton({ icon: Icon, label, className, size = "md", ...props }: Omit<SharedProps, "children"> & ButtonHTMLAttributes<HTMLButtonElement> & { icon: LucideIcon; label: string }) {
+export function CircleIconButton({ icon: Icon, label, className, size = "md", ...props }: Omit<SharedProps, "children"> & ButtonHTMLAttributes<HTMLButtonElement> & { icon: EpIcon; label: string }) {
   return <button className={cn("ep-ds-icon-button", `ep-ds-icon-button--${size}`, className)} aria-label={label} {...props}><Icon aria-hidden="true" /></button>;
 }
 

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Star } from "lucide-react";
+import { Star } from "../../../design-system/embarpet-icons";
 import { AnalysisButton } from "../../../components/ui/buttons";
 import { useDestinationUi } from "../destination-ui";
 

@@ -1,4 +1,4 @@
-import { Check, Clock3, PawPrint, Plane } from "lucide-react";
+import { Check, Clock3, PawPrint, Plane } from "../../../design-system/embarpet-icons";
 import { contentLocale, useLocale, type ContentLocale } from "../../../i18n/locale";
 import { countryFlagSvg } from "../../../lib/country-flag";
 import type { DestinationLandingContent } from "../destination-content";

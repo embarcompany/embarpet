@@ -13,3 +13,10 @@ brand-audit-preview-*.png
 skills-lock.json
 .ui-check/
 .claude/worktrees/
+
+.icon-work/sample/
+.icon-work/solid/
+.icon-work/*.log
+.icon-work/icon-style.json
+.icon-work/tools/__pycache__/
+.icon-work/groups/__pycache__/

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowDown, ChevronRight, ClipboardCheck, Clock, FileText, ListChecks, MessageCircle, MessageCircleQuestion, Package, Route, Settings2, ShieldCheck } from "lucide-react";
+import { ArrowDown, ChevronRight, ClipboardCheck, Clock, FileText, ListChecks, MessageCircle, MessageCircleQuestion, Package, Route, Settings2, ShieldCheck } from "../../design-system/embarpet-icons";
 import { AdaptiveHeader } from "../../components/ui/navigation";
 import { SiteFooter } from "../../components/ui/footer";
 import { AnalysisButton, InterfaceButton } from "../../components/ui/buttons";

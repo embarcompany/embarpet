@@ -1,4 +1,4 @@
-import { CircleAlert, MessageSquareWarning } from "lucide-react";
+import { CircleAlert, MessageSquareWarning } from "../../../design-system/embarpet-icons";
 import { useDestinationUi } from "../destination-ui";
 
 /** `withAiNote` junta o aviso sobre informação isolada de IA ao bloco de risco (página de destino). */
