@@ -185,5 +185,6 @@ body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-mega-menu
 }
 
 /* Item da página atual em cápsula, como na referência (pedido do Igor, 14/12/2026). */
-body:not(:has(.ep-petluxo-page)) .ep-site-header .ep-site-nav__desktop .ep-nav-link.is-active { box-shadow:inset 0 0 0 1px rgba(5,67,74,.2); background:rgba(255,255,255,.7); font-weight:700; }
-body:has(.ep-petluxo-page) .ep-site-header .ep-site-nav__desktop .ep-nav-link.is-active { box-shadow:inset 0 0 0 1px rgba(231,193,109,.45); }
+
+/* Menu nunca marca a página ativa com pílula (regra do Igor, 14/12/2026). */
+.ep-site-header .ep-site-nav__desktop .ep-nav-link.is-active { box-shadow:none!important; background:transparent!important; }

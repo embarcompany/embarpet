@@ -224,3 +224,21 @@
   .ep-modality-page .ep-us-support__grid{ gap:22px; }
   .ep-modality-page .ep-us-support__visual{ height:230px; }
 }
+
+/* Fotos das modalidades com os quatro cantos bem arredondados (pedido do Igor, 14/12/2026).
+   A foto do topo tinha margem em cima e altura cheia, então a base era cortada reta pelo bloco. */
+.ep-modality-page .ep-modality-hero__visual,
+.ep-modality-page .ep-modality-introduction__media,
+.ep-modality-page .ep-us-doubt__visual,
+.ep-modality-page .ep-home-luxury__image { border-radius:28px!important; overflow:hidden; }
+.ep-modality-page .ep-us-doubt__visual img { border-radius:28px; }
+.ep-modality-page .ep-modality-hero ~ section [class*="gallery"] img,
+.ep-modality-page [aria-label="Momentos de pets e famílias atendidos pela Embarpet"] img { border-radius:22px; }
+@media (min-width:901px) {
+  .ep-modality-page .ep-modality-hero__visual { height:auto!important; align-self:stretch; margin-block:clamp(16px,2vw,32px)!important; }
+}
+@media (max-width:900px) {
+  .ep-modality-page .ep-modality-hero__visual,
+  .ep-modality-page .ep-modality-introduction__media,
+  .ep-modality-page .ep-us-doubt__visual { border-radius:22px!important; }
+}
