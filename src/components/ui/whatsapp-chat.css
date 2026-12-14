@@ -1239,8 +1239,8 @@
 }
 
 /* "Vamos começar" dentro da primeira mensagem da Maya, como botão de mensagem do WhatsApp:
-   linha fina separando, botão na largura do balão e o aviso de privacidade embaixo. */
-.ep-wa-start { display:flex; flex-direction:column; align-items:stretch; gap:6px; margin:8px -9px -4px; padding:8px 9px 2px; border-top:1px solid rgba(5,67,74,.1); }
+   sem linha separando, botão na largura do balão e o aviso de privacidade embaixo. */
+.ep-wa-start { display:flex; flex-direction:column; align-items:stretch; gap:6px; margin:10px 0 -2px; padding:0; }
 .ep-wa-start__button { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:40px; padding:9px 16px; border:0; border-radius:10px; background:var(--ep-teal,#05434a); color:#fff; font:inherit; font-size:14px; font-weight:700; cursor:pointer; transition:background .18s ease; }
 .ep-wa-start__button:hover, .ep-wa-start__button:focus-visible { background:#06535b; }
 .ep-wa-start__button:focus-visible { outline:2px solid var(--ep-turq,#66cccc); outline-offset:2px; }
