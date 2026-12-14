@@ -5,7 +5,8 @@ import { env } from "./env.js";
  *
  * 1. POST /contacts cria ou atualiza o contato no bot, marcado como lead, com os dados da viagem
  *    em campos customizados (o nome do campo precisa existir no smbot como "nome de integração").
- * 2. Primeira mensagem no WhatsApp: só se SMBOT_TEMPLATE estiver configurado (bot via API, exige
+ * 2. Primeira mensagem no WhatsApp: bot por QR Code (SMBOT_CONNECTION=qrcode) manda texto livre;
+ *    bot pela API oficial só manda se SMBOT_TEMPLATE estiver configurado (exige
  *    template aprovado e o plano "API Completa"). Sem template, o envio para no passo 1.
  *
  * Configuração (Vercel): SMBOT_API_TOKEN (header client-token, secreto), SMBOT_BOT_NUMBER
@@ -34,13 +35,14 @@ export type CrmResult = { status: "enviado" | "erro" | "desligado"; response?: u
 const TIMEOUT_MS = 6000;
 
 export function firstMessage(lead: CrmLead) {
+  // Opção 1 escolhida pelo Igor (14/12/2026).
   const firstName = lead.name.split(/\s+/)[0];
+  const pet = (lead.species || "pet").toLowerCase();
   const route = [lead.origin, lead.destination].filter(Boolean).join(" para ");
   return (
-    `Oi, ${firstName}! Aqui é da Embarpet. Recebemos a análise da viagem` +
-    (lead.species ? ` do seu ${lead.species.toLowerCase()}` : " do seu pet") +
+    `Oi, ${firstName}! Aqui é a equipe da Embarpet. Recebemos a análise da viagem do seu ${pet}` +
     (route ? ` (${route})` : "") +
-    `. Já vou te chamar por aqui pra seguir com os próximos passos.`
+    `. Uma especialista vai te chamar por aqui em até 2 horas, em horário comercial, com os próximos passos.`
   );
 }
 
@@ -113,6 +115,16 @@ export async function sendToCrm(lead: CrmLead): Promise<CrmResult> {
     }
     if (!contact.ok) return { status: "erro", response: { step: "contato", skipped, ...contact } };
     if (skipped.length) Object.assign(contact, { camposQueNaoExistemNoSmbot: skipped });
+
+    // Bot conectado por QR Code (não é a API oficial): manda texto livre, sem modelo aprovado.
+    if ((env("SMBOT_CONNECTION") || "").toLowerCase() === "qrcode") {
+      const message = await post(`${base}/messages/wa/qrcode`, token, {
+        channel,
+        contact: { id: lead.phone, name: lead.name },
+        messages: [{ type: "TEXT", text: firstMessage(lead) }],
+      });
+      return { status: message.ok ? "enviado" : "erro", response: { contato: contact, mensagem: message } };
+    }
 
     const template = env("SMBOT_TEMPLATE");
     if (!template) return { status: "enviado", response: { contato: contact } };
