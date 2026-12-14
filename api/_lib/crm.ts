@@ -49,6 +49,20 @@ export function firstMessage(lead: CrmLead) {
   );
 }
 
+function tripNote(lead: CrmLead) {
+  const lines = [
+    "Lead do site (análise grátis)",
+    lead.origin || lead.destination ? `Rota: ${lead.origin ?? "?"} para ${lead.destination ?? "?"}` : "",
+    lead.period ? `Quando: ${lead.period}` : "",
+    lead.species ? `Pet: ${lead.species}${lead.breed ? ` (${lead.breed})` : ""}${lead.pet_name ? `, ${lead.pet_name}` : ""}` : "",
+    lead.size ? `Peso: ${lead.size} kg` : "",
+    lead.urgent ? "URGENTE: viagem em menos de 30 dias" : "",
+    lead.email ? `E-mail: ${lead.email}` : "",
+    `Veio de: ${lead.source}`,
+  ];
+  return lines.filter(Boolean).join("\n");
+}
+
 async function post(url: string, token: string, body: unknown) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
@@ -129,7 +143,31 @@ export async function sendToCrm(lead: CrmLead): Promise<CrmResult> {
         department: { uuid: department },
         sendBotMessage: true,
       });
-      return { status: ticket.ok ? "enviado" : "erro", response: { contato: contact, atendimento: ticket } };
+      if (!ticket.ok) return { status: "erro", response: { contato: contact, atendimento: ticket } };
+      const ticketUuid = (ticket.body as { uuid?: string } | null)?.uuid;
+      if (!ticketUuid) return { status: "erro", response: { contato: contact, atendimento: ticket } };
+
+      // Dados da viagem como anotação no atendimento (a equipe vê mesmo sem campos customizados).
+      const note = await post(`${base}/tickets/${ticketUuid}/notes`, token, [{ message: tripNote(lead) }]).catch(
+        (error) => ({ ok: false, http: 0, body: String(error) }),
+      );
+
+      // Primeira mensagem: o envio direto exige o plano API Completa, então agenda a mensagem
+      // no atendimento para daqui a 1 minuto (a mensagem programada não tem essa trava).
+      const startAt = new Date(Date.now() + 60_000).toISOString().replace(/\.\d{3}Z$/, ".000Z");
+      const scheduled = await post(`${base}/tickets/${ticketUuid}/scheduled-messages/wa/qrcode`, token, {
+        name: "Boas-vindas do site",
+        description: "Primeira mensagem para quem pediu a análise no site",
+        startAt,
+        createFollowUp: false,
+        messages: [{ type: "TEXT", text: firstMessage(lead) }],
+        recurrence: { type: "NO_REPEAT" },
+        reminder: { type: "MINUTE", value: 1 },
+      });
+      return {
+        status: scheduled.ok ? "enviado" : "erro",
+        response: { contato: contact, atendimento: ticket, anotacao: note, mensagem: scheduled },
+      };
     }
 
     // Bot conectado por QR Code (não é a API oficial): manda texto livre, sem modelo aprovado.
