@@ -1237,3 +1237,12 @@
     transform: scale(1) translateY(0);
   }
 }
+
+/* "Vamos começar" depois da primeira mensagem da Maya, com o aviso de privacidade embaixo. */
+.ep-wa-start { display:flex; flex-direction:column; align-items:flex-end; gap:8px; margin-top:4px; }
+.ep-wa-start__button { display:inline-flex; align-items:center; gap:8px; min-height:42px; padding:10px 18px; border:0; border-radius:14px 14px 4px 14px; background:var(--ep-teal,#05434a); color:#fff; font:inherit; font-size:14px; font-weight:700; cursor:pointer; box-shadow:0 8px 18px -10px rgba(5,67,74,.6); transition:transform .18s ease, background .18s ease; }
+.ep-wa-start__button:hover, .ep-wa-start__button:focus-visible { background:#06535b; transform:translateY(-1px); }
+.ep-wa-start__button:focus-visible { outline:2px solid var(--ep-turq,#66cccc); outline-offset:2px; }
+.ep-wa-start__note { max-width:250px; margin:0; color:#667a7c; font-size:11px; line-height:1.4; text-align:right; }
+.ep-wa-start__note a { color:inherit; font-weight:600; text-decoration:underline; text-underline-offset:2px; }
+@media (prefers-reduced-motion:reduce) { .ep-wa-start__button { transition:none; } .ep-wa-start__button:hover { transform:none; } }
