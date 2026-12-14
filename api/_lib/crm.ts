@@ -143,8 +143,12 @@ export async function sendToCrm(lead: CrmLead): Promise<CrmResult> {
         department: { uuid: department },
         sendBotMessage: true,
       });
-      if (!ticket.ok) return { status: "erro", response: { contato: contact, atendimento: ticket } };
-      const ticketUuid = (ticket.body as { uuid?: string } | null)?.uuid;
+      // Se a pessoa já está em atendimento, o smbot devolve TICKET_ALREADY_ACTIVE com o uuid
+      // desse atendimento: segue com ele (anota e agenda a mensagem no atendimento aberto).
+      const ticketBody = ticket.body as { uuid?: string; data?: { code?: string; uuid?: string } } | null;
+      const alreadyActive = !ticket.ok && ticketBody?.data?.code === "TICKET_ALREADY_ACTIVE";
+      if (!ticket.ok && !alreadyActive) return { status: "erro", response: { contato: contact, atendimento: ticket } };
+      const ticketUuid = alreadyActive ? ticketBody?.data?.uuid : ticketBody?.uuid;
       if (!ticketUuid) return { status: "erro", response: { contato: contact, atendimento: ticket } };
 
       // Dados da viagem como anotação no atendimento (a equipe vê mesmo sem campos customizados).
