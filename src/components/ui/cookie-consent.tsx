@@ -66,14 +66,38 @@ export function CookieConsentBanner() {
   const textId = useId();
 
   useEffect(() => {
-    setOpen(readConsent() === null);
+    // Aviso só depois da segunda dobra (pedido do Igor, 14/12/2026). Página curta: aparece perto do fim.
+    let removeScroll = () => {};
+    if (readConsent() === null) {
+      const check = () => {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const threshold = Math.min(window.innerHeight * 2, maxScroll * 0.8);
+        if (window.scrollY >= threshold) {
+          setOpen(true);
+          removeScroll();
+        }
+      };
+      // Só conta depois que a pessoa rola: na carga a página ainda pode estar sem o estilo e parecer curta.
+      // Página que não rola (curta de verdade) mostra o aviso depois de 2 s.
+      const shortPageTimer = window.setTimeout(() => {
+        if (document.documentElement.scrollHeight - window.innerHeight < 40) setOpen(true);
+      }, 2000);
+      window.addEventListener("scroll", check, { passive: true });
+      removeScroll = () => {
+        window.clearTimeout(shortPageTimer);
+        window.removeEventListener("scroll", check);
+      };
+    }
     const reopen = () => {
       setDraft(readConsent() ?? ONLY_NECESSARY);
       setCustomizing(true);
       setOpen(true);
     };
     window.addEventListener(OPEN_CONSENT_EVENT, reopen);
-    return () => window.removeEventListener(OPEN_CONSENT_EVENT, reopen);
+    return () => {
+      removeScroll();
+      window.removeEventListener(OPEN_CONSENT_EVENT, reopen);
+    };
   }, []);
 
   if (!open) return null;

@@ -138,3 +138,48 @@ body:not(:has(.ep-petluxo-page)) .ep-site-header.is-scrolled .ep-site-nav {
 .ep-site-header.is-hidden .ep-site-nav { transform:translateY(calc(-100% - 28px)); opacity:0; pointer-events:none; }
 .ep-site-header.is-hidden:focus-within .ep-site-nav { transform:none; opacity:1; pointer-events:auto; }
 @media (prefers-reduced-motion:reduce) { .ep-site-header .ep-site-nav { transition:opacity .2s ease; } .ep-site-header.is-hidden .ep-site-nav { transform:none; } }
+
+/* Menu flutuante só com o símbolo (pedido do Igor, 14/12/2026). No topo, o logo completo continua. */
+.ep-site-header .ep-site-logo .ep-site-logo__symbol { display:none !important; }
+.ep-site-header.is-scrolled .ep-site-logo :is(.ep-site-logo__light, .ep-site-logo__dark) { display:none !important; }
+.ep-site-header.is-scrolled .ep-site-logo .ep-site-logo__symbol { display:block !important; width:auto; height:34px; }
+@media (max-width:620px) { .ep-site-header.is-scrolled .ep-site-logo .ep-site-logo__symbol { height:30px; } }
+
+/* Megamenu no menu flutuante (pedido do Igor, 14/12/2026): mesma largura da cápsula (880px),
+   alinhado embaixo dela, com cartões mais compactos. */
+@media (min-width:901px) {
+  .ep-site-header.is-scrolled .ep-site-nav { position:relative; }
+  .ep-site-header.is-scrolled .ep-mega-menu { top:calc(100% + 10px); width:100%; max-width:none; border-radius:22px; }
+  .ep-site-header.is-scrolled .ep-mega-menu__container { padding:18px 20px; }
+  .ep-site-header.is-scrolled .ep-mega-menu__columns { grid-template-columns:minmax(0,1fr) 220px; gap:18px; }
+  .ep-site-header.is-scrolled .ep-mega-menu__promo-col { padding-left:18px; }
+  .ep-site-header.is-scrolled .ep-mega-menu__grid { gap:8px; }
+  .ep-site-header.is-scrolled .ep-mega-menu__item { gap:10px; padding:10px 12px; border-radius:12px; }
+  .ep-site-header.is-scrolled .ep-mega-menu__item-head b { font-size:13px; }
+  .ep-site-header.is-scrolled .ep-mega-menu__promo-card { gap:10px; padding:12px 12px 14px; }
+  .ep-site-header.is-scrolled .ep-mega-menu__promo-media { height:76px; }
+}
+
+/* Megamenu no topo da página (pedido do Igor, 14/12/2026): segue o fundo da hero em vez de
+   branco puro. Fosco e translúcido, então pega o tom de qualquer topo (degradê da home,
+   destinos, modalidades); os cartões ficam em branco translúcido. PetLuxo mantém o próprio. */
+body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-mega-menu {
+  border-color:rgba(255,255,255,.7);
+  background:linear-gradient(135deg, rgba(228,250,247,.72) 0%, rgba(239,246,215,.72) 100%);
+  -webkit-backdrop-filter:blur(22px) saturate(1.15);
+  backdrop-filter:blur(22px) saturate(1.15);
+  box-shadow:0 24px 60px -18px rgba(2,35,39,.18);
+}
+body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-mega-menu__item:not(.ep-mega-menu__item--luxury) {
+  border-color:rgba(0,73,77,.1);
+  background:rgba(255,255,255,.55);
+}
+body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-mega-menu__item:not(.ep-mega-menu__item--luxury):hover { background:rgba(255,255,255,.9); }
+body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-mega-menu__promo-col { border-left-color:rgba(0,73,77,.1); }
+
+/* Margens do menu flutuante (pedido do Igor, 14/12/2026): símbolo e botão com a mesma folga das
+   bordas da cápsula, e a lista de idiomas solta da cápsula, alinhada à direita do seletor. */
+@media (min-width:901px) {
+  .ep-site-header.is-scrolled .ep-site-nav { padding-inline:10px 7px; }
+  .ep-site-header.is-scrolled .ep-language-selector__menu { top:calc(100% + 16px); right:0; left:auto; transform:none; }
+}

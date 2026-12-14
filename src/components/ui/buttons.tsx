@@ -57,3 +57,19 @@ export function BackButton({ children = "Voltar", className, size = "md", ...pro
 export function CircleIconButton({ icon: Icon, label, className, size = "md", ...props }: Omit<SharedProps, "children"> & ButtonHTMLAttributes<HTMLButtonElement> & { icon: LucideIcon; label: string }) {
   return <button className={cn("ep-ds-icon-button", `ep-ds-icon-button--${size}`, className)} aria-label={label} {...props}><Icon aria-hidden="true" /></button>;
 }
+
+/* Chamada discreta dentro das respostas do FAQ (pedido do Igor, 14/12/2026): texto simples,
+   só uma palavra em cor de destaque e uma seta. */
+const faqHighlightWords = ["grátis", "gratis", "free", "無料"];
+export function FaqAnalysisLink({ label, onClick }: { label: string; onClick: () => void }) {
+  const word = faqHighlightWords.find((candidate) => label.includes(candidate));
+  const at = word ? label.indexOf(word) : -1;
+  return (
+    <button type="button" className="ep-faq-link" onClick={onClick}>
+      <span>
+        {at < 0 ? label : <>{label.slice(0, at)}<em>{word}</em>{label.slice(at + (word?.length ?? 0))}</>}
+      </span>
+      <ArrowRight size={15} aria-hidden="true" />
+    </button>
+  );
+}

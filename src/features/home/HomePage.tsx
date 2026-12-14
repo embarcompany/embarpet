@@ -14,7 +14,8 @@ import { CaseDragCards } from "../../components/ui/case-drag-cards";
 import { partnerCases } from "./partners";
 import { countryFlagSvg } from "../../lib/country-flag";
 import { AnalysisModal } from "../../components/ui/analysis-modal";
-import { AnalysisButton, InternalLink } from "../../components/ui/buttons";
+import { AnalysisButton, FaqAnalysisLink, InternalLink } from "../../components/ui/buttons";
+import { HeroVsl } from "./HeroVsl";
 import { PetLuxoSection } from "../../components/ui/pet-luxo-section";
 import { PreFooterCta } from "../../components/ui/pre-footer-cta";
 import { contentLocale, useLocale } from "../../i18n/locale";
@@ -162,9 +163,6 @@ export default function EmbarpetHome({ isLp = false }: { isLp?: boolean }) {
     return { origin: query.get("origin") ?? "", destination: query.get("destination") ?? "", period: query.get("period") ?? "" };
   };
   const [route, setRoute] = useState<RouteData>({ origin:"", destination:"", period:"" });
-  const [heroVideoFullLoaded, setHeroVideoFullLoaded] = useState(false);
-  const [heroVideoPaused, setHeroVideoPaused] = useState(false);
-  const heroVideoRef = useRef<HTMLVideoElement>(null);
   const [analysisOpen, setAnalysisOpen] = useState(false);
   const [whatsappModalOpen, setWhatsappModalOpen] = useState(false);
   const [analysisRoute, setAnalysisRoute] = useState<Partial<RouteData>>({});
@@ -244,7 +242,7 @@ export default function EmbarpetHome({ isLp = false }: { isLp?: boolean }) {
   return <>
     <AnalysisModal open={analysisOpen} onClose={closeAnalysis} initialRoute={analysisRoute} analyticsSource="index_modal" />
     <AdaptiveHeader overlay logoSrc="/brand/embarpet_full_logo_word-white_support-cyan_tagline-cyan.svg" isLp={isLp} sections={lpNavigation} ctaLabel={c.analysisCta} onCtaClick={() => openAnalysis()} /><main className="ep-home-main">
-    <ConversionHero aside={<aside className="ep-hero-showcase" aria-label={c.hero.asideLabel}><section className="ep-hero-showcase__vsl"><div className="ep-hero-showcase__video">{heroVideoFullLoaded ? <><video ref={heroVideoRef} src="/embarpet-hero-vsl-540.mp4" poster="/embarpet-hero-vsl-poster.jpg" aria-label={c.hero.videoLabel} autoPlay playsInline preload="auto" onPause={() => setHeroVideoPaused(true)} onPlay={() => setHeroVideoPaused(false)} /><button type="button" aria-label={heroVideoPaused ? c.hero.playVideo : c.hero.pauseVideo} className="ep-hero-video__sound is-playing" onClick={() => { if (heroVideoRef.current?.paused) void heroVideoRef.current.play(); else heroVideoRef.current?.pause(); }}>{heroVideoPaused ? <Play size={14} /> : <Pause size={14} />}</button></> : <button type="button" className="ep-hero-showcase__poster" aria-label={c.hero.posterButtonLabel} onClick={() => { setHeroVideoFullLoaded(true); setHeroVideoPaused(false); }}><img src="/embarpet-hero-vsl-poster.jpg" alt={c.hero.posterAlt} fetchPriority="high" decoding="async" /><span><Play size={18} fill="currentColor" /></span></button>}</div></section></aside>}>
+    <ConversionHero aside={<aside className="ep-hero-showcase" aria-label={c.hero.asideLabel}><HeroVsl copy={{ label: c.hero.videoLabel, listen: c.hero.vslListen, soundCheck: c.hero.vslSoundCheck, play: c.hero.playVideo, pause: c.hero.pauseVideo }} /></aside>}>
       <div className="ep-hero-proof" aria-label={c.hero.proofLabel}><div className="ep-hero-proof__metric"><span className="ep-team-avatars" aria-hidden="true"><i /><i /><i /><i /></span><strong>{c.hero.trips.value}</strong><small>{c.hero.trips.lineOne}<br />{c.hero.trips.lineTwo}</small></div><div className="ep-hero-proof__metric"><img src="/logo-google.svg" alt="Google" /><strong>{c.hero.rating.value}</strong><small>{c.hero.rating.lineOne}<br />{c.hero.rating.lineTwo}</small></div></div>
       <h1 className="ep-title-xl">{text.heroTitleBefore}<span className="ep-hero-highlight">{text.heroTitleHighlight}</span><span className="ep-hero-flags" aria-hidden="true">{["US", "PT", "ES", "IT", "CA"].map((code) => <img key={code} src={countryFlagSvg(code)} alt="" />)}</span> <span className="ep-hero-title-after">{text.heroTitleAfter}</span></h1>
       <p className="ep-hero-route-intro">{text.heroIntro}<strong>{text.heroIntroStrong}</strong>{text.heroIntroAfter}</p>
@@ -290,7 +288,7 @@ export default function EmbarpetHome({ isLp = false }: { isLp?: boolean }) {
 
     <section className="ep-home-service" id="servicos"><div className="ep-container ep-home-service__grid"><figure className="ep-home-ceo" aria-label={c.service.figureLabel}><div className="ep-home-ceo__glow" aria-hidden="true" /><img loading="lazy" decoding="async" className="ep-home-ceo__portrait" src="/embarpet-thamires-felix.webp" alt={c.service.portraitAlt} /><span className="ep-home-ceo__fade" aria-hidden="true" /><figcaption className="ep-home-service__identity"><strong>{c.service.name}</strong><span>{c.service.role}</span></figcaption></figure><div className="ep-home-service__content"><p className="ep-eyebrow">{c.service.eyebrow}</p><h2 className="ep-title-lg">{c.service.title}</h2><p className="ep-copy">{c.service.copy[0]}<strong>{c.service.copy[1]}</strong>{c.service.copy[2]}<strong>{c.service.copy[3]}</strong>{c.service.copy[4]}</p><InternalLink className="ep-ds-button--on-dark" href={path("/sobre")}>{c.service.cta}</InternalLink></div></div></section>
 
-    <section className="ep-section ep-container ep-home-faq" id="faq"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: c.faq.items.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) }) }} /><div><SectionHeading eyebrow={c.faq.eyebrow} title={c.faq.title} copy={c.faq.copy} /></div><div className="ds-faq">{c.faq.items.map((item) => <FAQItem key={item.question} question={item.question} action={item.withAnalysisCta ? <AnalysisButton onClick={() => openAnalysis()}>{c.analysisCta}</AnalysisButton> : undefined}><p>{item.answer}</p></FAQItem>)}</div></section>
+    <section className="ep-section ep-container ep-home-faq" id="faq"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: c.faq.items.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) }) }} /><div><SectionHeading eyebrow={c.faq.eyebrow} title={c.faq.title} copy={c.faq.copy} /></div><div className="ds-faq">{c.faq.items.map((item) => <FAQItem key={item.question} question={item.question} action={<FaqAnalysisLink label={c.analysisCta} onClick={() => openAnalysis()} />}><p>{item.answer}</p></FAQItem>)}</div></section>
     <PreFooterCta onStart={() => openAnalysis()} />
   </main><SiteFooter onAnalysisClick={() => openAnalysis()} /></>;
 }

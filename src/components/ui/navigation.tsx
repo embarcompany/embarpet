@@ -88,25 +88,22 @@ export function LanguageSelector({ compact = false }: { compact?: boolean }) {
     if (closeTimer.current) clearTimeout(closeTimer.current);
     closeTimer.current = null;
   };
-  const openMenu = () => {
-    cancelScheduledClose();
-    setOpen(true);
-  };
   const close = () => {
     cancelScheduledClose();
     setOpen(false);
     setQuery("");
   };
-  const scheduleClose = () => {
-    cancelScheduledClose();
-    closeTimer.current = setTimeout(close, 180);
-  };
   useEffect(() => () => cancelScheduledClose(), []);
   return (
     <div
       className={cn("ep-language-selector", compact && "ep-language-selector--compact")}
-      onPointerEnter={(event) => event.pointerType === "mouse" && openMenu()}
-      onPointerLeave={(event) => event.pointerType === "mouse" && scheduleClose()}
+      // Abre só com clique (pedido do Igor, 14/12/2026): passar o mouse não abre mais.
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          event.stopPropagation();
+          close();
+        }
+      }}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) close();
       }}
@@ -380,6 +377,7 @@ export function SiteHeader({
             <a className="ep-site-logo" href={path("/")} title={nav.logoTitle}>
               <img className="ep-site-logo__light" src={logoSrc} alt="Embarpet" />
               <img className="ep-site-logo__dark" src="/brand/embarpet_full_logo_word-gray_support-cyan_tagline-cyan.svg" alt="" aria-hidden="true" />
+              <img className="ep-site-logo__symbol" src="/brand/embarpet_isotipo_original.svg" alt="" aria-hidden="true" />
             </a>
 
             <div className="ep-site-nav__desktop">
