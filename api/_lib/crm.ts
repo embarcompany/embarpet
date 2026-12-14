@@ -9,6 +9,9 @@ import { env } from "./env.js";
  *    bot pela API oficial só manda se SMBOT_TEMPLATE estiver configurado (exige
  *    template aprovado e o plano "API Completa"). Sem template, o envio para no passo 1.
  *
+ * Com SMBOT_DEPARTMENT_UUID, abre o atendimento nesse departamento e o smbot manda a mensagem
+ * de atendimento criado (sendBotMessage).
+ *
  * Configuração (Vercel): SMBOT_API_TOKEN (header client-token, secreto), SMBOT_BOT_NUMBER
  * (número do bot, só dígitos com DDI), SMBOT_BOT_TYPE (padrão WHATSAPP), SMBOT_API_URL
  * (padrão https://api.mz-wlpartners.com/v2), SMBOT_TEMPLATE e SMBOT_TEMPLATE_LANGUAGE (pt_BR).
@@ -116,7 +119,21 @@ export async function sendToCrm(lead: CrmLead): Promise<CrmResult> {
     if (!contact.ok) return { status: "erro", response: { step: "contato", skipped, ...contact } };
     if (skipped.length) Object.assign(contact, { camposQueNaoExistemNoSmbot: skipped });
 
+    // Abre o atendimento no departamento e deixa o próprio smbot mandar a mensagem de
+    // "atendimento criado" (não depende do plano API Completa). Pedido do Igor, 14/12/2026.
+    const department = env("SMBOT_DEPARTMENT_UUID");
+    if (department) {
+      const ticket = await post(`${base}/tickets`, token, {
+        channel,
+        contact: { id: lead.phone, name: lead.name, fields: sendFields },
+        department: { uuid: department },
+        sendBotMessage: true,
+      });
+      return { status: ticket.ok ? "enviado" : "erro", response: { contato: contact, atendimento: ticket } };
+    }
+
     // Bot conectado por QR Code (não é a API oficial): manda texto livre, sem modelo aprovado.
+    // Exige o plano API Completa (sem ele o smbot responde 401).
     if ((env("SMBOT_CONNECTION") || "").toLowerCase() === "qrcode") {
       const message = await post(`${base}/messages/wa/qrcode`, token, {
         channel,
