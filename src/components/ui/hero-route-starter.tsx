@@ -87,12 +87,18 @@ export function HeroRouteStarter() {
           </button>
         ) : null}
       </div>
-      <button className="ep-hero-route-starter__submit is-ready" type="submit" aria-label={text.startAnalysis}><span>{text.startAnalysis}</span><img src="/embarpet-cta-plane-top.webp" alt="" aria-hidden="true" /></button>
+      <button className="ep-hero-route-starter__submit is-ready" type="submit" aria-label={text.startAnalysis}><span className="ep-hero-route-starter__label-full">{text.startAnalysis}</span><span className="ep-hero-route-starter__label-short">{shortSubmitLabel(locale)}</span><img src="/embarpet-cta-plane-top.webp" alt="" aria-hidden="true" /></button>
     </form>
   );
 }
 
 /* Rótulo curto da barra de busca no computador largo (pedido do Igor, 14/12/2026). */
+// Texto curto do botão na barra de uma linha (pedido do Igor, 14/12/2026).
+function shortSubmitLabel(locale: string) {
+  const labels: Record<string, string> = { pt: "Análise grátis", en: "Free analysis", es: "Análisis gratis", ja: "無料診断" };
+  return labels[locale.slice(0, 2)] ?? labels.pt!;
+}
+
 function shortRouteLabel(locale: string, field: "origin" | "destination") {
   const labels: Record<string, [string, string]> = { pt: ["Saindo de", "Indo para"], en: ["From", "To"], es: ["Desde", "Hacia"], ja: ["出発国", "到着国"] };
   const pair = labels[locale.slice(0, 2)] ?? labels.pt!;
