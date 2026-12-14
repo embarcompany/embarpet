@@ -37,17 +37,77 @@ export type CrmResult = { status: "enviado" | "erro" | "desligado"; response?: u
 
 const TIMEOUT_MS = 6000;
 
+// Frase do destino, só com o que as páginas de destino do site já dizem (nada inventado).
+const EU_COUNTRIES = [
+  "portugal", "espanha", "italia", "franca", "alemanha", "holanda", "paises baixos", "belgica", "irlanda",
+  "austria", "grecia", "suecia", "dinamarca", "finlandia", "polonia", "republica tcheca", "hungria",
+  "luxemburgo", "croacia", "eslovenia", "eslovaquia", "romenia", "bulgaria", "estonia", "letonia",
+  "lituania", "malta", "chipre",
+];
+const plain = (value?: string) =>
+  (value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+
+function destinationLine(destination: string | undefined, urgent: boolean) {
+  const place = plain(destination);
+  if (!place) return "";
+  if (EU_COUNTRIES.some((country) => place.includes(country))) {
+    const rule =
+      "Por ser um destino da União Europeia, o processo pede sorologia da raiva e um prazo de 90 dias, e costuma levar de 4 a 5 meses.";
+    return urgent ? `${rule} Como a sua data está próxima, vamos ver com você o melhor caminho.` : `${rule} Por isso, começar cedo faz diferença.`;
+  }
+  if (place.includes("argentina")) {
+    return "Para a Argentina não há quarentena de sorologia, e o processo costuma ficar pronto em 30 a 45 dias.";
+  }
+  return "Já estamos olhando as regras de entrada do destino para o seu caso.";
+}
+
+function periodText(period?: string) {
+  const value = plain(period);
+  if (!value) return "";
+  if (value.includes("30 dias")) return "com embarque nos próximos 30 dias";
+  if (value.includes("1 a 3")) return "com embarque em 1 a 3 meses";
+  if (value.includes("3 a 6")) return "com embarque em 3 a 6 meses";
+  if (value.includes("6 a 12")) return "com embarque em 6 a 12 meses";
+  return "";
+}
+
+function petText(lead: CrmLead) {
+  const species = (lead.species ?? "").split(",").map((item) => item.trim().toLowerCase()).filter(Boolean);
+  const names = (lead.pet_name ?? "").split(",").map((item) => item.trim()).filter(Boolean);
+  const breed = (lead.breed ?? "").split(",")[0]?.trim();
+  if (names.length > 1) return `de ${names.slice(0, -1).join(", ")} e ${names[names.length - 1]}`;
+  if (species.length > 1) return "dos seus pets";
+  const kind = species[0] && !["outro", "outro pet"].includes(species[0]) ? species[0] : "pet";
+  const breedPart = breed && !/^(srd|sem raca|vira-lata)/i.test(plain(breed)) ? `, ${breed}` : "";
+  const breedName = breedPart.replace(/^, /, "");
+  if (names.length === 1) return `de *${names[0]}*, seu ${breedName || kind}`;
+  return `do seu *${breedName || kind}*`;
+}
+
 export function firstMessage(lead: CrmLead) {
-  // Opção 1 escolhida pelo Igor (14/12/2026), com negrito do WhatsApp (*texto*) e um emoji.
+  // Mensagem do caso (pedido do Igor, 14/12/2026): mostra que a equipe recebeu ESTE caso,
+  // com pet, rota, data e uma frase do destino. Negrito do WhatsApp (*texto*) e um emoji.
   const firstName = lead.name.split(/\s+/)[0];
-  const pet = (lead.species || "pet").toLowerCase();
-  const route = [lead.origin, lead.destination].filter(Boolean).join(" para ");
-  return (
-    `Oi, ${firstName}! \u{1F43E} Aqui é a equipe da *Embarpet*.\n\n` +
-    `Recebemos a *análise da viagem do seu ${pet}*` +
-    (route ? ` (${route})` : "") +
-    `.\n\nUma especialista vai te chamar por aqui *em até 2 horas*, em horário comercial, com os próximos passos.`
-  );
+  const route =
+    lead.origin && lead.destination
+      ? `*${lead.origin} para ${lead.destination}*`
+      : lead.destination
+        ? `para *${lead.destination}*`
+        : "";
+  const when = periodText(lead.period);
+  const caseLine =
+    `Recebemos a análise da viagem ${petText(lead)}` +
+    (route ? `, na rota ${route}` : "") +
+    (when ? `, ${when}` : "") +
+    ".";
+  return [
+    `Oi, ${firstName}! \u{1F43E} Aqui é a equipe da *Embarpet*.`,
+    caseLine,
+    destinationLine(lead.destination, lead.urgent === true || when.includes("30 dias")),
+    "Uma especialista vai te chamar por aqui *em até 2 horas*, em horário comercial, com os próximos passos.",
+  ]
+    .filter(Boolean)
+    .join("\n\n");
 }
 
 function tripNote(lead: CrmLead) {
