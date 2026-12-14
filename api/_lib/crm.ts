@@ -1,11 +1,17 @@
 import { env } from "./env.js";
 
 /**
- * Envio do lead pro CRM (smbot): cria o contato e manda a primeira mensagem no WhatsApp.
+ * Envio do lead pro CRM smbot (API MZ WL Partners, https://mz-wlpartners.readme.io).
  *
- * PROVISÓRIO: a API do smbot ainda não foi documentada aqui. Enquanto SMBOT_API_URL
- * não estiver configurada, o envio fica "desligado" e o lead só vai pro Supabase.
- * Quando a documentação chegar, só este arquivo muda.
+ * 1. POST /contacts cria ou atualiza o contato no bot, marcado como lead, com os dados da viagem
+ *    em campos customizados (o nome do campo precisa existir no smbot como "nome de integração").
+ * 2. Primeira mensagem no WhatsApp: só se SMBOT_TEMPLATE estiver configurado (bot via API, exige
+ *    template aprovado e o plano "API Completa"). Sem template, o envio para no passo 1.
+ *
+ * Configuração (Vercel): SMBOT_API_TOKEN (header client-token, secreto), SMBOT_BOT_NUMBER
+ * (número do bot, só dígitos com DDI), SMBOT_BOT_TYPE (padrão WHATSAPP), SMBOT_API_URL
+ * (padrão https://api.mz-wlpartners.com/v2), SMBOT_TEMPLATE e SMBOT_TEMPLATE_LANGUAGE (pt_BR).
+ * Sem token ou sem número do bot, o envio fica "desligado" e o lead só vai pro Supabase.
  */
 export type CrmLead = {
   leadId: string;
@@ -38,48 +44,82 @@ export function firstMessage(lead: CrmLead) {
   );
 }
 
-export async function sendToCrm(lead: CrmLead): Promise<CrmResult> {
-  const url = env("SMBOT_API_URL");
-  const token = env("SMBOT_API_TOKEN");
-  if (!url || !token) return { status: "desligado" };
-
+async function post(url: string, token: string, body: unknown) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
     const response = await fetch(url, {
       method: "POST",
       signal: controller.signal,
-      headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
-      body: JSON.stringify({
-        external_id: lead.leadId,
-        name: lead.name,
-        phone: lead.phone,
-        email: lead.email,
-        message: firstMessage(lead),
-        fields: {
-          origem: lead.origin,
-          destino: lead.destination,
-          quando: lead.period,
-          pet: lead.species,
-          raca: lead.breed,
-          nome_do_pet: lead.pet_name,
-          peso_kg: lead.size,
-          urgente: lead.urgent ? "sim" : "não",
-          ponto_do_site: lead.source,
-        },
-      }),
+      headers: { "content-type": "application/json", "client-token": token },
+      body: JSON.stringify(body),
     });
     const text = await response.text();
-    let body: unknown = text;
+    let parsed: unknown = text;
     try {
-      body = JSON.parse(text);
+      parsed = JSON.parse(text);
     } catch {
       // resposta em texto puro
     }
-    return { status: response.ok ? "enviado" : "erro", response: { http: response.status, body } };
-  } catch (error) {
-    return { status: "erro", response: { error: String(error) } };
+    return { ok: response.ok, http: response.status, body: parsed };
   } finally {
     clearTimeout(timer);
+  }
+}
+
+export async function sendToCrm(lead: CrmLead): Promise<CrmResult> {
+  const token = env("SMBOT_API_TOKEN");
+  const botNumber = env("SMBOT_BOT_NUMBER")?.replace(/\D/g, "");
+  if (!token || !botNumber) return { status: "desligado" };
+
+  const base = (env("SMBOT_API_URL") || "https://api.mz-wlpartners.com/v2").replace(/\/+$/, "");
+  const channel = { id: botNumber, type: env("SMBOT_BOT_TYPE") || "WHATSAPP" };
+  const fieldValues: Record<string, string | undefined> = {
+    email: lead.email,
+    origem: lead.origin,
+    destino: lead.destination,
+    quando: lead.period,
+    pet: lead.species,
+    raca: lead.breed,
+    nome_do_pet: lead.pet_name,
+    peso_kg: lead.size,
+    urgente: lead.urgent ? "sim" : "não",
+    ponto_do_site: lead.source,
+    id_lead_site: lead.leadId,
+  };
+  const fields = Object.entries(fieldValues)
+    .filter(([, value]) => value)
+    .map(([name, value]) => ({ name, value: String(value) }));
+
+  try {
+    const contact = await post(`${base}/contacts`, token, {
+      channel,
+      contact: { id: lead.phone, name: lead.name, lead: true, ignoreBot: false, ignoreLead: false, fields },
+    });
+    if (!contact.ok) return { status: "erro", response: { step: "contato", ...contact } };
+
+    const template = env("SMBOT_TEMPLATE");
+    if (!template) return { status: "enviado", response: { contato: contact } };
+
+    const message = await post(`${base}/messages/wa/api`, token, {
+      channel,
+      contact: { id: lead.phone, name: lead.name },
+      messages: [
+        {
+          type: "TEMPLATE",
+          template: {
+            name: template,
+            language: env("SMBOT_TEMPLATE_LANGUAGE") || "pt_BR",
+            body: { parameters: [{ index: 1, value: lead.name.split(/\s+/)[0] }] },
+          },
+        },
+      ],
+    });
+    return {
+      status: message.ok ? "enviado" : "erro",
+      response: { contato: contact, mensagem: message },
+    };
+  } catch (error) {
+    return { status: "erro", response: { error: String(error) } };
   }
 }
