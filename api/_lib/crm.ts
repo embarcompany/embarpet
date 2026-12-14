@@ -92,11 +92,27 @@ export async function sendToCrm(lead: CrmLead): Promise<CrmResult> {
     .map(([name, value]) => ({ name, value: String(value) }));
 
   try {
-    const contact = await post(`${base}/contacts`, token, {
+    // Campo que não existe no smbot derruba o contato inteiro ("Invalid field name X"):
+    // tira esse campo e manda de novo, pra o contato sempre entrar.
+    let sendFields = fields;
+    const skipped: string[] = [];
+    let contact = await post(`${base}/contacts`, token, {
       channel,
-      contact: { id: lead.phone, name: lead.name, lead: true, ignoreBot: false, ignoreLead: false, fields },
+      contact: { id: lead.phone, name: lead.name, lead: true, ignoreBot: false, ignoreLead: false, fields: sendFields },
     });
-    if (!contact.ok) return { status: "erro", response: { step: "contato", ...contact } };
+    for (let tries = 0; !contact.ok && tries < fields.length; tries++) {
+      const message = String((contact.body as { message?: unknown } | null)?.message ?? "");
+      const invalid = message.match(/Invalid field name\s+(\S+)/i)?.[1];
+      if (!invalid || !sendFields.some((field) => field.name === invalid)) break;
+      skipped.push(invalid);
+      sendFields = sendFields.filter((field) => field.name !== invalid);
+      contact = await post(`${base}/contacts`, token, {
+        channel,
+        contact: { id: lead.phone, name: lead.name, lead: true, ignoreBot: false, ignoreLead: false, fields: sendFields },
+      });
+    }
+    if (!contact.ok) return { status: "erro", response: { step: "contato", skipped, ...contact } };
+    if (skipped.length) Object.assign(contact, { camposQueNaoExistemNoSmbot: skipped });
 
     const template = env("SMBOT_TEMPLATE");
     if (!template) return { status: "enviado", response: { contato: contact } };
