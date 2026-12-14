@@ -1,4 +1,4 @@
-import { renderToString } from "react-dom/server";
+import { prerender } from "react-dom/static";
 import { App } from "./app/App";
 import type { ContentLocale, Locale } from "./i18n/locale";
 import { petLuxoSeo } from "./features/pet-luxo/pet-luxo-content";
@@ -7,8 +7,10 @@ import { modalitySeo } from "./features/modalities/modality-i18n";
 import { destinationSeo } from "./features/destinations/destination-seo";
 
 /** HTML pré-renderizado por rota para manter conteúdo e SEO acessíveis sem JavaScript. */
-export function render(locale: Locale = "pt-BR", path = "/", search = "") {
-  return renderToString(<App initialLocale={locale} initialPath={path} initialSearch={search} />);
+/** Espera todas as páginas carregadas sob demanda antes de devolver o HTML (o Google vê a página inteira). */
+export async function render(locale: Locale = "pt-BR", path = "/", search = "") {
+  const { prelude } = await prerender(<App initialLocale={locale} initialPath={path} initialSearch={search} />);
+  return new Response(prelude).text();
 }
 
 /** Título e descrição traduzidos de uma página interna, para o prerender das versões /en, /es e /ja. */

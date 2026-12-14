@@ -1,17 +1,10 @@
 import { useMemo } from "react";
-import airports from "../data/airports.global.json";
+import { airportCountryCodes } from "../data/airport-country-codes";
 import type { Locale } from "../i18n/locale";
 
-type AirportCountry = { countryCode: string };
 export type CountrySuggestion = { code: string; name: string };
 
-export const countryCodes = Array.from(
-  new Set(
-    (airports as AirportCountry[])
-      .map(({ countryCode }) => countryCode)
-      .filter(Boolean),
-  ),
-);
+export const countryCodes = [...airportCountryCodes];
 
 export const countryAliases: Record<string, string[]> = {
   BR: ["brasil", "brazil", "bresil", "brasile", "bra", "br", "pindorama"],

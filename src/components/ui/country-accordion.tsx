@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Clock3, Globe2, ShieldCheck } from "lucide-react";
+import { ArrowRight, Clock3, Globe2, ShieldCheck } from "../../design-system/embarpet-icons";
 import type { ReactNode } from "react";
 import { countryFlagSvg } from "../../lib/country-flag";
 

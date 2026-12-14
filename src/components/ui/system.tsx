@@ -1,12 +1,12 @@
 import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from "react";
-import { ChevronDown, type LucideIcon } from "lucide-react";
+import { ChevronDown, type EpIcon } from "../../design-system/embarpet-icons";
 import { cn } from "../../lib/utils";
 
 export function Card({ variant = "editorial", children, className, ...props }: HTMLAttributes<HTMLElement> & { variant?: "editorial" | "interactive" | "quiet"; children: ReactNode }) {
   return <article className={cn("ep-card", "ep-card--" + variant, className)} {...props}>{children}</article>;
 }
 
-export function IconButton({ icon: Icon, label, className, ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { icon: LucideIcon; label: string }) {
+export function IconButton({ icon: Icon, label, className, ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { icon: EpIcon; label: string }) {
   return <button className={cn("ep-icon-button", className)} aria-label={label} {...props}><Icon size={18} /></button>;
 }
 

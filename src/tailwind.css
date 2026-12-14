@@ -11,30 +11,11 @@
   html, body, #root { max-width:100%; }
   html { overflow-x:clip; }
   body { @apply m-0 bg-background font-sans text-foreground; }
-  :focus-visible { outline:3px solid #00d1e2; outline-offset:3px; }
+  :focus-visible { outline:3px solid var(--ep-turq); outline-offset:3px; }
 }
 
-/* Lenis Smooth Scroll Core Styles */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-html.lenis,
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-.lenis.lenis-smooth [data-lenis-prevent],
-.lenis.lenis-smooth [data-lenis-prevent-wheel],
-.lenis.lenis-smooth [data-lenis-prevent-touch] {
-  overscroll-behavior: contain;
-}
-
-.lenis:not(.lenis-autoToggle).lenis-stopped {
-  overflow: clip;
-}
-
-.lenis.lenis-smooth iframe {
-  pointer-events: none;
+/* Rolagem nativa do navegador; âncoras descem suave, exceto para quem pede menos movimento.
+   O espaço do header fixo vem de scroll-margin-top nas seções. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { X } from "lucide-react";
+import { X } from "../../design-system/embarpet-icons";
 import { useLocale } from "../../i18n/locale";
 import { WhatsAppChatFlow } from "./whatsapp-chat-flow";
 import "./whatsapp-chat.css";
@@ -103,7 +103,7 @@ export function WhatsAppChatModal({
         aria-label={text.close}
       />
 
-      <section className="ep-wa-modal__panel" data-lenis-prevent>
+      <section className="ep-wa-modal__panel">
         {/* Minimalist WhatsApp Top Bar with Maya */}
         <header className="ep-wa-header">
           <div className="ep-wa-header__profile">

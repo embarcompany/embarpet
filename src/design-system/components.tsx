@@ -102,9 +102,6 @@ export function ModalityRail({ items, onItemAction }: { items: Array<{ icon: Ico
       <div
         ref={railRef}
         className="ep-modality-rail"
-        data-lenis-prevent
-        data-lenis-prevent-wheel
-        data-lenis-prevent-touch
         onPointerDown={startDrag}
         onPointerMove={moveDrag}
         onPointerUp={endDrag}
@@ -167,6 +164,7 @@ export function ModalityRail({ items, onItemAction }: { items: Array<{ icon: Ico
             className={`ep-modality-rail__dot ${activeIndex === idx ? "is-active" : ""}`}
             onClick={() => scrollToCard(idx)}
             aria-label={goTo(item.title)}
+            tabIndex={-1}
           />
         ))}
       </div>

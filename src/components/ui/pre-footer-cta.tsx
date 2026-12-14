@@ -1,28 +1,36 @@
-import { ArrowRight } from "lucide-react";
 import { contentLocale, useLocale, type ContentLocale } from "../../i18n/locale";
+import { homeContent } from "../../features/home/home-content";
+import { AnalysisButton } from "./buttons";
 
-const ctaCopy: Record<ContentLocale, { lead: string; em: string; copy: string; button: string; imageAlt: string }> = {
-  "pt-BR": { lead: "Vamos começar a desenhar a ", em: "viagem do seu pet?", copy: "Conte o destino e os dados do seu pet. Nossa equipe analisa a rota, os documentos e a melhor forma de embarque.", button: "Vamos viajar", imageAlt: "Cachorro ao lado da caixa de transporte, pronto para viajar" },
-  en: { lead: "Let’s start planning ", em: "your pet’s trip", copy: "Tell us the destination and a few details about your pet. Our team reviews the route, the paperwork and the best way to fly.", button: "Let’s travel", imageAlt: "Dog next to its travel crate, ready for the trip" },
-  es: { lead: "Empecemos a planear ", em: "el viaje de tu mascota", copy: "Cuéntanos el destino y los datos de tu mascota. Nuestro equipo analiza la ruta, los documentos y la mejor forma de viajar.", button: "Vamos a viajar", imageAlt: "Perro junto a su caja de transporte, listo para viajar" },
-  ja: { lead: "ペットとの旅を、", em: "一緒に計画しましょう", copy: "渡航先とペットの情報を教えてください。ルート、書類、最適な輸送方法をチームが確認します。", button: "旅の準備を始める", imageAlt: "キャリーの横で出発を待つ犬" },
+const imageAlt: Record<ContentLocale, string> = {
+  "pt-BR": "Gato feliz segurando na boca um visto com carimbo de aprovado",
+  en: "Happy cat holding a visa with an approved stamp in its mouth",
+  es: "Gato feliz con una visa con sello de aprobado en la boca",
+  ja: "承認済みのビザをくわえた嬉しそうな猫",
 };
 
-/** CTA único antes do rodapé, igual em todas as páginas: cartão arredondado com texto, botão e a foto recortada do pet. */
-export function PreFooterCta({ onStart }: { onStart: () => void }) {
-  const c = ctaCopy[contentLocale(useLocale().locale)];
+/**
+ * Bloco final único, igual em todas as páginas (o da home é o modelo): painel petróleo com texto,
+ * botão da análise, prova curta e o gato segurando o painel por cima.
+ * Sem atalho direto para o WhatsApp: todo contato passa pela triagem (análise).
+ * `tone="luxury"` veste o painel na submarca PetLuxo; `copy` troca título e texto.
+ */
+export function PreFooterCta({ onStart, tone, copy }: { onStart: () => void; tone?: "luxury"; copy?: { lead: string; em: string; copy: string } }) {
+  const locale = contentLocale(useLocale().locale);
+  const home = homeContent[locale];
+  const f = home.finalCta;
+  const title = copy ? { before: copy.lead, em: copy.em, after: "" } : { before: f.titleBefore, em: f.titleEm, after: f.titleAfter };
   return (
-    <section className="ep-prefooter-cta">
-      <div className="ep-container">
-        <div className="ep-prefooter-cta__card">
-          <div className="ep-prefooter-cta__content">
-            <h2>{c.lead}<em>{c.em}</em></h2>
-            <p>{c.copy}</p>
-            <button type="button" className="ep-prefooter-cta__button" onClick={onStart}>{c.button}<ArrowRight size={18} aria-hidden="true" /></button>
-          </div>
-          <div className="ep-prefooter-cta__visual">
-            <img src="/embarpet-cta-dog.png" alt={c.imageAlt} width="800" height="800" loading="lazy" decoding="async" />
-          </div>
+    <section className={`ep-home-final${tone === "luxury" ? " ep-home-final--luxury" : ""}`} aria-labelledby="final-cta-title">
+      <div className="ep-container ep-home-final__panel">
+        <img className="ep-home-final__pet" src="/embarpet-cta-cat.webp" alt={imageAlt[locale]} width="800" height="935" loading="lazy" decoding="async" />
+        <div className="ep-home-final__copy">
+          <h2 id="final-cta-title" className="ep-title-lg">{title.before}<em>{title.em}</em>{title.after}</h2>
+          <p className="ep-copy">{copy ? copy.copy : f.copy}</p>
+        </div>
+        <div className="ep-home-final__action">
+          <AnalysisButton size="lg" fullWidth onClick={onStart}>{home.analysisCta}</AnalysisButton>
+          <p className="ep-home-final__proof">{f.proof}</p>
         </div>
       </div>
     </section>

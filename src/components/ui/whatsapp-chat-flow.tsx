@@ -16,8 +16,11 @@ import {
   ChevronDown,
   Check,
   RotateCcw,
-} from "lucide-react";
-import { submitLead, type PublicLead } from "../../lead-contract";
+} from "../../design-system/embarpet-icons";
+import { LEAD_CONSENT_TEXT, submitLead, type PublicLead } from "../../lead-contract";
+import { PRIVACY_POLICY_APPROVED } from "../../features/privacy/privacy-policy";
+import { useLocale } from "../../i18n/locale";
+import { getAttribution } from "../../lib/attribution";
 import { trackConversionEvent } from "../../lib/analytics";
 import { CountryFlag } from "./country-flag";
 import { useCountrySuggestions } from "../../hooks/use-country-suggestions";
@@ -363,6 +366,7 @@ export function WhatsAppChatFlow({
   const [tutorName, setTutorName] = useState("");
   const [tutorPhone, setTutorPhone] = useState("");
   const [tutorEmail, setTutorEmail] = useState("");
+  const [website, setWebsite] = useState("");
   const [phoneCountry, setPhoneCountry] = useState(phoneCountries[0]);
   const [phoneCountryOpen, setPhoneCountryOpen] = useState(false);
   const ddiWrapRef = useRef<HTMLDivElement>(null);
@@ -380,6 +384,8 @@ export function WhatsAppChatFlow({
   const hasSentInactivityFollowUp = useRef(false);
   const isEngagedRef = useRef(false);
   const hasSentGreeting = useRef(false);
+  const [hasStarted, setHasStarted] = useState(false);
+  const { path } = useLocale();
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -513,7 +519,7 @@ export function WhatsAppChatFlow({
 
   // Natural Message Sequence Delivery with Dynamic Typing & Reading Pauses
   const deliverBotSequence = (
-    sequence: { text: string; thoughtText?: string }[],
+    sequence: { text: string; thoughtText?: string; fast?: boolean }[],
     onSequenceFinished?: () => void
   ) => {
     setIsBotDelivering(true);
@@ -552,13 +558,14 @@ export function WhatsAppChatFlow({
       } else {
         setIsTyping(true);
         onStatusChange?.("digitando...");
-        const typingTime = calculateReadingDelay(item.text);
+        // Primeira mensagem bem rápida (pedido do Igor, 14/12/2026): quem abre a conversa não espera.
+        const typingTime = item.fast ? 280 : calculateReadingDelay(item.text);
         setTimeout(() => {
           pushBotMessage(item.text);
           if (document.visibilityState === "hidden") {
             document.title = "(1) Nova mensagem";
           }
-          setTimeout(playNext, Math.min(1000, typingTime * 0.35));
+          setTimeout(playNext, item.fast ? 120 : Math.min(1000, typingTime * 0.35));
         }, typingTime);
       }
     };
@@ -601,6 +608,7 @@ export function WhatsAppChatFlow({
     setMessages((prev) => [...prev, userMsg]);
 
     if (currentStep === "greeting") {
+      setHasStarted(true);
       deliverBotSequence([
         {
           text: "Perfeito! Vamos continuar. **Qual pet vai viajar com você?**",
@@ -730,12 +738,21 @@ export function WhatsAppChatFlow({
     deliverBotSequence([
       {
         text: "Olá! Sou a **Maya** da **Embarpet**. Vou te ajudar com o **diagnóstico e rota internacional** do seu pet.",
-      },
-      {
-        text: "Qual pet vai viajar com você?",
+        fast: true,
       },
     ]);
   }, []);
+
+  // "Vamos começar" abre a primeira pergunta (pedido do Igor, 14/12/2026).
+  const handleStartChat = () => {
+    trackStart();
+    setHasStarted(true);
+    setMessages((prev) => [
+      ...prev,
+      { id: `user-start-${Date.now()}`, sender: "user", text: "Vamos começar", time: getNowTime() },
+    ]);
+    deliverBotSequence([{ text: "Qual pet vai viajar com você?", fast: true }]);
+  };
 
   // Step 1A: Handle Single Species Selection
   const handleSelectSpecies = (species: string) => {
@@ -1159,10 +1176,14 @@ export function WhatsAppChatFlow({
       destination: routeDestination,
       period: travelPeriod,
       species: petSpecies,
-      size: petBreed.trim() || "Sem Raça Definida (SRD)",
+      breed: petBreed.trim() || "Sem Raça Definida (SRD)",
+      urgent: /30 dias/i.test(travelPeriod),
       name: tutorName.trim(),
       phone: fullPhone,
       email: tutorEmail.trim() || undefined,
+      locale: typeof document !== "undefined" ? document.documentElement.lang : undefined,
+      attribution: getAttribution(),
+      website,
       consent: true,
     };
 
@@ -1283,6 +1304,20 @@ export function WhatsAppChatFlow({
                     </span>
                   )}
                 </div>
+
+                {/* "Vamos começar" dentro da primeira mensagem da Maya, como botão de mensagem do WhatsApp. */}
+                {index === 0 && msg.sender === "maya" && currentStep === "greeting" && !hasStarted && !isBotDelivering ? (
+                  <div className="ep-wa-start">
+                    <button type="button" className="ep-wa-start__button" onClick={handleStartChat}>
+                      <span>Vamos começar</span>
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </button>
+                    <p className="ep-wa-start__note">
+                      Ao continuar, você concorda com a{" "}
+                      {PRIVACY_POLICY_APPROVED ? <a href={path("/privacidade")} target="_blank" rel="noopener">Política de Privacidade</a> : "Política de Privacidade"}
+                    </p>
+                  </div>
+                ) : null}
               </div>
             </div>
           );
@@ -1311,7 +1346,7 @@ export function WhatsAppChatFlow({
         {!isBotDelivering && !isTyping && !thinkingText && currentStep !== "complete" && (
           <div className="ep-wa-stream-actions">
             {/* Step 1: Species Selection */}
-            {currentStep === "greeting" && !isMultiPetMode && (
+            {currentStep === "greeting" && hasStarted && !isMultiPetMode && (
               <div className="ep-wa-quick-replies">
                 <div className="ep-wa-quick-replies__grid">
                   {mainSpeciesOptions.map((opt) => {
@@ -1342,7 +1377,7 @@ export function WhatsAppChatFlow({
             )}
 
             {/* Step 1 (Multi-Pet Mode): Clean Unified Vertical List Card */}
-            {currentStep === "greeting" && isMultiPetMode && (
+            {currentStep === "greeting" && hasStarted && isMultiPetMode && (
               <div className="ep-wa-multi-pet-card">
                 <div className="ep-wa-multi-pet-list">
                   {multiSpeciesItems.map((item) => {
@@ -1839,6 +1874,16 @@ export function WhatsAppChatFlow({
                     value={tutorEmail}
                     onChange={(e) => setTutorEmail(e.target.value)}
                   />
+                  <input
+                    className="ep-lead-trap"
+                    type="text"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                  />
                 </div>
 
                 <button
@@ -1850,7 +1895,7 @@ export function WhatsAppChatFlow({
                 </button>
 
                 <span className="ep-wa-privacy-text">
-                  🔒 Seus dados são protegidos e confidenciais.
+                  {LEAD_CONSENT_TEXT.replace(/ v\d+$/, "")}
                 </span>
               </form>
             )}

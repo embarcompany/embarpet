@@ -83,6 +83,15 @@ async function inspect(page, viewport, moving) {
     const clipped = (el) => { for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) if (/(hidden|clip|auto|scroll)/.test(style(p).overflowX)) return true; return false; };
     const offender = [...document.body.querySelectorAll("*")].find((el) => style(el).position !== "fixed" && el.getBoundingClientRect().right > viewport + 1 && el.getBoundingClientRect().width > 0 && !clipped(el));
     const overflow = innerWidth > viewport || offender ? (offender ? `${offender.tagName.toLowerCase()}.${String(offender.className).split(" ")[0]} vai até ${Math.round(offender.getBoundingClientRect().right)}px` : `layout com ${innerWidth}px`) : false;
+    // Fundo infinito: nenhuma faixa de ponta a ponta com fundo próprio (só o topo das páginas e a página PetLuxo inteira).
+    const bandOk = ".ep-conversion-hero, .ep-about-centered-hero, .ep-modality-hero, .ep-us-hero, .ep-petluxo-page, .ep-thank-you-hero";
+    const pageBg = style(document.body).backgroundColor;
+    const bands = [...document.querySelectorAll("main, main *")].filter((el) => {
+      const r = el.getBoundingClientRect(), c = style(el);
+      if (r.width < viewport - 2 || r.height < 120 || el.matches(bandOk) || el.closest(".ep-petluxo-page")) return false;
+      const painted = (c.backgroundColor !== "rgba(0, 0, 0, 0)" && c.backgroundColor !== pageBg) || /gradient/.test(c.backgroundImage);
+      return painted;
+    }).map((el) => `${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]}`);
     for (const animation of document.getAnimations()) { animation.pause(); animation.currentTime = 0; }
     const fingerprint = [...document.querySelectorAll("header *, main *, footer *")]
       .filter((el) => visible(el) && !el.closest(moving))
@@ -90,7 +99,7 @@ async function inspect(page, viewport, moving) {
         const r = el.getBoundingClientRect(), c = style(el);
         return [el.tagName.toLowerCase() + "." + String(el.className).split(" ")[0], Math.round(r.x), Math.round(r.y + scrollY), Math.round(r.width), Math.round(r.height), c.fontSize, c.fontWeight, c.letterSpacing, c.color, c.backgroundColor, c.backgroundImage.replace(location.origin, "").slice(0, 60), c.borderRadius, c.padding, c.textTransform].join("|");
       });
-    return { debt, loops: [...loops], overflow, fingerprint };
+    return { debt, loops: [...loops], overflow, bands, fingerprint };
   }, { viewport, moving });
 }
 
@@ -121,6 +130,7 @@ async function worker() {
     const key = `${route.replace(/\//g, "_") || "_"}-${width}`;
     if (errors.length) failures.push(`${id}: erro na página: ${errors[0].slice(0, 160)}`);
     if (result.overflow) failures.push(`${id}: estouro horizontal (${result.overflow})`);
+    if (result.bands.length) failures.push(`${id}: faixa com fundo próprio (${[...new Set(result.bands)].join(", ")})`);
     const extraLoops = result.loops.filter((name) => !ALLOWED_LOOPS.has(name));
     const d = result.debt;
     const debt = [d.weights > 3 && `${d.weights} pesos`, d.tinyText && `${d.tinyText} textos <11px`, d.tightSmallText && `${d.tightSmallText} textos pequenos com tracking negativo`, d.uppercase && `${d.uppercase} rótulos em caixa alta`, d.sectionTitleOverH1 && `${d.sectionTitleOverH1} títulos maiores que o h1`, extraLoops.length && `loops: ${extraLoops.join(", ")}`].filter(Boolean);

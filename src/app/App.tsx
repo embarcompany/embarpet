@@ -1,16 +1,21 @@
-import EmbarpetHome from "../features/home/HomePage";
-import AnalysisPage from "../features/analysis/AnalysisPage";
-import ThankYouPage from "../features/thank-you/ThankYouPage";
-import ButtonsPage from "../features/buttons/ButtonsPage";
-import AboutPage from "../features/about/AboutPage";
-import { DestinationPage } from "../features/destinations/DestinationUnitedStatesPage";
+import { lazy, Suspense } from "react";
 import { getDestinationLanding } from "../features/destinations/destination-content";
-import { ModalityPage } from "../features/modalities/ModalityPage";
 import { modalityContent, type ModalitySlug } from "../features/modalities/modality-content";
-import PetLuxoPage from "../features/pet-luxo/PetLuxoPage";
+
+// Cada página vira um pedaço de código próprio: quem abre a home não baixa destinos, Sobre, PetLuxo…
+// No prerender o servidor espera o pedaço carregar (prerender), então o HTML sai completo.
+const EmbarpetHome = lazy(() => import("../features/home/HomePage"));
+const AnalysisPage = lazy(() => import("../features/analysis/AnalysisPage"));
+const ThankYouPage = lazy(() => import("../features/thank-you/ThankYouPage"));
+const ButtonsPage = lazy(() => import("../features/buttons/ButtonsPage"));
+const AboutPage = lazy(() => import("../features/about/AboutPage"));
+const DestinationPage = lazy(() => import("../features/destinations/DestinationUnitedStatesPage").then((module) => ({ default: module.DestinationPage })));
+const ModalityPage = lazy(() => import("../features/modalities/ModalityPage").then((module) => ({ default: module.ModalityPage })));
+const PetLuxoPage = lazy(() => import("../features/pet-luxo/PetLuxoPage"));
+const PrivacyPage = lazy(() => import("../features/privacy/PrivacyPage"));
 import { getLocaleFromPath, locales, LocaleProvider, type Locale } from "../i18n/locale";
 import { WhatsAppFloat } from "../components/ui/whatsapp-float";
-import { SmoothScroll } from "../components/ui/smooth-scroll";
+import { CookieConsentBanner } from "../components/ui/cookie-consent";
 
 /** Application shell. Future routes should be composed here, never inside the design system. */
 export function App({ initialLocale = "pt-BR", initialPath = "/", initialSearch = "" }: { initialLocale?: Locale; initialPath?: string; initialSearch?: string }) {
@@ -32,14 +37,15 @@ export function App({ initialLocale = "pt-BR", initialPath = "/", initialSearch 
     : (route === "/sobre" || route === "/quem-somos") ? <AboutPage isLp={isLp} />
     : route === "/viajar" ? <AnalysisPage />
     : route === "/obrigado" ? <ThankYouPage />
+    : route === "/privacidade" ? <PrivacyPage />
     : route === "/design-system/botoes" ? <ButtonsPage />
     : <EmbarpetHome isLp={isLp} />;
   return (
     <LocaleProvider locale={locale}>
-      <SmoothScroll />
-      {page}
+      <Suspense fallback={null}>{page}</Suspense>
       {/* No obrigado o único próximo passo é o botão do WhatsApp da página; o flutuante competiria com ele. */}
       {route === "/obrigado" ? null : <WhatsAppFloat />}
+      <CookieConsentBanner />
     </LocaleProvider>
   );
 }

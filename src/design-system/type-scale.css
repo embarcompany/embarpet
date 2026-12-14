@@ -1,0 +1,122 @@
+/*
+  Escala tipográfica única do site (pedido do Igor, 11/12/2026).
+  Antes: título do topo em 58/66/72px, título de seção em 36/38/39/46/56px,
+  título de cartão em 9 tamanhos (15 a 23px) e subtítulos em 14 a 18px.
+  Agora cada papel tem um tamanho só, que cresce de forma contínua do celular (390px) ao computador (1440px).
+
+  Papel                         celular  computador  entrelinha
+  Título do topo (H1)            36px      60px        1.00
+  Título de seção (H2)           30px      44px        1.08
+  Título de cartão (H3)          18px      20px        1.25
+  Subtítulo do topo              17px      19px        1.50
+  Subtítulo de seção             16px      17px        1.55
+  Texto de cartão                14px      15px        1.50
+  Selo acima do título           12px      12px        peso 700
+
+  Proporção: cada degrau de título é cerca de 1,36 vez o seguinte (60 > 44), e o texto
+  de cartão fica 1,33 vez menor que o título do cartão (20 > 15).
+  As regras ficam numa camada (@layer): com !important, a camada vale sobre os tamanhos
+  soltos de cada seção, mesmo os mais específicos, sem precisar de seletor mais pesado.
+  Modais (análise, Maya) e rodapé ficam de fora: têm escala própria.
+*/
+
+:root {
+  --ep-type-display: clamp(36px, calc(2.286vw + 27.1px), 60px);
+  --ep-type-headline: clamp(30px, calc(1.333vw + 24.8px), 44px);
+  --ep-type-title: clamp(18px, calc(0.19vw + 17.26px), 20px);
+  --ep-type-lead: clamp(17px, calc(0.19vw + 16.26px), 19px);
+  --ep-type-subtitle: clamp(16px, calc(0.095vw + 15.63px), 17px);
+  --ep-type-card: clamp(14px, calc(0.095vw + 13.63px), 15px);
+}
+
+@layer ep-type-scale {
+/* Título do topo */
+main h1 {
+  font-size: var(--ep-type-display) !important;
+  line-height: 1 !important;
+}
+
+/* Título de seção, inclusive o bloco final que aparece em todas as páginas */
+main h2:not([role="dialog"] *),
+.ep-home-final h2 {
+  font-size: var(--ep-type-headline) !important;
+  line-height: 1.08 !important;
+}
+
+/* Título de cartão e de passo */
+main h3:not([role="dialog"] *) {
+  font-size: var(--ep-type-title) !important;
+  line-height: 1.25 !important;
+}
+
+/* Título de cartão que está marcado como h2 (caixa de análise do topo dos destinos, resumo do obrigado) */
+main .ep-us-hero h2,
+main .ep-thank-you-recap h2 {
+  font-size: var(--ep-type-title) !important;
+  line-height: 1.25 !important;
+}
+
+/* Subtítulo do topo */
+main h1 + p,
+main h1 ~ .ep-hero-route-intro,
+.ep-conversion-hero h1 + p {
+  font-size: var(--ep-type-lead) !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+}
+
+/* Subtítulo de seção */
+main h2:not(.ep-us-hero h2) + p,
+.ep-home-final h2 + p,
+.ep-case-carousel__heading h2 + p,
+.ep-case-canvas__center h2 + p {
+  font-size: var(--ep-type-subtitle) !important;
+  font-weight: 400 !important;
+  line-height: 1.55 !important;
+}
+
+/* Texto logo abaixo do título de cartão */
+main h3 + p {
+  font-size: var(--ep-type-card) !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+}
+
+/* Selo acima do título */
+main :is(.ep-eyebrow, .ep-us-kicker, [class*="__eyebrow"], [class*="__kicker"]) {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+
+/* Home em tela baixa (notebook 1366x768): título e subtítulo encolhem só o necessário para o botão de análise aparecer inteiro. */
+@media (min-width: 901px) and (max-height: 880px) {
+  .ep-conversion-hero h1 { font-size: min(var(--ep-type-display), 6.3vh) !important; }
+  main .ep-conversion-hero h1 + p { font-size: var(--ep-type-subtitle) !important; }
+}
+}
+
+/*
+  Sem selo acima do título (pedido do Igor, 11/12/2026, recomendação do Impeccable).
+  O título de seção e o do topo falam sozinhos. Ficam de fora:
+  - os rótulos de cartão acima de um H3 (Etapa 01, Nossa missão), que carregam informação;
+  - a nota do Google com o logo, que é prova e não selo;
+  - o "+2.000 embarques realizados", que não fica acima de título;
+  - os rótulos de etapa do formulário de análise.
+*/
+main :is(.ep-eyebrow, .ep-us-kicker:not(.ep-us-google-reviews__trust), .ep-thank-you-hero__eyebrow):has(+ :is(h1, h2)),
+.ep-home-final :is(.ep-eyebrow, .ep-us-kicker):has(+ h2) {
+  display: none !important;
+}
+
+/*
+  Subtítulo sem negrito (pedido do Igor, 11/12/2026). O destaque da seção é a cor no fim do título;
+  negrito no subtítulo cria um segundo ponto de atenção e picota a frase.
+  Exceção: a prova concreta do bloco de autoridade (mais de 2.000 embarques, membro da IPATA e da IATA).
+*/
+@layer ep-type-scale {
+  main :is(h1, h2) ~ p :is(strong, b):not(.ep-us-authority *),
+  .ep-home-final h2 ~ p :is(strong, b) {
+    font-weight: inherit !important;
+    color: inherit !important;
+  }
+}

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, type LucideIcon } from "lucide-react";
+import { ArrowLeft, ArrowRight, type EpIcon } from "../../design-system/embarpet-icons";
 import { cn } from "../../lib/utils";
 
 export type ButtonSize = "sm" | "md" | "lg";
@@ -44,7 +44,7 @@ export function InternalLink({ children, className, fullWidth, size = "md", href
   </a>;
 }
 
-export function InterfaceButton({ children, className, fullWidth, size = "md", tone = "primary", leadingIcon: LeadingIcon, trailingIcon: TrailingIcon, ...props }: SharedProps & ButtonHTMLAttributes<HTMLButtonElement> & { tone?: ButtonTone; leadingIcon?: LucideIcon; trailingIcon?: LucideIcon }) {
+export function InterfaceButton({ children, className, fullWidth, size = "md", tone = "primary", leadingIcon: LeadingIcon, trailingIcon: TrailingIcon, ...props }: SharedProps & ButtonHTMLAttributes<HTMLButtonElement> & { tone?: ButtonTone; leadingIcon?: EpIcon; trailingIcon?: EpIcon }) {
   return <button className={cn("ep-ds-button ep-ds-button--interface", `ep-ds-button--${tone}`, `ep-ds-button--${size}`, LeadingIcon && "ep-ds-button--has-leading", TrailingIcon && "ep-ds-button--has-trailing", fullWidth && "ep-ds-button--full", className)} {...props}>
     {LeadingIcon ? <LeadingIcon aria-hidden="true" /> : null}<span>{children}</span>{TrailingIcon ? <TrailingIcon aria-hidden="true" /> : null}
   </button>;
@@ -54,6 +54,22 @@ export function BackButton({ children = "Voltar", className, size = "md", ...pro
   return <InterfaceButton className={className} size={size} tone="ghost" leadingIcon={ArrowLeft} {...props}>{children}</InterfaceButton>;
 }
 
-export function CircleIconButton({ icon: Icon, label, className, size = "md", ...props }: Omit<SharedProps, "children"> & ButtonHTMLAttributes<HTMLButtonElement> & { icon: LucideIcon; label: string }) {
+export function CircleIconButton({ icon: Icon, label, className, size = "md", ...props }: Omit<SharedProps, "children"> & ButtonHTMLAttributes<HTMLButtonElement> & { icon: EpIcon; label: string }) {
   return <button className={cn("ep-ds-icon-button", `ep-ds-icon-button--${size}`, className)} aria-label={label} {...props}><Icon aria-hidden="true" /></button>;
+}
+
+/* Chamada discreta dentro das respostas do FAQ (pedido do Igor, 14/12/2026): texto simples,
+   só uma palavra em cor de destaque e uma seta. */
+const faqHighlightWords = ["grátis", "gratis", "free", "無料"];
+export function FaqAnalysisLink({ label, onClick }: { label: string; onClick: () => void }) {
+  const word = faqHighlightWords.find((candidate) => label.includes(candidate));
+  const at = word ? label.indexOf(word) : -1;
+  return (
+    <button type="button" className="ep-faq-link" onClick={onClick}>
+      <span>
+        {at < 0 ? label : <>{label.slice(0, at)}<em>{word}</em>{label.slice(at + (word?.length ?? 0))}</>}
+      </span>
+      <ArrowRight size={15} aria-hidden="true" />
+    </button>
+  );
 }

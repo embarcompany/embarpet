@@ -1,0 +1,12 @@
+/* Política de privacidade: página de leitura (modo Read), uma coluna, sem decoração. */
+.ep-privacy-page { min-height:100vh; background:var(--ep-page); }
+.ep-privacy-page__header { padding:20px clamp(16px,4vw,48px); border-bottom:1px solid var(--ep-line); background:var(--ep-paper); }
+.ep-privacy-page__header img { display:block; height:38px; width:auto; }
+.ep-privacy { max-width:68ch; margin:0 auto; padding:clamp(32px,6vw,68px) 20px clamp(44px,7vw,104px); color:var(--ep-ink); font-size:16px; line-height:1.65; }
+.ep-privacy__draft { margin:0 0 28px; padding:12px 14px; border:1px solid var(--ep-line); border-radius:var(--ep-radius-md); background:var(--ep-soft); color:var(--ep-teal); font-size:14px; font-weight:600; }
+.ep-privacy h1 { margin:0; color:var(--ep-teal); font-size:clamp(30px,4vw,40px); font-weight:700; letter-spacing:-.03em; line-height:1.15; }
+.ep-privacy__updated { margin:8px 0 0; color:var(--ep-muted); font-size:14px; }
+.ep-privacy__intro { margin:20px 0 0; font-size:17px; }
+.ep-privacy section { margin-top:36px; }
+.ep-privacy h2 { margin:0 0 10px; color:var(--ep-teal); font-size:20px; font-weight:700; letter-spacing:-.01em; line-height:1.3; }
+.ep-privacy section p { margin:0 0 10px; }
