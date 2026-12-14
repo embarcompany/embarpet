@@ -1,7 +1,7 @@
-import { LEAD_CONSENT_TEXT, type PublicLead } from "../../src/lead-contract";
-import { sendToCrm } from "../_lib/crm";
-import { env } from "../_lib/env";
-import { countRecentByIp, findRecentByPhone, insertLead, updateLead } from "../_lib/supabase";
+import { LEAD_CONSENT_TEXT, type PublicLead } from "../../src/lead-contract.js";
+import { sendToCrm } from "../_lib/crm.js";
+import { env } from "../_lib/env.js";
+import { countRecentByIp, findRecentByPhone, insertLead, updateLead } from "../_lib/supabase.js";
 
 /**
  * POST /api/public/leads

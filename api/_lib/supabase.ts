@@ -1,4 +1,4 @@
-import { env } from "./env";
+import { env } from "./env.js";
 
 /**
  * Acesso mínimo ao Supabase pela API REST (PostgREST), sem SDK.

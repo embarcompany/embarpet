@@ -1,4 +1,4 @@
-import { env } from "./env";
+import { env } from "./env.js";
 
 /**
  * Envio do lead pro CRM (smbot): cria o contato e manda a primeira mensagem no WhatsApp.
