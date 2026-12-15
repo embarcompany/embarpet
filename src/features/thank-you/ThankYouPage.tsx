@@ -8,7 +8,6 @@ import { HeroVsl } from "../home/HeroVsl";
 import { homeContent } from "../home/home-content";
 import { partnerCases } from "../home/partners";
 import { CaseDragCards } from "../../components/ui/case-drag-cards";
-import { WhatsAppIconSvg } from "../../components/ui/whatsapp-chat-flow";
 
 /* Página de agradecimento como LP (pedido do Igor, 15/12/2026): a mesma VSL da home, o que a
    pessoa enviou, muita autoridade e a promessa clara de que a equipe chama no WhatsApp. */
@@ -37,11 +36,19 @@ function toWhatsappMessage(context: ThankYouContext) {
   return `Olá, Embarpet! Acabei de preencher o diagnóstico no site. ${details} Quero continuar o atendimento com a equipe.`;
 }
 
+/** Marca do WhatsApp: balão na cor e telefone vazado (o ícone de uma cor só virava um borrão). */
+function WhatsAppMark({ size = 20, color = "#25D366", glyph = "#ffffff" }: { size?: number; color?: string; glyph?: string }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" style={{ flexShrink: 0 }}>
+    <path fill={color} d="M12.04 2C6.522 2 2.036 6.486 2.036 12c0 1.96.568 3.788 1.549 5.334L2 22l4.821-1.544c1.488.91 3.228 1.444 5.219 1.444 5.518 0 10.004-4.486 10.004-10S17.558 2 12.04 2z" />
+    <path fill={glyph} d="M17.472 14.382c-.301-.15-1.782-.879-2.058-.98-.276-.1-.477-.15-.678.15-.2.301-.778.98-.954 1.18-.175.2-.351.226-.652.075-.301-.15-1.272-.469-2.423-1.496-.895-.799-1.5-1.786-1.675-2.087-.175-.301-.019-.464.132-.614.136-.135.301-.351.452-.527.15-.175.2-.301.301-.502.101-.2.05-.376-.025-.526-.075-.15-.678-1.634-.929-2.239-.244-.589-.493-.509-.678-.518-.175-.009-.376-.009-.577-.009-.201 0-.527.075-.803.376s-1.054 1.03-1.054 2.511 1.079 2.912 1.23 3.113c.15.201 2.124 3.243 5.145 4.549.718.311 1.279.497 1.716.636.721.23 1.377.197 1.896.12.578-.087 1.782-.728 2.033-1.431.251-.703.251-1.305.175-1.431-.075-.126-.276-.201-.577-.351z" />
+  </svg>;
+}
+
 /** Como a primeira mensagem chega no WhatsApp: tira a dúvida de "e agora?" antes dela aparecer. */
 function IncomingMessage({ context, destination, name, petName }: { context: ThankYouContext; destination: string; name: string; petName: string }) {
   const pet = petName ? <>de <b>{petName}</b></> : context.animal && context.animal !== "pet" ? `do seu ${context.animal.toLowerCase()}` : "do seu pet";
   return <figure className="ep-thank-you-incoming" aria-label="Como a mensagem da Maya chega no seu WhatsApp">
-    <figcaption><span className="ep-thank-you-incoming__avatar"><img src="/embarpet-maya.webp" alt="" /></span><span><b>Maya, da Embarpet</b><small>vai te chamar em até 2 horas</small></span><WhatsAppIconSvg size={22} /></figcaption>
+    <figcaption><span className="ep-thank-you-incoming__avatar"><img src="/embarpet-maya.webp" alt="" /></span><span><b>Maya, da Embarpet</b><small>vai te chamar em até 2 horas</small></span><WhatsAppMark size={24} /></figcaption>
     <p>Oi{name ? `, ${name}` : ""}! Aqui é a Maya, da <b>Embarpet</b>. Passando pra avisar que recebi a análise da viagem {pet}{context.origin ? <>, de <b>{context.origin} para {destination}</b></> : <> para <b>{destination}</b></>}.<span className="ep-thank-you-incoming__time">agora <CheckCheck size={14} aria-hidden="true" /></span></p>
   </figure>;
 }
@@ -92,7 +99,7 @@ export default function ThankYouPage() {
     trackConversionEvent("lead_continued_whatsapp", { source: context.source, destination, animal: context.animal, has_period: Boolean(context.period) });
     openWhatsApp(DEFAULT_EMBARPET_WHATSAPP, whatsappMessage);
   };
-  const whatsappButton = <a className={`ep-thank-you-whatsapp${confirmed ? " ep-thank-you-whatsapp--quiet" : ""}`} href={whatsappUrl} target="_blank" rel="noopener noreferrer" onClick={continueToWhatsApp}><WhatsAppIconSvg size={confirmed ? 20 : 24} color={confirmed ? "#1a9e4b" : "#063e22"} /><span>{context.registrationFailed ? "Continuar pelo WhatsApp" : confirmed ? "Quer adiantar? Abra a conversa agora" : text.whatsapp}</span><ArrowRight size={17} aria-hidden="true" /></a>;
+  const whatsappButton = <a className={`ep-thank-you-whatsapp${confirmed ? " ep-thank-you-whatsapp--quiet" : ""}`} href={whatsappUrl} target="_blank" rel="noopener noreferrer" onClick={continueToWhatsApp}><WhatsAppMark size={confirmed ? 22 : 26} color={confirmed ? "#25D366" : "#ffffff"} glyph={confirmed ? "#ffffff" : "#25D366"} /><span>{context.registrationFailed ? "Continuar pelo WhatsApp" : confirmed ? "Quer adiantar? Abra a conversa agora" : text.whatsapp}</span><ArrowRight size={17} aria-hidden="true" /></a>;
 
   return <main className="ep-thank-you-page">
     <header className="ep-thank-you-page__header"><a href={path("/")} aria-label={text.backHome}><img src="/logo-embarpet-light.png" alt="Embarpet" /></a></header>
@@ -121,7 +128,7 @@ export default function ThankYouPage() {
       </aside>
     </section>
 
-    <section className="ep-thank-you-proof" aria-label="Provas de autoridade da Embarpet"><div><img src="/embarpet-avatar-dog.webp" alt="" /><img src="/embarpet-avatar-cat.webp" alt="" /><img src="/embarpet-avatar-hamster.webp" alt="" /><strong>+2.000<small>embarques realizados</small></strong></div><div><img src="/logo-ipata.svg" alt="IPATA" /><img src="/logo-iata.svg" alt="IATA" /><strong>Membro<small>IATA e IPATA</small></strong></div><div><img src="/logo-google.svg" alt="Google" /><strong>4,9 <span aria-label="nota 4,9 de 5"><Star size={13} fill="currentColor" /><Star size={13} fill="currentColor" /><Star size={13} fill="currentColor" /><Star size={13} fill="currentColor" /><Star size={13} fill="currentColor" /></span><small>avaliação no Google</small></strong></div></section>
+    <section className="ep-ty-authority" aria-label="Provas de autoridade da Embarpet"><div><span className="ep-ty-authority__visual ep-ty-authority__visual--pets"><img src="/embarpet-avatar-dog.webp" alt="" /><img src="/embarpet-avatar-cat.webp" alt="" /><img src="/embarpet-avatar-hamster.webp" alt="" /></span><strong>+2.000</strong><small>embarques realizados</small></div><div><span className="ep-ty-authority__visual ep-ty-authority__visual--logos"><img src="/logo-iata.svg" alt="IATA" /><img src="/logo-ipata.svg" alt="IPATA" /></span><strong>IATA e IPATA</strong><small>empresa membro</small></div><div><span className="ep-ty-authority__visual"><img className="ep-ty-authority__google" src="/logo-google.svg" alt="Google" /><span className="ep-ty-authority__stars" aria-label="nota 4,9 de 5"><Star size={15} fill="currentColor" aria-hidden="true" /><Star size={15} fill="currentColor" aria-hidden="true" /><Star size={15} fill="currentColor" aria-hidden="true" /><Star size={15} fill="currentColor" aria-hidden="true" /><Star size={15} fill="currentColor" aria-hidden="true" /></span></span><strong>4,9</strong><small>avaliação no Google</small></div></section>
 
     <section className="ep-thank-you-journey">
       <ThankYouRecap context={context} destination={destination} />

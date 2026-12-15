@@ -81,3 +81,19 @@
 .ep-thank-you-proof,.ep-thank-you-journey,.ep-thank-you-cases,.ep-thank-you-footer { border-top:0; }
 .ep-thank-you-footer { justify-content:center; text-align:center; }
 @media (max-width:760px) { .ep-thank-you-proof > div:first-child { border-top:0; } }
+
+/* Faixa de autoridade (15/12/2026): três provas no mesmo desenho, sem divisórias, numa superfície só. */
+.ep-ty-authority { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(16px,3vw,40px); width:min(1080px,calc(100% - 48px)); box-sizing:border-box; margin:clamp(12px,3vw,28px) auto 0; padding:clamp(24px,3vw,36px) clamp(18px,3vw,40px); border-radius:var(--ep-radius-lg); background:var(--ep-paper); }
+.ep-ty-authority > div { display:grid; justify-items:center; align-content:start; gap:4px; text-align:center; }
+.ep-ty-authority__visual { display:flex; height:40px; align-items:center; justify-content:center; gap:10px; margin-bottom:8px; }
+.ep-ty-authority__visual--pets img { width:40px; height:40px; margin-left:-12px; border:3px solid var(--ep-paper); border-radius:50%; object-fit:cover; }
+.ep-ty-authority__visual--pets img:first-child { margin-left:0; }
+.ep-ty-authority__visual--logos img { width:auto; height:30px; }
+.ep-ty-authority__google { width:28px; height:28px; }
+.ep-ty-authority__stars { display:flex; gap:2px; color:#f5b400; }
+.ep-ty-authority strong { color:var(--ep-teal); font-size:clamp(26px,2.8vw,34px); font-weight:700; letter-spacing:-.04em; line-height:1; }
+.ep-ty-authority small { color:var(--ep-muted); font-size:14px; font-weight:600; }
+@media (max-width:760px) {
+  .ep-ty-authority { grid-template-columns:1fr; gap:24px; width:calc(100% - 40px); }
+}
+.ep-ty-authority__visual--logos img[alt="IPATA"] { height:42px; } /* o desenho do IPATA ocupa pouco do próprio quadro */
