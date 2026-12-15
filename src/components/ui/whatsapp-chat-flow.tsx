@@ -17,7 +17,8 @@ import {
   Check,
   RotateCcw,
 } from "../../design-system/embarpet-icons";
-import { LEAD_CONSENT_TEXT, submitLead, type PublicLead } from "../../lead-contract";
+import { submitLead, type PublicLead } from "../../lead-contract";
+import { LeadConsentText } from "./lead-consent-text";
 import { PRIVACY_POLICY_APPROVED } from "../../features/privacy/privacy-policy";
 import { useLocale } from "../../i18n/locale";
 import { getAttribution } from "../../lib/attribution";
@@ -1895,7 +1896,7 @@ export function WhatsAppChatFlow({
                 </button>
 
                 <span className="ep-wa-privacy-text">
-                  {LEAD_CONSENT_TEXT.replace(/ v\d+$/, "")}
+                  <LeadConsentText />
                 </span>
               </form>
             )}

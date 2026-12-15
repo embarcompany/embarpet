@@ -4,5 +4,5 @@
     "lib": ["DOM", "DOM.Iterable", "ES2022"],
     "noEmit": true
   },
-  "include": [".", "../src/lead-contract.ts", "../src/data/airport-country-codes.ts"]
+  "include": [".", "../src/lead-contract.ts", "../src/data/airport-country-codes.ts", "../src/features/privacy/privacy-policy.ts"]
 }

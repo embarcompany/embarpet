@@ -1,3 +1,4 @@
+import { PRIVACY_POLICY_APPROVED } from "./features/privacy/privacy-policy.js";
 /**
  * Contrato único para qualquer ponto de conversão do site.
  * Hero, LP de destino, formulário completo e WhatsApp só mudam presentation/source.
@@ -30,8 +31,11 @@ export type PublicLead = {
 export type LeadSubmission = { leadId?: string; whatsappUrl?: string };
 
 /** Texto que a pessoa aceita ao enviar. Mudou o texto, muda a versão. */
-export const LEAD_CONSENT_TEXT =
-  "Ao enviar, você autoriza a Embarpet a falar com você pelo WhatsApp sobre esta viagem. v2";
+// Com a política aprovada (PRIVACY_POLICY_APPROVED), o texto passa a citar a política e vira v3
+// sozinho (pedido do Igor, 15/12/2026). Até lá segue o v2.
+export const LEAD_CONSENT_TEXT = PRIVACY_POLICY_APPROVED
+  ? "Ao enviar, você autoriza a Embarpet a falar com você pelo WhatsApp sobre esta viagem e a tratar seus dados como explica a Política de privacidade. v3"
+  : "Ao enviar, você autoriza a Embarpet a falar com você pelo WhatsApp sobre esta viagem. v2";
 
 /**
  * `keepalive` deixa o envio terminar mesmo se a página navegar logo em seguida

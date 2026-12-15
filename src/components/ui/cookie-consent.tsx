@@ -129,7 +129,12 @@ export function CookieConsentBanner() {
     <p className="ep-cookie-consent__text" id={textId}>
       <span>
         {t.text}
-        {PRIVACY_POLICY_APPROVED ? <> <a href={path("/privacidade")}>{t.policy}</a></> : null}
+        {PRIVACY_POLICY_APPROVED
+          // pt-BR: a frase cobre a política inteira (pedido do Igor, 15/12/2026).
+          ? locale === "pt-BR"
+            ? <> Veja na <a href={path("/privacidade")}>{t.policy}</a> como tratamos seus dados.</>
+            : <> <a href={path("/privacidade")}>{t.policy}</a></>
+          : null}
       </span>
     </p>
 

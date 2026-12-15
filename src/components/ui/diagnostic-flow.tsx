@@ -23,7 +23,8 @@ import {
   UserRound,
   type EpIcon,
 } from "../../design-system/embarpet-icons";
-import { LEAD_CONSENT_TEXT, submitLead, type PublicLead } from "../../lead-contract";
+import { submitLead, type PublicLead } from "../../lead-contract";
+import { LeadConsentText } from "./lead-consent-text";
 import { getAttribution } from "../../lib/attribution";
 import { PRIVACY_POLICY_APPROVED } from "../../features/privacy/privacy-policy";
 import {
@@ -1200,8 +1201,7 @@ export function DiagnosticFlow({
               <li>Membro da <b>IATA</b> e da <b>IPATA</b></li>
             </ul>
             <p className="ep-lead-consent">
-              {LEAD_CONSENT_TEXT.replace(/ v\d+$/, "")}
-              {PRIVACY_POLICY_APPROVED ? <> <a href={path("/privacidade")} target="_blank" rel="noopener">Como usamos seus dados</a></> : null}
+              <LeadConsentText />
             </p>
           </div>
           <FlowActions
@@ -1530,6 +1530,7 @@ function FlowActions({
   /** Primeiro e último passo: aviso de cookies junto ao botão (pedido do Igor, 14/12/2026). */
   cookieNote?: boolean;
 }) {
+  const { path } = useLocale();
   const [showValidation, setShowValidation] = useState(false);
   const [consentPending, setConsentPending] = useState(false);
   useEffect(() => {
@@ -1603,7 +1604,10 @@ function FlowActions({
       <span className="sr-only" role="status">{busy ? busyLabel : ""}</span>
       {cookieNote && consentPending ? (
         <p className="ep-flow-cookie-note">
-          Ao seguir, você aceita os cookies que medem nossas campanhas.{" "}
+          {PRIVACY_POLICY_APPROVED
+            // Com a política aprovada, o aviso cobre a política inteira (pedido do Igor, 15/12/2026).
+            ? <>Ao seguir, você concorda com a nossa <a href={path("/privacidade")} target="_blank" rel="noopener">Política de privacidade</a>, que explica como tratamos seus dados, e com os cookies que medem nossas campanhas.</>
+            : "Ao seguir, você aceita os cookies que medem nossas campanhas."}{" "}
           <button type="button" onClick={() => { saveConsent(ONLY_NECESSARY); setConsentPending(false); }}>Prefiro só os necessários</button>
         </p>
       ) : null}
