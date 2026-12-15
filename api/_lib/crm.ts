@@ -1,4 +1,5 @@
 import { env } from "./env.js";
+import { withFlag } from "./country-flags.js";
 
 /**
  * Envio do lead pro CRM smbot (API MZ WL Partners, https://mz-wlpartners.readme.io).
@@ -106,9 +107,9 @@ export function firstMessage(lead: CrmLead, withJadi = false) {
   const firstName = lead.name.split(/\s+/)[0];
   const route =
     lead.origin && lead.destination
-      ? `de *${lead.origin} para ${lead.destination}*`
+      ? `de *${withFlag(lead.origin)} para ${withFlag(lead.destination)}*`
       : lead.destination
-        ? `para *${lead.destination}*`
+        ? `para *${withFlag(lead.destination)}*`
         : "";
   const when = periodText(lead.period);
   const caseLine =
