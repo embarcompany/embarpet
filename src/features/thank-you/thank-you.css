@@ -14,3 +14,65 @@
 .ep-thank-you-recap dd { margin:0; color:var(--ep-ink); font-weight:600; }
 .ep-thank-you-recap ol { display:grid; gap:6px; margin:14px 0 0; padding:14px 0 0 18px; border-top:1px solid var(--ep-line); color:var(--ep-ink); font-size:14px; line-height:1.4; }
 .ep-thank-you-recap__row { display:contents; }
+
+/* LP de agradecimento (15/12/2026): VSL da home, mensagem que vai chegar, prova, resumo e casos. */
+.ep-thank-you-hero { grid-template-columns:minmax(0,1fr) minmax(0,.9fr); align-items:start; }
+.ep-thank-you-hero__copy h1 { margin-top:0; font-size:clamp(38px,4.6vw,58px); letter-spacing:-.04em; line-height:1.02; text-wrap:balance; }
+.ep-thank-you-hero__copy > p b { color:var(--ep-teal); }
+.ep-thank-you-hero__vsl { display:grid; gap:12px; justify-items:center; margin:0; }
+.ep-thank-you-hero__vsl .ep-hero-vsl { width:100%; max-width:520px; }
+.ep-thank-you-hero__vsl > p { margin:0; color:var(--ep-muted); font-size:13px; font-weight:600; text-align:center; }
+
+/* Prévia da mensagem do WhatsApp: fundo e balão no tom do app, sem copiar a tela dele. */
+.ep-thank-you-incoming { max-width:540px; margin:24px 0 0; padding:14px; border:1px solid var(--ep-line); border-radius:var(--ep-radius-lg); background:#eef4ef; }
+.ep-thank-you-incoming figcaption { display:flex; align-items:center; gap:10px; margin-bottom:10px; color:var(--ep-teal); }
+.ep-thank-you-incoming figcaption > span:nth-child(2) { display:grid; flex:1; gap:1px; }
+.ep-thank-you-incoming figcaption b { font-size:14px; }
+.ep-thank-you-incoming figcaption small { color:var(--ep-muted); font-size:12px; font-weight:600; }
+.ep-thank-you-incoming figcaption > svg { color:#1a9e4b; }
+.ep-thank-you-incoming__avatar { display:grid; width:36px; height:36px; overflow:hidden; place-items:center; border-radius:50%; background:var(--ep-paper); }
+.ep-thank-you-incoming__avatar img { width:100%; height:100%; object-fit:cover; }
+.ep-thank-you-incoming p { position:relative; margin:0; padding:10px 12px 22px; border-radius:4px 14px 14px 14px; background:var(--ep-paper); color:var(--ep-ink); font-size:14px; line-height:1.45; }
+.ep-thank-you-incoming__time { position:absolute; right:10px; bottom:5px; display:flex; align-items:center; gap:3px; color:var(--ep-muted); font-size:11px; }
+.ep-thank-you-incoming__time svg { color:#34b7f1; }
+
+/* Com o envio confirmado, o WhatsApp é opcional: botão discreto, não o principal da página. */
+.ep-thank-you-whatsapp--quiet { width:auto; min-height:48px; margin-top:16px; padding:10px 18px; border:1px solid #25d366; background:transparent; color:#0b6b35; }
+.ep-thank-you-whatsapp--quiet:hover { background:#e8f8ee; transform:none; }
+.ep-thank-you-whatsapp--quiet > span { font-size:14px; }
+.ep-thank-you-hero__security { margin-top:12px!important; }
+
+.ep-thank-you-journey { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:clamp(24px,4vw,56px); width:min(1080px,calc(100% - 48px)); margin:0 auto; padding:clamp(44px,6vw,72px) 0; border-top:1px solid var(--ep-line); }
+.ep-thank-you-journey h2 { margin:0 0 18px; color:var(--ep-teal); font-size:clamp(22px,2.4vw,28px); font-weight:700; letter-spacing:-.03em; }
+.ep-thank-you-journey .ep-thank-you-recap { align-self:start; max-width:none; margin:0; padding:20px; }
+.ep-thank-you-recap dl { gap:10px 18px; font-size:15px; }
+.ep-thank-you-steps ol { display:grid; gap:0; margin:0; padding:0; list-style:none; }
+.ep-thank-you-steps li { display:grid; grid-template-columns:36px 1fr; column-gap:14px; padding:14px 0; border-top:1px solid var(--ep-line); }
+.ep-thank-you-steps li:first-child { padding-top:0; border-top:0; }
+.ep-thank-you-steps li > span { grid-row:span 2; display:grid; width:32px; height:32px; place-items:center; border:1px solid var(--ep-turq-text); border-radius:50%; color:var(--ep-turq-text); font-size:14px; font-weight:700; }
+.ep-thank-you-steps li b { color:var(--ep-teal); font-size:16px; }
+.ep-thank-you-steps li p { margin:4px 0 0; color:var(--ep-muted); font-size:14px; line-height:1.5; }
+
+.ep-thank-you-cases { border-top:1px solid var(--ep-line); }
+.ep-thank-you-footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; width:min(1080px,calc(100% - 48px)); margin:0 auto; padding:28px 0 40px; border-top:1px solid var(--ep-line); color:var(--ep-muted); font-size:13px; }
+.ep-thank-you-footer p { margin:0; }
+.ep-thank-you-footer a { color:var(--ep-turq-text); font-weight:700; text-underline-offset:3px; }
+
+@media (max-width:760px) {
+  .ep-thank-you-hero { grid-template-columns:1fr; }
+  .ep-thank-you-hero__copy h1 { font-size:clamp(32px,9vw,44px); }
+  .ep-thank-you-hero__vsl .ep-hero-vsl { width:100%; }
+  .ep-thank-you-whatsapp--quiet { width:100%; min-height:52px; border-radius:999px; }
+  .ep-thank-you-journey,.ep-thank-you-footer { width:calc(100% - 40px); grid-template-columns:1fr; }
+}
+/* Celular: a VSL sobe para logo depois da promessa; a prévia da mensagem e o botão vêm depois. */
+@media (max-width:760px) {
+  .ep-thank-you-hero { gap:0; }
+  .ep-thank-you-hero__copy { display:contents; }
+  .ep-thank-you-hero__copy > h1 { order:1; }
+  .ep-thank-you-hero__copy > p:not(.ep-thank-you-hero__security) { order:2; }
+  .ep-thank-you-hero__vsl { order:3; margin-top:22px; }
+  .ep-thank-you-incoming { order:4; }
+  .ep-thank-you-whatsapp { order:5; }
+  .ep-thank-you-hero__security { order:6; }
+}
