@@ -70,6 +70,25 @@ function destinationLine(destination: string | undefined, urgent: boolean) {
   return "";
 }
 
+// Previsão de embarque (pedido do Igor, 15/12/2026): data aproximada no meio da faixa escolhida.
+// Data exata do calendário vai como veio; "Mais de 6 meses ou sem data" e vazio não mandam nada.
+export function boardingDate(period: string | undefined, now = new Date()) {
+  const raw = (period ?? "").trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+  const value = plain(raw);
+  const date = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  const addMonths = (months: number, days = 0) => {
+    date.setUTCMonth(date.getUTCMonth() + months);
+    date.setUTCDate(date.getUTCDate() + days);
+  };
+  if (value.includes("30 dias")) addMonths(0, 15);
+  else if (value.includes("1 a 3")) addMonths(2);
+  else if (value.includes("3 a 6")) addMonths(4, 15);
+  else if (value.includes("6 a 12")) addMonths(9);
+  else return undefined;
+  return date.toISOString().slice(0, 10);
+}
+
 function periodText(period?: string) {
   const value = plain(period);
   if (!value) return "";
@@ -239,6 +258,8 @@ export async function sendToCrm(lead: CrmLead): Promise<CrmResult> {
     origemDaViagem: lead.origin,
     pasDeDestino: lead.destination,
     nomeDosPets: lead.pet_name,
+    telefone: lead.phone ? `+${lead.phone}` : undefined,
+    previsaoDeEmbarque: boardingDate(lead.period),
     quantidadeDePets: petCount ? String(petCount) : undefined,
     origemDoLead: leadOrigin,
     observacoes: notes,
@@ -258,7 +279,10 @@ export async function sendToCrm(lead: CrmLead): Promise<CrmResult> {
     });
     for (let tries = 0; !contact.ok && tries < fields.length; tries++) {
       const message = String((contact.body as { message?: unknown } | null)?.message ?? "");
-      const invalid = message.match(/Invalid field name\s+(\S+)/i)?.[1];
+      let invalid = message.match(/Invalid field name\s+(\S+)/i)?.[1];
+      // Formato da data ainda não confirmado no smbot: se recusar por outro motivo, tira a
+      // previsão de embarque e tenta de novo (o contato nunca deixa de entrar por causa dela).
+      if (!invalid && sendFields.some((field) => field.name === "previsaoDeEmbarque")) invalid = "previsaoDeEmbarque";
       if (!invalid || !sendFields.some((field) => field.name === invalid)) break;
       skipped.push(invalid);
       sendFields = sendFields.filter((field) => field.name !== invalid);
