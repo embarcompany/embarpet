@@ -76,3 +76,8 @@
   .ep-thank-you-whatsapp { order:5; }
   .ep-thank-you-hero__security { order:6; }
 }
+/* Pedido do Igor (15/12/2026): logo no centro e nenhuma linha separando as seções. */
+.ep-thank-you-page__header { justify-content:center; border-bottom:0; }
+.ep-thank-you-proof,.ep-thank-you-journey,.ep-thank-you-cases,.ep-thank-you-footer { border-top:0; }
+.ep-thank-you-footer { justify-content:center; text-align:center; }
+@media (max-width:760px) { .ep-thank-you-proof > div:first-child { border-top:0; } }
