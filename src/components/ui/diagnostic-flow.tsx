@@ -560,6 +560,11 @@ export function DiagnosticFlow({
       travel_period: route.period,
     });
     onComplete?.(lead);
+    // Primeiro nome e nome do pet personalizam a /obrigado. Ficam só nesta aba (sessionStorage),
+    // nunca na URL, que vai para o histórico e para as ferramentas de medição.
+    try {
+      window.sessionStorage.setItem("ep_obrigado", JSON.stringify({ name: (lead.name ?? "").trim().split(/\s+/)[0] ?? "", pet: lead.petName ?? "" }));
+    } catch { /* aba anônima sem storage: a página sai sem o nome */ }
     window.location.assign(`${path("/obrigado")}?${query.toString()}`);
   };
   const journeyStep = routeFirst
