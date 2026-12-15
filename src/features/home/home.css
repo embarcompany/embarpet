@@ -2320,3 +2320,7 @@ main.ep-home-main p { text-wrap:pretty; }
   /* Sem a caixa do campo, o botão de inverter precisa do próprio vão entre Origem e Destino. */
   .ep-analysis-modal__content .ep-route-inline--airport { column-gap:52px; }
 }
+
+/* Primeira pergunta do pop-up: sair ou vir para o Brasil (um toque, segue sozinho). */
+.ep-direction-grid .ep-pet-choice > button > span:last-child { display:grid; gap:4px; text-align:center; }
+.ep-direction-grid .ep-pet-choice > button > span:last-child small { font-size:var(--ep-modal-helper-size,12px); font-weight:500; color:var(--ep-muted); letter-spacing:0; }
