@@ -140,7 +140,7 @@ export function firstMessage(lead: CrmLead, withJadi = false) {
     `Oi, ${firstName}! Aqui é a Maya, da *Embarpet* \u{1F43E}`,
     [caseLine, destinationLine(lead.destination, lead.urgent === true || when.includes("30 dias"))].filter(Boolean).join(" "),
     // Sem a Maya no número (fluxo atual), avisa que uma pessoa chama; com a Maya a conversa segue na hora.
-    withJadi ? "" : "Uma especialista te chama por aqui *em até 2 horas*, no horário comercial.",
+    withJadi ? "" : "Uma especialista te chama por aqui no horário comercial.",
     `Pra já adiantar: você já tem algum documento para a viagem ${docPet(lead)}? Pode ser vacina, microchip ou atestado.`,
   ]
     .filter(Boolean)

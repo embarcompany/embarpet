@@ -1192,7 +1192,7 @@ export function DiagnosticFlow({
             <p className="ep-lead-next">
               <MessageCircle size={17} aria-hidden="true" />
               <span>
-                <b>Uma pessoa da equipe chama você em até 2 horas</b>, em horário comercial, com a leitura da sua rota. Sem propaganda.
+                <b>Uma pessoa da equipe chama você no WhatsApp</b>, no horário comercial, com a leitura da sua rota. Sem propaganda.
               </span>
             </p>
             <ul className="ep-lead-proof" aria-label="Por que confiar na Embarpet">

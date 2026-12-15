@@ -60,7 +60,7 @@ Confirmado para usar como prova:
 - Casos de clientes conhecidos: Leandro Hassum, Talles Magno, Renato Paiva, Alan Franco e Kiliquinha (`public/case-*`).
 - Fotos reais de embarques (`public/embarpet-carrossel-*.webp`, `public/embarpet-marquee-*`), equipe e operação.
 - Estratégia, públicos, riscos e fontes em `docs/strategy-audit/`.
-- Tempo de resposta no WhatsApp: em até 2 horas, em horário comercial (confirmado pelo Igor em 08/12/2026).
+- Tempo de resposta no WhatsApp: a especialista chama no horário comercial, sem prazo em horas (pedido do Igor em 15/12/2026: tirar do site toda promessa de "até 2 horas"). A proposta sai em até 48 h, normalmente em menos de 24.
 
 Não inventar: depoimentos, números novos, percentuais de satisfação, prazos ou preços.
 

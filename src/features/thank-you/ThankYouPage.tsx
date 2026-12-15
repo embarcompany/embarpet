@@ -48,7 +48,7 @@ function WhatsAppMark({ size = 20, color = "#25D366", glyph = "#ffffff" }: { siz
 function IncomingMessage({ context, destination, name, petName }: { context: ThankYouContext; destination: string; name: string; petName: string }) {
   const pet = petName ? <>de <b>{petName}</b></> : context.animal && context.animal !== "pet" ? `do seu ${context.animal.toLowerCase()}` : "do seu pet";
   return <figure className="ep-thank-you-incoming" aria-label="Como a mensagem da Maya chega no seu WhatsApp">
-    <figcaption><span className="ep-thank-you-incoming__avatar"><img src="/embarpet-maya.webp" alt="" /></span><span><b>Maya, da Embarpet</b><small>vai te chamar em até 2 horas</small></span><WhatsAppMark size={24} /></figcaption>
+    <figcaption><span className="ep-thank-you-incoming__avatar"><img src="/embarpet-maya.webp" alt="" /></span><span><b>Maya, da Embarpet</b><small>vai te chamar no horário comercial</small></span><WhatsAppMark size={24} /></figcaption>
     <p>Oi{name ? `, ${name}` : ""}! Aqui é a Maya, da <b>Embarpet</b>. Passando pra avisar que recebi a análise da viagem {pet}{context.origin ? <>, de <b>{context.origin} para {destination}</b></> : <> para <b>{destination}</b></>}.<span className="ep-thank-you-incoming__time">agora <CheckCheck size={14} aria-hidden="true" /></span></p>
   </figure>;
 }
@@ -69,7 +69,7 @@ function ThankYouRecap({ context, destination }: { context: ThankYouContext; des
 
 function NextSteps({ failed }: { failed: boolean }) {
   const steps = [
-    [failed ? "Você manda a mensagem" : "A especialista te chama", failed ? "Pelo botão acima, com a rota e os dados do seu pet. A equipe lê e segue por lá." : "No WhatsApp, em até 2 horas no horário comercial, já com a leitura da sua rota."],
+    [failed ? "Você manda a mensagem" : "A especialista te chama", failed ? "Pelo botão acima, com a rota e os dados do seu pet. A equipe lê e segue por lá." : "No WhatsApp, no horário comercial, já com a leitura da sua rota."],
     ["Você recebe a proposta", "Com escopo, cronograma e o que o país de destino exige para o seu pet."],
     ["A gente cuida do resto", "Documentos, preparação, reserva, embarque e acompanhamento até a chegada."],
   ];
@@ -117,7 +117,7 @@ export default function ThankYouPage() {
           : context.registrationPending
             // Pendente: o envio só demorou. Sem tom de falha.
             ? <p role="status">Estamos confirmando o seu envio. Se quiser, adiante pelo WhatsApp: a mensagem já vai com a rota e os dados do seu pet.</p>
-            : <p>Uma especialista da Embarpet vai te chamar no <b>WhatsApp em até 2 horas</b>, no horário comercial. Fique de olho no celular.</p>}
+            : <p>Uma especialista da Embarpet vai te chamar no <b>WhatsApp no horário comercial</b>. Fique de olho no celular.</p>}
         {confirmed ? <IncomingMessage context={context} destination={destination} name={personal.name} petName={personal.pet} /> : null}
         {whatsappButton}
         <p className="ep-thank-you-hero__security"><ShieldCheck size={15} aria-hidden="true" />{text.whatsappOfficial}</p>
