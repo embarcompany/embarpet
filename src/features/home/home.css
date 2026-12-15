@@ -2302,3 +2302,21 @@ main.ep-home-main p { text-wrap:pretty; }
   .ep-conversion-hero .ep-hero-route-starter__field-content { gap:1px!important; }
   .ep-conversion-hero .ep-hero-route-starter__submit { min-height:50px!important; padding:0 16px!important; border-radius:12px!important; font-size:15px!important; line-height:1.15; box-shadow:none!important; }
 }
+
+/* Pop-up da análise mais simples (pedido do Igor, 15/12/2026): campo sem caixa dentro de caixa
+   e, no celular, tela cheia de ponta a ponta. */
+.ep-analysis-modal__content .ep-airport-field { padding:0; border:0; border-radius:0; background:transparent; }
+@media (max-width:700px) {
+  .ep-analysis-modal { --ep-analysis-modal-gutter:0px; }
+  .ep-analysis-modal__panel { inset:0; top:0; left:0; width:100vw; height:100dvh; max-height:100dvh; border:0; border-radius:0; transform:none; animation:ep-analysis-modal-enter-sheet .28s cubic-bezier(.2,.8,.2,1) both; }
+  .ep-analysis-modal__content { padding-inline:18px; }
+}
+@keyframes ep-analysis-modal-enter-sheet { from { transform:translateY(24px); } to { transform:none; } }
+@media (prefers-reduced-motion:reduce) { .ep-analysis-modal__panel { animation:none; } }
+@media (min-width:701px) {
+  /* Etapa e barra alinhadas com o título; painel do tamanho do conteúdo, sem vão antes do botão. */
+  .ep-analysis-modal__content .ep-flow-journey-header { padding-inline:18px; }
+  .ep-analysis-modal__panel { height:auto; min-height:0; }
+  /* Sem a caixa do campo, o botão de inverter precisa do próprio vão entre Origem e Destino. */
+  .ep-analysis-modal__content .ep-route-inline--airport { column-gap:52px; }
+}

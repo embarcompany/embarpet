@@ -586,7 +586,8 @@ export function DiagnosticFlow({
               <i style={{ width: `${journeyStep * 25}%` }} />
             </span>
           </div>
-          <RoutePreview {...route} petCount={selectedPetCount} />
+          {/* Só aparece com a rota preenchida: o cartão vazio ("Origem > Destino") parecia um campo. */}
+          {route.origin && route.destination ? <RoutePreview {...route} petCount={selectedPetCount} /> : null}
         </header>
       ) : null}
       {resumed ? (
@@ -597,7 +598,6 @@ export function DiagnosticFlow({
       ) : null}
       {step === 1 && !isChoosingOtherSpecies && (
         <div className="ep-flow-card">
-          <p className="ep-flow-kicker">Sobre seu pet</p>
           <h2 className="ep-flow-title">
             Quem <em>vai viajar?</em> <RequiredMark />
           </h2>
@@ -732,7 +732,6 @@ export function DiagnosticFlow({
 
       {step === 1 && isChoosingOtherSpecies && (
         <div className="ep-flow-card ep-other-species-step">
-          <p className="ep-flow-kicker">Outros pets</p>
           <h2 className="ep-flow-title">
             Quais outros pets <em>vão viajar?</em>
           </h2>
@@ -830,7 +829,6 @@ export function DiagnosticFlow({
 
       {step === 2 && (
         <div className="ep-flow-card">
-          <p className="ep-flow-kicker">Sobre a viagem</p>
           <h2 className="ep-flow-title">Para onde <em>vocês vão?</em></h2>
           <p className="ep-flow-intro">
             A rota e o prazo já ajudam a abrir a conversa certa
@@ -924,7 +922,6 @@ export function DiagnosticFlow({
 
       {step === 3 && (
         <div className="ep-flow-card">
-          <p className="ep-flow-kicker">Detalhes que ajudam a analisar</p>
           <h2 className="ep-flow-title">Vamos conhecer <em>{pets.length > 1 ? "cada pet." : "seu pet."}</em></h2>
           {pets.length > 1 ? (
             <div className="ep-pet-detail-progress" aria-label={`Pet ${activePetDetail + 1} de ${pets.length}`}>
@@ -1043,7 +1040,6 @@ export function DiagnosticFlow({
 
       {step === 4 && (
         <div className="ep-flow-card">
-          <p className="ep-flow-kicker">Quase pronto</p>
           <h2 className="ep-flow-title">Com quem a equipe <em>fala no WhatsApp?</em></h2>
           <div className="ep-flow-summary">
             <span className="ep-flow-summary__icon">
