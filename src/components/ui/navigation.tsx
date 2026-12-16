@@ -327,8 +327,10 @@ export function SiteHeader({
         href: path("/sobre"),
         badges: [...text.navAboutBadges],
       },
+      // Histórias reais: piloto só em português por enquanto.
+      ...(locale === "pt-BR" ? [{ label: "Histórias", href: path("/historias") }] : []),
     ],
-    [path, text]
+    [locale, path, text]
   );
 
   const navigationItems = items ?? standardItems;

@@ -13,6 +13,9 @@ const DestinationPage = lazy(() => import("../features/destinations/DestinationU
 const ModalityPage = lazy(() => import("../features/modalities/ModalityPage").then((module) => ({ default: module.ModalityPage })));
 const PetLuxoPage = lazy(() => import("../features/pet-luxo/PetLuxoPage"));
 const PrivacyPage = lazy(() => import("../features/privacy/PrivacyPage"));
+const StoriesPage = lazy(() => import("../features/stories/StoriesPage"));
+const StoryPage = lazy(() => import("../features/stories/StoryPage"));
+import { getStory } from "../features/stories/stories-data";
 import { getLocaleFromPath, locales, LocaleProvider, type Locale } from "../i18n/locale";
 import { WhatsAppFloat } from "../components/ui/whatsapp-float";
 import { CookieConsentBanner } from "../components/ui/cookie-consent";
@@ -31,8 +34,12 @@ export function App({ initialLocale = "pt-BR", initialPath = "/", initialSearch 
   const destination = destinationSlug ? getDestinationLanding(destinationSlug) : undefined;
   const modalitySlug = (route.startsWith("/modalidades/") ? route.slice("/modalidades/".length).replace(/\/+$/, "") : null) as ModalitySlug | null;
   const modality = modalitySlug && modalityContent[modalitySlug] ? modalityContent[modalitySlug] : undefined;
+  const storySlug = route.startsWith("/historias/") ? route.slice("/historias/".length) : null;
+  const story = storySlug ? getStory(storySlug) : undefined;
   const page = destination ? <DestinationPage destination={destination} isLp={isLp} />
     : modality ? <ModalityPage modality={modality} isLp={isLp} />
+    : story ? <StoryPage story={story} />
+    : route === "/historias" ? <StoriesPage />
     : route === "/pet-luxo" ? <PetLuxoPage isLp={isLp} />
     : (route === "/sobre" || route === "/quem-somos") ? <AboutPage isLp={isLp} />
     : route === "/viajar" ? <AnalysisPage />

@@ -1,0 +1,150 @@
+/* Página de cada história: fundo único e cartão de avaliação. */
+
+/* Fundo único igual às outras páginas: sem degradê no topo e sem faixas entre as seções. */
+.ep-story { background:var(--ep-page); }
+.ep-story .ep-story-hero { background:none; border-bottom:0; }
+.ep-story .ep-story-journey,
+.ep-story .ep-story-review,
+.ep-story .ep-story-cta,
+.ep-story .ep-story-more { background:none; border:0; }
+
+/* Depoimento: um cartão só, foto à esquerda e citação à direita. */
+.ep-story .ep-story-review { display:block; padding-block:clamp(24px,3vw,40px) 0; }
+.ep-story .ep-story-review .ep-container { display:grid; justify-items:center; gap:20px; }
+.ep-story-testimonial__body { padding:clamp(28px,5vw,80px) !important; }
+.ep-story-testimonial blockquote p { max-width:30ch; }
+.ep-story-testimonial { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); width:100%; max-width:none; margin:0; overflow:hidden; border:1px solid var(--ep-line); border-radius:28px; background:var(--ep-paper); box-shadow:0 24px 56px -40px rgba(5,67,74,.45); }
+.ep-story-testimonial__photo { display:block; width:100%; height:100%; min-height:420px; contain:size; object-fit:cover; background:var(--ep-soft); }
+.ep-story-testimonial__body { position:relative; display:grid; align-content:center; justify-items:start; gap:16px; padding:clamp(28px,4vw,56px); }
+.ep-story-testimonial__body .ep-story-stars svg { width:20px; height:20px; }
+.ep-story-testimonial blockquote { margin:0; }
+.ep-story-testimonial blockquote p { margin:0; color:var(--ep-teal); font-size:clamp(22px,2.2vw,30px); font-weight:600; line-height:1.3; letter-spacing:-.02em; text-wrap:pretty; }
+.ep-story-testimonial figcaption { display:grid; gap:8px; margin-top:4px; }
+.ep-story-testimonial figcaption strong { color:var(--ep-ink); font-size:16px; font-weight:700; }
+.ep-story-testimonial__source { display:inline-flex; align-items:center; gap:8px; color:var(--ep-muted); font-size:14px; font-weight:600; }
+
+@media (max-width:600px) {
+  .ep-story-testimonial { grid-template-columns:1fr; border-radius:24px; }
+  .ep-story-testimonial__photo { height:auto; min-height:0; aspect-ratio:4/3; }
+  .ep-story-testimonial__body { padding:24px 20px 28px !important; gap:14px; }
+}
+
+/* ---------- Topo: vídeo ou fotos dentro de um cartão na largura da coluna (nada encosta na borda da tela) ---------- */
+.ep-cp-hero { padding-top:clamp(12px,2vw,24px); }
+.ep-cp-hero__frame { position:relative; isolation:isolate; display:flex; align-items:flex-end; width:var(--ep-column); min-height:min(78vh,720px); margin-inline:auto; overflow:hidden; border-radius:28px; background:#0b2f33; color:#fff; }
+/* Fundo do topo (StoryHeroMedia): vídeo ou fotos em crossfade + degradê petróleo à esquerda. Reutilizável no arquivo /historias. */
+.ep-hero-media { position:absolute; z-index:-1; inset:0; overflow:hidden; }
+.ep-hero-media video,.ep-hero-media img { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; }
+.ep-hero-media__slide { opacity:0; transition:opacity 1.2s ease; }
+.ep-hero-media__slide.is-active { opacity:1; }
+.ep-hero-media__shade { position:absolute; inset:0; background:linear-gradient(90deg,rgba(5,67,74,.9) 0%,rgba(5,67,74,.62) 42%,rgba(5,67,74,.08) 75%),linear-gradient(0deg,rgba(5,67,74,.55) 0%,transparent 45%); }
+.ep-cp-hero__grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); align-items:end; gap:clamp(24px,4vw,64px); width:100%; padding:clamp(28px,4.5vw,64px); }
+.ep-cp-hero__content { display:grid; justify-items:start; gap:16px; min-width:0; }
+.ep-cp-hero__content h1 { max-width:16ch; margin:0; color:#fff; font-weight:700; letter-spacing:-.03em; text-wrap:balance; }
+.ep-cp-hero__back { display:inline-flex; align-items:center; gap:6px; color:#fff; font-size:14px; font-weight:700; text-decoration:none; opacity:.9; }
+.ep-cp-hero__back:hover { text-decoration:underline; text-underline-offset:4px; opacity:1; }
+.ep-cp-hero__route { display:inline-flex; flex-wrap:wrap; align-items:center; gap:10px; margin:0; color:rgba(255,255,255,.92); font-size:var(--ep-type-lead) !important; font-weight:600 !important; }
+.ep-cp-hero__route svg { color:var(--ep-turq); }
+.ep-cp-hero__sound { display:inline-flex; align-items:center; gap:8px; min-height:40px; margin-top:4px; padding:0 16px; border:1px solid rgba(255,255,255,.5); border-radius:999px; background:rgba(5,67,74,.35); color:#fff; font:700 14px var(--ep-font); cursor:pointer; backdrop-filter:blur(6px); }
+.ep-cp-hero__sound:hover { background:rgba(5,67,74,.6); }
+.ep-cp-hero .ep-story-pass { justify-self:end; width:min(100%,440px); margin:0; color:var(--ep-ink); box-shadow:0 30px 60px -30px rgba(0,0,0,.55); }
+
+/* ---------- Mural: fotos impressas presas com tachinha, em zigue-zague ---------- */
+.ep-cp-board { padding-block:clamp(64px,7vw,104px) clamp(32px,4vw,56px); }
+.ep-cp-board > .ep-container { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,7fr); align-items:start; gap:clamp(32px,5vw,80px); }
+.ep-cp-board__intro { position:sticky; top:120px; display:grid; gap:14px; }
+.ep-cp-board__title { margin:0; color:var(--ep-teal); text-wrap:balance; }
+.ep-cp-board__lead { max-width:42ch; margin:0; color:var(--ep-muted); }
+.ep-cp-board__list { position:relative; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(32px,3vw,48px) clamp(40px,7vw,110px); width:100%; max-width:720px; margin:24px 0 0 auto; padding:0; list-style:none; }
+.ep-cp-board__list::before { position:absolute; z-index:0; top:60px; bottom:120px; left:50%; width:0; border-left:2px dashed color-mix(in srgb,var(--ep-turq-deep) 45%,transparent); content:""; }
+.ep-cp-print { position:relative; z-index:1; transform:rotate(-2.5deg); transition:transform .45s cubic-bezier(.16,1,.3,1); }
+.ep-cp-print:nth-child(even) { translate:0 clamp(60px,8vw,120px); transform:rotate(2.5deg); }
+.ep-cp-board__list:has(> .ep-cp-print:nth-child(even):last-child) { padding-bottom:clamp(60px,8vw,120px); }
+.ep-cp-print:nth-child(3n) { transform:rotate(-1.5deg); }
+.ep-cp-print figure { margin:0; padding:14px 14px 0; border-radius:6px; background:#fff; box-shadow:0 2px 4px rgba(5,67,74,.06),0 26px 48px -26px rgba(5,67,74,.45); }
+.ep-cp-print__photo { display:block; overflow:hidden; aspect-ratio:1; border-radius:3px; background:var(--ep-soft); }
+.ep-cp-print__photo img { display:block; width:100%; height:100%; object-fit:cover; }
+.ep-cp-print figcaption { display:grid; gap:4px; padding:14px 6px 18px; }
+.ep-cp-print figcaption h3 { margin:0; color:var(--ep-teal); font-weight:700; letter-spacing:-.01em; }
+.ep-cp-print figcaption p { margin:0; color:var(--ep-muted); }
+.ep-cp-print__pin { position:absolute; z-index:2; top:-20px; left:50%; width:38px; height:40px; transform:translateX(-50%) rotate(var(--pin-rot,0deg)); transform-origin:55% 90%; overflow:visible; }
+@media (hover:hover) {
+  .ep-cp-print:hover { transform:rotate(0deg) translateY(-6px); }
+}
+
+/* ---------- Chamada final: texto no centro, fotos redondas flutuando em volta ---------- */
+.ep-cp-cta { position:relative; width:var(--ep-column); min-height:560px; margin:clamp(24px,4vw,48px) auto 0; padding:clamp(72px,8vw,112px) 0; display:grid; place-items:center; }
+.ep-cp-cta__orbit { display:contents; }
+.ep-cp-cta__orbit img { position:absolute; z-index:0; box-sizing:border-box; border:1px solid rgba(5,67,74,.12); border-radius:50%; object-fit:cover; box-shadow:0 10px 24px -18px rgba(5,67,74,.3); animation:ep-cp-float 7s ease-in-out infinite alternate; }
+.ep-cp-cta__text { position:relative; z-index:1; display:grid; justify-items:center; gap:14px; max-width:620px; text-align:center; }
+.ep-cp-cta__text h2 { margin:0; color:var(--ep-teal); font-weight:700; letter-spacing:-.03em; text-wrap:balance; }
+.ep-cp-cta__text h2 em { color:var(--ep-turq-text); font-style:normal; }
+.ep-cp-cta__text > p { max-width:52ch; margin:0; color:var(--ep-muted); }
+.ep-cp-cta__proof { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px 8px; color:var(--ep-ink) !important; font-size:14px !important; font-weight:600 !important; }
+.ep-cp-cta__proof b { color:var(--ep-teal); }
+.ep-cp-cta__proof { gap:10px 16px !important; margin-top:6px !important; }
+.ep-cp-cta__divider { width:1px; height:22px; background:var(--ep-line); }
+.ep-cp-cta__seals { display:inline-flex; align-items:center; gap:10px; }
+.ep-cp-cta__seals img { display:block; width:auto; height:26px; max-width:80px; object-fit:contain; }
+.ep-cp-cta__seals img:first-child { height:24px; }
+.ep-cp-cta__seals small { color:var(--ep-muted); font-size:12px; font-weight:700; }
+@media (max-width:600px) {
+  .ep-cp-cta__proof { flex-direction:column; gap:10px !important; }
+  .ep-cp-cta__divider { display:none; }
+}
+.ep-cp-cta__text .ep-ds-button { margin-top:8px; white-space:nowrap; }
+@keyframes ep-cp-float { from { transform:translateY(0); } to { transform:translateY(-14px); } }
+
+.ep-cp-more { align-items:start; }
+
+@media (prefers-reduced-motion:reduce) {
+  .ep-hero-media__slide { transition:none; }
+  .ep-cp-print,.ep-cp-print:hover { transition:none; }
+  .ep-cp-print:hover { transform:rotate(-2.5deg); }
+  .ep-cp-print:nth-child(even):hover { transform:rotate(2.5deg); }
+  .ep-cp-cta__orbit img { animation:none; }
+}
+
+@media (max-width:900px) {
+  .ep-cp-hero__frame { min-height:0; max-height:none; }
+  .ep-cp-hero__grid { grid-template-columns:1fr; align-items:end; gap:20px; padding:min(46vh,340px) 24px 24px; }
+  .ep-hero-media__shade { background:linear-gradient(0deg,rgba(5,67,74,.96) 0%,rgba(5,67,74,.88) 55%,rgba(5,67,74,.45) 78%,rgba(5,67,74,.12) 100%); }
+  .ep-cp-hero .ep-story-pass { justify-self:stretch; width:100%; }
+  .ep-cp-cta { min-height:0; display:flex; flex-direction:column; align-items:center; gap:28px; padding-block:clamp(48px,8vw,72px); }
+  .ep-cp-cta__orbit { display:flex; justify-content:center; align-items:center; gap:14px; }
+  .ep-cp-cta__orbit img { position:static; width:76px !important; height:76px !important; }
+  .ep-cp-cta__orbit img:nth-child(2) { width:96px !important; height:96px !important; }
+  .ep-cp-cta__orbit img:nth-child(n+4) { display:none; }
+}
+@media (max-width:900px) {
+  .ep-cp-board > .ep-container { grid-template-columns:1fr; }
+  .ep-cp-board__intro { position:static; justify-items:center; text-align:center; }
+  .ep-cp-board__list { margin-inline:auto; }
+}
+@media (max-width:700px) {
+  .ep-cp-board__list { grid-template-columns:1fr; gap:44px; max-width:420px; }
+  .ep-cp-board__list::before { display:none; }
+  .ep-cp-print,.ep-cp-print:nth-child(3n) { transform:rotate(-1deg); }
+  .ep-cp-print:nth-child(even) { translate:none; transform:rotate(1deg); }
+  .ep-cp-board__list:has(> .ep-cp-print:nth-child(even):last-child) { padding-bottom:0; }
+}
+@media (max-width:600px) {
+  .ep-cp-print__pin { top:-18px; width:32px; height:34px; }
+  .ep-cp-hero__frame { border-radius:22px; }
+  .ep-cp-hero__grid { padding:min(24vh,190px) 18px 18px; gap:14px; }
+  .ep-cp-hero__content h1 { font-size:clamp(30px,8.4vw,36px) !important; }
+  .ep-cp-hero__route { font-size:15px !important; }
+  .ep-cp-hero .ep-story-pass__route strong { font-size:17px; }
+  .ep-cp-cta__orbit img { width:64px !important; height:64px !important; }
+  .ep-cp-cta__orbit img:nth-child(2) { width:84px !important; height:84px !important; }
+  .ep-cp-cta__text .ep-ds-button { width:100%; justify-content:center; white-space:normal; }
+}
+
+/* Respiro igual entre as seções da história (pedido do Igor, 16/12): um passo maior, menor no celular.
+   O final com as fotos redondas ganha mais folga para os círculos não encostarem nas seções vizinhas. */
+.ep-story > .ep-cp-board,
+.ep-story > .ep-story-review,
+.ep-story > .ep-story-more { margin:0 !important; padding-block:clamp(64px,8vw,128px) 0 !important; }
+.ep-story > .ep-cp-cta { margin:clamp(64px,8vw,128px) 0 0 !important; padding-block:clamp(96px,10vw,160px) !important; }
+.ep-story > .ep-story-more { padding-bottom:clamp(64px,8vw,128px) !important; }
+@media (max-width:900px) { .ep-story > .ep-cp-cta { padding-block:16px !important; } }

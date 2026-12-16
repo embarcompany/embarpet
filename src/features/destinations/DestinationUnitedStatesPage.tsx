@@ -9,6 +9,7 @@ import { AuthoritySection } from "./sections/AuthoritySection";
 import { ComparisonSection } from "./sections/ComparisonSection";
 import { DestinationContextSection } from "./sections/DestinationContextSection";
 import { EmbarkationMosaicSection } from "./sections/EmbarkationMosaicSection";
+import { DestinationStoriesSection } from "../stories/DestinationStoriesSection";
 import { FaqSection } from "./sections/FaqSection";
 import { FinalCtaSection } from "./sections/FinalCtaSection";
 import { HeroPlannerSection } from "./sections/HeroPlannerSection";
@@ -86,6 +87,7 @@ export function DestinationPage({ destination: baseDestination, isLp = false }: 
       <RiskSection withAiNote />
       <GoogleReviewsSection />
       <EmbarkationMosaicSection />
+      <DestinationStoriesSection destinationSlug={baseDestination.slug} />
       <ComparisonSection />
       <ModalitiesSection onStartPlanning={() => startPlanning("modalities")} />
       <WhatsappSupportSection onStartPlanning={() => startPlanning("whatsapp")} />
