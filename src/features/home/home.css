@@ -2500,3 +2500,134 @@ main.ep-home-main p { text-wrap:pretty; }
 .ep-analysis-modal__content .ep-field:has(> .ep-field-error) { row-gap:4px; gap:4px; }
 .ep-analysis-modal__content .ep-flow-fields--stack:has(.ep-field-error) { gap:10px; }
 @media (max-width:700px) { .ep-analysis-modal__content .ep-flow-card:has(.ep-field-error) .ep-lead-next { padding-block:8px; } }
+
+/* ===== Escala única do pop-up (pedido do Igor, 16/12/2026: "um tamanho por papel de texto") =====
+   Título da etapa 28 (celular 26) · pergunta/rótulo 14 · opção e texto digitado 15 · apoio 13 · erro 13 · selos 12 · botão 15
+   Altura: campo e opção em linha 52 · cartão de escolha 88 · botão 52
+   Ícone: 20 nas opções (círculo de 40) · 16 em campos e avisos · 14 nos erros
+   Espaço: 4 título→apoio · 8 rótulo→campo · 16 entre blocos */
+.ep-analysis-modal {
+  --ep-fs-title:28px; --ep-fs-question:14px; --ep-fs-option:15px; --ep-fs-help:13px; --ep-fs-chip:12px; --ep-fs-button:15px;
+  --ep-h-control:52px; --ep-h-tile:88px; --ep-gap-tight:4px; --ep-gap-label:8px; --ep-gap-block:16px;
+}
+@media (max-width:700px) { .ep-analysis-modal { --ep-fs-title:26px; } }
+
+/* Título da etapa */
+.ep-analysis-modal__content .ep-flow-title,
+.ep-analysis-modal__content .ep-flow-title em { font-size:var(--ep-fs-title)!important; line-height:1.12!important; }
+.ep-analysis-modal__content .ep-flow-title { margin:0!important; }
+.ep-analysis-modal__content .ep-flow-title + .ep-field-error,
+.ep-analysis-modal__content .ep-flow-title + .ep-flow-intro,
+.ep-analysis-modal__content .ep-field-error + .ep-flow-intro { margin-top:var(--ep-gap-tight)!important; }
+
+/* Pergunta / rótulo do campo */
+.ep-analysis-modal__content .ep-field > span:first-child,
+.ep-analysis-modal__content .ep-airport-field > span:first-child,
+.ep-analysis-modal__content .ep-pet-detail__fields label > span:first-child,
+.ep-analysis-modal__content .ep-pet-detail__kind > span:first-child,
+.ep-analysis-modal__content .ep-other-species-editor label > span,
+.ep-analysis-modal__content .ep-other-species-editor__quantity > span { font-size:var(--ep-fs-question)!important; font-weight:700!important; line-height:1.3!important; }
+
+/* Opção e texto digitado */
+.ep-analysis-modal__content .ep-period-pills > button,
+.ep-analysis-modal__content .ep-period-pills > button > span,
+.ep-analysis-modal__content .ep-pet-choice > button > span:last-child,
+.ep-analysis-modal__content .ep-other-pet__heading > button span,
+.ep-analysis-modal__content .ep-pet-detail__select b,
+.ep-analysis-modal__content .ep-flow-route-preview__main b,
+.ep-analysis-modal__content input:not([type="checkbox"]) { font-size:var(--ep-fs-option)!important; line-height:1.3!important; }
+.ep-analysis-modal__content .ep-period-pills > button > span,
+.ep-analysis-modal__content .ep-pet-choice > button > span:last-child,
+.ep-analysis-modal__content .ep-other-pet__heading > button span { font-weight:700!important; }
+
+/* Texto de apoio */
+.ep-analysis-modal__content .ep-flow-intro,
+.ep-analysis-modal__content .ep-direction-note,
+.ep-analysis-modal__content .ep-direction-grid .ep-pet-choice > button > span:last-child small,
+.ep-analysis-modal__content .ep-flow-context-note,
+.ep-analysis-modal__content .ep-flow-international-notice,
+.ep-analysis-modal__content .ep-flow-resume,
+.ep-analysis-modal__content .ep-flow-resume button,
+.ep-analysis-modal__content .ep-specific-date,
+.ep-analysis-modal__content .ep-multi-pet-trigger,
+.ep-analysis-modal__content .ep-phone-hint,
+.ep-analysis-modal__content .ep-pet-detail__fields small:not(.ep-field-error),
+.ep-analysis-modal__content .ep-pet-detail__undefined span,
+.ep-analysis-modal__content .ep-lead-next,
+.ep-analysis-modal__content .ep-lead-next b,
+.ep-analysis-modal__content .ep-lead-proof li,
+.ep-analysis-modal__content .ep-lead-consent,
+.ep-analysis-modal__content .ep-flow-cookie-note,
+.ep-analysis-modal__content .ep-flow-cookie-note button,
+.ep-analysis-modal__content .ep-other-species-summary span { font-size:var(--ep-fs-help)!important; line-height:1.4!important; }
+
+/* Erro */
+.ep-analysis-modal__content .ep-field-error,
+.ep-analysis-modal__content .ep-flow-validation { font-size:var(--ep-fs-help)!important; font-weight:600!important; }
+
+/* Selos, etapas e resumo */
+.ep-analysis-modal__content .ep-flow-journey-progress > span:first-child,
+.ep-analysis-modal__content .ep-flow-journey-steps li,
+.ep-analysis-modal__content .ep-flow-route-preview__content > small,
+.ep-analysis-modal__content .ep-flow-route-preview__meta em,
+.ep-analysis-modal__content .ep-flow-route-preview__meta span,
+.ep-analysis-modal__content .ep-phone-country-trigger small { font-size:var(--ep-fs-chip)!important; }
+
+/* Botões */
+.ep-analysis-modal__content .ep-flow-actions .ep-button { font-size:var(--ep-fs-button)!important; min-height:var(--ep-h-control)!important; height:var(--ep-h-control)!important; }
+
+/* Altura única: campos e opções em linha */
+.ep-analysis-modal__content .ep-period-pills > button,
+.ep-analysis-modal__content .ep-airport-field__input,
+.ep-analysis-modal__content .ep-contact-input,
+.ep-analysis-modal__content .ep-pet-detail__select,
+.ep-analysis-modal__content .ep-pet-detail__fields input:not([type="checkbox"]),
+.ep-analysis-modal__content .ep-other-species-editor input { min-height:var(--ep-h-control)!important; height:var(--ep-h-control)!important; }
+.ep-analysis-modal__content .ep-contact-input input,
+.ep-analysis-modal__content .ep-airport-field__input input,
+.ep-analysis-modal__content .ep-pet-detail__select input { min-height:0!important; height:100%!important; }
+.ep-analysis-modal__content .ep-other-pet { min-height:var(--ep-h-control)!important; padding-block:0!important; }
+.ep-analysis-modal__content .ep-other-pet__heading { min-height:var(--ep-h-control); }
+.ep-analysis-modal__content .ep-other-pet__species { padding-bottom:12px; }
+.ep-analysis-modal__content .ep-other-pet__species input { min-height:44px!important; height:44px!important; }
+/* Cartões de escolha (sentido da viagem e tipo de pet): mesma altura, ícone à esquerda no sentido */
+.ep-analysis-modal__content .ep-pet-choice > button { min-height:var(--ep-h-tile)!important; height:var(--ep-h-tile)!important; }
+.ep-analysis-modal__content .ep-direction-grid .ep-pet-choice > button { flex-direction:row!important; align-items:center!important; gap:12px!important; padding:0 14px!important; }
+
+/* Ícones */
+.ep-analysis-modal__content .ep-pet-choice__icon { width:40px!important; height:40px!important; }
+.ep-analysis-modal__content .ep-pet-choice__icon svg { width:20px!important; height:20px!important; }
+.ep-analysis-modal__content .ep-airport-field__input > svg,
+.ep-analysis-modal__content .ep-contact-input > svg,
+.ep-analysis-modal__content .ep-other-pet__heading svg,
+.ep-analysis-modal__content .ep-flow-context-note svg,
+.ep-analysis-modal__content .ep-direction-note svg,
+.ep-analysis-modal__content .ep-lead-next svg { width:16px!important; height:16px!important; }
+.ep-analysis-modal__content .ep-field-error svg { width:14px!important; height:14px!important; }
+
+/* Espaços */
+.ep-analysis-modal__content .ep-field,
+.ep-analysis-modal__content .ep-airport-field,
+.ep-analysis-modal__content .ep-pet-detail__fields > label,
+.ep-analysis-modal__content .ep-pet-detail__breed > label:first-child { gap:var(--ep-gap-label)!important; row-gap:var(--ep-gap-label)!important; }
+.ep-analysis-modal__content .ep-flow-fields--stack,
+.ep-analysis-modal__content .ep-pet-details,
+.ep-analysis-modal__content .ep-pet-detail { gap:var(--ep-gap-block)!important; }
+.ep-analysis-modal__content .ep-flow-intro + *,
+.ep-analysis-modal__content .ep-pet-choice-grid,
+.ep-analysis-modal__content .ep-flow-fields,
+.ep-analysis-modal__content .ep-pet-details { margin-top:var(--ep-gap-block)!important; }
+.ep-analysis-modal__content .ep-other-pet,
+.ep-analysis-modal__content .ep-direction-note,
+.ep-analysis-modal__content .ep-flow-context-note { margin-top:var(--ep-gap-block)!important; }
+.ep-analysis-modal__content .ep-pet-choice-grid { gap:12px!important; }
+.ep-analysis-modal__content .ep-field-error { margin-top:0!important; }
+/* Mais de um pet: o cartão leva o contador embaixo, então cresce o necessário. */
+.ep-analysis-modal__content .ep-pet-choice-grid--multiple .ep-pet-choice > button { height:auto!important; min-height:var(--ep-h-tile)!important; padding-bottom:40px!important; }
+.ep-analysis-modal__content .ep-flow-journey-steps li > span { font-size:var(--ep-fs-chip)!important; }
+.ep-analysis-modal__content .ep-flow-fields, .ep-analysis-modal__content .ep-field { align-content:start!important; }
+.ep-analysis-modal__content .ep-field > *, .ep-analysis-modal__content .ep-airport-field > * { margin-block:0!important; }
+.ep-analysis-modal__content .ep-flow-fields--stack > * { margin-block:0!important; }
+@media (max-width:700px){ .ep-analysis-modal__content .ep-flow-actions { grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)!important; } .ep-analysis-modal__content .ep-flow-actions .ep-button { white-space:nowrap; padding-inline:14px!important; gap:6px!important; } }
+@media (max-width:700px){ .ep-analysis-modal__content .ep-direction-grid { grid-template-columns:1fr!important; } }
+.ep-analysis-modal__content .ep-direction-grid .ep-pet-choice > button { justify-content:flex-start!important; text-align:left!important; }
