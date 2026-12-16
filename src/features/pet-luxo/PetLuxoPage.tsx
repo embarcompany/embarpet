@@ -1,15 +1,68 @@
 import { useEffect, useRef, useState } from "react";
-import { CalendarCheck, ChevronRight, CircleAlert, PawPrint, Pause, Play, Route, ShieldCheck } from "../../design-system/embarpet-icons";
+import { CalendarDays, Check, ChevronRight, CircleAlert, ClipboardCheck, Globe2, Heart, Home, Pause, PawPrint, Plane, Play, Plus, Route, ShieldCheck, UserRound } from "../../design-system/embarpet-icons";
 import { AdaptiveHeader } from "../../components/ui/navigation";
 import { SiteFooter } from "../../components/ui/footer";
 import { PreFooterCta } from "../../components/ui/pre-footer-cta";
 import { AnalysisButton } from "../../components/ui/buttons";
+import { CtaStrip } from "../../components/ui/cta-strip";
+import { CountryFlag } from "../../components/ui/country-flag";
+import { SiteFaq } from "../../components/ui/site-faq";
 import { AnalysisModal, type AnalysisRouteContext } from "../../components/ui/analysis-modal";
+import { StoryFolderCard } from "../stories/StoryCard";
+import { getStory } from "../stories/stories-data";
+import type { Story } from "../stories/stories-types";
 import { setPageMetadata } from "../../lib/seo";
 import { contentLocale, useLocale } from "../../i18n/locale";
-import { petLuxoContent, petLuxoSeo, petLuxoUi } from "./pet-luxo-content";
+import { petLuxoContent, petLuxoSeo, petLuxoStorySlugs, petLuxoUi, type PetLuxoUi } from "./pet-luxo-content";
 
-const eligibilityIcons = [PawPrint, Route, CalendarCheck];
+const frameIcons = [PawPrint, Route, CalendarDays] as const;
+const petLuxoStories = petLuxoStorySlugs.map((slug) => getStory(slug)).filter((story): story is Story => Boolean(story));
+
+/** Variações para o Igor escolher (16/12/2026): ?opcao=b troca a seção de como funciona, ?cards=hero troca os cartões das histórias.
+    Lidas depois de montar a página, para o HTML pré-renderizado continuar igual ao padrão. */
+function usePreviewFlags() {
+  const [flags, setFlags] = useState({ processSplit: false, heroCards: false });
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    setFlags({ processSplit: params.get("opcao") === "b", heroCards: params.get("cards") === "hero" });
+  }, []);
+  return flags;
+}
+
+/** Telas ilustrativas dos critérios, no mesmo desenho das telas de serviço das páginas de destino. Decorativas. */
+function CriteriaFrame({ index, frames }: { index: number; frames: PetLuxoUi["frames"] }) {
+  const status = <dl><div><dt>{frames.status}</dt><dd><em>{frames.inAnalysis}</em></dd></div></dl>;
+  if (index === 0) return <div className="ep-service-mock" aria-hidden="true"><div className="ep-service-mock__window">
+    <p className="ep-service-mock__label"><PawPrint size={14} />{frames.profile}</p>
+    <ul className="ep-service-mock__sizes ep-pl-frame__sizes">{frames.sizes.map((size, sizeIndex) => <li key={size} className={sizeIndex === 0 ? "is-active" : undefined}>{size}</li>)}</ul>
+    {status}
+  </div></div>;
+  if (index === 1) return <div className="ep-service-mock" aria-hidden="true"><div className="ep-service-mock__window">
+    <p className="ep-service-mock__label"><Route size={14} />{frames.route}</p>
+    <div className="ep-service-mock__route"><CountryFlag code="BR" className="ep-service-mock__flag" /><b>BR</b><i><Plane size={14} /></i><Globe2 size={16} /><b className="ep-pl-frame__destination">{frames.destination}</b></div>
+    <dl><div><dt>{frames.airline}</dt><dd><em>{frames.inAnalysis}</em></dd></div></dl>
+  </div></div>;
+  return <div className="ep-service-mock" aria-hidden="true"><div className="ep-service-mock__window">
+    <p className="ep-service-mock__label"><CalendarDays size={14} />{frames.agenda}</p>
+    <ol className="ep-pl-frame__days">{[12, 13, 14, 15, 16, 17, 18].map((day) => <li key={day} className={day === 14 || day === 15 ? "is-booked" : undefined}>{day}</li>)}</ol>
+    <dl><div><dt><UserRound size={12} />{frames.consultant}</dt><dd><em>{frames.inAnalysis}</em></dd></div></dl>
+  </div></div>;
+}
+
+/** Alternativa ?cards=hero: o mesmo cartão de moldura dourada dupla do topo da página, com a foto da história. */
+function PetLuxoStoryCard({ story }: { story: Story }) {
+  const { path } = useLocale();
+  const coming = story.direction === "vindo";
+  const originCode = story.originCode ?? (coming ? story.countryCode : "BR");
+  const destinationCode = coming ? "BR" : story.countryCode;
+  return <a className="ep-pl-casecard" href={path(`/historias/${story.slug}`)}>
+    <span className="ep-pl-casecard__seal"><CountryFlag code={destinationCode} className="ep-story-flag" />{coming ? "Brasil" : story.destinationCountry}</span>
+    <span className="ep-pl-casecard__photo"><img src={story.card?.image ?? story.cover} alt={story.coverAlt} loading="lazy" decoding="async" style={story.card?.position ? { objectPosition: story.card.position } : undefined} /></span>
+    <h3 className="ep-pl-casecard__title">{story.title}</h3>
+    <span className="ep-pl-casecard__route"><span><CountryFlag code={originCode} className="ep-story-flag" />{story.origin}</span><Plane size={14} aria-hidden="true" /><span><CountryFlag code={destinationCode} className="ep-story-flag" />{story.destinationCity}</span></span>
+    <span className="ep-pl-casecard__footer"><b>{story.pets}</b><span>Ver história<ChevronRight size={14} aria-hidden="true" /></span></span>
+  </a>;
+}
 
 export default function PetLuxoPage({ isLp = false }: { isLp?: boolean }) {
   const [analysisOpen, setAnalysisOpen] = useState(false);
@@ -22,6 +75,7 @@ export default function PetLuxoPage({ isLp = false }: { isLp?: boolean }) {
   const ui = petLuxoUi[lang];
   const seo = petLuxoSeo[lang];
   const canonicalPath = path("/pet-luxo");
+  const flags = usePreviewFlags();
 
   useEffect(() => setPageMetadata({ title: seo.title, description: seo.description, canonicalPath }), [seo, canonicalPath]);
 
@@ -58,6 +112,19 @@ export default function PetLuxoPage({ isLp = false }: { isLp?: boolean }) {
     }
   };
 
+  const journeyVideoRef = useRef<HTMLVideoElement>(null);
+  const [journeyPlaying, setJourneyPlaying] = useState(false);
+  const toggleJourney = () => {
+    const video = journeyVideoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      video.muted = false;
+      void video.play().catch(() => setJourneyPlaying(false));
+    } else {
+      video.pause();
+    }
+  };
+
   const startPlanning = (placement = "hero") => {
     setAnalysisSource(`pet_luxo_${placement}`);
     setAnalysisOpen(true);
@@ -69,65 +136,111 @@ export default function PetLuxoPage({ isLp = false }: { isLp?: boolean }) {
     { label: ui.pageNavigation.eligibility, href: "#elegibilidade" },
   ];
 
+  const processHeading = <div className="ep-pl-stack"><h2 className="ep-title-lg">{content.process.title}</h2><p className="ep-copy">{content.process.copy}</p></div>;
+
   return <>
     <AdaptiveHeader logoSrc="/brand/embarpet_full_logo_word-white_support-cyan_tagline-cyan.svg" overlay isLp={isLp} sections={pageNavigation} ctaLabel={ui.cta} onCtaClick={() => startPlanning("header")} />
     <main className="ep-petluxo-page">
-      <section className="ep-petluxo-hero" id="planejar">
-        <div className="ep-container ep-petluxo-hero__grid">
-          <div className="ep-petluxo-hero__content">
-            <p className="ep-eyebrow">{content.hero.eyebrow}</p>
-            <h1 className="ep-title-xl">{content.hero.titleLead} <em>{content.hero.titleHighlight}</em></h1>
+      {/* Topo como convite: vídeo real ao fundo, cartão com moldura dourada no centro. */}
+      <section className="ep-pl-invite" id="planejar" aria-labelledby="pl-invite-title">
+        <div className="ep-pl-invite__media">
+          <video ref={heroVideoRef} poster="/embarpet-pet-luxo-real.jpeg" aria-label={ui.heroVideoLabel} autoPlay loop muted playsInline preload="metadata" onPlay={handleVideoPlay} onPause={() => setVideoPaused(true)}>
+            <source src="/embarpet-petluxo-preview-5s.webm" type="video/webm" />
+            <source src="/embarpet-petluxo-preview-5s.mp4" type="video/mp4" />
+          </video>
+          <button type="button" className="ep-pl-round-btn ep-pl-invite__toggle" aria-label={ui.heroVideoPause} aria-pressed={videoPaused} title={ui.heroVideoPause} onClick={toggleHeroVideo}>
+            {videoPaused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
+          </button>
+        </div>
+        <div className="ep-container ep-pl-invite__stage">
+          <div className="ep-pl-card">
+            <span className="ep-pl-card__seal" aria-hidden="true"><PawPrint size={14} />PetLuxo</span>
+            <h1 id="pl-invite-title" className="ep-title-xl">{content.hero.titleLead} <em>{content.hero.titleHighlight}</em></h1>
             <p className="ep-copy">{content.hero.copy}</p>
+            <ul className="ep-pl-criteria">{content.eligibility.points.map((point, index) => <li key={point}><b>{ui.criteriaLabels[index]}</b><span>{point}</span></li>)}</ul>
             <AnalysisButton className="ep-ds-button--luxury" size="lg" onClick={() => startPlanning("hero")}>{ui.cta}</AnalysisButton>
-            <ul className="ep-petluxo-hero__facts">{content.hero.heroFacts.map((fact) => <li key={fact}><ShieldCheck size={14} aria-hidden="true" />{fact}</li>)}</ul>
           </div>
-          <div className="ep-petluxo-hero__media">
-            <video ref={heroVideoRef} poster="/embarpet-pet-luxo-real.jpeg" aria-label={ui.heroVideoLabel} autoPlay loop muted playsInline preload="metadata" onPlay={handleVideoPlay} onPause={() => setVideoPaused(true)}>
-              <source src="/embarpet-petluxo-preview-5s.webm" type="video/webm" />
-              <source src="/embarpet-petluxo-preview-5s.mp4" type="video/mp4" />
-            </video>
-            <button type="button" className="ep-petluxo-hero__video-toggle" aria-label={ui.heroVideoPause} aria-pressed={videoPaused} title={ui.heroVideoPause} onClick={toggleHeroVideo}>
-              {videoPaused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
-            </button>
-          </div>
+          {/* Provas do topo (antes eram uma seção própria): número e rótulo curto, selos com as cores originais numa cápsula clara. */}
+          <ul className="ep-pl-proof" aria-label={ui.authority.aria}>
+            <li><strong>{ui.authority.tripsValue}</strong><span>{ui.authority.tripsLabel}</span></li>
+            <li><strong>{ui.authority.ratingValue}</strong><span>{ui.authority.ratingLabel}</span></li>
+            <li><span className="ep-pl-proof__logos"><img src="/logo-ipata.png" alt="IPATA" width="52" height="24" /><img src="/logo-iata.png" alt="IATA" width="36" height="24" /></span><span>{ui.authority.membership}</span></li>
+          </ul>
         </div>
       </section>
 
-      <section className="ep-section ep-petluxo-pain" id="dor"><div className="ep-container ep-petluxo-pain__grid">
-        <div><p className="ep-eyebrow">{content.pain.eyebrow}</p><h2 className="ep-title-lg">{content.pain.title}</h2><p className="ep-copy">{content.pain.copy}</p></div>
-        <ul>{content.pain.points.map((point) => <li key={point}><CircleAlert aria-hidden="true" /><span>{point}</span></li>)}</ul>
+      <section className="ep-pl-section ep-pl-worry" id="dor"><div className="ep-container ep-pl-worry__grid">
+        <div className="ep-pl-stack"><h2 className="ep-title-lg">{content.pain.title}</h2><p className="ep-copy">{content.pain.copy}</p></div>
+        <ul className="ep-pl-worry__list">{content.pain.points.map((point) => <li key={point}><CircleAlert aria-hidden="true" /><span>{point}</span></li>)}</ul>
       </div></section>
 
-      <section className="ep-section ep-petluxo-process" id="processo"><div className="ep-container">
-        <div className="ep-petluxo-heading"><p className="ep-eyebrow">{content.process.eyebrow}</p><h2 className="ep-title-lg">{content.process.title}</h2><p className="ep-copy">{content.process.copy}</p></div>
-        <ol className="ep-petluxo-process__steps">{content.process.steps.map((step) => <li key={step.number}><span className="ep-petluxo-process__marker" aria-hidden="true">{step.number}</span><h3>{step.title}</h3><p>{step.copy}</p></li>)}</ol>
+      {flags.processSplit
+        ? /* Opção B: de um lado o que a análise e a operação já validam, do outro o que o consultor soma. */
+          <section className="ep-pl-section ep-pl-split" id="processo"><div className="ep-container">
+            <div className="ep-pl-split__heading">{processHeading}</div>
+            <div className="ep-pl-split__grid">
+              <div className="ep-pl-split__col">
+                <h3 className="ep-pl-split__title"><ShieldCheck size={20} aria-hidden="true" />{ui.processSplit.validatedTitle}</h3>
+                <ul className="ep-pl-split__list">{ui.processSplit.validated.map((item) => <li key={item.title}><span className="ep-pl-split__check" aria-hidden="true"><Check size={12} strokeWidth={3} /></span><span><b>{item.title}</b>{item.copy}</span></li>)}</ul>
+              </div>
+              <span className="ep-pl-split__plus" aria-hidden="true"><Plus size={18} /></span>
+              <div className="ep-pl-split__col ep-pl-split__col--adds">
+                <h3 className="ep-pl-split__title"><UserRound size={20} aria-hidden="true" />{ui.processSplit.addsTitle}</h3>
+                <ul className="ep-pl-split__list">{content.process.steps.map((step, index) => <li key={step.number}><span className={`ep-pl-split__marker${index === 1 ? " is-present" : ""}`} aria-hidden="true" /><span><b>{step.title}</b>{step.copy}</span></li>)}</ul>
+              </div>
+            </div>
+          </div></section>
+        : /* Opção A (padrão): a viagem real da Baeta e da Alpargata ao lado do trajeto, da casa ao encontro com a família. */
+          <section className="ep-pl-section ep-pl-service" id="processo"><div className="ep-container ep-pl-service__grid">
+            <figure className="ep-pl-journey">
+              <video ref={journeyVideoRef} poster="/embarpet-petluxo-baeta-poster.jpg" aria-label={ui.journey.label} playsInline preload="none" onPlay={() => setJourneyPlaying(true)} onPause={() => setJourneyPlaying(false)} onEnded={() => setJourneyPlaying(false)}>
+                <source src="/embarpet-petluxo-baeta-alpargata-540.mp4" type="video/mp4" />
+              </video>
+              <button type="button" className={`ep-pl-journey__play${journeyPlaying ? " is-playing" : ""}`} aria-label={journeyPlaying ? ui.journey.pause : ui.journey.play} onClick={toggleJourney}>
+                <span className="ep-pl-round-btn" aria-hidden="true">{journeyPlaying ? <Pause size={18} /> : <Play size={18} />}</span>
+                <span className="ep-pl-journey__play-label">{ui.journey.play}</span>
+              </button>
+              <figcaption>{ui.journey.caption}</figcaption>
+            </figure>
+            <div className="ep-pl-service__menu">
+              {processHeading}
+              <ol className="ep-pl-route" aria-label={ui.journeyRoute.label}>
+                <li className="ep-pl-route__end"><span className="ep-pl-route__pin" aria-hidden="true"><Home size={18} /></span><span>{ui.journeyRoute.start}</span></li>
+                {content.process.steps.map((step, index) => <li key={step.number} className={`ep-pl-route__stop${index === 1 ? " is-present" : ""}`}>
+                  <span className="ep-pl-route__marker" aria-hidden="true" />
+                  <h3>{step.title}</h3>
+                  <p>{step.copy}</p>
+                  {index === 1 ? <ul className="ep-pl-route__presence">{ui.journeyRoute.stops.map((stop) => <li key={stop}><UserRound size={13} aria-hidden="true" />{stop}</li>)}</ul> : null}
+                </li>)}
+                <li className="ep-pl-route__end"><span className="ep-pl-route__pin" aria-hidden="true"><Heart size={18} /></span><span>{ui.journeyRoute.end}</span></li>
+              </ol>
+              <p className="ep-pl-route__legend"><span aria-hidden="true" />{ui.journeyRoute.present}</p>
+            </div>
+          </div></section>}
+
+      {/* Para quem é: os três critérios no mesmo desenho dos cartões de serviço das páginas de destino, com a pele dourada. */}
+      <section className="ep-pl-section ep-pl-for" id="elegibilidade"><div className="ep-container">
+        <div className="ep-pl-for__heading"><h2 className="ep-title-lg">{content.eligibility.title}</h2><p className="ep-copy">{content.eligibility.copy}</p></div>
+        <div className="ep-destination-services__grid ep-pl-for__grid">{content.eligibility.items.map((item, index) => {
+          const Icon = frameIcons[index];
+          return <article key={item.title} className="ep-destination-services__card ep-pl-frame">
+            <div className="ep-destination-services__copy"><span className="ep-pl-frame__icon" aria-hidden="true"><Icon size={20} /></span><h3>{item.title}</h3><p>{item.copy}</p></div>
+            <CriteriaFrame index={index} frames={ui.frames} />
+          </article>;
+        })}</div>
+        <CtaStrip tone="dark" className="ep-pl-strip" icon={ClipboardCheck} text={content.eligibility.note} action={<AnalysisButton className="ep-ds-button--luxury" size="lg" onClick={() => startPlanning("eligibility")}>{ui.cta}</AnalysisButton>} />
       </div></section>
 
-      <section className="ep-section ep-petluxo-eligibility" id="elegibilidade"><div className="ep-container ep-petluxo-eligibility__grid">
-        <div><p className="ep-eyebrow">{content.eligibility.eyebrow}</p><h2 className="ep-title-lg">{content.eligibility.title}</h2><p className="ep-copy">{content.eligibility.copy}</p><AnalysisButton className="ep-ds-button--luxury" size="lg" onClick={() => startPlanning("eligibility")}>{ui.cta}</AnalysisButton></div>
-        <ul>{content.eligibility.points.map((point, index) => { const PointIcon = eligibilityIcons[index]; return <li key={point}><PointIcon aria-hidden="true" /><span>{point}</span></li>; })}</ul>
+      <section className="ep-pl-section ep-pl-cases"><div className="ep-container">
+        <div className="ep-pl-cases__heading"><h2 className="ep-title-lg">{ui.casesSection.title}</h2><p className="ep-copy">{ui.casesSection.copy}</p></div>
+        {flags.heroCards
+          ? <ul className="ep-pl-cases__grid ep-pl-cases__grid--hero">{petLuxoStories.map((story) => <li key={story.slug}><PetLuxoStoryCard story={story} /></li>)}</ul>
+          : <ul className="ep-stories-grid ep-stories-grid--folders ep-pl-cases__grid">{petLuxoStories.map((story) => <li key={story.slug}><StoryFolderCard story={story} /></li>)}</ul>}
       </div></section>
 
-      <section className="ep-section ep-petluxo-authority"><div className="ep-container">
-        <div className="ep-petluxo-heading"><p className="ep-eyebrow">{ui.authority.eyebrow}</p><h2 className="ep-title-lg">{ui.authority.title}</h2></div>
-        <div className="ep-petluxo-authority__grid">
-          <div><strong>{ui.authority.tripsValue}</strong><span>{ui.authority.tripsLabel}</span></div>
-          <div><strong>{ui.authority.ratingValue}</strong><span>{ui.authority.ratingLabel}</span></div>
-          <div><span className="ep-petluxo-authority__logos"><img src="/logo-ipata-white.png" alt="IPATA" /><img src="/logo-iata-white.png" alt="IATA" /></span><span>{ui.authority.membership}</span></div>
-        </div>
-      </div></section>
+      <SiteFaq className="ep-home-faq--dark" eyebrow={ui.faqSection.eyebrow} title={ui.faqSection.title} items={content.faqs.map(([question, answer]) => ({ question, answer }))} ctaLabel={ui.cta} onCta={() => startPlanning("faq")} withSchema />
 
-      <section className="ep-section"><div className="ep-container">
-        <div className="ep-petluxo-heading"><p className="ep-eyebrow">{ui.casesSection.eyebrow}</p><h2 className="ep-title-lg">{ui.casesSection.title}</h2></div>
-        <div className="ep-petluxo-cases__grid">{content.cases.map((item) => <figure key={item.image}><img src={item.image} alt={item.alt} loading="lazy" /><figcaption>{item.label}</figcaption></figure>)}</div>
-      </div></section>
-
-      <section className="ep-section ep-petluxo-faq"><div className="ep-container ep-petluxo-faq__grid">
-        <div className="ep-petluxo-heading"><p className="ep-eyebrow">{ui.faqSection.eyebrow}</p><h2 className="ep-title-lg">{ui.faqSection.title}</h2></div>
-        <div>{content.faqs.map(([question, answer]) => <details key={question}><summary>{question}<ChevronRight aria-hidden="true" /></summary><p>{answer}</p></details>)}</div>
-      </div></section>
-
-      <PreFooterCta tone="luxury" copy={{ lead: `${ui.final.titleLead} `, em: ui.final.titleHighlight, copy: ui.final.copy }} onStart={() => startPlanning("final")} />
+      <PreFooterCta tone="luxury" copy={{ lead: `${ui.final.titleLead} `, em: ui.final.titleHighlight, copy: ui.final.copy }} ctaLabel={ui.cta} onStart={() => startPlanning("final")} />
     </main>
     <AnalysisModal open={analysisOpen} onClose={() => setAnalysisOpen(false)} initialRoute={analysisRoute} analyticsSource={analysisSource} />
     <SiteFooter onAnalysisClick={() => startPlanning("footer")} />

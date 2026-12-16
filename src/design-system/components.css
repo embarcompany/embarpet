@@ -719,10 +719,13 @@ main[tabindex="-1"]:focus { outline:none; }
 
 /* Rodapé claro e enxuto: marca, uma lista corrida de links, redes e a linha legal. Separado da página só por uma linha. */
 .ep-site-footer { border-top:1px solid var(--ep-line); background:var(--ep-paper); color:var(--ep-muted); }
-.ep-footer-main { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:clamp(28px,5vw,72px); align-items:start; padding:clamp(36px,4vw,52px) 0 clamp(28px,3vw,36px); }
+.ep-footer-main { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:clamp(32px,6vw,96px); align-items:start; padding:clamp(44px,5vw,64px) 0 clamp(32px,4vw,48px); }
 .ep-footer-brand img { display:block; width:150px; height:auto; }
-.ep-footer-brand p { max-width:280px; margin:12px 0 0; color:var(--ep-muted); font-size:14px; line-height:1.55; text-wrap:pretty; }
-.ep-footer-nav ul { display:flex; flex-wrap:wrap; gap:12px 28px; margin:6px 0 0; padding:0; list-style:none; }
+.ep-footer-brand p { max-width:320px; margin:14px 0 0; color:var(--ep-muted); font-size:14px; line-height:1.55; text-wrap:pretty; }
+.ep-footer-brand .ep-footer-socials { margin-top:22px; }
+.ep-footer-nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px clamp(24px,4vw,64px); }
+.ep-footer-group__title { margin:0 0 16px; color:var(--ep-ink); font-size:14px; font-weight:700; letter-spacing:0; }
+.ep-footer-nav ul { display:grid; gap:12px; margin:0; padding:0; list-style:none; }
 .ep-footer-nav a,.ep-footer-nav .ep-footer-link-button { color:var(--ep-teal); font-size:14px; font-weight:600; line-height:1.4; text-decoration:none; transition:color .18s ease; }
 .ep-footer-nav .ep-footer-link-button { padding:0; border:0; background:none; font-family:inherit; text-align:left; cursor:pointer; }
 .ep-footer-nav a:hover,.ep-footer-nav a:focus-visible,.ep-footer-nav .ep-footer-link-button:hover,.ep-footer-nav .ep-footer-link-button:focus-visible { color:var(--ep-teal); text-decoration:underline; text-underline-offset:4px; }
@@ -735,7 +738,7 @@ main[tabindex="-1"]:focus { outline:none; }
 @media (min-width:621px) { .ep-footer-bottom { padding-right:112px; } }
 .ep-footer-credit a { color:var(--ep-teal); text-decoration:none; }
 .ep-footer-credit a:hover { text-decoration:underline; text-underline-offset:3px; }
-@media (max-width:900px) { .ep-footer-main { grid-template-columns:1fr; gap:24px; } }
+@media (max-width:900px) { .ep-footer-main { grid-template-columns:1fr; gap:36px; } }
 @media (max-width:620px) {
   .ep-footer-nav ul { gap:12px 22px; }
   .ep-footer-bottom { flex-direction:column; padding-bottom:88px; }
@@ -834,7 +837,7 @@ body:has(.ep-petluxo-page) .ep-site-header { --ep-nav-background:#0a0c0a; border
 /* Celular: área de toque mínima de 44px (cabeçalho, rodapé, redes; cookies já têm 44px). */
 @media (max-width:620px) {
   .ep-site-header .ep-lang-switch, .ep-site-header button[aria-haspopup] { min-height:40px!important; }
-  .ep-footer-nav a, .ep-footer-nav button, .ep-site-footer .ep-footer-link-button, .ep-site-footer .ep-footer-cookies { display:inline-flex; min-height:44px; align-items:center; }
+  .ep-footer-nav a, .ep-footer-nav button, .ep-site-footer .ep-footer-link-button, .ep-site-footer .ep-footer-cookies, .ep-site-footer .ep-footer-bottom a { display:inline-flex; min-height:44px; align-items:center; }
   .ep-footer-socials a { min-width:44px; min-height:44px; display:inline-grid; place-items:center; }
 }
 
@@ -870,8 +873,6 @@ body:has(.ep-petluxo-page) .ep-site-header { --ep-nav-background:#0a0c0a; border
 .ep-home-final--luxury .ep-home-final__panel { border:1px solid rgba(218,177,91,.46); background:#0a0c0a; }
 .ep-home-final--luxury .ep-title-lg em { color:#f3d28e; }
 .ep-home-final--luxury .ep-copy, .ep-home-final--luxury .ep-home-final__proof, .ep-home-final--luxury .ep-home-final__alt { color:#e9dfca; }
-.ep-home-final--luxury .ep-home-final__action > button { background:#f3d28e; color:#101813; }
-.ep-home-final--luxury .ep-home-final__action > button:hover { background:#e7c16d; }
 
 /* Chamada discreta do FAQ: texto petróleo, uma palavra turquesa e seta que anda no hover. */
 .ep-faq-item__action { margin-top:14px; }

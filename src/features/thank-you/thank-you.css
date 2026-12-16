@@ -54,16 +54,13 @@
 .ep-thank-you-steps li p { margin:4px 0 0; color:var(--ep-muted); font-size:14px; line-height:1.5; }
 
 .ep-thank-you-cases { border-top:1px solid var(--ep-line); }
-.ep-thank-you-footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; width:min(1080px,calc(100% - 48px)); margin:0 auto; padding:28px 0 40px; border-top:1px solid var(--ep-line); color:var(--ep-muted); font-size:13px; }
-.ep-thank-you-footer p { margin:0; }
-.ep-thank-you-footer a { color:var(--ep-turq-text); font-weight:700; text-underline-offset:3px; }
 
 @media (max-width:760px) {
   .ep-thank-you-hero { grid-template-columns:1fr; }
   .ep-thank-you-hero__copy h1 { font-size:clamp(32px,9vw,44px); }
   .ep-thank-you-hero__vsl .ep-hero-vsl { width:100%; }
   .ep-thank-you-whatsapp--quiet { width:100%; min-height:52px; border-radius:999px; }
-  .ep-thank-you-journey,.ep-thank-you-footer { width:calc(100% - 40px); grid-template-columns:1fr; }
+  .ep-thank-you-journey { width:calc(100% - 40px); grid-template-columns:1fr; }
 }
 /* Celular: a VSL sobe para logo depois da promessa; a prévia da mensagem e o botão vêm depois. */
 @media (max-width:760px) {
@@ -78,8 +75,7 @@
 }
 /* Pedido do Igor (15/12/2026): logo no centro e nenhuma linha separando as seções. */
 .ep-thank-you-page__header { justify-content:center; border-bottom:0; }
-.ep-thank-you-proof,.ep-thank-you-journey,.ep-thank-you-cases,.ep-thank-you-footer { border-top:0; }
-.ep-thank-you-footer { justify-content:center; text-align:center; }
+.ep-thank-you-proof,.ep-thank-you-journey,.ep-thank-you-cases { border-top:0; }
 @media (max-width:760px) { .ep-thank-you-proof > div:first-child { border-top:0; } }
 
 /* Faixa de autoridade (15/12/2026): três provas no mesmo desenho, sem divisórias, numa superfície só. */
@@ -130,5 +126,3 @@
 
 /* Menos vazio entre "O que acontece agora" e as histórias. */
 .ep-thank-you-page .ep-thank-you-cases { margin-top:0!important; padding-top:0!important; }
-.ep-thank-you-page .ep-thank-you-footer p,
-.ep-thank-you-page .ep-thank-you-footer a { font-size:var(--ty-fs-chip)!important; }

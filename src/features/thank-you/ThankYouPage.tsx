@@ -8,6 +8,7 @@ import { HeroVsl } from "../home/HeroVsl";
 import { homeContent } from "../home/home-content";
 import { partnerCases } from "../home/partners";
 import { CaseDragCards } from "../../components/ui/case-drag-cards";
+import { SiteFooter } from "../../components/ui/footer";
 
 /* Página de agradecimento como LP (pedido do Igor, 15/12/2026): a mesma VSL da home, o que a
    pessoa enviou, muita autoridade e a promessa clara de que a equipe chama no WhatsApp. */
@@ -106,7 +107,7 @@ export default function ThankYouPage() {
   };
   const whatsappButton = <a className={`ep-thank-you-whatsapp${confirmed ? " ep-thank-you-whatsapp--quiet" : ""}`} href={whatsappUrl} target="_blank" rel="noopener noreferrer" onClick={continueToWhatsApp}><WhatsAppMark size={confirmed ? 22 : 26} color={confirmed ? "#25D366" : "#ffffff"} glyph={confirmed ? "#ffffff" : "#25D366"} /><span>{context.registrationFailed ? "Continuar pelo WhatsApp" : confirmed ? "Quer adiantar? Abra a conversa agora" : text.whatsapp}</span><ArrowRight size={17} aria-hidden="true" /></a>;
 
-  return <main className="ep-thank-you-page">
+  return <><main className="ep-thank-you-page">
     <header className="ep-thank-you-page__header"><a href={path("/")} aria-label={text.backHome}><img src="/logo-embarpet-light.png" alt="Embarpet" /></a></header>
 
     <section className="ep-thank-you-hero">
@@ -153,6 +154,7 @@ export default function ThankYouPage() {
       ...partnerCases(contentLocale(locale)),
     ]} showProof={false} /></section>
 
-    <footer className="ep-thank-you-footer"><p>Embarpet, do Grupo Embarcompany. Transporte internacional de pets desde a análise da rota até a chegada.</p><a href={path("/")}>Voltar ao site</a></footer>
-  </main>;
+  </main>
+  <SiteFooter />
+  </>;
 }

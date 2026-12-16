@@ -5,45 +5,41 @@ import type { CSSProperties, MouseEvent } from "react";
 import { useLocale, type Locale } from "../../i18n/locale";
 
 type FooterLink = { label: string; href: string; analysis?: boolean };
-type FooterCopy = { note: string; links: FooterLink[]; rights: string; socials: string; nav: string };
-
+type FooterGroup = { title: string; links: FooterLink[] };
+type FooterCopy = { note: string; groups: [FooterGroup, FooterGroup]; rights: string; socials: string; nav: string; privacy: string };
 
 const footerCopy: Record<"pt-BR" | "en" | "es" | "ja", FooterCopy> = {
   "pt-BR": {
-    note: "Transporte internacional de pets com planejamento individual, a partir de Guarulhos.",
-    links: [
-      { label: "Como funciona", href: "/#como-funciona" }, { label: "Destinos", href: "/destinos/estados-unidos" }, { label: "Modalidades", href: "/modalidades/viagem-na-cabine" }, { label: "PetLuxo", href: "/pet-luxo" },
-      { label: "Sobre nós", href: "/sobre" }, { label: "Histórias reais", href: "/#historias" }, { label: "Perguntas frequentes", href: "/#faq" },
-      { label: "Quero minha análise grátis", href: "/viajar", analysis: true },
+    note: "Transporte internacional de pets com planejamento individual, a partir de Guarulhos",
+    groups: [
+      { title: "Serviços", links: [{ label: "Como funciona", href: "/#como-funciona" }, { label: "Destinos", href: "/destinos/estados-unidos" }, { label: "Modalidades", href: "/modalidades/viagem-na-cabine" }, { label: "PetLuxo", href: "/pet-luxo" }, { label: "Quero minha análise grátis", href: "/viajar", analysis: true }] },
+      { title: "Institucional", links: [{ label: "Sobre Nós", href: "/sobre" }, { label: "Histórias", href: "/historias" }, { label: "Perguntas frequentes", href: "/#faq" }] },
     ],
-    rights: "Todos os direitos reservados", socials: "Redes sociais da Embarpet", nav: "Rodapé",
+    rights: "Todos os direitos reservados", socials: "Redes sociais da Embarpet", nav: "Rodapé", privacy: "Política de privacidade",
   },
   en: {
-    note: "International pet transport with individual planning, based in Guarulhos.",
-    links: [
-      { label: "How it works", href: "/#como-funciona" }, { label: "Destinations", href: "/destinos/estados-unidos" }, { label: "Travel options", href: "/modalidades/viagem-na-cabine" }, { label: "PetLuxo", href: "/pet-luxo" },
-      { label: "About us", href: "/sobre" }, { label: "Family stories", href: "/#historias" }, { label: "FAQ", href: "/#faq" },
-      { label: "Get my free assessment", href: "/viajar", analysis: true },
+    note: "International pet transport with individual planning, based in Guarulhos",
+    groups: [
+      { title: "Services", links: [{ label: "How it works", href: "/#como-funciona" }, { label: "Destinations", href: "/destinos/estados-unidos" }, { label: "Travel options", href: "/modalidades/viagem-na-cabine" }, { label: "PetLuxo", href: "/pet-luxo" }, { label: "Get my free assessment", href: "/viajar", analysis: true }] },
+      { title: "Company", links: [{ label: "About Us", href: "/sobre" }, { label: "Family stories", href: "/#historias" }, { label: "FAQ", href: "/#faq" }] },
     ],
-    rights: "All rights reserved", socials: "Embarpet on social media", nav: "Footer",
+    rights: "All rights reserved", socials: "Embarpet on social media", nav: "Footer", privacy: "Privacy policy",
   },
   es: {
-    note: "Transporte internacional de mascotas con planificación individual, desde Guarulhos.",
-    links: [
-      { label: "Cómo funciona", href: "/#como-funciona" }, { label: "Destinos", href: "/destinos/estados-unidos" }, { label: "Modalidades", href: "/modalidades/viagem-na-cabine" }, { label: "PetLuxo", href: "/pet-luxo" },
-      { label: "Sobre nosotros", href: "/sobre" }, { label: "Historias reales", href: "/#historias" }, { label: "Preguntas frecuentes", href: "/#faq" },
-      { label: "Quiero mi análisis gratis", href: "/viajar", analysis: true },
+    note: "Transporte internacional de mascotas con planificación individual, desde Guarulhos",
+    groups: [
+      { title: "Servicios", links: [{ label: "Cómo funciona", href: "/#como-funciona" }, { label: "Destinos", href: "/destinos/estados-unidos" }, { label: "Modalidades", href: "/modalidades/viagem-na-cabine" }, { label: "PetLuxo", href: "/pet-luxo" }, { label: "Quiero mi análisis gratis", href: "/viajar", analysis: true }] },
+      { title: "Institucional", links: [{ label: "Sobre Nosotros", href: "/sobre" }, { label: "Historias reales", href: "/#historias" }, { label: "Preguntas frecuentes", href: "/#faq" }] },
     ],
-    rights: "Todos los derechos reservados", socials: "Redes sociales de Embarpet", nav: "Pie de página",
+    rights: "Todos los derechos reservados", socials: "Redes sociales de Embarpet", nav: "Pie de página", privacy: "Política de privacidad",
   },
   ja: {
-    note: "グアルーリョスを拠点に、一頭ごとに計画するペットの国際輸送。",
-    links: [
-      { label: "ご利用の流れ", href: "/#como-funciona" }, { label: "渡航先", href: "/destinos/estados-unidos" }, { label: "輸送方法", href: "/modalidades/viagem-na-cabine" }, { label: "PetLuxo", href: "/pet-luxo" },
-      { label: "会社概要", href: "/sobre" }, { label: "お客様の事例", href: "/#historias" }, { label: "よくある質問", href: "/#faq" },
-      { label: "無料診断を受ける", href: "/viajar", analysis: true },
+    note: "グアルーリョスを拠点に、一頭ごとに計画するペットの国際輸送",
+    groups: [
+      { title: "サービス", links: [{ label: "ご利用の流れ", href: "/#como-funciona" }, { label: "渡航先", href: "/destinos/estados-unidos" }, { label: "輸送方法", href: "/modalidades/viagem-na-cabine" }, { label: "PetLuxo", href: "/pet-luxo" }, { label: "無料診断を受ける", href: "/viajar", analysis: true }] },
+      { title: "会社情報", links: [{ label: "会社概要", href: "/sobre" }, { label: "お客様の事例", href: "/#historias" }, { label: "よくある質問", href: "/#faq" }] },
     ],
-    rights: "All rights reserved", socials: "Embarpet のSNS", nav: "フッター",
+    rights: "All rights reserved", socials: "Embarpet のSNS", nav: "フッター", privacy: "プライバシーポリシー",
   },
 };
 
@@ -57,7 +53,7 @@ const socials = [
   { label: "TikTok", href: "https://www.tiktok.com/@embarpet", iconSrc: "/icons/social/tiktok-white.svg" },
 ];
 
-/** Rodapé único do site, em tema claro: marca e redes à esquerda, uma lista corrida de links e a linha legal. O conteúdo vem do idioma atual. */
+/** Rodapé único do site, institucional: marca e redes à esquerda; colunas Serviços e Institucional à direita; linha legal com CNPJ. Sem link direto de WhatsApp. */
 export function SiteFooter({ onAnalysisClick }: { onAnalysisClick?: () => void }) {
   const { locale, path } = useLocale();
   const copy = pick(locale);
@@ -68,6 +64,12 @@ export function SiteFooter({ onAnalysisClick }: { onAnalysisClick?: () => void }
     onAnalysisClick();
   };
 
+  const showPrivacy = PRIVACY_POLICY_APPROVED || import.meta.env.DEV;
+  const renderLink = (link: FooterLink) => link.analysis && onAnalysisClick
+    // Botão, não link: o GTM decora e reabre links clicados, o que atropelava o preventDefault.
+    ? <button type="button" className="ep-footer-link-button" onClick={onAnalysisClick}>{link.label}</button>
+    : <a href={href(link)} onClick={(event) => openAnalysis(event, link)}>{link.label}</a>;
+
   return (
     <footer className="ep-site-footer">
       <div className="ep-container">
@@ -75,19 +77,21 @@ export function SiteFooter({ onAnalysisClick }: { onAnalysisClick?: () => void }
           <div className="ep-footer-brand">
             <img loading="lazy" decoding="async" src="/brand/embarpet_full_logo_original.svg" alt="Embarpet" width="150" height="38" />
             <p>{copy.note}</p>
+            <div className="ep-footer-socials" aria-label={copy.socials}>
+              {socials.map(({ label, href: url, iconSrc }) => <a key={label} href={url} target="_blank" rel="noreferrer" aria-label={label} title={label}><span style={{ "--ep-icon": `url(${iconSrc})` } as CSSProperties} /></a>)}
+            </div>
           </div>
           <nav className="ep-footer-nav" aria-label={copy.nav}>
-            <ul>{copy.links.map((link) => <li key={link.label}>{link.analysis && onAnalysisClick
-              // Botão, não link: o GTM decora e reabre links clicados, o que atropelava o preventDefault.
-              ? <button type="button" className="ep-footer-link-button" onClick={onAnalysisClick}>{link.label}</button>
-              : <a href={href(link)} onClick={(event) => openAnalysis(event, link)} {...(link.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>{link.label}</a>}</li>)}</ul>
+            {copy.groups.map((group) => <div key={group.title} className="ep-footer-group">
+              <h2 className="ep-footer-group__title">{group.title}</h2>
+              <ul>
+                {group.links.map((link) => <li key={link.label}>{renderLink(link)}</li>)}
+              </ul>
+            </div>)}
           </nav>
-          <div className="ep-footer-socials" aria-label={copy.socials}>
-            {socials.map(({ label, href: url, iconSrc }) => <a key={label} href={url} target="_blank" rel="noreferrer" aria-label={label} title={label}><span style={{ "--ep-icon": `url(${iconSrc})` } as CSSProperties} /></a>)}
-          </div>
         </div>
         <div className="ep-footer-bottom">
-          <span>© {new Date().getFullYear()} Embarpet · {copy.rights}{PRIVACY_POLICY_APPROVED || import.meta.env.DEV ? <> · <a href={path("/privacidade")}>Política de privacidade</a></> : null} · <button type="button" className="ep-footer-cookies" onClick={openConsentPreferences}>Cookies</button></span>
+          <span>© {new Date().getFullYear()} Embarpet · Grupo Embarcompany · CNPJ 29.922.919/0001-14 · {copy.rights}{showPrivacy ? <> · <a href={path("/privacidade")}>{copy.privacy}</a></> : null} · <button type="button" className="ep-footer-cookies" onClick={openConsentPreferences}>Cookies</button></span>
           <span className="ep-footer-credit">Criado por <a href="https://igormarin.io" target="_blank" rel="noopener noreferrer">Igor Marin Santos</a> · Mensuração por <a href="https://montuan.com.br" target="_blank" rel="noopener noreferrer">Fernando Montuan</a></span>
         </div>
       </div>
