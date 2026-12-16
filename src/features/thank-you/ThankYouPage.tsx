@@ -24,7 +24,9 @@ function personalFromSession(): { name: string; pet: string } {
   try {
     const raw = typeof window === "undefined" ? null : window.sessionStorage.getItem("ep_obrigado");
     const data = raw ? JSON.parse(raw) : {};
-    const clean = (value: unknown) => (typeof value === "string" ? value.trim().slice(0, 40) : "");
+    // Nome do lead e do pet sempre com letra maiúscula no começo de cada palavra (Igor, 16/12/2026).
+    const clean = (value: unknown) =>
+      typeof value === "string" ? value.trim().slice(0, 40).replace(/(^|[\s-])(\p{Ll})/gu, (_, gap: string, letter: string) => gap + letter.toLocaleUpperCase("pt-BR")) : "";
     return { name: clean(data.name), pet: clean(data.pet).split(",")[0]?.trim() ?? "" };
   } catch { return { name: "", pet: "" }; }
 }
@@ -110,9 +112,10 @@ export default function ThankYouPage() {
     <section className="ep-thank-you-hero">
       <div className="ep-thank-you-hero__copy">
         {context.registrationFailed
-          ? <h1>{personal.name ? `${personal.name}, falta` : "Falta"} um passo: envie pelo WhatsApp a viagem para <em>{destination}</em></h1>
+          ? <h1>{personal.name ? <><em>{personal.name}</em>, falta</> : "Falta"} um passo: envie pelo WhatsApp a viagem para <em>{destination}</em></h1>
           : personal.name
-            ? <h1>{personal.name}, recebemos a viagem {personal.pet ? `de ${personal.pet}` : "do seu pet"} para <em>{destination}</em></h1>
+            // Nome e pet na cor de destaque, como o destino (Igor, 16/12/2026).
+            ? <h1><em>{personal.name}</em>, recebemos a viagem {personal.pet ? <>de <em>{personal.pet}</em></> : "do seu pet"} para <em>{destination}</em></h1>
             : <h1>{text.thankYouTitle} <em>{destination}</em></h1>}
         {context.registrationFailed
           // Falhou: o WhatsApp deixa de ser opcional, é o caminho garantido.
@@ -130,7 +133,7 @@ export default function ThankYouPage() {
         </> : null}
       </div>
       <aside className="ep-thank-you-hero__vsl" aria-label="Enquanto isso, conheça a Embarpet">
-        <HeroVsl copy={{ label: home.hero.videoLabel, listen: home.hero.vslListen, play: home.hero.playVideo, pause: home.hero.pauseVideo }} />
+        <HeroVsl copy={{ label: home.hero.videoLabel, listen: "A Thami tem um recado para você", play: home.hero.playVideo, pause: home.hero.pauseVideo }} />
         <p>Enquanto isso, conheça quem vai cuidar da viagem do seu pet</p>
       </aside>
     </section>
