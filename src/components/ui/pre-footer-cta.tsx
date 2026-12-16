@@ -3,10 +3,10 @@ import { homeContent } from "../../features/home/home-content";
 import { AnalysisButton } from "./buttons";
 
 const imageAlt: Record<ContentLocale, string> = {
-  "pt-BR": "Gato feliz segurando na boca um visto com carimbo de aprovado",
-  en: "Happy cat holding a visa with an approved stamp in its mouth",
-  es: "Gato feliz con una visa con sello de aprobado en la boca",
-  ja: "承認済みのビザをくわえた嬉しそうな猫",
+  "pt-BR": "Hamster espiando por cima da faixa",
+  en: "Hamster peeking over the band",
+  es: "Hámster asomándose por encima de la franja",
+  ja: "帯の上からのぞくハムスター",
 };
 
 /**
@@ -23,7 +23,7 @@ export function PreFooterCta({ onStart, tone, copy }: { onStart: () => void; ton
   return (
     <section className={`ep-home-final${tone === "luxury" ? " ep-home-final--luxury" : ""}`} aria-labelledby="final-cta-title">
       <div className="ep-container ep-home-final__panel">
-        <img className="ep-home-final__pet" src="/embarpet-cta-cat.webp" alt={imageAlt[locale]} width="800" height="935" loading="lazy" decoding="async" />
+        <img className="ep-home-final__pet" src="/embarpet-cta-hamster.webp" alt={imageAlt[locale]} width="800" height="966" loading="lazy" decoding="async" />
         <div className="ep-home-final__copy">
           <h2 id="final-cta-title" className="ep-title-lg">{title.before}<em>{title.em}</em>{title.after}</h2>
           <p className="ep-copy">{copy ? copy.copy : f.copy}</p>
