@@ -131,12 +131,12 @@ export function StoryPage({ story }: { story: Story }) {
         <StoryHeroMedia key={story.slug} video={story.video} images={slides} />
         <div className="ep-cp-hero__grid">
           <div className="ep-cp-hero__content">
-            <a className="ep-cp-hero__back" href={path("/historias")}><ChevronLeft size={16} aria-hidden="true" />Todas as histórias</a>
+            <a className="ep-cp-hero__back ep-ds-link ep-ds-link--on-dark" href={path("/historias")}><ChevronLeft size={16} aria-hidden="true" />Ver todas as histórias</a>
             <h1>{story.title}</h1>
             <p className="ep-cp-hero__route">{story.origin}<Plane size={16} aria-hidden="true" />{story.destinationCity === story.destinationCountry ? story.destinationCity : `${story.destinationCity}, ${story.destinationCountry}`}</p>
-            <div className="ep-cp-hero__actions">
-              <AnalysisButton size="lg" onClick={() => setAnalysisOpen(true)}>Analisar minha viagem</AnalysisButton>
-              <button type="button" className="ep-cp-hero__more" onClick={scrollToJourney}>Ver história<ChevronDown size={16} aria-hidden="true" /></button>
+            <div className="ep-cp-hero__actions ep-on-dark">
+              <AnalysisButton size="lg" onClick={() => setAnalysisOpen(true)}>Quero minha análise grátis</AnalysisButton>
+              <button type="button" className="ep-cp-hero__more ep-ds-button ep-ds-button--internal ep-ds-button--on-dark ep-ds-button--lg" onClick={scrollToJourney}><span>Ver história</span><i className="ep-ds-button__arrow" aria-hidden="true"><ChevronDown /></i></button>
             </div>
             {/* Sem botão de som: o vídeo do topo roda sempre mudo (regra do Igor, 16/12). */}
           </div>

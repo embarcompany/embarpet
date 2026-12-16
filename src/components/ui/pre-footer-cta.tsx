@@ -13,9 +13,10 @@ const imageAlt: Record<ContentLocale, string> = {
  * Bloco final único, igual em todas as páginas (o da home é o modelo): painel petróleo com texto,
  * botão da análise, prova curta e o gato segurando o painel por cima.
  * Sem atalho direto para o WhatsApp: todo contato passa pela triagem (análise).
- * `tone="luxury"` veste o painel na submarca PetLuxo; `copy` troca título e texto.
+ * `tone="luxury"` veste o painel na submarca PetLuxo; `copy` troca título e texto; `ctaLabel` troca o texto do botão
+ * (o PetLuxo mantém "Avaliar meu caso").
  */
-export function PreFooterCta({ onStart, tone, copy }: { onStart: () => void; tone?: "luxury"; copy?: { lead: string; em: string; copy: string } }) {
+export function PreFooterCta({ onStart, tone, copy, ctaLabel }: { onStart: () => void; tone?: "luxury"; copy?: { lead: string; em: string; copy: string }; ctaLabel?: string }) {
   const locale = contentLocale(useLocale().locale);
   const home = homeContent[locale];
   const f = home.finalCta;
@@ -29,7 +30,7 @@ export function PreFooterCta({ onStart, tone, copy }: { onStart: () => void; ton
           <p className="ep-copy">{copy ? copy.copy : f.copy}</p>
         </div>
         <div className="ep-home-final__action">
-          <AnalysisButton size="lg" fullWidth onClick={onStart}>{home.analysisCta}</AnalysisButton>
+          <AnalysisButton size="lg" fullWidth onClick={onStart}>{ctaLabel ?? home.analysisCta}</AnalysisButton>
           <p className="ep-home-final__proof">{f.proof}</p>
         </div>
       </div>

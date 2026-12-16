@@ -14,6 +14,8 @@ export type DestinationUi = {
   space: string;
   analysisCta: string;
   sectionCtas: { services: string; reviews: string; context: string };
+  /** Frase da faixa de chamada que termina cada seção (sem ponto final). */
+  ctaStrips: { method: string; context: string; reviews: string };
   whatsappCta: string;
   nav: { authority: string; method: string; stories: string };
   brazil: string;
@@ -106,7 +108,8 @@ type ModalityCopy = { title: string; copy: string; imageAlt: string };
 const ptBR: DestinationUi = {
   space: " ",
   analysisCta: "Quero minha análise grátis",
-  sectionCtas: { services: "Montar o plano da minha rota", reviews: "Quero esse cuidado para o meu pet", context: "Ver o que vale para a minha data" },
+  sectionCtas: { services: "Quero minha análise grátis", reviews: "Quero minha análise grátis", context: "Quero minha análise grátis" },
+  ctaStrips: { method: "Conte sobre o seu pet e receba os próximos passos para a sua rota", context: "Seu destino não precisa estar nesta lista para analisarmos a rota", reviews: "Mais de 2.000 pets já embarcaram com a Embarpet" },
   whatsappCta: "Conversar com a Maya",
   nav: { authority: "Por que a Embarpet", method: "Como ajudamos", stories: "Histórias" },
   brazil: "Brasil",
@@ -255,7 +258,8 @@ const ptBR: DestinationUi = {
 const en: DestinationUi = {
   space: " ",
   analysisCta: "Get my free assessment",
-  sectionCtas: { services: "Build my route plan", reviews: "I want this care for my pet", context: "See what applies to my date" },
+  sectionCtas: { services: "Get my free assessment", reviews: "Get my free assessment", context: "Get my free assessment" },
+  ctaStrips: { method: "Tell us about your pet and get the next steps for your route", context: "We review any route, even if your destination is not on this list", reviews: "More than 2,000 pets have already flown with Embarpet" },
   whatsappCta: "Chat with Maya",
   nav: { authority: "Why Embarpet", method: "How we help", stories: "Stories" },
   brazil: "Brazil",
@@ -404,7 +408,8 @@ const en: DestinationUi = {
 const es: DestinationUi = {
   space: " ",
   analysisCta: "Quiero mi análisis gratis",
-  sectionCtas: { services: "Armar el plan de mi ruta", reviews: "Quiero este cuidado para mi mascota", context: "Ver qué aplica a mi fecha" },
+  sectionCtas: { services: "Quiero mi análisis gratis", reviews: "Quiero mi análisis gratis", context: "Quiero mi análisis gratis" },
+  ctaStrips: { method: "Cuéntanos sobre tu mascota y recibe los próximos pasos para tu ruta", context: "Analizamos cualquier ruta, aunque tu destino no esté en esta lista", reviews: "Más de 2.000 mascotas ya viajaron con Embarpet" },
   whatsappCta: "Conversar con Maya",
   nav: { authority: "Por qué Embarpet", method: "Cómo ayudamos", stories: "Historias" },
   brazil: "Brasil",
@@ -553,7 +558,8 @@ const es: DestinationUi = {
 const ja: DestinationUi = {
   space: "",
   analysisCta: "無料診断を受ける",
-  sectionCtas: { services: "ルートの計画を相談する", reviews: "同じサポートを受けたい", context: "自分の時期に必要なことを確認" },
+  sectionCtas: { services: "無料診断を受ける", reviews: "無料診断を受ける", context: "無料診断を受ける" },
+  ctaStrips: { method: "ペットのことを教えていただければ、ルートに合った次のステップをご案内します", context: "このリストにない行き先でも、ルートを確認してご案内します", reviews: "2,000頭以上のペットがEmbarpetと旅立ちました" },
   whatsappCta: "Mayaとチャット",
   nav: { authority: "Embarpetが選ばれる理由", method: "サポート内容", stories: "渡航ストーリー" },
   brazil: "ブラジル",

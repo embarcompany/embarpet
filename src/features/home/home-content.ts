@@ -156,7 +156,7 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
       eyebrow: "A decisão começa pela rota",
       title: "Entenda como seu pet pode viajar de avião",
       copy: "Cabine, bagagem acompanhada, cargas e suporte emocional funcionam de formas diferentes, e a análise mostra qual faz sentido para o seu pet e a sua rota",
-      ctaLabel: "Avaliar modalidade",
+      ctaLabel: "Conhecer modalidade",
       items: {
         cabin: { title: "Viagem na cabine", copy: "Seu pet vai com você na cabine, numa bolsa aprovada pela companhia, quando porte, peso e rota permitem", imageAlt: "Cachorro pequeno dentro de uma bolsa de transporte na cabine do avião, olhando para a janela" },
         luggage: { title: "Bagagem acompanhada", copy: "Seu pet vai no mesmo voo que você, numa caixa adequada, no compartimento próprio da aeronave", imageAlt: "Cachorro dentro de uma caixa de transporte rígida em um saguão de check-in de aeroporto" },
@@ -232,7 +232,7 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
       trips: { value: "+2.000", lineOne: "embarques", lineTwo: "realizados" },
       ipataMember: "Membro IPATA",
       iataMember: "Membro IATA",
-      cta: "Conheça nossa história",
+      cta: "Conhecer nossa história",
     },
     faq: {
       eyebrow: "Dúvidas frequentes",
@@ -430,7 +430,7 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
       eyebrow: "La decisión empieza por la ruta",
       title: "Cómo puede viajar tu mascota en avión",
       copy: "Cabina, equipaje acompañado, carga y apoyo emocional funcionan de forma distinta, y el análisis muestra cuál tiene sentido para tu mascota y tu ruta",
-      ctaLabel: "Evaluar modalidad",
+      ctaLabel: "Conocer modalidad",
       items: {
         cabin: { title: "Viaje en cabina", copy: "Tu mascota va contigo en la cabina, en un bolso aprobado por la aerolínea, cuando tamaño, peso y ruta lo permiten", imageAlt: "Perro pequeño dentro de un bolso de transporte en la cabina del avión, mirando por la ventanilla" },
         luggage: { title: "Equipaje acompañado", copy: "Tu mascota va en el mismo vuelo que tú, en una caja adecuada, en el compartimento propio de la aeronave", imageAlt: "Perro dentro de un transportín rígido en el área de check-in de un aeropuerto" },
@@ -506,7 +506,7 @@ export const homeContent: Record<ContentLocale, HomeContent> = {
       trips: { value: "+2.000", lineOne: "embarques", lineTwo: "realizados" },
       ipataMember: "Miembro de IPATA",
       iataMember: "Miembro de IATA",
-      cta: "Conoce nuestra historia",
+      cta: "Conocer nuestra historia",
     },
     faq: {
       eyebrow: "Dudas frecuentes",

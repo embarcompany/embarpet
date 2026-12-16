@@ -205,6 +205,7 @@ export const modalityPageCopyEs: ModalityPageCopy = {
   understandCta: "Conocer la modalidad",
   understandEyebrow: "Conoce esta modalidad",
   reassuranceEyebrow: "Lo que cambia con un buen análisis",
+  reassuranceStrip: "Con todo revisado antes, el viaje de tu mascota no depende de improvisar",
   processEyebrow: "Del primer contacto al embarque",
   processTitle: "Cada etapa existe para dar claridad a la decisión",
   decisionEyebrow: "Antes de elegir",
@@ -217,7 +218,7 @@ export const modalityPageCopyEs: ModalityPageCopy = {
     eyebrow: "Mapa de decisión",
     title: "La modalidad adecuada surge cuando ruta, caja y plazo encajan",
     copy: "Ir en el mismo vuelo que tu mascota es una gran opción, pero no basta con quererlo: primero entendemos el contexto para evitar improvisaciones en el aeropuerto",
-    cta: "Ver si sirve para mi ruta",
+    cta: "Quiero mi análisis gratis",
     cards: [
       { title: "Tutor y mascota en el mismo itinerario", copy: "La familia toma el vuelo y la operación de la mascota debe ajustarse a ese itinerario." },
       { title: "Caja validada antes de reservar", copy: "Medidas, ventilación y el estándar aceptado por la aerolínea forman parte de la decisión." },

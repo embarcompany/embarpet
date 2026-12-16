@@ -41,11 +41,34 @@ body:not(:has(.ep-petluxo-page)) .ep-site-header .ep-language-selector > button,
 body:not(:has(.ep-petluxo-page)) .ep-site-header button[aria-haspopup],
 body:not(:has(.ep-petluxo-page)) .ep-site-header .ep-nav-menu-toggle,
 body:not(:has(.ep-petluxo-page)) .ep-site-header .ep-site-nav button[aria-label] { color:var(--ep-teal); }
-body:not(:has(.ep-petluxo-page)) .ep-site-header .ep-nav-cta,
-body:not(:has(.ep-petluxo-page)) .ep-site-header .ep-nav-mobile-cta {
-  border-color:var(--ep-teal);
+/* Botão da análise no topo (computador e celular) e no menu: papel 1 compacto do sistema de botões
+   (Igor, 16/12/2026). 44 px, petróleo, ciano só no mouse e no foco, sem seta e sem brilho. */
+.ep-site-header .ep-site-nav .ep-nav-cta,
+.ep-site-header .ep-site-nav .ep-nav-mobile-cta {
+  min-height:var(--ep-button-height-compact);
+  padding:0 var(--ep-button-pad-compact);
+  border:1px solid var(--ep-teal);
   background:var(--ep-teal);
   color:var(--ep-paper);
+  font-size:var(--ep-button-font-compact);
+  box-shadow:none;
+}
+.ep-site-header .ep-site-nav .ep-nav-cta:hover,
+.ep-site-header .ep-site-nav .ep-nav-cta:focus-visible,
+.ep-site-header .ep-site-nav .ep-nav-mobile-cta:hover,
+.ep-site-header .ep-site-nav .ep-nav-mobile-cta:focus-visible { border-color:var(--ep-turq); background:var(--ep-turq); color:var(--ep-teal); }
+.ep-site-header .ep-site-nav .ep-nav-mobile-cta:active { transform:none; }
+/* Abrir e fechar o menu: botão de ícone de 44 px. */
+.ep-site-header .ep-site-nav .ep-nav-mobile-toggle { width:44px; height:44px; border:1px solid rgba(5,67,74,.25); background:var(--ep-paper); color:var(--ep-teal); }
+.ep-site-header .ep-site-nav .ep-nav-mobile-toggle:hover { border-color:var(--ep-teal); background:var(--ep-soft); }
+.ep-site-header .ep-site-nav .ep-nav-mobile-toggle svg { width:18px; height:18px; }
+/* Celular estreito: o topo não comporta logo, idioma, botão e menu com a letra de 13px.
+   Mantém os 44px de altura e aperta só a letra e as laterais, para o logo não encolher. */
+@media (max-width:420px) {
+  .ep-site-header .ep-site-nav.ep-container { gap:8px; padding-inline:10px; }
+  .ep-site-header .ep-site-nav .ep-nav-mobile-cta { flex-shrink:0; padding:0 10px; font-size:12px; }
+  .ep-site-header .ep-site-nav__mobile-controls { gap:4px; }
+  .ep-site-header .ep-site-nav__mobile-controls .ep-language-selector--compact > button { padding:0 4px; }
 }
 
 /* ---------- Cápsula flutuante ---------- */
@@ -67,7 +90,6 @@ body:not(:has(.ep-petluxo-page)) .ep-site-header .ep-nav-mobile-cta {
   box-shadow:0 10px 30px rgba(5,67,74,.18);
 }
 .ep-site-header.is-scrolled .ep-site-logo img { width:96px; }
-.ep-site-header.is-scrolled .ep-nav-cta { min-height:38px; padding-block:0; }
 .ep-site-header.is-scrolled .ep-mobile-menu,
 .ep-site-header.is-scrolled .ep-mega-menu { pointer-events:auto; }
 /* A cápsula fica 16px abaixo do topo: o menu aberto começa logo abaixo dela. */
@@ -76,15 +98,14 @@ body:not(:has(.ep-petluxo-page)) .ep-site-header .ep-nav-mobile-cta {
 @media (max-width:620px) {
   .ep-site-header.is-scrolled .ep-site-nav.ep-container {
     width:calc(100% - 24px);
-    height:46px;
-    min-height:46px;
+    height:52px;
+    min-height:52px;
     margin:0 auto;
-    padding-inline:14px 5px;
+    padding-inline:14px 4px;
   }
   .ep-site-header.is-scrolled { padding-top:10px; }
   .ep-site-header.is-scrolled .ep-site-logo img { width:74px; }
-  .ep-site-header.is-scrolled .ep-nav-mobile-cta { min-height:34px !important; }
-  .ep-site-header.is-scrolled .ep-mobile-menu { top:64px; }
+  .ep-site-header.is-scrolled .ep-mobile-menu { top:70px; }
 }
 
 /* PetLuxo: cápsula preta com filete dourado. */

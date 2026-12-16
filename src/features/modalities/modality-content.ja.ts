@@ -205,6 +205,7 @@ export const modalityPageCopyJa: ModalityPageCopy = {
   understandCta: "この輸送方法について",
   understandEyebrow: "この輸送方法を知る",
   reassuranceEyebrow: "しっかりとした確認で変わること",
+  reassuranceStrip: "事前にすべて確認するので、当日に慌てることはありません",
   processEyebrow: "最初のご相談から出発まで",
   processTitle: "すべてのステップは、判断を明確にするためにあります",
   decisionEyebrow: "選ぶ前に",
@@ -217,7 +218,7 @@ export const modalityPageCopyJa: ModalityPageCopy = {
     eyebrow: "判断のポイント",
     title: "ルート、クレート、スケジュールがそろってこそ、最適な輸送方法が決まります",
     copy: "ペットと同じ便での移動は良い選択肢ですが、希望だけでは決められません。まず状況を把握し、空港での想定外の対応を防ぎます",
-    cta: "自分のルートで使えるか確認する",
+    cta: "無料診断を受ける",
     cards: [
       { title: "飼い主とペットが同じ旅程", copy: "ご家族が搭乗する便に合わせて、ペットの輸送を計画する必要があります。" },
       { title: "予約前にクレートを確認", copy: "サイズ、通気性、航空会社が認める基準を判断材料にします。" },

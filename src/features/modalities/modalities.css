@@ -66,6 +66,7 @@
 .ep-modality-reassurance__checklist-icon{ display:grid; flex:0 0 auto; width:36px; height:36px; place-items:center; border-radius:var(--ep-radius-md); background:var(--ep-soft); color:var(--ep-turq-deep); }
 .ep-modality-reassurance__checklist p{ margin:0; color:var(--ep-teal); font-size:15px; font-weight:700; line-height:1.4; }
 .ep-modality-reassurance__cta{ display:flex; justify-content:center; margin-top:44px; }
+.ep-cta-strip.ep-modality-reassurance__strip{ max-width:960px; margin-inline:auto; border-radius:var(--ep-radius-md); }
 /* Cada modalidade usa a mesma base,mas não a mesma distribuição. */
 .ep-modality-page--compartimento-de-cargas .ep-modality-hero__content{ max-width:600px; }
 .ep-modality-page--compartimento-de-cargas .ep-modality-hero__content .ep-title-xl{ max-width:24ch; font-size:clamp(36px,3.4vw,54px); }

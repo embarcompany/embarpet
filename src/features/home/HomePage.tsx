@@ -245,7 +245,7 @@ export default function EmbarpetHome({ isLp = false }: { isLp?: boolean }) {
       <div className="ep-hero-proof" aria-label={c.hero.proofLabel}><div className="ep-hero-proof__metric"><span className="ep-team-avatars" aria-hidden="true"><i /><i /><i /><i /></span><strong>{c.hero.trips.value}</strong><small>{c.hero.trips.lineOne}<br />{c.hero.trips.lineTwo}</small></div><div className="ep-hero-proof__metric"><img src="/logo-google.svg" alt="Google" /><strong>{c.hero.rating.value}</strong><small>{c.hero.rating.lineOne}<br />{c.hero.rating.lineTwo}</small></div></div>
       <h1 className="ep-title-xl">{text.heroTitleBefore}<span className="ep-hero-highlight">{text.heroTitleHighlight}</span><span className="ep-hero-flags" aria-hidden="true">{["US", "PT", "ES", "IT", "CA"].map((code) => <img key={code} src={countryFlagSvg(code)} alt="" />)}</span> <span className="ep-hero-title-after">{text.heroTitleAfter}</span></h1>
       <p className="ep-hero-route-intro">{text.heroIntro}<strong>{text.heroIntroStrong}</strong>{text.heroIntroAfter}</p>
-      <AnalysisButton className="ep-hero-mobile-analysis" size="lg" fullWidth onClick={() => openAnalysis()}>{c.analysisCta}</AnalysisButton>
+      <AnalysisButton className="ep-hero-mobile-analysis ep-ds-button--legacy" size="lg" fullWidth onClick={() => openAnalysis()}>{c.analysisCta}</AnalysisButton>
       <div className="ep-conversion-hero__form"><HeroRouteStarter /></div>
     </ConversionHero>
     <EmbarkationMarquee label={c.marqueeLabel} alts={c.galleryAlts} />

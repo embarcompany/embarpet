@@ -21,7 +21,8 @@ import { AdaptiveHeader } from "../../components/ui/navigation";
 import { SiteFooter } from "../../components/ui/footer";
 import { PreFooterCta } from "../../components/ui/pre-footer-cta";
 import { AnalysisModal } from "../../components/ui/analysis-modal";
-import { InternalLink } from "../../components/ui/buttons";
+import { AnalysisButton, InternalLink } from "../../components/ui/buttons";
+import { CtaStrip } from "../../components/ui/cta-strip";
 import { setPageMetadata } from "../../lib/seo";
 import { useLocale } from "../../i18n/locale";
 import { aboutContent, aboutContentLocale, aboutSeo, type AboutCaseId, type AboutContent } from "./about-content";
@@ -286,10 +287,10 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
             </p>
 
             <div className="ep-about-centered-hero__actions">
-              <button type="button" className="ep-button ep-button--primary ep-button--analysis-cta" onClick={() => openAnalysis()}>
+              <AnalysisButton size="lg" onClick={() => openAnalysis()}>
                 {content.hero.primaryCta}
-              </button>
-              <InternalLink href="#origem">{content.hero.secondaryCta}</InternalLink>
+              </AnalysisButton>
+              <InternalLink size="lg" href="#origem">{content.hero.secondaryCta}</InternalLink>
             </div>
 
             <ul className="ep-about-hero-proof" aria-label={content.hero.proof.ariaLabel}>
@@ -453,11 +454,12 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
             {/* Central Illuminated Stepper Timeline */}
             <CenteredMethodologyTimeline content={content.methodology} />
 
-            <div className="ep-about-methodology-footer">
-              <button type="button" className="ep-button ep-button--primary ep-button--analysis-cta" onClick={() => openAnalysis()}>
-                {content.methodology.cta}
-              </button>
-            </div>
+            <CtaStrip
+              className="ep-about-methodology-footer"
+              icon={HeartHandshake}
+              text={content.methodology.strip}
+              action={<AnalysisButton size="lg" onClick={() => openAnalysis()}>{content.methodology.cta}</AnalysisButton>}
+            />
           </div>
         </section>
 

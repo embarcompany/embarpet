@@ -83,6 +83,8 @@ export type AboutContent = {
     intro: string;
     stepLabel: string;
     cta: string;
+    /** Frase da faixa de chamada no fim da metodologia (sem ponto final). */
+    strip: string;
     /** Seven steps, matched by index to the step numbers and icons in AboutPage. */
     steps: [
       MethodologyStepCopy,
@@ -199,6 +201,7 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
       intro: "Conheça a jornada completa que conecta inteligência de rota, controle de prazos e acompanhamento presencial para reduzir imprevistos na viagem",
       stepLabel: "Etapa",
       cta: "Quero minha análise grátis",
+      strip: "Do diagnóstico ao abraço no destino, a equipe acompanha cada etapa",
       steps: [
         { title: "Diagnóstico e mapeamento da rota", subtitle: "Análise estratégica de perfil e destino", copy: "Avaliamos a rota, a raça e as exigências oficiais para desenhar o plano ideal e antecipar qualquer necessidade com antecedência." },
         { title: "Planejamento cronológico de prazos", subtitle: "Sincronia e previsibilidade em cada etapa", copy: "Estruturamos todas as datas e prazos em um cronograma claro, respeitando o tempo de cada processo." },
@@ -299,6 +302,7 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
       intro: "See the full journey, combining route planning, deadline control and in-person support to reduce surprises on the trip",
       stepLabel: "Step",
       cta: "Get my free assessment",
+      strip: "From assessment to reunion, our team is with you at every step",
       steps: [
         { title: "Assessment and route mapping", subtitle: "A careful look at your pet and destination", copy: "We review the route, breed and official requirements to design the right plan and anticipate every need well in advance." },
         { title: "Timeline planning", subtitle: "Clear timing at every stage", copy: "We organize every date and deadline into a clear schedule, respecting the time each process needs." },
@@ -399,6 +403,7 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
       intro: "Conoce el recorrido completo que une planificación de ruta, control de plazos y acompañamiento presencial para reducir imprevistos en el viaje",
       stepLabel: "Etapa",
       cta: "Quiero mi análisis gratis",
+      strip: "Del análisis al abrazo en el destino, el equipo acompaña cada etapa",
       steps: [
         { title: "Análisis y mapeo de la ruta", subtitle: "Evaluación del perfil y del destino", copy: "Evaluamos la ruta, la raza y los requisitos oficiales para diseñar el plan adecuado y anticipar cada necesidad con tiempo." },
         { title: "Planificación de plazos", subtitle: "Orden y previsibilidad en cada etapa", copy: "Organizamos todas las fechas y plazos en un cronograma claro, respetando el tiempo que necesita cada proceso." },
@@ -499,6 +504,7 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
       intro: "ルート設計、スケジュール管理、現地での立ち会いを組み合わせ、予期せぬトラブルを減らすための一連の流れをご紹介します",
       stepLabel: "ステップ",
       cta: "無料診断を受ける",
+      strip: "最初の診断から到着後の再会まで、チームが各ステップに寄り添います",
       steps: [
         { title: "状況の確認とルート設計", subtitle: "ペットと渡航先に合わせた検討", copy: "ルート、犬種・猫種、公的な要件を確認し、最適な計画を立てて必要な準備を前もってご案内します。" },
         { title: "スケジュールの計画", subtitle: "各ステップを見通しよく", copy: "すべての日程と期限を、それぞれの手続きに必要な期間を踏まえたわかりやすいスケジュールにまとめます。" },

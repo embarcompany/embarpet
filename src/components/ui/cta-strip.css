@@ -1,0 +1,75 @@
+/* Faixa de chamada: ícone e frase à esquerda, botão à direita. Tons da marca, borda de 1px, cantos dos cartões. */
+.ep-cta-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 28px;
+  width: 100%;
+  margin: 28px 0 0;
+  padding: 24px;
+  border: 1px solid rgba(0, 157, 172, 0.24);
+  border-radius: 18px;
+  background: #eaf6f6;
+  color: var(--ep-teal);
+  text-align: left;
+}
+
+.ep-cta-strip__text {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  margin: 0;
+  color: inherit;
+  font-size: var(--ep-type-subtitle);
+  font-weight: 700;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.ep-cta-strip__icon {
+  display: inline-grid;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid rgba(0, 157, 172, 0.24);
+  border-radius: 999px;
+  background: var(--ep-paper);
+  color: var(--ep-teal);
+}
+
+.ep-cta-strip__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.ep-cta-strip__action {
+  flex: none;
+}
+
+.ep-cta-strip--dark {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ep-paper);
+}
+
+.ep-cta-strip--dark .ep-cta-strip__icon {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ep-paper);
+}
+
+@media (max-width: 720px) {
+  .ep-cta-strip {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 20px;
+    padding: 20px;
+  }
+
+  .ep-cta-strip__action .ep-ds-button {
+    width: 100%;
+    justify-content: center;
+  }
+}

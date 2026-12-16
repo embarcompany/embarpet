@@ -139,6 +139,7 @@ export function ModalityRail({ items, onItemAction }: { items: Array<{ icon: Ico
               <p>{item.copy}</p>
               <div className="ep-modality-actions">
                 <InternalLink
+                  fullWidth
                   href={onItemAction ? "#planejar" : item.detailHref}
                   onClick={(event) => {
                     if (onItemAction) {

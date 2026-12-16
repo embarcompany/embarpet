@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Star } from "../../../design-system/embarpet-icons";
+import { Award, Star } from "../../../design-system/embarpet-icons";
 import { AnalysisButton } from "../../../components/ui/buttons";
+import { CtaStrip } from "../../../components/ui/cta-strip";
 import { useDestinationUi } from "../destination-ui";
 
 /** Autores das avaliações; o texto de cada uma (na mesma ordem) vem de `reviews.quotes` em destination-ui. */
@@ -54,6 +55,6 @@ export function GoogleReviewsSection({ onStartPlanning }: { onStartPlanning?: ()
       <ReviewTrack reviews={googleReviews.slice(0, 3)} />
       <ReviewTrack reviews={googleReviews.slice(3)} reverse />
     </div>
-    {onStartPlanning ? <div className="ep-us-google-reviews__cta"><AnalysisButton onClick={onStartPlanning}>{ui.sectionCtas.reviews}</AnalysisButton></div> : null}
+    {onStartPlanning ? <div className="ep-container"><CtaStrip icon={Award} text={ui.ctaStrips.reviews} action={<AnalysisButton onClick={onStartPlanning}>{ui.sectionCtas.reviews}</AnalysisButton>} /></div> : null}
   </section>;
 }

@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { ArrowDown, ClipboardCheck, Clock, FileText, ListChecks, MessageCircleQuestion, Package, Route, Settings2, ShieldCheck } from "../../design-system/embarpet-icons";
 import { AdaptiveHeader } from "../../components/ui/navigation";
 import { SiteFooter } from "../../components/ui/footer";
-import { AnalysisButton } from "../../components/ui/buttons";
+import { AnalysisButton, InternalLink } from "../../components/ui/buttons";
+import { CtaStrip } from "../../components/ui/cta-strip";
 import { SiteFaq } from "../../components/ui/site-faq";
 import { AnalysisModal, type AnalysisRouteContext } from "../../components/ui/analysis-modal";
 import { openWhatsAppModal } from "../../components/ui/whatsapp-float";
@@ -103,7 +104,7 @@ export function ModalityPage({ modality: baseModality, isLp = false }: { modalit
               <p className="ep-copy">{modality.intro}</p>
               <div className="ep-modality-hero__actions">
                 <AnalysisButton size="lg" onClick={() => startPlanning("hero")}>{copy.analysisCta}</AnalysisButton>
-                <a href="#entenda" className="ep-ds-button ep-ds-button--interface ep-ds-button--ghost ep-ds-button--lg ep-ds-button--has-trailing"><span>{copy.understandCta}</span><ArrowDown aria-hidden="true" /></a>
+                <InternalLink size="lg" href="#entenda" icon={ArrowDown}>{copy.understandCta}</InternalLink>
               </div>
             </div>
           </div>
@@ -133,8 +134,8 @@ export function ModalityPage({ modality: baseModality, isLp = false }: { modalit
         <div className="ep-container ep-modality-reassurance__heading"><p className="ep-eyebrow">{copy.reassuranceEyebrow}</p><h2 className="ep-title-lg">{storytelling.reassuranceTitle}{copy.titleGap}<em>{storytelling.reassuranceTitleHighlight}</em></h2><p className="ep-copy">{storytelling.reassuranceCopy}</p></div>
         <div className="ep-container">
           <ReassuranceChecklist points={storytelling.reassurancePoints} />
+          <CtaStrip className="ep-modality-reassurance__strip" icon={ListChecks} text={copy.reassuranceStrip} action={<AnalysisButton onClick={() => startPlanning("reassurance")}>{copy.analysisCta}</AnalysisButton>} />
         </div>
-        <div className="ep-modality-reassurance__cta"><AnalysisButton onClick={() => startPlanning("reassurance")}>{copy.analysisCta}</AnalysisButton></div>
       </section>
 
       {/* Bagagem acompanhada usa só o mapa da decisão: o bloco genérico repetia a mesma pergunta. */}

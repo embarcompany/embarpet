@@ -205,6 +205,7 @@ export const modalityPageCopyEn: ModalityPageCopy = {
   understandCta: "Learn about this option",
   understandEyebrow: "Understanding this option",
   reassuranceEyebrow: "What a good assessment changes",
+  reassuranceStrip: "With everything checked ahead, your pet’s trip never depends on guesswork",
   processEyebrow: "From first contact to departure",
   processTitle: "Every step is there to make the decision clear",
   decisionEyebrow: "Before you choose",
@@ -217,7 +218,7 @@ export const modalityPageCopyEn: ModalityPageCopy = {
     eyebrow: "Decision map",
     title: "The right option comes when route, crate and timeline fit together",
     copy: "Flying on the same flight as your pet is a great option, but wanting it is not enough: first we understand the context to avoid surprises at the airport",
-    cta: "See if it works for my route",
+    cta: "Get my free assessment",
     cards: [
       { title: "Owner and pet on the same itinerary", copy: "Your family takes the flight, and your pet's operation has to match that itinerary." },
       { title: "Crate approved before booking", copy: "Dimensions, ventilation and the standard accepted by the airline are part of the decision." },

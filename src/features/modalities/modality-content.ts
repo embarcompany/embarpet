@@ -37,6 +37,8 @@ export type ModalityPageCopy = {
   understandCta: string;
   understandEyebrow: string;
   reassuranceEyebrow: string;
+  /** Frase da faixa de chamada no fim do bloco de garantias (sem ponto final). */
+  reassuranceStrip: string;
   processEyebrow: string;
   processTitle: string;
   decisionEyebrow: string;
@@ -58,9 +60,10 @@ export const modalityPageCopyPtBr: ModalityPageCopy = {
   titleGap: " ",
   nav: { authority: "Por que a Embarpet", process: "Como funciona", faq: "Dúvidas" },
   analysisCta: "Quero minha análise grátis",
-  understandCta: "Entender modalidade",
+  understandCta: "Entender a modalidade",
   understandEyebrow: "Entenda esta modalidade",
   reassuranceEyebrow: "O que muda com uma boa análise",
+  reassuranceStrip: "Com tudo conferido antes, a viagem do seu pet não depende de improviso",
   processEyebrow: "Do primeiro contato ao embarque",
   processTitle: "Cada etapa existe para dar clareza à decisão",
   decisionEyebrow: "Antes de escolher",
@@ -73,7 +76,7 @@ export const modalityPageCopyPtBr: ModalityPageCopy = {
     eyebrow: "Mapa da decisão",
     title: "A modalidade certa nasce quando rota, caixa e prazo se encaixam",
     copy: "Ir no mesmo voo do pet é uma ótima opção, mas não basta querer: primeiro entendemos o contexto para evitar improviso no aeroporto",
-    cta: "Ver se serve para minha rota",
+    cta: "Quero minha análise grátis",
     cards: [
       { title: "Tutor e pet no mesmo roteiro", copy: "A família segue no voo e a operação do pet precisa conversar com esse itinerário." },
       { title: "Caixa validada antes da reserva", copy: "Medidas, ventilação e padrão aceito pela companhia entram na decisão." },

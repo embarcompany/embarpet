@@ -63,7 +63,7 @@ export function HeroPlannerSection({
             <button className="ep-us-planner__route-swap" type="button" onClick={onToggleRoute} aria-label={hero.swapRoute} title={hero.swapRoute} aria-pressed={routeInverted}><ArrowLeftRight size={16} aria-hidden="true" /></button>
           </div>
           <fieldset className={periodMissing ? "ep-us-planner__field is-invalid" : "ep-us-planner__field"} aria-describedby={periodMissing ? periodErrorId : undefined}><legend><span><CalendarDays size={16} aria-hidden="true" /></span>{hero.periodLegend}</legend><div className="ep-us-choice-row" ref={periodRowRef}>{travelPeriodValues.map((item) => <button type="button" key={item} className={period === item ? "is-selected" : ""} aria-pressed={period === item} onClick={() => { setPeriodMissing(false); onPeriodChange(item); }}>{period === item ? <Check size={14} aria-hidden="true" /> : null}{hero.periods[item]}</button>)}</div>{periodMissing ? <p className="ep-us-planner__error" id={periodErrorId} role="alert">{hero.periodRequired}</p> : null}</fieldset>
-          <AnalysisButton size="lg" fullWidth onClick={start}>{ui.analysisCta}</AnalysisButton>
+          <AnalysisButton className="ep-ds-button--legacy" size="lg" fullWidth onClick={start}>{ui.analysisCta}</AnalysisButton>
           <p className="ep-us-planner__note">{hero.plannerNote}</p>
         </div>
       </div>

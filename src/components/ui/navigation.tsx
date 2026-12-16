@@ -26,6 +26,7 @@ import {
   type EpIcon,
 } from "../../design-system/embarpet-icons";
 import { cn } from "../../lib/utils";
+import { AnalysisButton } from "./buttons";
 import { contentLocale, languageOptions, localizePath, publishedLocales, useLocale, type ContentLocale } from "../../i18n/locale";
 
 const navCopy: Record<ContentLocale, { searchLanguage: string; noLanguage: string; openMenu: string; mainNav: string; breadcrumb: string; logoTitle: string }> = {
@@ -520,7 +521,7 @@ export function SiteHeader({
                                 <span className="ep-mega-menu__section-label">
                                   {item.label === text.navDestinations ? text.megaDestPromoLabel : text.megaModPromoLabel}
                                 </span>
-                                <div className="ep-mega-menu__promo-card">
+                                <div className="ep-mega-menu__promo-card ep-on-dark">
                                   <div className="ep-mega-menu__promo-top">
                                     {item.promoAction.imageSrc ? (
                                       <div className="ep-mega-menu__promo-media">
@@ -541,8 +542,10 @@ export function SiteHeader({
                                     <b>{item.promoAction.title}</b>
                                     <p>{item.promoAction.description}</p>
                                   </div>
-                                  <button
+                                  <AnalysisButton
                                     type="button"
+                                    size="sm"
+                                    fullWidth
                                     className="ep-mega-menu__promo-btn"
                                     onClick={() => {
                                       closeMenuImmediately();
@@ -550,7 +553,7 @@ export function SiteHeader({
                                     }}
                                   >
                                     {item.promoAction.buttonLabel}
-                                  </button>
+                                  </AnalysisButton>
                                 </div>
                               </div>
                             ) : null}
@@ -582,7 +585,7 @@ export function SiteHeader({
             </div>
 
             <a
-              className="ep-nav-cta"
+              className="ep-nav-cta ep-ds-button ep-ds-button--analysis ep-ds-button--sm"
               href={resolvedCta.href}
               onClick={(event) => {
                 if (onCtaClick || (resolvedCta.href === path("/analise") && isHome)) {
@@ -599,11 +602,11 @@ export function SiteHeader({
           {/* Mobile Right Controls: Language + Fast CTA + Burger Trigger */}
           <div className="ep-site-nav__mobile-controls">
             {showLanguage ? <LanguageSelector compact /> : null}
-            <button className="ep-nav-mobile-cta" type="button" onClick={openPrimaryCta}>
+            <button className="ep-nav-mobile-cta ep-ds-button ep-ds-button--analysis ep-ds-button--sm" type="button" onClick={openPrimaryCta}>
               <span>{mobileCtaLabel ?? resolvedCta.label}</span>
             </button>
             <button
-              className="ep-nav-mobile-toggle"
+              className="ep-nav-mobile-toggle ep-ds-icon-button"
               type="button"
               aria-label={mobileOpen ? text.close : nav.openMenu}
               aria-expanded={mobileOpen}
@@ -713,10 +716,9 @@ export function SiteHeader({
 
               {/* Bottom Actions in Drawer */}
               <div className="ep-mobile-menu__bottom">
-                <button type="button" className="ep-button ep-button--primary ep-mobile-menu__cta-btn" onClick={openPrimaryCta}>
-                  <span>{resolvedCta.label}</span>
-                  <ArrowRight size={16} />
-                </button>
+                <AnalysisButton type="button" size="sm" fullWidth className="ep-mobile-menu__cta-btn" onClick={openPrimaryCta}>
+                  {resolvedCta.label}
+                </AnalysisButton>
               </div>
             </div>
           </div>
