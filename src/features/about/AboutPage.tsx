@@ -285,7 +285,7 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
             </p>
 
             <div className="ep-about-centered-hero__actions">
-              <button type="button" className="ep-button ep-button--primary" onClick={() => openAnalysis()}>
+              <button type="button" className="ep-button ep-button--primary ep-button--analysis-cta" onClick={() => openAnalysis()}>
                 {content.hero.primaryCta}
               </button>
               <InternalLink href="#origem">{content.hero.secondaryCta}</InternalLink>
@@ -453,7 +453,7 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
             <CenteredMethodologyTimeline content={content.methodology} />
 
             <div className="ep-about-methodology-footer">
-              <button type="button" className="ep-button ep-button--primary" onClick={() => openAnalysis()}>
+              <button type="button" className="ep-button ep-button--primary ep-button--analysis-cta" onClick={() => openAnalysis()}>
                 {content.methodology.cta}
               </button>
             </div>

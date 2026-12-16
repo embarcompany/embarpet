@@ -28,8 +28,15 @@
 .ep-ds-button:focus-visible,.ep-ds-icon-button:focus-visible { outline:0; box-shadow:var(--ep-button-focus); }
 .ep-ds-button:disabled,.ep-ds-button[aria-disabled="true"] { cursor:not-allowed; opacity:.64; filter:saturate(.55); transform:none; }
 
-.ep-ds-button--analysis { border-color:rgba(0,67,74,.08); background:var(--ep-turq); color:var(--ep-teal); }
-.ep-ds-button--analysis:hover { border-color:rgba(0,67,74,.16); background:#38dce7; }
+/* CTA "Quero minha análise grátis" (Igor, 16/12/2026): petróleo sólido com texto branco, como o do
+   menu. O ciano sozinho no fundo claro ficava com 1,8:1 e sumia perto da bolha do chat e do vídeo.
+   Ciano só no passar o mouse e no foco. Em seção petróleo o botão fica ciano (inverso). */
+.ep-ds-button--analysis { border-color:var(--ep-teal); background:var(--ep-teal); color:var(--ep-paper); box-shadow:0 8px 20px -12px rgba(5,67,74,.55); transition:background .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease; }
+.ep-ds-button--analysis:hover,.ep-ds-button--analysis:focus-visible { border-color:var(--ep-turq); background:var(--ep-turq); color:var(--ep-teal); }
+.ep-ds-button--analysis:focus-visible { box-shadow:0 0 0 3px var(--ep-paper),0 0 0 5px var(--ep-teal); }
+:is(.ep-home-final,.ep-on-dark) .ep-ds-button--analysis { border-color:var(--ep-turq); background:var(--ep-turq); color:var(--ep-teal); box-shadow:none; }
+:is(.ep-home-final,.ep-on-dark) .ep-ds-button--analysis:hover,:is(.ep-home-final,.ep-on-dark) .ep-ds-button--analysis:focus-visible { border-color:var(--ep-paper); background:var(--ep-paper); color:var(--ep-teal); }
+:is(.ep-home-final,.ep-on-dark) .ep-ds-button--analysis:focus-visible { box-shadow:0 0 0 3px var(--ep-teal),0 0 0 5px var(--ep-turq); }
 .ep-ds-button--analysis > span { transition:opacity .18s ease; }
 .ep-ds-button--analysis.is-flying > span { opacity:.22; }
 .ep-ds-button__plane { position:absolute; z-index:2; top:50%; right:.72em; width:1.55em; height:auto; object-fit:contain; opacity:0; pointer-events:none; transform:translateY(-50%); transition:opacity .2s ease; }
@@ -78,3 +85,7 @@
 @media (max-width:600px) {
   .ep-ds-button--mobile-full { width:100%; }
 }
+
+/* Mesmo CTA de análise na página Sobre (botão do sistema antigo): petróleo, ciano só no hover/foco. */
+.ep-button.ep-button--analysis-cta { border-color:var(--ep-teal); background:var(--ep-teal); color:var(--ep-paper); box-shadow:0 8px 20px -12px rgba(5,67,74,.55); }
+.ep-button.ep-button--analysis-cta:hover,.ep-button.ep-button--analysis-cta:focus-visible { border-color:var(--ep-turq); background:var(--ep-turq); color:var(--ep-teal); }
