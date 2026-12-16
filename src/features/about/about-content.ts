@@ -158,7 +158,7 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
     origin: {
       photoAlt: "Thamires Felix, Daiane Sarmento e cão no estúdio de TV na fundação da Embarpet",
       eyebrow: "A fundação",
-      title: { lead: "Onde o amor aos animais encontrou a ", em: "coragem de transformar a aviação" },
+      title: { lead: "Onde o amor aos animais ganhou ", em: "coragem de transformar a aviação" },
       leadBefore: "Fundada por ",
       leadStrong: "Daiane Sarmento e Thamires Felix",
       leadAfter: ", a Embarpet nasceu para tirar o medo das viagens internacionais com pets, com rigor veterinário e cuidado humano",
@@ -168,8 +168,8 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
     },
     pillars: {
       eyebrow: "Identidade e princípios",
-      title: { lead: "O que guia cada decisão na ", em: "Embarpet" },
-      intro: "Nossos valores não são apenas palavras em uma parede. São as diretrizes inegociáveis que garantem o bem-estar do seu pet do primeiro contato ao desembarque",
+      title: { lead: "O que guia cada decisão da equipe ", em: "Embarpet" },
+      intro: "Nossos valores não são apenas palavras em uma parede: são as diretrizes inegociáveis que garantem o bem-estar do seu pet do primeiro contato ao desembarque",
       purpose: {
         label: "Propósito inegociável",
         title: "Manter famílias unidas em qualquer lugar do mundo",
@@ -211,7 +211,7 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
     },
     authority: {
       eyebrow: "Base operacional",
-      title: { lead: "Estrutura própria e ", em: "base em Guarulhos" },
+      title: { lead: "Estrutura própria e ", em: "base em Guarulhos, perto do aeroporto" },
       leadBefore: "A Embarpet é do ",
       leadStrong: "Grupo Embarcompany",
       leadAfter: " e tem sede em Guarulhos, a minutos do aeroporto, para acompanhar de perto o MAPA e a vistoria do pet",
@@ -269,7 +269,7 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
     pillars: {
       eyebrow: "Identity and principles",
       title: { lead: "What guides every decision at ", em: "Embarpet" },
-      intro: "Our values are more than words on a wall. They are the firm commitments that protect your pet’s well-being from the first conversation to arrival",
+      intro: "Our values are more than words on a wall: they are the firm commitments that protect your pet’s well-being from the first conversation to arrival",
       purpose: {
         label: "Our purpose",
         title: "Keeping families together, wherever they go",
@@ -369,7 +369,7 @@ export const aboutContent: Record<ContentLocale, AboutContent> = {
     pillars: {
       eyebrow: "Identidad y principios",
       title: { lead: "Lo que guía cada decisión en ", em: "Embarpet" },
-      intro: "Nuestros valores no son solo palabras en una pared. Son los compromisos innegociables que protegen el bienestar de tu mascota desde el primer contacto hasta la llegada",
+      intro: "Nuestros valores no son solo palabras en una pared: son los compromisos innegociables que protegen el bienestar de tu mascota desde el primer contacto hasta la llegada",
       purpose: {
         label: "Nuestro propósito",
         title: "Mantener a las familias unidas en cualquier lugar del mundo",

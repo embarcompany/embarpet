@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Embarpet — Quem Somos / Nossa História (/sobre)
+   Embarpet: Quem Somos / Nossa História (/sobre)
    Design System Tokens, Layout & Senior Editorial Hierarchy
    ========================================================================== */
 
@@ -946,4 +946,134 @@
   .ep-about-hero-proof strong { font-size: 15px; white-space: nowrap; }
   .ep-about-hero-proof small { font-size: 12px; }
   .ep-about-centered-hero__photo { aspect-ratio: 16 / 10; }
+}
+
+/* ==========================================================================
+   Seções mais baixas (pedido do Igor, 16/12/2026): cada bloco cabe em cerca de uma tela.
+   Respiro fixo entre seções: 115px no computador, 64px no celular.
+   Fotos dos painéis viram recorte com 4 cantos arredondados, sem ditar a altura do bloco.
+   ========================================================================== */
+.ep-about-main { --ep-about-gap: clamp(64px, 8vw, 115px); }
+
+.ep-about-centered-hero { padding-bottom: clamp(36px, 4vw, 56px); }
+.ep-about-centered-hero__photo { max-height: 480px; }
+
+.ep-about-main > .ep-about-split-origin,
+.ep-about-main > .ep-about-methodology-section,
+.ep-about-main > .ep-about-split-authority,
+.ep-about-main > .ep-about-cases-section {
+  margin-top: var(--ep-about-gap);
+  padding-block: 0;
+}
+.ep-about-main > .ep-about-pillars-section { margin: var(--ep-about-gap) auto 0 !important; }
+/* O bloco final já traz respiro próprio acima do cartão; não soma outro. */
+.ep-about-main > .ep-home-final { margin-top: 0; }
+
+/* A fundação e a base: cartão com a foto recortada ao lado do texto */
+.ep-about-split-origin__grid,
+.ep-about-split-authority__grid {
+  min-height: 0;
+  gap: 0;
+  padding: 12px;
+  box-sizing: border-box;
+  background: var(--ep-teal-soft);
+}
+.ep-about-split-origin__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.ep-about-split-origin__visual,
+.ep-about-split-authority__visual { min-height: 0; }
+.ep-about-split-origin__photo-frame,
+.ep-about-split-authority__photo-frame {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+}
+.ep-about-split-origin__content-wrap {
+  padding: clamp(32px, 4vw, 56px) clamp(24px, 4.5vw, 64px);
+  background: transparent;
+}
+.ep-about-split-origin__content { max-width: 640px; }
+.ep-about-split-origin__title { margin: 0 0 14px; }
+.ep-about-split-origin__text-body { gap: 12px; margin-top: 0; }
+.ep-about-split-origin__lead { margin: 0; }
+.ep-about-split-origin__text em { display: block; margin-top: 6px; }
+
+.ep-about-split-authority__col-left { background: transparent; }
+.ep-about-split-authority__text-half {
+  flex: 0 0 auto;
+  padding: clamp(28px, 3.5vw, 48px) clamp(24px, 4.5vw, 64px) clamp(24px, 3vw, 36px);
+}
+.ep-about-split-authority__title { margin: 0 0 14px; }
+.ep-about-split-authority__map-half {
+  flex: 1 1 auto;
+  min-height: 260px;
+  margin: 0 12px 0 0;
+  width: auto;
+  border-radius: 12px;
+}
+
+/* Pilares: menos respiro interno */
+.ep-about-pillars-section { padding-block: clamp(44px, 5vw, 72px); }
+.ep-about-pillars-section > .ep-container { padding-inline: 0; }
+.ep-about-pillars-header { margin-bottom: clamp(28px, 3vw, 40px); }
+.ep-about-pillar-card { padding: 22px 22px 24px; }
+.ep-about-pillar-card__icon { width: 40px; height: 40px; margin-bottom: 12px; }
+
+/* Metodologia: no computador, os cartões se encaixam em zigue-zague, cada um meio passo abaixo do anterior */
+.ep-about-methodology-header { margin-bottom: clamp(28px, 3vw, 40px); }
+.ep-about-centered-timeline { margin-bottom: 32px; }
+.ep-about-methodology-footer { margin-top: 0; }
+
+@media (min-width: 769px) {
+  .ep-about-methodology-container { max-width: none; }
+  .ep-about-centered-timeline__steps {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 88px;
+    row-gap: 12px;
+  }
+  .ep-about-timeline-item {
+    display: block;
+    grid-row: var(--ep-step-row) / span 2;
+  }
+  .ep-about-timeline-item.is-left { grid-column: 1; }
+  .ep-about-timeline-item.is-right { grid-column: 2; }
+  .ep-about-timeline-item__card { width: 100%; box-sizing: border-box; padding: 16px 22px; }
+  .ep-about-timeline-item__center { top: 18px; transform: none; }
+  .ep-about-timeline-item.is-left .ep-about-timeline-item__center { left: auto; right: -66px; }
+  .ep-about-timeline-item.is-right .ep-about-timeline-item__center { left: -66px; }
+  .ep-about-timeline-item__copy { margin-top: 6px; }
+}
+
+@media (max-width: 991px) {
+  .ep-about-split-origin__grid,
+  .ep-about-split-authority__grid { grid-template-columns: minmax(0, 1fr); }
+  .ep-about-split-origin__visual,
+  .ep-about-split-authority__visual { height: clamp(200px, 34vw, 320px); }
+  .ep-about-split-origin__content-wrap { padding: 24px 12px 16px; }
+  .ep-about-split-authority__text-half { padding: 24px 12px 20px; }
+  .ep-about-split-authority__map-half { margin: 0; min-height: 220px; height: clamp(220px, 34vw, 300px); }
+}
+
+@media (max-width: 640px) {
+  .ep-about-pillars-section { padding: 32px 16px; box-sizing: border-box; }
+  .ep-about-pillars-header { margin-bottom: 20px; }
+  .ep-about-pillar-card { padding: 16px; }
+  .ep-about-centered-hero { padding-bottom: 28px; }
+}
+@media (max-width: 640px) {
+  .ep-about-main .ep-about-pillars-section > .ep-container { width: 100% !important; }
+  .ep-about-centered-hero__photo { aspect-ratio: 16 / 9; max-height: 210px; }
+}
+
+/* Valores: nome e frase correm na mesma linha, sem a coluna estreita que esticava o cartão */
+.ep-about-pillar-values-list li { display: block; position: relative; padding-left: 22px; }
+.ep-about-pillar-values-list svg { position: absolute; left: 0; top: 3px; margin-top: 0; }
+
+@media (max-width: 768px) {
+  .ep-about-centered-timeline__spine { left: 15px; }
+  .ep-about-timeline-item__center { left: 15px; }
+  .ep-about-timeline-item__node { width: 30px; height: 30px; }
+  .ep-about-timeline-item__card { width: calc(100% - 40px); margin-left: 40px; }
+  .ep-about-timeline-item__card-icon { width: 26px; height: 26px; border-radius: 8px; }
+  .ep-about-timeline-item__card-icon svg { width: 15px; height: 15px; }
 }

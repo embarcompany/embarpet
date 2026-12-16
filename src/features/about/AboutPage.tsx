@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   Award,
   CheckCircle2,
@@ -198,6 +198,7 @@ function CenteredMethodologyTimeline({ content }: { content: AboutContent["metho
             <div
               key={step.number}
               ref={(el) => { stepRefs.current[idx] = el; }}
+              style={{ "--ep-step-row": idx + 1 } as CSSProperties}
               className={`ep-about-timeline-item ${isEven ? "is-left" : "is-right"} ${isPassed ? "is-passed" : ""} ${isCurrent ? "is-active" : ""}`}
             >
               {/* Central Node Badge with Number */}
