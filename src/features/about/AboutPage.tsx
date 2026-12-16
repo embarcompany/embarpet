@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowRight,
   Award,
   CheckCircle2,
   Clock,
@@ -287,7 +286,7 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
 
             <div className="ep-about-centered-hero__actions">
               <button type="button" className="ep-button ep-button--primary" onClick={() => openAnalysis()}>
-                {content.hero.primaryCta} <ArrowRight size={16} aria-hidden="true" />
+                {content.hero.primaryCta}
               </button>
               <InternalLink href="#origem">{content.hero.secondaryCta}</InternalLink>
             </div>
@@ -455,7 +454,7 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
 
             <div className="ep-about-methodology-footer">
               <button type="button" className="ep-button ep-button--primary" onClick={() => openAnalysis()}>
-                {content.methodology.cta} <ArrowRight size={16} aria-hidden="true" />
+                {content.methodology.cta}
               </button>
             </div>
           </div>

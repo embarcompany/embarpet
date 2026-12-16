@@ -59,7 +59,7 @@ export function CircleIconButton({ icon: Icon, label, className, size = "md", ..
 }
 
 /* Chamada discreta dentro das respostas do FAQ (pedido do Igor, 14/12/2026): texto simples,
-   só uma palavra em cor de destaque e uma seta. */
+   só uma palavra em cor de destaque. Sem seta nem ícone: botão de análise nunca leva seta (Igor, 16/12/2026). */
 const faqHighlightWords = ["grátis", "gratis", "free", "無料"];
 export function FaqAnalysisLink({ label, onClick }: { label: string; onClick: () => void }) {
   const word = faqHighlightWords.find((candidate) => label.includes(candidate));
@@ -69,7 +69,6 @@ export function FaqAnalysisLink({ label, onClick }: { label: string; onClick: ()
       <span>
         {at < 0 ? label : <>{label.slice(0, at)}<em>{word}</em>{label.slice(at + (word?.length ?? 0))}</>}
       </span>
-      <ArrowRight size={15} aria-hidden="true" />
     </button>
   );
 }
