@@ -16,7 +16,6 @@ import {
   Dog,
   MapPin,
   Loader2,
-  MessageCircle,
   Minus,
   Plane,
   PlaneTakeoff,
@@ -1360,12 +1359,6 @@ export function DiagnosticFlow({
               value={website}
               onChange={(event) => setWebsite(event.target.value)}
             />
-            <p className="ep-lead-next">
-              <MessageCircle size={17} aria-hidden="true" />
-              <span>
-                <b>Uma pessoa da equipe chama você no WhatsApp</b>, no horário comercial, com a leitura da sua rota. Sem propaganda.
-              </span>
-            </p>
             <p className="ep-lead-consent">
               <LeadConsentText />
             </p>
