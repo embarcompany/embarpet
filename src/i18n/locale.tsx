@@ -4,6 +4,8 @@ import { setPageMetadata } from "../lib/seo";
 
 export const locales = ["pt-BR", "pt-PT", "en", "es", "ja", "fr", "it", "de", "nl", "zh", "ko", "ar", "ru"] as const;
 export type Locale = typeof locales[number];
+/** Idiomas que têm páginas publicadas; o seletor só mostra estes (os outros davam página não encontrada). */
+export const publishedLocales: readonly Locale[] = ["pt-BR", "en", "es", "ja"];
 
 export const languageOptions: Array<{ code: Locale; label: string; shortLabel: string; flagSrc: string }> = [
   { code: "pt-BR", label: "Português (Brasil)", shortLabel: "PT", flagSrc: countryFlagSvg("BR") },

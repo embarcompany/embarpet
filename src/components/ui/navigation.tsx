@@ -26,7 +26,7 @@ import {
   type EpIcon,
 } from "../../design-system/embarpet-icons";
 import { cn } from "../../lib/utils";
-import { contentLocale, languageOptions, localizePath, useLocale, type ContentLocale } from "../../i18n/locale";
+import { contentLocale, languageOptions, localizePath, publishedLocales, useLocale, type ContentLocale } from "../../i18n/locale";
 
 const navCopy: Record<ContentLocale, { searchLanguage: string; noLanguage: string; openMenu: string; mainNav: string; breadcrumb: string; logoTitle: string }> = {
   "pt-BR": { searchLanguage: "Buscar idioma", noLanguage: "Nenhum idioma encontrado.", openMenu: "Abrir menu", mainNav: "Navegação principal", breadcrumb: "Você está em", logoTitle: "Embarpet — Transporte Aéreo Internacional de Pets" },
@@ -46,6 +46,8 @@ export type NavigationLink = {
   badges?: string[];
   highlight?: boolean;
   colSpan?: number;
+  /** "analysis": em vez de navegar, abre a análise (ex.: "Outros destinos", rota fora da lista). */
+  action?: "analysis";
 };
 
 export type NavigationItem = NavigationLink & {
@@ -81,7 +83,7 @@ export function LanguageSelector({ compact = false }: { compact?: boolean }) {
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const current = languageOptions.find((option) => option.code === locale) ?? languageOptions[0];
   const normalize = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase();
-  const filteredOptions = languageOptions.filter((option) =>
+  const filteredOptions = languageOptions.filter((option) => publishedLocales.includes(option.code)).filter((option) =>
     normalize(`${option.label} ${option.shortLabel} ${option.code}`).includes(normalize(query.trim()))
   );
   const cancelScheduledClose = () => {
@@ -257,7 +259,8 @@ export function SiteHeader({
           { label: text.destParaguayLabel, href: path("/destinos/paraguai"), description: text.destParaguayDesc, flagSrc: countryFlagSvg("PY") },
           {
             label: text.destOtherLabel,
-            href: path("/destinos/estados-unidos"),
+            href: "#planejar",
+            action: "analysis",
             description: text.destOtherDesc,
             badge: text.destOtherBadge,
             icon: Globe2,
@@ -472,7 +475,10 @@ export function SiteHeader({
                                         isColSpan2 && "ep-mega-menu__item--span-2",
                                         isFullWidth && "ep-mega-menu__item--span-all"
                                       )}
-                                      onClick={closeMenuImmediately}
+                                      onClick={(event) => {
+                                        closeMenuImmediately();
+                                        if (child.action === "analysis") { event.preventDefault(); openPrimaryCta(); }
+                                      }}
                                     >
                                       <span className={cn("ep-mega-menu__icon", isLuxury && "ep-mega-menu__icon--luxury")}>
                                         {child.flagSrc ? (
@@ -663,7 +669,10 @@ export function SiteHeader({
                                 key={child.label}
                                 href={child.href}
                                 className={cn("ep-mobile-menu__child-link", isLuxury && "ep-mobile-menu__child-link--luxury")}
-                                onClick={() => setMobileOpen(false)}
+                                onClick={(event) => {
+                                  setMobileOpen(false);
+                                  if (child.action === "analysis") { event.preventDefault(); openPrimaryCta(); }
+                                }}
                               >
                                 <span className={cn("ep-mobile-menu__child-icon", isLuxury && "ep-mobile-menu__child-icon--luxury")}>
                                   {child.flagSrc ? (
