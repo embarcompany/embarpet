@@ -11,6 +11,7 @@ import {
   Cat,
   Check,
   ChevronDown,
+  CircleAlert,
   CircleHelp,
   Dog,
   MapPin,
@@ -49,7 +50,7 @@ function withBrazilCounterpart(route: RouteData): RouteData {
   if (route.originCode && route.originCode !== "BR" && !route.destination) return { ...route, destination: "Brasil", destinationCode: "BR" };
   return route;
 }
-type PetKind = "Cachorro" | "Gato" | "Hamster" | "Exótico" | "Outro";
+type PetKind = "Cachorro" | "Gato" | "Roedor" | "Exótico" | "Outro";
 type PetDetail = {
   kind: PetKind;
   name?: string;
@@ -118,7 +119,7 @@ const dialFromOrigin = (origin: string) =>
 const petKinds: { label: PetKind; icon: EpIcon }[] = [
   { label: "Cachorro", icon: Dog },
   { label: "Gato", icon: Cat },
-  { label: "Hamster", icon: Rabbit },
+  { label: "Roedor", icon: Rabbit },
   { label: "Exótico", icon: Bird },
 ];
 
@@ -135,7 +136,7 @@ const isBrachycephalic = (breed: string) =>
 const breedPlaceholder: Partial<Record<PetKind, string>> = {
   Cachorro: "Ex.: Shih-tzu, Golden",
   Gato: "Ex.: Persa, Siamês",
-  Hamster: "Ex.: Sírio, Anão Russo",
+  Roedor: "Ex.: Hamster, Porquinho-da-índia",
 };
 
 // Valores que chegam de outros CTAs (e opções antigas) viram uma das quatro opções.
@@ -268,6 +269,11 @@ export function DiagnosticFlow({
     }
   }, [step, direction, firstKind, hasMultiplePets, petCounts, otherPets, route, pets, contact, phoneCountry, hasSpecificDate]);
   const hasTrackedStart = useRef(false);
+  // Prazo curto: com a altura fixa, o aviso pode ficar abaixo da dobra; rola até ele.
+  const urgentNoteRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (route.period === URGENT_PERIOD) urgentNoteRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+  }, [route.period]);
   const otherPetCount = petCounts.Outro ?? 0;
   const totalOtherPets = hasMultiplePets
     ? otherPetCount
@@ -455,6 +461,11 @@ export function DiagnosticFlow({
     setActivePetDetail(0);
   };
   const advancePets = () => {
+    if (!hasMultiplePets && firstKind === "Outro") {
+      createPetsFromKinds();
+      go(routeFirst ? 3 : 2);
+      return;
+    }
     if (totalOtherPets > 0) {
       beginOtherSpeciesStep();
       return;
@@ -669,6 +680,10 @@ export function DiagnosticFlow({
               </div>
             ))}
           </div>
+          <p className="ep-direction-note">
+            <CircleAlert size={15} aria-hidden="true" />
+            <span>A Embarpet faz só viagens internacionais, saindo do Brasil ou chegando ao Brasil. Não atendemos trechos dentro do país.</span>
+          </p>
         </div>
       )}
       {step === 1 && !isChoosingOtherSpecies && (
@@ -742,7 +757,7 @@ export function DiagnosticFlow({
           </div>
           <div
             className={
-              hasMultiplePets && otherPetCount > 0
+              (hasMultiplePets ? otherPetCount > 0 : firstKind === "Outro")
                 ? "ep-other-pet is-selected"
                 : "ep-other-pet"
             }
@@ -759,6 +774,20 @@ export function DiagnosticFlow({
                 <span>Outro</span>
               </button>
             </div>
+            {/* Um pet só: o nome do animal vai aqui mesmo, sem uma tela a mais. */}
+            {!hasMultiplePets && firstKind === "Outro" ? (
+              <label className="ep-other-pet__species">
+                <span className="sr-only">Qual é o animal?</span>
+                <input
+                  value={otherPets[0] ?? ""}
+                  onChange={(event) => setOtherPets([event.target.value])}
+                  maxLength={50}
+                  placeholder="Qual animal? Ex.: coelho, ave"
+                  autoFocus
+                  required
+                />
+              </label>
+            ) : null}
             {hasMultiplePets ? (
               <div className="ep-pet-choice__quantity">
                 <button
@@ -798,9 +827,9 @@ export function DiagnosticFlow({
             disabled={
               hasMultiplePets
                 ? Object.values(petCounts).every((count) => !count)
-                : !firstKind
+                : !firstKind || (firstKind === "Outro" && !otherPets[0]?.trim())
             }
-            message={hasMultiplePets ? "Indique quantos pets de cada tipo vão viajar." : "Escolha quem vai viajar."}
+            message={hasMultiplePets ? "Indique quantos pets de cada tipo vão viajar." : firstKind === "Outro" ? "Conte qual é o animal que vai viajar." : "Escolha quem vai viajar."}
           />
         </div>
       )}
@@ -989,8 +1018,9 @@ export function DiagnosticFlow({
             </div>
           </div>
           {route.period === URGENT_PERIOD ? (
-            <p className="ep-flow-context-note" role="status">
-              Prazo curto: vale concluir agora. Algumas exigências levam semanas, e a equipe precisa ver a sua rota logo.
+            <p ref={urgentNoteRef} className="ep-flow-context-note ep-flow-context-note--risk" role="status">
+              <AlertTriangle size={17} aria-hidden="true" />
+              <span><b>Prazo curto: vale concluir agora.</b> Algumas exigências levam semanas, e a equipe precisa ver a sua rota logo.</span>
             </p>
           ) : null}
           <FlowActions
@@ -1040,21 +1070,38 @@ export function DiagnosticFlow({
                     </span>
                   </div>
                   <div className="ep-pet-detail__fields">
-                    <label className={pet.breed === "Sem raça definida" ? "is-undefined" : ""}>
-                      <span>
-                        Raça ou espécie <RequiredMark />
-                      </span>
+                    {/* "Sem raça definida" colado no campo de raça (pedido do Igor, 16/12/2026). */}
+                    <div className="ep-pet-detail__breed">
+                      <label className={pet.breed === "Sem raça definida" ? "is-undefined" : ""}>
+                        <span>
+                          Raça ou espécie <RequiredMark />
+                        </span>
+                        <input
+                          value={pet.breed}
+                          onChange={(event) =>
+                            changePet(index, "breed", event.target.value)
+                          }
+                          maxLength={60}
+                          placeholder={breedPlaceholder[pet.kind] ?? "Ex.: Calopsita, Coelho"}
+                          disabled={pet.breed === "Sem raça definida"}
+                          required
+                        />
+                      </label>
+                    <label className="ep-pet-detail__undefined">
                       <input
-                        value={pet.breed}
+                        type="checkbox"
+                        checked={pet.breed === "Sem raça definida"}
                         onChange={(event) =>
-                          changePet(index, "breed", event.target.value)
+                          changePet(
+                            index,
+                            "breed",
+                            event.target.checked ? "Sem raça definida" : "",
+                          )
                         }
-                        maxLength={60}
-                        placeholder={breedPlaceholder[pet.kind] ?? "Ex.: Calopsita, Coelho"}
-                        disabled={pet.breed === "Sem raça definida"}
-                        required
                       />
+                      <span>Sem raça definida</span>
                     </label>
+                    </div>
                     <label>
                       <span>
                         Peso aproximado (kg) <RequiredMark />
@@ -1076,20 +1123,6 @@ export function DiagnosticFlow({
                       <small id={`pet-weight-hint-${index}`}>Use quilogramas, com vírgula se necessário.</small>
                     </label>
                   </div>
-                  <label className="ep-pet-detail__undefined">
-                    <input
-                      type="checkbox"
-                      checked={pet.breed === "Sem raça definida"}
-                      onChange={(event) =>
-                        changePet(
-                          index,
-                          "breed",
-                          event.target.checked ? "Sem raça definida" : "",
-                        )
-                      }
-                    />
-                    <span>Sem raça definida</span>
-                  </label>
                   {/* Abaixo dos campos, para não deslocar o peso enquanto a pessoa digita a raça. */}
                   {isBrachycephalic(pet.breed) ? (
                     <p className="ep-flow-context-note" role="status">

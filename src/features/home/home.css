@@ -2355,10 +2355,8 @@ main.ep-home-main p { text-wrap:pretty; }
 .ep-analysis-modal__content .ep-flow-title { text-wrap:balance; }
 /* Um país só (o Brasil já está no lugar): o campo ocupa a linha toda. */
 .ep-analysis-modal__content .ep-route-inline--airport:has(> .ep-airport-field:only-child) { grid-template-columns:1fr; column-gap:0; }
-@media (min-width:701px) {
-  /* Prazos em linhas cheias, um toque cada, como as respostas da primeira tela. */
-  .ep-analysis-modal__content .ep-period-pills { grid-template-columns:1fr; }
-}
+/* Prazos em grade 2x2: cabe sem rolagem (pedido do Igor, 16/12/2026). */
+.ep-analysis-modal__content .ep-period-pills { grid-template-columns:repeat(2,minmax(0,1fr)); }
 /* Coluna estreita: raça e peso alinhados pelo topo, mesmo com a dica do peso em duas linhas. */
 .ep-analysis-modal__content .ep-pet-detail__fields { align-items:start; }
 @media (min-width:701px) {
@@ -2366,3 +2364,88 @@ main.ep-home-main p { text-wrap:pretty; }
   .ep-analysis-modal__content { max-height:calc(100dvh - var(--ep-analysis-modal-gutter) - var(--ep-analysis-modal-gutter)); }
   .ep-analysis-modal__content .ep-diagnostic-flow { height:auto; }
 }
+
+/* Ajustes do Igor, 16/12/2026 ----------------------------------------- */
+/* 1. Altura fixa: o pop-up não cresce nem encolhe entre as etapas; o que passar rola por dentro. */
+@media (min-width:701px) {
+  .ep-analysis-modal__panel { height:min(700px,calc(100dvh - var(--ep-analysis-modal-gutter) - var(--ep-analysis-modal-gutter))); }
+  .ep-analysis-modal__content { height:100%; max-height:none; place-items:stretch; align-content:start; overflow-y:auto; }
+}
+/* 2. Sair ou vir para o Brasil lado a lado, e o aviso de que não há trecho nacional logo abaixo. */
+.ep-analysis-modal__content .ep-direction-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.ep-analysis-modal__content .ep-direction-grid .ep-pet-choice { border-radius:16px; }
+.ep-analysis-modal__content .ep-direction-grid .ep-pet-choice > button { flex-direction:column; justify-content:center; align-items:flex-start; min-height:132px; gap:12px; padding:16px!important; }
+.ep-direction-note { display:flex; align-items:flex-start; gap:8px; margin:14px 0 0; color:var(--ep-muted); font-size:13px; line-height:1.45; }
+.ep-direction-note svg { flex:none; margin-top:2px; }
+@media (max-width:380px) { .ep-analysis-modal__content .ep-direction-grid .ep-pet-choice > button { min-height:124px; padding:14px!important; } }
+/* 3. Prazo curto é risco: vermelho, com ícone de atenção. */
+.ep-flow-context-note--risk { display:flex; align-items:flex-start; gap:10px; border-color:rgba(180,51,51,.28); background:#fdf1f1; color:#7a2323; }
+.ep-flow-context-note--risk svg { flex:none; margin-top:1px; color:var(--ep-danger); }
+.ep-flow-context-note--risk b { color:var(--ep-danger); }
+/* 4. "Outro": estado ativo, hover e o campo do animal dentro da própria linha. */
+.ep-analysis-modal__content .ep-other-pet { display:grid; gap:10px; cursor:pointer; transition:border-color .16s, background-color .16s; }
+.ep-analysis-modal__content .ep-other-pet:hover { border-color:rgba(0,157,172,.42); background:rgba(0,209,226,.05); }
+.ep-analysis-modal__content .ep-other-pet.is-selected { border-color:var(--ep-ink); background:rgba(0,209,226,.08); }
+.ep-analysis-modal__content .ep-other-pet__heading > button { width:100%; }
+.ep-other-pet__species input { width:100%; min-height:46px; padding:0 12px; border:1px solid var(--ep-line); border-radius:10px; background:var(--ep-paper); color:var(--ep-ink); font:inherit; font-size:var(--ep-modal-control-size,14px); }
+.ep-other-pet__species input:focus { outline:2px solid var(--ep-turq,#00d1e2); outline-offset:1px; border-color:transparent; }
+.ep-other-pet__species input[aria-invalid="true"] { border-color:var(--ep-danger); }
+/* 5. "Sem raça definida" colado no campo de raça. */
+.ep-pet-detail__breed { display:grid; gap:8px; align-content:start; }
+.ep-pet-detail__breed > label:first-child { display:grid; gap:6px; }
+.ep-pet-detail__breed > label:first-child > span { color:var(--ep-teal); font-size:var(--ep-modal-label-size,12px); font-weight:700; }
+.ep-pet-detail__breed > label.is-undefined input:disabled { border-color:rgba(0,157,172,.14); background:#f0f7f6; color:#739194; text-decoration:line-through; }
+.ep-pet-detail__fields .ep-pet-detail__undefined input { width:17px; height:17px; min-width:17px; min-height:17px; padding:0; border-radius:4px; }
+/* Aviso "Continuando sua análise" ganha a própria linha (antes ficava numa linha de altura zero, por cima do título). */
+.ep-analysis-modal__content .ep-diagnostic-flow:has(> .ep-flow-resume) { grid-template-rows:auto auto minmax(0,1fr); }
+/* Nenhuma etapa com rolagem (pedido do Igor, 16/12/2026). */
+@media (min-width:701px) {
+  .ep-analysis-modal__panel { height:min(740px,calc(100dvh - var(--ep-analysis-modal-gutter) - var(--ep-analysis-modal-gutter))); }
+  .ep-analysis-modal__content { padding:32px 34px 22px; }
+}
+/* Na etapa do país, o resumo da rota repetiria o que a pessoa está preenchendo logo abaixo. */
+.ep-analysis-modal__content .ep-diagnostic-flow--step-2 .ep-flow-journey-header .ep-flow-route-preview { display:none; }
+/* "Continuando sua análise" mais baixo, para não roubar altura da etapa. */
+.ep-analysis-modal__content .ep-flow-resume { min-height:0; padding:6px 12px; font-size:12px; }
+/* Nada encolhe escondido: cada bloco fica no tamanho dele (a medição de rolagem fica honesta). */
+.ep-analysis-modal__content .ep-flow-card > * { flex-shrink:0; }
+.ep-analysis-modal__content .ep-other-pet { height:auto; min-height:48px; }
+@media (min-width:701px) {
+  .ep-analysis-modal { --ep-modal-pet-height:96px; }
+  .ep-analysis-modal__content .ep-pet-choice-grid { margin-top:14px; }
+}
+@media (min-width:701px) {
+  .ep-analysis-modal { --ep-modal-pet-height:84px; }
+  .ep-analysis-modal__content .ep-pet-choice > button { min-height:84px; gap:6px; }
+  .ep-analysis-modal__content .ep-pet-choice__icon { width:40px; height:40px; }
+  .ep-other-pet__species input { min-height:42px; }
+}
+.ep-analysis-modal__content .ep-other-pet { gap:8px; padding-block:8px; }
+.ep-analysis-modal__content .ep-diagnostic-flow { gap:10px; }
+/* Com "Outro" escolhido, quem falta é o nome do animal, não um tipo de pet: sem contorno vermelho na grade. */
+.ep-analysis-modal__content .ep-flow-card:has(.ep-other-pet.is-selected) .ep-pet-choice-grid { outline:none; }
+.ep-analysis-modal__content .ep-other-pet__species input[aria-invalid="true"] { border-color:var(--ep-danger); outline-color:var(--ep-danger); }
+/* Enquanto o aviso de erro aparece, o link de "mais de um pet" cede o lugar (sem rolagem). */
+.ep-analysis-modal__content .ep-flow-card:has(.ep-flow-validation) .ep-multi-pet-trigger { display:none; }
+.ep-analysis-modal__content .ep-pet-detail__fields .ep-pet-detail__undefined input { width:17px; height:17px; min-width:17px; min-height:17px; padding:0; border-radius:4px; }
+/* Altura fixa: o cartão ocupa a altura toda e os botões ficam sempre no mesmo lugar, no rodapé. */
+@media (min-width:701px) {
+  .ep-analysis-modal__content .ep-flow-card { display:flex; flex-direction:column; height:100%; }
+  .ep-analysis-modal__content .ep-flow-card > .ep-flow-actions { margin-top:auto; }
+}
+.ep-analysis-modal__content .ep-pet-detail__fields .ep-pet-detail__undefined input { min-height:17px!important; }
+@media (min-width:701px) { .ep-analysis-modal__content .ep-diagnostic-flow { height:100%; } }
+@media (min-width:701px) { .ep-analysis-modal__content { grid-template-rows:minmax(0,1fr); align-content:stretch; } }
+/* Contato é a etapa mais alta: o resumo da rota sai para tudo caber sem rolagem (rota já confirmada nas etapas anteriores). */
+.ep-analysis-modal__content .ep-diagnostic-flow--step-4 .ep-flow-journey-header .ep-flow-route-preview { display:none; }
+/* Com aviso de erro no contato, a dica do DDI cede o lugar ao aviso (sem rolagem). */
+.ep-analysis-modal__content .ep-flow-card:has(.ep-flow-validation) .ep-phone-hint { display:none; }
+@media (max-width:700px) {
+  /* Celular: mesma regra do computador, botões no rodapé e nenhuma etapa com rolagem. */
+  .ep-analysis-modal__content .ep-flow-card { display:flex; flex-direction:column; }
+  .ep-analysis-modal__content .ep-flow-card > .ep-flow-actions { margin-top:auto; }
+  .ep-analysis-modal__content .ep-flow-resume { padding:5px 10px; font-size:11.5px; }
+  .ep-analysis-modal__content .ep-phone-hint { display:none; }
+}
+/* Celular estreito: os prazos quebravam em 3 linhas na grade 2x2; uma coluna cabe e lê melhor. */
+@media (max-width:700px) { .ep-analysis-modal__content .ep-period-pills { grid-template-columns:1fr; } }
