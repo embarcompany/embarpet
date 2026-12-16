@@ -133,7 +133,7 @@ export function StoryPage({ story }: { story: Story }) {
           <div className="ep-cp-hero__content">
             <a className="ep-cp-hero__back" href={path("/historias")}><ChevronLeft size={16} aria-hidden="true" />Todas as histórias</a>
             <h1>{story.title}</h1>
-            <p className="ep-cp-hero__route">{story.origin}<Plane size={16} aria-hidden="true" />{story.destinationCity}, {story.destinationCountry}</p>
+            <p className="ep-cp-hero__route">{story.origin}<Plane size={16} aria-hidden="true" />{story.destinationCity === story.destinationCountry ? story.destinationCity : `${story.destinationCity}, ${story.destinationCountry}`}</p>
             <div className="ep-cp-hero__actions">
               <AnalysisButton size="lg" onClick={() => setAnalysisOpen(true)}>Analisar minha viagem</AnalysisButton>
               <button type="button" className="ep-cp-hero__more" onClick={scrollToJourney}>Ver história<ChevronDown size={16} aria-hidden="true" /></button>
@@ -145,7 +145,7 @@ export function StoryPage({ story }: { story: Story }) {
             <div className="ep-story-pass__route">
               <div><span>Saída</span><strong><CountryFlag code={passOriginCode} className="ep-story-flag" />{story.origin}</strong></div>
               <span className="ep-story-pass__plane" aria-hidden="true"><Plane size={18} /></span>
-              <div><span>Chegada</span><strong><CountryFlag code={passDestinationCode} className="ep-story-flag" />{story.destinationCity}</strong><small>{story.destinationCountry}</small></div>
+              <div><span>Chegada</span><strong><CountryFlag code={passDestinationCode} className="ep-story-flag" />{story.destinationCity}</strong>{story.destinationCity === story.destinationCountry ? null : <small>{story.destinationCountry}</small>}</div>
             </div>
             <dl className="ep-story-pass__facts">{facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
           </div>
