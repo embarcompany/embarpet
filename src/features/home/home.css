@@ -2665,3 +2665,28 @@ main.ep-home-main p { text-wrap:pretty; }
 .ep-analysis-modal__content .ep-pet-choice-grid--multiple .ep-pet-choice { min-height:0!important; height:auto!important; }
 .ep-analysis-modal__content .ep-flow-card .ep-pet-choice-grid--multiple .ep-pet-choice > button,
 .ep-analysis-modal__content .ep-flow-card:has(.ep-other-pet.is-selected) .ep-pet-choice-grid--multiple .ep-pet-choice > button { height:auto!important; min-height:0!important; padding:10px 12px 42px!important; }
+
+/* Aviso de cookies (primeira visita): linha inteira abaixo dos botões, sem empurrar os botões nem criar rolagem. */
+.ep-analysis-modal__content .ep-flow-actions .ep-flow-cookie-note { grid-column:1 / -1!important; order:10; width:100%; margin:0!important; text-align:center; font-size:var(--ep-fs-chip)!important; line-height:1.35!important; }
+.ep-analysis-modal__content .ep-flow-actions .ep-flow-cookie-note button { font-size:var(--ep-fs-chip)!important; }
+.ep-analysis-modal__content .ep-flow-actions:has(.ep-flow-cookie-note) { row-gap:8px!important; }
+.ep-analysis-modal__content .ep-flow-card:has(.ep-flow-cookie-note) { --ep-gap-block:10px; --ep-h-control:44px; }
+@media (max-width:700px) { .ep-analysis-modal__content .ep-flow-card:has(.ep-flow-cookie-note) { --ep-fs-title:24px; } }
+
+/* Folga lateral para a borda e o anel de foco dos campos não serem cortados (campo "Raça ou espécie", Igor 16/12/2026). */
+.ep-analysis-modal__content .ep-flow-card { padding-inline:4px!important; margin-inline:-4px!important; }
+/* Cartão da rota com país de nome longo: o nome encurta com reticências e os selos não saem do cartão. */
+.ep-analysis-modal__content .ep-flow-route-preview { overflow:hidden; }
+.ep-analysis-modal__content .ep-flow-route-preview__main { display:flex!important; align-items:center; gap:8px; min-width:0; }
+.ep-analysis-modal__content .ep-flow-route-preview__main > b { display:flex; align-items:center; gap:6px; min-width:0; flex:1 1 auto; }
+.ep-analysis-modal__content .ep-flow-route-preview__main > b > span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ep-analysis-modal__content .ep-flow-route-preview__meta { flex:none; }
+@media (max-height:760px) {
+  .ep-analysis-modal__content .ep-flow-context-note--risk { padding:8px 10px!important; font-size:var(--ep-fs-chip)!important; line-height:1.35!important; gap:8px!important; }
+  .ep-analysis-modal__content .ep-flow-context-note--risk * { font-size:inherit!important; }
+}
+/* Celular baixo: prazos numa coluna, um pouco mais baixos, para o aviso de prazo curto caber sem rolar. */
+@media (max-width:700px) and (max-height:760px) {
+  .ep-analysis-modal__content .ep-period-pills { gap:8px!important; }
+  .ep-analysis-modal__content .ep-period-pills > button { height:40px!important; min-height:40px!important; }
+}
