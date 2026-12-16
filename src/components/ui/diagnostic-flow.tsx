@@ -679,10 +679,11 @@ export function DiagnosticFlow({
             })}
           </ol>
           {/* Só aparece com a rota preenchida: o cartão vazio ("Origem > Destino") parecia um campo. */}
-          {route.origin && route.destination ? <RoutePreview {...route} petCount={selectedPetCount} /> : null}
+          {route.origin && route.destination ? <RoutePreview {...route} petCount={selectedPetCount} onRestart={resumed ? restart : undefined} /> : null}
         </header>
       ) : null}
-      {resumed ? (
+      {/* Com o cartão da rota no topo, o "Recomeçar" vai dentro dele: a faixa separada roubava altura. */}
+      {resumed && !(routeFirst && route.origin && route.destination) ? (
         <p className="ep-flow-resume" role="status">
           <span>Continuando sua análise{route.destination ? ` para ${route.destination}` : ""}.</span>
           <button type="button" onClick={restart}>Recomeçar</button>
@@ -1395,7 +1396,8 @@ function RoutePreview({
   originCode,
   destinationCode,
   petCount,
-}: RouteData & { petCount: number }) {
+  onRestart,
+}: RouteData & { petCount: number; onRestart?: () => void }) {
   const petLabel = petCount
     ? `${petCount} ${petCount === 1 ? "pet" : "pets"}`
     : "";
@@ -1406,7 +1408,12 @@ function RoutePreview({
         <Plane size={18} aria-hidden="true" />
       </span>
       <span className="ep-flow-route-preview__content">
-        <small>Sua rota</small>
+        <small>
+          Sua rota
+          {onRestart ? (
+            <button type="button" className="ep-flow-route-preview__restart" onClick={onRestart}>Recomeçar</button>
+          ) : null}
+        </small>
         <span className="ep-flow-route-preview__main">
           <b>
             <span title={origin}>

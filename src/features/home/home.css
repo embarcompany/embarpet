@@ -2631,3 +2631,37 @@ main.ep-home-main p { text-wrap:pretty; }
 @media (max-width:700px){ .ep-analysis-modal__content .ep-flow-actions { grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)!important; } .ep-analysis-modal__content .ep-flow-actions .ep-button { white-space:nowrap; padding-inline:14px!important; gap:6px!important; } }
 @media (max-width:700px){ .ep-analysis-modal__content .ep-direction-grid { grid-template-columns:1fr!important; } }
 .ep-analysis-modal__content .ep-direction-grid .ep-pet-choice > button { justify-content:flex-start!important; text-align:left!important; }
+
+/* Cabeçalho do pop-up: etapas e cartão da rota com o mesmo respiro da escala (pedido do Igor, 16/12/2026). */
+.ep-analysis-modal__content .ep-flow-journey-header { display:grid!important; gap:12px!important; }
+.ep-analysis-modal__content .ep-flow-journey-header > * { margin:0!important; }
+.ep-analysis-modal__content .ep-flow-route-preview { padding:10px 14px!important; min-height:0!important; }
+.ep-analysis-modal__content .ep-flow-route-preview__icon { width:36px!important; height:36px!important; }
+.ep-analysis-modal__content .ep-flow-route-preview__content > small { display:flex; align-items:center; gap:10px; }
+.ep-analysis-modal__content .ep-flow-route-preview__restart { margin-left:auto; padding:0; border:0; background:none; color:var(--ep-ink, #0b3b3f); font:inherit; font-size:var(--ep-fs-chip); font-weight:700; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+.ep-analysis-modal__content .ep-flow-route-preview__restart:hover { color:var(--ep-teal, #0f8a8f); }
+.ep-analysis-modal__content .ep-flow-route-preview__content { flex:1; min-width:0; }
+
+/* Telas baixas (notebook 1366×768 com barra do navegador ≈ 650 px; celular 375×667): mesma escala, só mais compacta.
+   Nenhuma etapa pode rolar. */
+@media (max-height:760px) {
+  .ep-analysis-modal { --ep-fs-title:24px; --ep-h-control:46px; --ep-h-tile:72px; --ep-gap-block:12px; --ep-gap-label:6px; }
+  .ep-analysis-modal__content .ep-flow-journey-header { gap:10px!important; }
+  .ep-analysis-modal__content .ep-flow-route-preview { padding:8px 12px!important; }
+  .ep-analysis-modal__content .ep-flow-route-preview__icon { width:30px!important; height:30px!important; }
+  .ep-analysis-modal__content .ep-pet-choice-grid { gap:10px!important; }
+  .ep-analysis-modal__content .ep-pet-choice__icon { width:34px!important; height:34px!important; }
+}
+/* "Outro" aberto: os outros tipos viram linhas na altura de campo, para o campo extra caber sem rolar. */
+.ep-analysis-modal__content .ep-flow-card:has(.ep-other-pet.is-selected) .ep-pet-choice > button { flex-direction:row!important; justify-content:flex-start!important; gap:10px!important; height:var(--ep-h-control)!important; min-height:var(--ep-h-control)!important; padding:0 12px!important; }
+.ep-analysis-modal__content .ep-flow-card:has(.ep-other-pet.is-selected) .ep-pet-choice__icon { width:30px!important; height:30px!important; }
+.ep-analysis-modal__content .ep-flow-card:has(.ep-other-pet.is-selected) .ep-pet-choice__icon svg { width:18px!important; height:18px!important; }
+.ep-analysis-modal__content .ep-flow-card:has(.ep-other-pet.is-selected) .ep-pet-choice > button { display:flex!important; align-items:center!important; }
+/* Mais de um pet: nome e ícone numa linha, contador logo abaixo, cartão mais baixo. */
+.ep-analysis-modal__content .ep-pet-choice-grid--multiple .ep-pet-choice > button { display:flex!important; flex-direction:row!important; align-items:center!important; justify-content:flex-start!important; gap:10px!important; height:auto!important; min-height:0!important; padding:10px 12px 46px!important; }
+.ep-analysis-modal__content .ep-pet-choice-grid--multiple .ep-pet-choice__icon { width:30px!important; height:30px!important; }
+.ep-analysis-modal__content .ep-pet-choice-grid--multiple .ep-pet-choice__icon svg { width:18px!important; height:18px!important; }
+.ep-analysis-modal__content .ep-pet-choice-grid--multiple .ep-pet-choice__quantity { bottom:8px!important; }
+.ep-analysis-modal__content .ep-pet-choice-grid--multiple .ep-pet-choice { min-height:0!important; height:auto!important; }
+.ep-analysis-modal__content .ep-flow-card .ep-pet-choice-grid--multiple .ep-pet-choice > button,
+.ep-analysis-modal__content .ep-flow-card:has(.ep-other-pet.is-selected) .ep-pet-choice-grid--multiple .ep-pet-choice > button { height:auto!important; min-height:0!important; padding:10px 12px 42px!important; }
