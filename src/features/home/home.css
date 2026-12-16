@@ -2324,3 +2324,45 @@ main.ep-home-main p { text-wrap:pretty; }
 /* Primeira pergunta do pop-up: sair ou vir para o Brasil (um toque, segue sozinho). */
 .ep-direction-grid .ep-pet-choice > button > span:last-child { display:grid; gap:4px; text-align:center; }
 .ep-direction-grid .ep-pet-choice > button > span:last-child small { font-size:var(--ep-modal-helper-size,12px); font-weight:500; color:var(--ep-muted); letter-spacing:0; }
+
+/* Pop-up mais estreito e alto, com cara de rápido (pedido do Igor, 16/12/2026). */
+.ep-flow-journey-steps { display:flex; flex-wrap:wrap; gap:6px 14px; margin:12px 0 0; padding:0; list-style:none; }
+.ep-flow-journey-steps li { display:flex; align-items:center; gap:6px; color:var(--ep-muted); font-size:13px; font-weight:500; }
+.ep-flow-journey-steps li > span { display:grid; width:22px; height:22px; place-items:center; border:1px solid var(--ep-line); border-radius:999px; background:var(--ep-paper); font-size:11px; font-weight:700; }
+.ep-flow-journey-steps li b { font-weight:inherit; }
+.ep-flow-journey-steps li.is-done > span { border-color:transparent; background:rgba(0,209,226,.16); color:var(--ep-ink); }
+.ep-flow-journey-steps li.is-current { color:var(--ep-ink); font-weight:700; }
+.ep-flow-journey-steps li.is-current > span { border-color:var(--ep-ink); background:var(--ep-ink); color:#fff; }
+/* Sair ou vir para o Brasil: linhas cheias, ícone à esquerda, um toque. */
+.ep-analysis-modal__content .ep-direction-grid { grid-template-columns:1fr; gap:10px; }
+.ep-analysis-modal__content .ep-direction-grid .ep-pet-choice { border-radius:999px; }
+.ep-analysis-modal__content .ep-direction-grid .ep-pet-choice > button { display:flex; min-height:66px; justify-content:flex-start; align-items:center; gap:14px; padding:10px 22px 10px 12px!important; text-align:left; }
+.ep-analysis-modal__content .ep-direction-grid .ep-pet-choice__icon { flex:none; width:44px; height:44px; }
+.ep-analysis-modal__content .ep-direction-grid .ep-pet-choice__icon svg { width:22px; height:22px; }
+.ep-analysis-modal__content .ep-direction-grid .ep-pet-choice > button > span:last-child { text-align:left; gap:2px; }
+.ep-analysis-modal__content .ep-direction-grid .ep-pet-choice > button:hover { background:rgba(0,209,226,.06); }
+@media (min-width:701px) {
+  .ep-analysis-modal { --ep-modal-title-size:clamp(26px,2vw,30px); }
+  .ep-analysis-modal__panel { width:min(620px,calc(100vw - 32px)); }
+  .ep-analysis-modal__content { overflow:auto; padding:40px 34px 28px; }
+  .ep-analysis-modal__content .ep-flow-journey-header { padding-inline:0; }
+}
+@media (max-width:700px) {
+  /* No celular, só a etapa atual mostra o nome; as outras ficam no número. */
+  .ep-flow-journey-steps { gap:6px; }
+  .ep-flow-journey-steps li:not(.is-current) b { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+}
+.ep-analysis-modal__content .ep-flow-title { text-wrap:balance; }
+/* Um país só (o Brasil já está no lugar): o campo ocupa a linha toda. */
+.ep-analysis-modal__content .ep-route-inline--airport:has(> .ep-airport-field:only-child) { grid-template-columns:1fr; column-gap:0; }
+@media (min-width:701px) {
+  /* Prazos em linhas cheias, um toque cada, como as respostas da primeira tela. */
+  .ep-analysis-modal__content .ep-period-pills { grid-template-columns:1fr; }
+}
+/* Coluna estreita: raça e peso alinhados pelo topo, mesmo com a dica do peso em duas linhas. */
+.ep-analysis-modal__content .ep-pet-detail__fields { align-items:start; }
+@media (min-width:701px) {
+  /* Etapa alta (contato) em tela baixa: rola dentro do pop-up, o botão de enviar nunca some. */
+  .ep-analysis-modal__content { max-height:calc(100dvh - var(--ep-analysis-modal-gutter) - var(--ep-analysis-modal-gutter)); }
+  .ep-analysis-modal__content .ep-diagnostic-flow { height:auto; }
+}

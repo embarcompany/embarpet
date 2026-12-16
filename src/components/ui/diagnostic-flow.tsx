@@ -122,6 +122,8 @@ const petKinds: { label: PetKind; icon: EpIcon }[] = [
   { label: "Exótico", icon: Bird },
 ];
 
+/** Nomes curtos das 5 etapas do pop-up, na ordem em que aparecem. */
+const JOURNEY_LABELS = ["Viagem", "País", "Pets", "Detalhes", "Contato"] as const;
 const URGENT_PERIOD = "Em menos de 30 dias";
 const LATER_PERIOD = "Mais de 6 meses ou sem data";
 const travelPeriodOptions = [URGENT_PERIOD, "Dentro de 1 a 3 meses", "De 3 a 6 meses", LATER_PERIOD];
@@ -623,6 +625,19 @@ export function DiagnosticFlow({
               <i style={{ width: `${(journeyStep / journeyTotal) * 100}%` }} />
             </span>
           </div>
+          {/* Nomes das etapas: a pessoa vê o caminho inteiro e sente que é curto. */}
+          <ol className="ep-flow-journey-steps" aria-label="Etapas da análise">
+            {JOURNEY_LABELS.map((label, index) => {
+              const position = index + 1;
+              const state = position < journeyStep ? "is-done" : position === journeyStep ? "is-current" : "";
+              return (
+                <li key={label} className={state} aria-current={position === journeyStep ? "step" : undefined}>
+                  <span aria-hidden="true">{position < journeyStep ? <Check size={11} strokeWidth={3} /> : position}</span>
+                  <b>{label}</b>
+                </li>
+              );
+            })}
+          </ol>
           {/* Só aparece com a rota preenchida: o cartão vazio ("Origem > Destino") parecia um campo. */}
           {route.origin && route.destination ? <RoutePreview {...route} petCount={selectedPetCount} /> : null}
         </header>
