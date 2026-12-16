@@ -2690,3 +2690,18 @@ main.ep-home-main p { text-wrap:pretty; }
   .ep-analysis-modal__content .ep-period-pills { gap:8px!important; }
   .ep-analysis-modal__content .ep-period-pills > button { height:40px!important; min-height:40px!important; }
 }
+
+/* ===== Altura por etapa (escolha do Igor, 16/12/2026) =====
+   No computador o pop-up tem a altura do conteúdo da etapa: sem buraco antes dos botões.
+   O teto continua sendo a tela (com as regras compactas de tela baixa, nada rola).
+   A troca de altura entre etapas é suave onde o navegador permite. */
+@media (min-width:701px) {
+  .ep-analysis-modal { interpolate-size:allow-keywords; }
+  .ep-analysis-modal__panel { height:auto!important; max-height:min(740px,calc(100dvh - var(--ep-analysis-modal-gutter) - var(--ep-analysis-modal-gutter)))!important; transition:height .24s cubic-bezier(.2,.8,.2,1); }
+  .ep-analysis-modal__content { height:auto!important; grid-template-rows:auto!important; align-content:start!important; }
+  .ep-analysis-modal__content .ep-diagnostic-flow { height:auto!important; grid-template-rows:auto!important; }
+  .ep-analysis-modal__content .ep-diagnostic-flow:has(> .ep-flow-resume) { grid-template-rows:auto auto auto!important; }
+  .ep-analysis-modal__content .ep-flow-card { height:auto!important; }
+  .ep-analysis-modal__content .ep-flow-card > .ep-flow-actions { margin-top:8px!important; }
+}
+@media (min-width:701px) and (prefers-reduced-motion:reduce) { .ep-analysis-modal__panel { transition:none; } }
