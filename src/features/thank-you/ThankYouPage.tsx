@@ -56,7 +56,10 @@ function IncomingMessage({ context, destination, name, petName }: { context: Tha
 /** Resumo do que a pessoa enviou. Sem nome nem telefone: só dados da viagem. */
 function ThankYouRecap({ context, destination }: { context: ThankYouContext; destination: string }) {
   const pet = [context.animal, context.breed, context.weight ? withKg(context.weight) : ""].filter(Boolean).join(" · ");
+  // Sentido da viagem, como a pessoa escolheu no começo da análise (sair ou vir para o Brasil).
+  const direction = context.origin === "Brasil" ? "Saindo do Brasil" : destination === "Brasil" ? "Vindo para o Brasil" : "";
   const rows = [
+    ["Viagem", direction],
     ["Rota", context.origin ? `${context.origin} para ${destination}` : destination],
     ["Pet", pet],
     ["Quando", context.period],
@@ -116,11 +119,15 @@ export default function ThankYouPage() {
           ? <p role="alert">Não conseguimos registrar seus dados. Abra o WhatsApp abaixo: a mensagem já vai com a rota e os dados do seu pet, e a equipe segue por lá.</p>
           : context.registrationPending
             // Pendente: o envio só demorou. Sem tom de falha.
-            ? <p role="status">Estamos confirmando o seu envio. Se quiser, adiante pelo WhatsApp: a mensagem já vai com a rota e os dados do seu pet.</p>
+            ? <p role="status">Estamos confirmando o seu envio. Uma especialista da Embarpet vai te chamar no <b>WhatsApp no horário comercial</b>.</p>
             : <p>Uma especialista da Embarpet vai te chamar no <b>WhatsApp no horário comercial</b>. Fique de olho no celular.</p>}
         {confirmed ? <IncomingMessage context={context} destination={destination} name={personal.name} petName={personal.pet} /> : null}
-        {whatsappButton}
-        <p className="ep-thank-you-hero__security"><ShieldCheck size={15} aria-hidden="true" />{text.whatsappOfficial}</p>
+        {/* Sem link direto para o WhatsApp (regra do site): a especialista chama a pessoa.
+            O botão só aparece se o registro falhou, para o pedido não se perder. */}
+        {context.registrationFailed ? <>
+          {whatsappButton}
+          <p className="ep-thank-you-hero__security"><ShieldCheck size={15} aria-hidden="true" />{text.whatsappOfficial}</p>
+        </> : null}
       </div>
       <aside className="ep-thank-you-hero__vsl" aria-label="Enquanto isso, conheça a Embarpet">
         <HeroVsl copy={{ label: home.hero.videoLabel, listen: home.hero.vslListen, play: home.hero.playVideo, pause: home.hero.pauseVideo }} />

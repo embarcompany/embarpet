@@ -97,3 +97,38 @@
   .ep-ty-authority { grid-template-columns:1fr; gap:24px; width:calc(100% - 40px); }
 }
 .ep-ty-authority__visual--logos img[alt="IPATA"] { height:42px; } /* o desenho do IPATA ocupa pouco do próprio quadro */
+
+/* ===== Padrão da página de obrigado (Igor, 16/12/2026: mesmo padrão do pop-up) =====
+   Título 46 (celular 32) · título de seção 28 (celular 24) · texto 16 · apoio e rótulos 14 · selos 13
+   Cantos: cartões de informação 14 px · vídeo e fotos 24 px · botões em cápsula
+   Espaço entre blocos: 24 dentro da seção, 56 entre seções (celular 40) */
+.ep-thank-you-page { --ty-fs-title:clamp(34px,3.4vw,46px); --ty-fs-section:28px; --ty-fs-body:16px; --ty-fs-help:14px; --ty-fs-chip:13px; --ty-gap:24px; --ty-section:56px; }
+@media (max-width:760px) { .ep-thank-you-page { --ty-fs-title:32px; --ty-fs-section:24px; --ty-section:40px; } }
+
+.ep-thank-you-page .ep-thank-you-hero { padding:clamp(32px,5vw,64px) 0 var(--ty-section)!important; align-items:center; }
+.ep-thank-you-page .ep-thank-you-hero__copy h1 { font-size:var(--ty-fs-title)!important; line-height:1.06!important; letter-spacing:-.035em!important; text-wrap:balance; }
+.ep-thank-you-page .ep-thank-you-hero__copy > p { margin-top:16px!important; font-size:var(--ty-fs-body)!important; line-height:1.5!important; }
+.ep-thank-you-page .ep-thank-you-incoming { margin-top:var(--ty-gap)!important; border-radius:14px!important; }
+.ep-thank-you-page .ep-thank-you-incoming p { font-size:var(--ty-fs-help)!important; }
+.ep-thank-you-page .ep-thank-you-incoming figcaption b { font-size:var(--ty-fs-help)!important; }
+.ep-thank-you-page .ep-thank-you-incoming figcaption small,
+.ep-thank-you-page .ep-thank-you-incoming__time { font-size:var(--ty-fs-chip)!important; }
+.ep-thank-you-page .ep-thank-you-hero__vsl > p { font-size:var(--ty-fs-chip)!important; }
+.ep-thank-you-page .ep-thank-you-hero__vsl .ep-hero-showcase,
+.ep-thank-you-page .ep-thank-you-hero__vsl video { border-radius:24px; }
+
+.ep-thank-you-page .ep-ty-authority { margin-top:0!important; border-radius:14px!important; }
+.ep-thank-you-page .ep-ty-authority small { font-size:var(--ty-fs-help)!important; }
+
+.ep-thank-you-page .ep-thank-you-journey { padding:var(--ty-section) 0!important; gap:clamp(24px,4vw,56px)!important; }
+.ep-thank-you-page .ep-thank-you-journey h2 { margin:0 0 var(--ty-gap)!important; font-size:var(--ty-fs-section)!important; line-height:1.15!important; }
+.ep-thank-you-page .ep-thank-you-recap { border-radius:14px!important; }
+.ep-thank-you-page .ep-thank-you-recap h2 { margin-bottom:16px!important; }
+.ep-thank-you-page .ep-thank-you-recap dl { font-size:var(--ty-fs-help)!important; }
+.ep-thank-you-page .ep-thank-you-steps li b { font-size:var(--ty-fs-body)!important; }
+.ep-thank-you-page .ep-thank-you-steps li p { font-size:var(--ty-fs-help)!important; }
+
+/* Menos vazio entre "O que acontece agora" e as histórias. */
+.ep-thank-you-page .ep-thank-you-cases { margin-top:0!important; padding-top:0!important; }
+.ep-thank-you-page .ep-thank-you-footer p,
+.ep-thank-you-page .ep-thank-you-footer a { font-size:var(--ty-fs-chip)!important; }
