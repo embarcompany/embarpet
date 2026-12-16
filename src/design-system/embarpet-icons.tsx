@@ -25,6 +25,8 @@ function make(name: string, def: Def): EpIcon {
 }
 
 export const ArrowRight = /* @__PURE__ */ make("arrow-right", {"b": [["M4.5 12h14.5", 2.6], ["M13.2 6.3l5.7 5.7-5.7 5.7", 2.6]]});
+/* Envio (aviãozinho de papel), só no botão final do formulário. */
+export const Send = /* @__PURE__ */ make("send", {"b": [["M20.5 3.5L10.6 13.4", 2.2], ["M20.5 3.5l-6.3 17-3.6-7.1-7.1-3.6z", 2.2]]});
 export const Check = /* @__PURE__ */ make("check", {"b": [["M5 12.6l4.3 4.3L19 7.2", 2.6]]});
 export const ChevronDown = /* @__PURE__ */ make("chevron-down", {"b": [["M6.3 9.4l5.7 5.7 5.7-5.7", 2.6]]});
 export const Plane = /* @__PURE__ */ make("plane", {"d": "M19 9.8H15.5L11.3 3.9Q11 3.4 10.4 3.4H9.4Q8.8 3.4 8.9 4L10 9.8H7.7L5.9 6.9Q5.6 6.4 5 6.4H4.4Q3.7 6.4 3.8 7.1L4.4 9.8H4.2A2.2 2.2 0 0 0 4.2 14.2H4.4L3.8 16.9Q3.7 17.6 4.4 17.6H5Q5.6 17.6 5.9 17.1L7.7 14.2H10L8.9 20Q8.8 20.6 9.4 20.6H10.4Q11 20.6 11.3 20.1L15.5 14.2H19A2.2 2.2 0 0 0 19 9.8ZM16.2 12.8L18.6 12.8A0.8 0.8 0 0 0 18.6 11.2L16.2 11.2A0.8 0.8 0 0 0 16.2 12.8Z"});

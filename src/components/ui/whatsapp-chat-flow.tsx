@@ -1200,8 +1200,13 @@ export function WhatsAppChatFlow({
     setThinkingText("Gerando pré-diagnóstico e preparando atendimento com a equipe...");
     onStatusChange?.("anotando...");
 
-    try {
-      await submitLead(lead);
+    // Igual ao pop-up de análise: espera o registro por até 3 s e termina na página de obrigado
+    // (pedido do Igor, 16/12/2026). Sem nome nem telefone na URL; o primeiro nome vai só para esta aba.
+    const registration = await Promise.race([
+      submitLead(lead).then(() => "ok" as const, () => "falhou" as const),
+      new Promise<"pendente">((resolve) => window.setTimeout(() => resolve("pendente"), 3000)),
+    ]);
+    if (registration === "ok") {
       trackConversionEvent("diagnostico_concluido", {
         source: analyticsSource,
         format: "whatsapp_chat",
@@ -1209,9 +1214,21 @@ export function WhatsAppChatFlow({
         destination: routeDestination,
       });
       onComplete?.(lead);
-    } catch {
-      // Graceful fallback
     }
+    try {
+      window.sessionStorage.setItem("ep_obrigado", JSON.stringify({ name: tutorName.trim().split(/\s+/)[0] ?? "", pet: "" }));
+    } catch { /* aba anônima sem storage: a página sai sem o nome */ }
+    const thankYouQuery = new URLSearchParams({
+      destino: routeDestination,
+      origem: routeOrigin,
+      animal: petSpecies || "Pet",
+      prazo: travelPeriod,
+      source: analyticsSource,
+    });
+    if (petBreed.trim()) thankYouQuery.set("raca", petBreed.trim());
+    if (registration !== "ok") thankYouQuery.set("registro", registration);
+    window.location.assign(`${path("/obrigado")}?${thankYouQuery.toString()}`);
+    return;
 
     const resolvedPetDetails = isMultiPetFlow
       ? `${petSpecies} (${petBreed})`

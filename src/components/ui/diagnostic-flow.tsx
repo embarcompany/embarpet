@@ -22,6 +22,7 @@ import {
   PlaneTakeoff,
   Plus,
   Rabbit,
+  Send,
   UserRound,
   type EpIcon,
 } from "../../design-system/embarpet-icons";
@@ -1365,11 +1366,6 @@ export function DiagnosticFlow({
                 <b>Uma pessoa da equipe chama você no WhatsApp</b>, no horário comercial, com a leitura da sua rota. Sem propaganda.
               </span>
             </p>
-            <ul className="ep-lead-proof" aria-label="Por que confiar na Embarpet">
-              <li><b>+2.000</b> embarques</li>
-              <li><b>4,9</b> no Google</li>
-              <li>Membro da <b>IATA</b> e da <b>IPATA</b></li>
-            </ul>
             <p className="ep-lead-consent">
               <LeadConsentText />
             </p>
@@ -1378,6 +1374,7 @@ export function DiagnosticFlow({
             back={() => go(3)}
             next={complete}
             nextLabel="Enviar para a equipe"
+            submit
             cookieNote
             busy={submitting}
             busyLabel="Enviando para a equipe…"
@@ -1718,6 +1715,7 @@ function FlowActions({
   busyLabel,
   cookieNote = false,
   onInvalid,
+  submit = false,
 }: {
   back?: () => void;
   next: () => void;
@@ -1731,6 +1729,8 @@ function FlowActions({
   cookieNote?: boolean;
   /** Erro no próprio campo: a etapa marca os campos e o foco vai para o primeiro errado. */
   onInvalid?: () => void;
+  /** Último passo: o botão envia, então leva o ícone de envio no lugar da seta (Igor, 16/12/2026). */
+  submit?: boolean;
 }) {
   const { path } = useLocale();
   const [showValidation, setShowValidation] = useState(false);
@@ -1810,7 +1810,7 @@ function FlowActions({
         onClick={advance}
       >
         {busy ? busyLabel ?? nextLabel : nextLabel}
-        {busy ? <Loader2 className="ep-flow-spinner" size={16} aria-hidden="true" /> : <ArrowRight size={16} />}
+        {busy ? <Loader2 className="ep-flow-spinner" size={16} aria-hidden="true" /> : submit ? <Send size={16} aria-hidden="true" /> : <ArrowRight size={16} />}
       </button>
       <span className="sr-only" role="status">{busy ? busyLabel : ""}</span>
       {cookieNote && consentPending ? (
