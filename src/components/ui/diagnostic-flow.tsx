@@ -251,6 +251,9 @@ export function DiagnosticFlow({
   const [route, setRoute] = useState<RouteData>(() => draft ? { ...draft.route, period: normalizeTravelPeriod(draft.route.period) } : initialRouteData());
   const [pets, setPets] = useState<PetDetail[]>(draft?.pets ?? []);
   const [activePetDetail, setActivePetDetail] = useState(0);
+  // Erros aparecem no próprio campo (ou no título da pergunta) depois que a pessoa tenta seguir (pedido do Igor, 16/12/2026).
+  const [showErrors, setShowErrors] = useState(false);
+  const flagErrors = () => setShowErrors(true);
   const [contact, setContact] = useState(draft?.contact ?? { name: "", phone: "" });
   const [website, setWebsite] = useState("");
   const [phoneCountry, setPhoneCountry] = useState(
@@ -269,6 +272,7 @@ export function DiagnosticFlow({
     }
   }, [step, direction, firstKind, hasMultiplePets, petCounts, otherPets, route, pets, contact, phoneCountry, hasSpecificDate]);
   const hasTrackedStart = useRef(false);
+  useEffect(() => setShowErrors(false), [step, activePetDetail, isChoosingOtherSpecies]);
   // Prazo curto: com a altura fixa, o aviso pode ficar abaixo da dobra; rola até ele.
   const urgentNoteRef = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
@@ -505,6 +509,28 @@ export function DiagnosticFlow({
     onRouteChange?.(route);
     go(routeFirst ? 1 : 3);
   };
+  /** Erro de um lado da rota, para mostrar embaixo do próprio campo. */
+  const countryFieldError = (field: "origin" | "destination") => {
+    const value = route[field].trim();
+    const code = route[field === "origin" ? "originCode" : "destinationCode"] ?? resolveCountryCode(route[field], locale);
+    if (!value) return field === "destination" ? "Escreva o país de destino" : "Escreva o país de origem";
+    if (!code) return "Escolha o país na lista";
+    if (route.origin && route.destination && !hasValidInternationalRoute()) return "Escolha um país fora do Brasil";
+    return undefined;
+  };
+  const originError = showErrors ? countryFieldError("origin") : undefined;
+  const destinationError = showErrors ? countryFieldError("destination") : undefined;
+  const periodError = showErrors && !route.period ? "Escolha quando pretende viajar" : undefined;
+  const petKindError = showErrors
+    ? hasMultiplePets
+      ? (Object.values(petCounts).every((count) => !count) ? "Indique quantos pets de cada tipo vão viajar" : undefined)
+      : (!firstKind ? "Escolha quem vai viajar" : undefined)
+    : undefined;
+  const otherAnimalError = showErrors && !hasMultiplePets && firstKind === "Outro" && !otherPets[0]?.trim() ? "Escreva qual é o animal" : undefined;
+  const activePet = pets[activePetDetail];
+  const breedError = showErrors && !activePet?.breed ? "Escreva a raça ou marque a opção abaixo" : undefined;
+  const weightError = showErrors && !activePet?.weight ? "Escreva o peso em kg" : undefined;
+  const nameError = showErrors && !contact.name.trim() ? "Escreva seu nome" : undefined;
   // Diz exatamente o que falta na rota, em vez de "Preencha as informações" com tudo preenchido.
   const routeProblem = () => {
     if (!route.origin.trim() && !route.destination.trim()) return "Informe a origem e o destino.";
@@ -520,6 +546,9 @@ export function DiagnosticFlow({
   };
   const phoneMinDigits = phoneCountry.code === "BR" ? 10 : (phoneMasks[phoneCountry.code]?.max ?? 8);
   const phoneIsComplete = contact.phone.length >= phoneMinDigits;
+  const phoneError = showErrors && !phoneIsComplete
+    ? (contact.phone ? "Número incompleto: confira o DDD e os dígitos" : "Escreva seu WhatsApp com DDD")
+    : undefined;
   const swapRoute = () => {
     const nextOrigin = route.destination;
     setRoute((current) => ({
@@ -688,9 +717,10 @@ export function DiagnosticFlow({
       )}
       {step === 1 && !isChoosingOtherSpecies && (
         <div className="ep-flow-card">
-          <h2 className="ep-flow-title">
+          <h2 className="ep-flow-title" tabIndex={-1} data-error-anchor={petKindError ? "" : undefined} aria-describedby={petKindError ? "pet-kind-error" : undefined}>
             Quem <em>vai viajar?</em> <RequiredMark />
           </h2>
+          {petKindError ? <FieldError id="pet-kind-error">{petKindError}</FieldError> : null}
           <p className="ep-flow-intro">Comece escolhendo o tipo do seu pet.</p>
           <div
             className={
@@ -785,7 +815,10 @@ export function DiagnosticFlow({
                   placeholder="Qual animal? Ex.: coelho, ave"
                   autoFocus
                   required
+                  aria-invalid={otherAnimalError ? true : undefined}
+                  aria-describedby={otherAnimalError ? "other-animal-error" : undefined}
                 />
+                {otherAnimalError ? <FieldError id="other-animal-error">{otherAnimalError}</FieldError> : null}
               </label>
             ) : null}
             {hasMultiplePets ? (
@@ -829,7 +862,7 @@ export function DiagnosticFlow({
                 ? Object.values(petCounts).every((count) => !count)
                 : !firstKind || (firstKind === "Outro" && !otherPets[0]?.trim())
             }
-            message={hasMultiplePets ? "Indique quantos pets de cada tipo vão viajar." : firstKind === "Outro" ? "Conte qual é o animal que vai viajar." : "Escolha quem vai viajar."}
+            onInvalid={flagErrors}
           />
         </div>
       )}
@@ -881,7 +914,10 @@ export function DiagnosticFlow({
                 maxLength={50}
                 placeholder="Ex.: coelho, ave, tartaruga"
                 autoFocus
+                aria-invalid={showErrors && identifiedOtherPets !== totalOtherPets ? true : undefined}
+                aria-describedby={showErrors && identifiedOtherPets !== totalOtherPets ? "other-species-error" : undefined}
               />
+              {showErrors && identifiedOtherPets !== totalOtherPets ? <FieldError id="other-species-error">Escreva a espécie de cada pet e toque em Salvar</FieldError> : null}
             </label>
             <div className="ep-other-species-editor__quantity">
               <span>Quantidade</span>
@@ -926,7 +962,7 @@ export function DiagnosticFlow({
             }}
             nextLabel="Continuar"
             disabled={identifiedOtherPets !== totalOtherPets}
-            message="Informe a espécie de cada pet."
+            onInvalid={flagErrors}
           />
         </div>
       )}
@@ -953,6 +989,7 @@ export function DiagnosticFlow({
                 <CityAirportField
                   label="Origem"
                   title={direction === "import" ? "De qual país?" : undefined}
+                  error={originError}
                   value={route.origin}
                   onChange={(value, code) =>
                     setRouteCountry("origin", value, code)
@@ -964,6 +1001,7 @@ export function DiagnosticFlow({
                 <CityAirportField
                   label="Destino"
                   title={direction === "export" ? "Para qual país?" : undefined}
+                  error={destinationError}
                   value={route.destination}
                   onChange={(value, code) =>
                     setRouteCountry("destination", value, code)
@@ -985,9 +1023,10 @@ export function DiagnosticFlow({
             </div>
             <div className="ep-travel-timing">
               <div className="ep-field">
-                <span>
+                <span id="period-question" tabIndex={-1} data-error-anchor={periodError ? "" : undefined}>
                   Quando pretende viajar? <RequiredMark />
                 </span>
+                {periodError ? <FieldError id="period-error">{periodError}</FieldError> : null}
                 {hasSpecificDate ? (
                   <CompactWheelDatePicker
                     value={route.period}
@@ -1029,7 +1068,7 @@ export function DiagnosticFlow({
             nextLabel="Continuar"
             cookieNote={routeFirst}
             disabled={!hasValidInternationalRoute() || !route.period}
-            message={routeProblem()}
+            onInvalid={flagErrors}
           />
         </div>
       )}
@@ -1085,7 +1124,10 @@ export function DiagnosticFlow({
                           placeholder={breedPlaceholder[pet.kind] ?? "Ex.: Calopsita, Coelho"}
                           disabled={pet.breed === "Sem raça definida"}
                           required
+                          aria-invalid={breedError ? true : undefined}
+                          aria-describedby={breedError ? `pet-breed-error-${index}` : undefined}
                         />
+                        {breedError ? <FieldError id={`pet-breed-error-${index}`}>{breedError}</FieldError> : null}
                       </label>
                     <label className="ep-pet-detail__undefined">
                       <input
@@ -1115,12 +1157,16 @@ export function DiagnosticFlow({
                           }
                           maxLength={6}
                           placeholder="Ex.: 4,5"
-                          aria-describedby={`pet-weight-hint-${index}`}
+                          aria-describedby={weightError ? `pet-weight-error-${index}` : `pet-weight-hint-${index}`}
+                          aria-invalid={weightError ? true : undefined}
                           required
                         />
                         <i aria-hidden="true">kg</i>
                       </span>
-                      <small id={`pet-weight-hint-${index}`}>Use quilogramas, com vírgula se necessário.</small>
+                      {/* Com erro, a mensagem toma o lugar da dica: mesma altura, sem rolagem. */}
+                      {weightError
+                        ? <FieldError id={`pet-weight-error-${index}`}>{weightError}</FieldError>
+                        : <small id={`pet-weight-hint-${index}`}>Use quilogramas, com vírgula se necessário.</small>}
                     </label>
                   </div>
                   {/* Abaixo dos campos, para não deslocar o peso enquanto a pessoa digita a raça. */}
@@ -1150,7 +1196,7 @@ export function DiagnosticFlow({
             }}
             nextLabel={activePetDetail < pets.length - 1 ? "Próximo pet" : "Continuar"}
             disabled={!pets[activePetDetail]?.breed || !pets[activePetDetail]?.weight}
-            message={!pets[activePetDetail]?.breed ? "Informe a raça ou marque Sem raça definida." : "Informe o peso aproximado em kg."}
+            onInvalid={flagErrors}
           />
         </div>
       )}
@@ -1197,8 +1243,11 @@ export function DiagnosticFlow({
                   maxLength={80}
                   placeholder="Como podemos chamar você?"
                   required
+                  aria-invalid={nameError ? true : undefined}
+                  aria-describedby={nameError ? "contact-name-error" : undefined}
                 />
               </span>
+              {nameError ? <FieldError id="contact-name-error">{nameError}</FieldError> : null}
             </label>
             <div className="ep-field">
               <span>
@@ -1284,11 +1333,18 @@ export function DiagnosticFlow({
                   }
                   placeholder="Número do WhatsApp"
                   required
+                  aria-invalid={phoneError ? true : undefined}
+                  aria-describedby={phoneError ? "contact-phone-error" : undefined}
                 />
               </span>
-              <small className="ep-phone-hint">
-                Preenchido pelo país de origem. Você pode alterar o país.
-              </small>
+              {/* Com erro, a mensagem toma o lugar da dica do DDI. */}
+              {phoneError ? (
+                <FieldError id="contact-phone-error">{phoneError}</FieldError>
+              ) : (
+                <small className="ep-phone-hint">
+                  Preenchido pelo país de origem. Você pode alterar o país.
+                </small>
+              )}
             </div>
             <input
               className="ep-lead-trap"
@@ -1323,7 +1379,7 @@ export function DiagnosticFlow({
             busy={submitting}
             busyLabel="Enviando para a equipe…"
             disabled={!contact.name.trim() || !phoneIsComplete}
-            message={!contact.name.trim() ? "Informe seu nome." : !phoneIsComplete ? "Confira o WhatsApp: o número está incompleto." : undefined}
+            onInvalid={flagErrors}
           />
         </div>
       )}
@@ -1411,6 +1467,7 @@ function TravelPeriodSelect({
 function CityAirportField({
   label,
   title,
+  error,
   value,
   onChange,
   counterpartCode,
@@ -1418,6 +1475,8 @@ function CityAirportField({
   label: "Origem" | "Destino";
   /** Texto visível no lugar de "Origem"/"Destino" quando o fluxo já sabe o sentido. */
   title?: string;
+  /** Erro do campo, mostrado logo abaixo dele. */
+  error?: string;
   value: string;
   onChange: (value: string, code?: string) => void;
   counterpartCode?: string;
@@ -1458,8 +1517,11 @@ function CityAirportField({
           aria-expanded={open && canSuggest && suggestions.length > 0}
           aria-controls={`${label.toLowerCase()}-country-options`}
           required
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? `${label.toLowerCase()}-country-error` : undefined}
         />
       </span>
+      {error ? <FieldError id={`${label.toLowerCase()}-country-error`}>{error}</FieldError> : null}
       {open && canSuggest && suggestions.length > 0 ? (
         <span
           className="ep-airport-field__options"
@@ -1623,6 +1685,16 @@ function CompactWheelDatePicker({
   );
 }
 
+/** Mensagem de erro curta, colada no campo; o campo aponta para ela com aria-describedby. */
+function FieldError({ id, children }: { id: string; children: string }) {
+  return (
+    <small className="ep-field-error" id={id} role="alert">
+      <CircleAlert size={13} aria-hidden="true" />
+      {children}
+    </small>
+  );
+}
+
 function FlowActions({
   back,
   next,
@@ -1632,6 +1704,7 @@ function FlowActions({
   busy = false,
   busyLabel,
   cookieNote = false,
+  onInvalid,
 }: {
   back?: () => void;
   next: () => void;
@@ -1643,6 +1716,8 @@ function FlowActions({
   busyLabel?: string;
   /** Primeiro e último passo: aviso de cookies junto ao botão (pedido do Igor, 14/12/2026). */
   cookieNote?: boolean;
+  /** Erro no próprio campo: a etapa marca os campos e o foco vai para o primeiro errado. */
+  onInvalid?: () => void;
 }) {
   const { path } = useLocale();
   const [showValidation, setShowValidation] = useState(false);
@@ -1676,6 +1751,15 @@ function FlowActions({
   const advance = () => {
     if (busy) return;
     if (disabled) {
+      if (onInvalid) {
+        onInvalid();
+        // Depois que a etapa desenha os erros, leva o foco ao primeiro campo (ou pergunta) com problema.
+        window.requestAnimationFrame(() => {
+          const card = actionsRef.current?.closest(".ep-flow-card");
+          card?.querySelector<HTMLElement>('[aria-invalid="true"], [data-error-anchor]')?.focus();
+        });
+        return;
+      }
       setShowValidation(true);
       pointToFirstGap();
       return;

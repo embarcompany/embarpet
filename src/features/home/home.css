@@ -2449,3 +2449,54 @@ main.ep-home-main p { text-wrap:pretty; }
 }
 /* Celular estreito: os prazos quebravam em 3 linhas na grade 2x2; uma coluna cabe e lê melhor. */
 @media (max-width:700px) { .ep-analysis-modal__content .ep-period-pills { grid-template-columns:1fr; } }
+
+/* Erro no próprio campo (pedido do Igor, 16/12/2026): borda vermelha + frase curta logo abaixo. */
+.ep-field-error { display:flex; align-items:center; gap:5px; margin-top:5px; color:var(--ep-danger); font-size:12px; font-weight:600; line-height:1.3; }
+.ep-field-error svg { flex:none; }
+.ep-flow-title + .ep-field-error { margin:4px 0 0; }
+.ep-analysis-modal__content input[aria-invalid="true"],
+.ep-analysis-modal__content .ep-airport-field__input:has(input[aria-invalid="true"]),
+.ep-analysis-modal__content .ep-contact-input:has(input[aria-invalid="true"]) { border-color:var(--ep-danger)!important; box-shadow:0 0 0 1px var(--ep-danger) inset; }
+.ep-analysis-modal__content .ep-contact-input:has(input[aria-invalid="true"]) input { box-shadow:none; }
+.ep-analysis-modal__content .ep-flow-card:has(#pet-kind-error) .ep-pet-choice-grid .ep-pet-choice { border-color:rgba(180,51,51,.45); }
+.ep-analysis-modal__content .ep-flow-card:has(#period-error) .ep-period-pills > button { border-color:rgba(180,51,51,.45); }
+.ep-analysis-modal__content [data-error-anchor]:focus { outline:none; }
+/* O contorno vermelho antigo da grade inteira sai: agora o erro fica escrito na pergunta. */
+.ep-analysis-modal__content .ep-flow-card .ep-pet-choice-grid { outline:none!important; }
+
+/* Cantos padronizados em todo o formulário (pedido do Igor, 16/12/2026):
+   cápsula 999 só para botões de ação e selos pequenos; 12px para tudo que a pessoa toca ou preenche;
+   14px para cartões de informação; 5px para a caixinha de marcar. */
+.ep-analysis-modal__content .ep-period-pills > button,
+.ep-analysis-modal__content .ep-pet-choice,
+.ep-analysis-modal__content .ep-pet-choice > button,
+.ep-analysis-modal__content .ep-direction-grid .ep-pet-choice,
+.ep-analysis-modal__content .ep-other-pet,
+.ep-analysis-modal__content .ep-other-pet__species input,
+.ep-analysis-modal__content .ep-airport-field__input,
+.ep-analysis-modal__content .ep-airport-field__options,
+.ep-analysis-modal__content .ep-pet-detail__fields input,
+.ep-analysis-modal__content .ep-pet-detail__select,
+.ep-analysis-modal__content .ep-contact-input,
+.ep-analysis-modal__content .ep-other-species-editor input { border-radius:12px!important; }
+.ep-analysis-modal__content .ep-flow-route-preview,
+.ep-analysis-modal__content .ep-flow-resume,
+.ep-analysis-modal__content .ep-flow-context-note,
+.ep-analysis-modal__content .ep-flow-international-notice,
+.ep-analysis-modal__content .ep-flow-summary,
+.ep-analysis-modal__content .ep-lead-next { border-radius:14px!important; }
+.ep-analysis-modal__content .ep-flow-actions .ep-button,
+.ep-analysis-modal__content .ep-flow-journey-steps li > span,
+.ep-analysis-modal__content .ep-flow-route-preview__meta em,
+.ep-analysis-modal__content .ep-flow-route-preview__meta span { border-radius:999px!important; }
+.ep-analysis-modal__content .ep-pet-detail__undefined input { border-radius:5px!important; }
+.ep-analysis-modal__content .ep-airport-field__input:has(input[aria-invalid="true"]) input { box-shadow:none; }
+.ep-analysis-modal__content .ep-airport-field__input input[aria-invalid="true"],
+.ep-analysis-modal__content .ep-contact-input input[aria-invalid="true"] { border-color:transparent!important; outline:none; }
+.ep-analysis-modal__content .ep-field-error,
+.ep-analysis-modal__content .ep-field .ep-field-error { color:var(--ep-danger)!important; font-size:12px!important; font-weight:600!important; }
+.ep-analysis-modal__content .ep-flow-card:has(#pet-kind-error) .ep-other-pet { border-color:rgba(180,51,51,.45); }
+.ep-analysis-modal__content .ep-field-error { margin-top:0; }
+.ep-analysis-modal__content .ep-field:has(> .ep-field-error) { row-gap:4px; gap:4px; }
+.ep-analysis-modal__content .ep-flow-fields--stack:has(.ep-field-error) { gap:10px; }
+@media (max-width:700px) { .ep-analysis-modal__content .ep-flow-card:has(.ep-field-error) .ep-lead-next { padding-block:8px; } }
