@@ -32,6 +32,8 @@ export type Story = {
   review?: { text: string; author: string; rating: number; source: string; /** Texto genérico só para ver o layout: aparece só no ambiente local, nunca no site publicado. */ placeholder?: boolean };
   /** História em destaque no topo da página /historias. */
   featured?: boolean;
+  /** Fotos que alternam no topo da página de histórias quando esta história está em destaque (fixa). */
+  heroImages?: Array<{ src: string; /** object-position da foto no topo, ex.: "center 40%" */ position?: string }>;
   video: { src: string; poster: string } | null;
   /** Página de destino do site que conversa com esta história (ex.: estados-unidos). */
   destinationPage: string | null;

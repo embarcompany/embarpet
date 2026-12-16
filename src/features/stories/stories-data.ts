@@ -56,7 +56,29 @@ export const stories: Story[] = [
       "source": "Avaliação no Google",
       "placeholder": true
     },
-    "quoteBy": "tutor"
+    "quoteBy": "tutor",
+    "heroImages": [
+      {
+        "src": "/historias/theo-manu/hero-1.webp",
+        "position": "center 54%"
+      },
+      {
+        "src": "/historias/theo-manu/hero-2.webp",
+        "position": "center 60%"
+      },
+      {
+        "src": "/historias/theo-manu/hero-3.webp",
+        "position": "center 95%"
+      },
+      {
+        "src": "/historias/theo-manu/hero-4.webp",
+        "position": "center 66%"
+      },
+      {
+        "src": "/historias/theo-manu/hero-5.webp",
+        "position": "center 69%"
+      }
+    ]
   },
   {
     "slug": "araras-porto",

@@ -66,11 +66,15 @@ export default function StoriesPage() {
 
   const featured = stories.find((story) => story.featured) ?? stories[0];
   const others = stories.filter((story) => story !== featured);
-  /* Cada foto do fundo é de uma história; a pasta por cima troca junto (a em destaque primeiro). */
+  /* Topo fixo na história em destaque (Theo e Manu, pedido do Igor): só as fotos dela alternam no fundo e a pasta dela fica parada por cima.
+     Sem fotos próprias de topo, volta ao modo antigo: uma foto de cada história e a pasta trocando junto. */
   const heroStories = (featured ? [featured, ...others] : others).slice(0, 5);
+  const pinned = featured?.heroImages?.length ? featured : undefined;
   const [slide, setSlide] = useState(0);
   const onSlide = useCallback((index: number) => setSlide(index), []);
-  const active = heroStories[slide] ?? heroStories[0];
+  const active = pinned ?? heroStories[slide] ?? heroStories[0];
+  const heroImages = pinned?.heroImages?.map((image) => image.src) ?? heroStories.map((story) => story.card?.image ?? story.cover);
+  const heroPositions = pinned?.heroImages?.map((image) => image.position);
 
   return <>
     <AdaptiveHeader logoSrc="/brand/embarpet_full_logo_word-white_support-cyan_tagline-cyan.svg" isLp={false} sections={[]} ctaLabel="Quero minha análise grátis" onCtaClick={() => setAnalysisOpen(true)} />
@@ -78,7 +82,7 @@ export default function StoriesPage() {
       {/* Topo igual ao da página de cada história: foto de fundo trocando a cada 5 s e a pasta da mesma história por cima. */}
       <section className="ep-arch-hero" aria-labelledby="stories-title">
         <div className="ep-arch-hero__frame">
-          <StoryHeroMedia images={heroStories.map((story) => story.card?.image ?? story.cover)} onSlideChange={onSlide} />
+          <StoryHeroMedia images={heroImages} positions={heroPositions} onSlideChange={pinned ? undefined : onSlide} />
           <div className="ep-arch-hero__intro">
             <h1 id="stories-title" className="ep-title-xl">Histórias de quem já embarcou <em>com a gente</em></h1>
             <p className="ep-copy">Embarques reais de cães e gatos, contados com as fotos das famílias: preparação, aeroporto, chegada e reencontro</p>

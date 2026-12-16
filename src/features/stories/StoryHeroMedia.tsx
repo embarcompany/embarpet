@@ -17,6 +17,8 @@ export type StoryHeroMediaProps = {
   video?: { src: string; poster: string } | null;
   /** Fotos do slider; a primeira também é o pôster do vídeo. */
   images: string[];
+  /** Enquadramento de cada foto (object-position), na mesma ordem de images. */
+  positions?: Array<string | undefined>;
   /** Tempo de cada foto, em ms (padrão 5000). */
   interval?: number;
   onSlideChange?: (index: number) => void;
@@ -27,7 +29,7 @@ export type StoryHeroMediaProps = {
 
 /** Fundo do topo das histórias: vídeo ou fotos em crossfade, com o degradê petróleo à esquerda para o texto branco.
     Fica absoluto e preenche o pai (que precisa de position:relative e overflow:hidden). */
-export function StoryHeroMedia({ video, images, interval = 5000, onSlideChange, muted = true, className }: StoryHeroMediaProps) {
+export function StoryHeroMedia({ video, images, positions, interval = 5000, onSlideChange, muted = true, className }: StoryHeroMediaProps) {
   const reducedMotion = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -67,7 +69,7 @@ export function StoryHeroMedia({ video, images, interval = 5000, onSlideChange, 
     {video ? (showVideo
       ? <video ref={videoRef} poster={slides[0] ?? video.poster} muted autoPlay loop playsInline preload="metadata"><source src={video.src} type="video/mp4" /></video>
       : <img src={slides[0] ?? video.poster} alt="" fetchPriority="high" />)
-      : slides.map((src, index) => <img key={src} src={src} alt="" className={`ep-hero-media__slide${index === slide ? " is-active" : ""}`} fetchPriority={index === 0 ? "high" : undefined} loading={index === 0 ? "eager" : "lazy"} decoding="async" />)}
+      : slides.map((src, index) => <img key={src} src={src} alt="" className={`ep-hero-media__slide${index === slide ? " is-active" : ""}`} fetchPriority={index === 0 ? "high" : undefined} loading={index === 0 ? "eager" : "lazy"} decoding="async" style={positions?.[index] ? { objectPosition: positions[index] } : undefined} />)}
     <span className="ep-hero-media__shade" />
   </div>;
 }
