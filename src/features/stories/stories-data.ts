@@ -55,7 +55,8 @@ export const stories: Story[] = [
       "rating": 5,
       "source": "Avaliação no Google",
       "placeholder": true
-    }
+    },
+    "quoteBy": "tutor"
   },
   {
     "slug": "thor-pantera-japao",

@@ -145,6 +145,45 @@
 .ep-story > .ep-cp-board,
 .ep-story > .ep-story-review,
 .ep-story > .ep-story-more { margin:0 !important; padding-block:clamp(64px,8vw,128px) 0 !important; }
-.ep-story > .ep-cp-cta { margin:clamp(64px,8vw,128px) 0 0 !important; padding-block:clamp(96px,10vw,160px) !important; }
+.ep-story > .ep-cp-cta { margin:clamp(64px,8vw,128px) auto 0 !important; padding-block:clamp(96px,10vw,160px) !important; }
 .ep-story > .ep-story-more { padding-bottom:clamp(64px,8vw,128px) !important; }
 @media (max-width:900px) { .ep-story > .ep-cp-cta { padding-block:16px !important; } }
+
+/* Topo: dois botões (análise e "Ver história", que desce até o mural) e bandeiras no cartão de embarque. */
+.ep-cp-hero__actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:8px; }
+.ep-cp-hero__more { display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:0 22px; border:1px solid rgba(255,255,255,.6); border-radius:999px; background:rgba(255,255,255,.08); color:#fff; font:700 15px var(--ep-font); cursor:pointer; backdrop-filter:blur(6px); transition:background .25s ease; }
+.ep-cp-hero__more:hover,.ep-cp-hero__more:focus-visible { background:rgba(255,255,255,.18); }
+.ep-cp-hero__more svg { transition:transform .3s cubic-bezier(.16,1,.3,1); }
+.ep-cp-hero__more:hover svg { transform:translateY(2px); }
+.ep-cp-hero__sound { margin-top:0; }
+.ep-story-pass__route strong { display:inline-flex; align-items:center; gap:8px; }
+.ep-story-pass__route > div:last-child strong { justify-content:flex-end; }
+.ep-story-pass__route strong .ep-story-flag { flex:0 0 auto; width:20px; height:20px; }
+#story-journey { scroll-margin-top:96px; }
+
+/* Mural: cada foto entra quando aparece na tela, como se fosse presa naquele momento. */
+.ep-cp-board__list.is-animated .ep-cp-print { opacity:0; translate:0 48px; scale:.96; transition:opacity .7s ease, translate .9s cubic-bezier(.16,1,.3,1), scale .9s cubic-bezier(.16,1,.3,1), transform .45s cubic-bezier(.16,1,.3,1); }
+.ep-cp-board__list.is-animated .ep-cp-print .ep-cp-print__pin { opacity:0; translate:0 -18px; transition:opacity .4s ease .45s, translate .5s cubic-bezier(.34,1.56,.64,1) .45s; }
+.ep-cp-board__list.is-animated .ep-cp-print.is-in { opacity:1; translate:0 0; scale:1; }
+.ep-cp-board__list.is-animated .ep-cp-print.is-in .ep-cp-print__pin { opacity:1; translate:0 0; }
+@media (max-width:600px) {
+  .ep-cp-hero__actions { flex-direction:column; align-items:stretch; }
+  .ep-cp-hero__actions > * { justify-content:center; }
+}
+/* Sobre a foto ou vídeo escuro do topo, o botão de análise é branco com texto petróleo; ciano claro no hover/foco (pedido do Igor, 16/12). */
+.ep-cp-hero__actions .ep-ds-button { background:#fff !important; color:var(--ep-teal) !important; border-color:#fff !important; }
+.ep-cp-hero__actions .ep-ds-button:hover,.ep-cp-hero__actions .ep-ds-button:focus-visible { background:color-mix(in srgb,var(--ep-turq) 28%,#fff) !important; border-color:color-mix(in srgb,var(--ep-turq) 28%,#fff) !important; }
+/* Cidade nunca quebra no meio da palavra no cartão de embarque. */
+.ep-story-pass__route strong { word-break:normal !important; overflow-wrap:normal !important; hyphens:none !important; align-items:flex-start; }
+.ep-story-pass__route strong .ep-story-flag { margin-top:2px; }
+@media (max-width:600px) { .ep-story-pass__route strong { font-size:15px !important; } }
+
+/* Depoimento: foto "abraçada" pelo cartão, com respiro igual em volta e 4 cantos arredondados (pedido do Igor, 16/12). Raio da foto = raio do cartão menos o respiro. */
+.ep-story-testimonial { padding:14px; gap:0; }
+.ep-story-testimonial__photo { border-radius:16px; min-height:392px; }
+@media (max-width:600px) {
+  .ep-story-testimonial { padding:12px; }
+  .ep-story-testimonial__photo { border-radius:14px; min-height:0; }
+}
+/* A frase da história e a nota do Google ficam claramente separadas: a nota é das famílias em geral, não da frase. */
+.ep-story-review__card--aggregate { margin-top:12px; }

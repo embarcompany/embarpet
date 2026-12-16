@@ -1,9 +1,10 @@
-import { useEffect, useId, useState, type CSSProperties } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { AdaptiveHeader } from "../../components/ui/navigation";
 import { SiteFooter } from "../../components/ui/footer";
 import { AnalysisButton } from "../../components/ui/buttons";
 import { AnalysisModal, type AnalysisRouteContext } from "../../components/ui/analysis-modal";
-import { ChevronLeft, Plane, Star, Volume, VolumeX } from "../../design-system/embarpet-icons";
+import { ChevronDown, ChevronLeft, Plane, Star } from "../../design-system/embarpet-icons";
+import { CountryFlag } from "../../components/ui/country-flag";
 import { setPageMetadata } from "../../lib/seo";
 import { useLocale } from "../../i18n/locale";
 import { stories } from "./stories-data";
@@ -77,9 +78,7 @@ export function StoryPage({ story }: { story: Story }) {
   const { path } = useLocale();
   const [analysisOpen, setAnalysisOpen] = useState(false);
   const reducedMotion = useReducedMotion();
-  const [withSound, setWithSound] = useState(false);
   const slides = Array.from(new Set([story.cover, ...story.moments.map((moment) => moment.image)])).slice(0, 5);
-  const showVideo = Boolean(story.video) && !reducedMotion;
 
   useEffect(() => setPageMetadata({ title: `${story.pets}: ${story.origin} para ${story.destinationCity} | Histórias Embarpet`, description: story.summary, canonicalPath: path(`/historias/${story.slug}`) }), [story, path]);
 
@@ -91,7 +90,6 @@ export function StoryPage({ story }: { story: Story }) {
       : { origin: "Brasil", originCode: "BR", destination: story.destinationCountry, destinationCode: story.countryCode };
   const others = stories.filter((item) => item.slug !== story.slug).sort((a, b) => Number(b.destinationCountry === story.destinationCountry) - Number(a.destinationCountry === story.destinationCountry)).slice(0, 3);
 
-  const toggleSound = () => setWithSound((current) => !current);
   const orbitPhotos = Array.from(new Set([story, ...stories.filter((item) => item.slug !== story.slug)].flatMap((item) => [item.card?.image ?? item.cover]))).slice(0, orbitSpots.length);
 
   // Avaliação de teste nunca vai para o site publicado: em produção ela some e fica a nota geral do Google.
@@ -102,29 +100,52 @@ export function StoryPage({ story }: { story: Story }) {
   const photoPosition = story.card?.position ? { objectPosition: story.card.position } : undefined;
 
   const facts: Array<[string, string]> = [
-    ["Quem viajou", story.species.charAt(0).toUpperCase() + story.species.slice(1)],
+    ["Quem viajou", story.pets],
     ...(story.modality ? [["Como viajou", modalityLabel[story.modality] ?? story.modality] as [string, string]] : []),
   ];
+
+  const coming = story.direction === "vindo";
+  const passOriginCode = story.originCode ?? (coming ? story.countryCode : "BR");
+  const passDestinationCode = coming ? "BR" : story.countryCode;
+  /* Mural: cada foto entra quando chega na tela (pedido do Igor, 16/12). Sem animação para quem pede movimento reduzido. */
+  const boardRef = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    const list = boardRef.current;
+    if (!list) return;
+    const items = Array.from(list.querySelectorAll<HTMLElement>(".ep-cp-print"));
+    if (reducedMotion || typeof IntersectionObserver === "undefined") { items.forEach((item) => item.classList.add("is-in")); return; }
+    list.classList.add("is-animated");
+    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (entry.isIntersecting) { entry.target.classList.add("is-in"); observer.unobserve(entry.target); }
+    }), { threshold: 0.25, rootMargin: "0px 0px -8% 0px" });
+    items.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, [story.slug, reducedMotion]);
+  const scrollToJourney = () => document.getElementById("story-journey")?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
 
   return <>
     <AdaptiveHeader logoSrc="/brand/embarpet_full_logo_word-white_support-cyan_tagline-cyan.svg" isLp={false} sections={[]} ctaLabel="Quero minha análise grátis" onCtaClick={() => setAnalysisOpen(true)} />
     <main className="ep-stories-page ep-story">
       {/* Topo: vídeo da viagem (mudo, em loop) ou fotos que se revezam, com o título à esquerda e o cartão de embarque à direita. */}
       <section className="ep-cp-hero"><div className="ep-cp-hero__frame">
-        <StoryHeroMedia key={story.slug} video={story.video} images={slides} muted={!withSound} />
+        <StoryHeroMedia key={story.slug} video={story.video} images={slides} />
         <div className="ep-cp-hero__grid">
           <div className="ep-cp-hero__content">
             <a className="ep-cp-hero__back" href={path("/historias")}><ChevronLeft size={16} aria-hidden="true" />Todas as histórias</a>
             <h1>{story.title}</h1>
             <p className="ep-cp-hero__route">{story.origin}<Plane size={16} aria-hidden="true" />{story.destinationCity}, {story.destinationCountry}</p>
-            {showVideo ? <button type="button" className="ep-cp-hero__sound" onClick={toggleSound} aria-pressed={withSound}>{withSound ? <VolumeX size={16} aria-hidden="true" /> : <Volume size={16} aria-hidden="true" />}{withSound ? "Tirar o som" : "Assistir com som"}</button> : null}
+            <div className="ep-cp-hero__actions">
+              <AnalysisButton size="lg" onClick={() => setAnalysisOpen(true)}>Analisar minha viagem</AnalysisButton>
+              <button type="button" className="ep-cp-hero__more" onClick={scrollToJourney}>Ver história<ChevronDown size={16} aria-hidden="true" /></button>
+            </div>
+            {/* Sem botão de som: o vídeo do topo roda sempre mudo (regra do Igor, 16/12). */}
           </div>
           {/* Ficha como cartão de embarque: cidades grandes com o avião no meio, dados embaixo do picote. */}
           <div className="ep-story-pass" aria-label="Ficha da viagem">
             <div className="ep-story-pass__route">
-              <div><span>Saída</span><strong>{story.origin}</strong></div>
+              <div><span>Saída</span><strong><CountryFlag code={passOriginCode} className="ep-story-flag" />{story.origin}</strong></div>
               <span className="ep-story-pass__plane" aria-hidden="true"><Plane size={18} /></span>
-              <div><span>Chegada</span><strong>{story.destinationCity}</strong><small>{story.destinationCountry}</small></div>
+              <div><span>Chegada</span><strong><CountryFlag code={passDestinationCode} className="ep-story-flag" />{story.destinationCity}</strong><small>{story.destinationCountry}</small></div>
             </div>
             <dl className="ep-story-pass__facts">{facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
           </div>
@@ -132,12 +153,12 @@ export function StoryPage({ story }: { story: Story }) {
       </div></section>
 
       {/* A viagem como mural: cada momento é uma foto impressa presa com tachinha, em zigue-zague. */}
-      <section className="ep-cp-board" aria-labelledby="story-journey-title"><div className="ep-container">
+      <section className="ep-cp-board" id="story-journey" aria-labelledby="story-journey-title"><div className="ep-container">
         <div className="ep-cp-board__intro">
           <h2 id="story-journey-title" className="ep-cp-board__title">A viagem, momento a momento</h2>
           <p className="ep-cp-board__lead">{story.summary}</p>
         </div>
-        <ol className="ep-cp-board__list">{story.moments.map((moment, index) => <li key={moment.key} className="ep-cp-print">
+        <ol className="ep-cp-board__list" ref={boardRef}>{story.moments.map((moment, index) => <li key={moment.key} className="ep-cp-print">
           <Pin tilt={pinTilts[index % pinTilts.length]} />
           <figure>
             <span className="ep-cp-print__photo"><img src={moment.image} alt={moment.alt} loading="lazy" decoding="async" /></span>
@@ -164,7 +185,7 @@ export function StoryPage({ story }: { story: Story }) {
             <img className="ep-story-testimonial__photo" src={photo} alt="" loading="lazy" decoding="async" style={photoPosition} />
             <div className="ep-story-testimonial__body">
               <blockquote><p>{story.quote}</p></blockquote>
-              <figcaption><strong>{story.tutorFirstName ? `${story.tutorFirstName}, família de ${story.pets}` : `Família de ${story.pets}`}</strong></figcaption>
+              <figcaption><strong>{story.quoteBy === "tutor" ? `Família de ${story.pets}, no vídeo da viagem` : `${story.pets}, contando a viagem`}</strong></figcaption>
             </div>
           </figure> : null}
           <div className="ep-story-review__card ep-story-review__card--aggregate">

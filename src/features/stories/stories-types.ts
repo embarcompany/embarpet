@@ -26,6 +26,8 @@ export type Story = {
   coverAlt: string;
   moments: StoryMoment[];
   quote: string | null;
+  /** Quem disse a frase: "pet" = narração em primeira pessoa escrita pela Embarpet (padrão); "tutor" = palavras reais da família (ex.: vídeo dela). Nunca creditar narração ao tutor. */
+  quoteBy?: "pet" | "tutor";
   /** Avaliação real da família (Google ou palavras aprovadas por ela). Sem isso, a página mostra a nota geral do Google. */
   review?: { text: string; author: string; rating: number; source: string; /** Texto genérico só para ver o layout: aparece só no ambiente local, nunca no site publicado. */ placeholder?: boolean };
   /** História em destaque no topo da página /historias. */
