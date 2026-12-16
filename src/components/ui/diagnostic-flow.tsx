@@ -996,6 +996,7 @@ export function DiagnosticFlow({
                     setRouteCountry("origin", value, code)
                   }
                   counterpartCode={route.destinationCode}
+                  foreignOnly={direction !== ""}
                 />
               ) : null}
               {direction !== "import" ? (
@@ -1008,6 +1009,7 @@ export function DiagnosticFlow({
                     setRouteCountry("destination", value, code)
                   }
                   counterpartCode={route.originCode}
+                  foreignOnly={direction !== ""}
                 />
               ) : null}
               {!direction && route.origin && route.destination ? (
@@ -1478,6 +1480,7 @@ function CityAirportField({
   value,
   onChange,
   counterpartCode,
+  foreignOnly = false,
 }: {
   label: "Origem" | "Destino";
   /** Texto visível no lugar de "Origem"/"Destino" quando o fluxo já sabe o sentido. */
@@ -1487,10 +1490,13 @@ function CityAirportField({
   value: string;
   onChange: (value: string, code?: string) => void;
   counterpartCode?: string;
+  /** Com o sentido escolhido (sair ou vir para o Brasil), este campo é o outro país: o Brasil nunca aparece. */
+  foreignOnly?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const { locale, text } = useLocale();
   const suggestions = useCountrySuggestions(value, open, locale).filter((suggestion) => {
+    if (foreignOnly) return suggestion.code !== "BR";
     if (!counterpartCode) return true;
     // Se um lado é Brasil, o outro precisa ser internacional; se já há um
     // país estrangeiro, a única contraparte válida é Brasil.
