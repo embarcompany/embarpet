@@ -74,7 +74,7 @@ export function ModalityRail({ items, onItemAction }: { items: Array<{ icon: Ico
     isDraggingRef.current = true;
     startXRef.current = event.clientX;
     startScrollLeftRef.current = event.currentTarget.scrollLeft;
-    event.currentTarget.setPointerCapture(event.pointerId);
+    // Sem capturar o ponteiro aqui: a captura desviava o clique para o carrossel e o botão "Avaliar modalidade" não abria a página.
   };
 
   const moveDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -82,6 +82,8 @@ export function ModalityRail({ items, onItemAction }: { items: Array<{ icon: Ico
     const distance = event.clientX - startXRef.current;
     if (Math.abs(distance) > 5) {
       suppressClickRef.current = true;
+      // Só captura o ponteiro quando vira arraste de verdade.
+      if (!event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.setPointerCapture(event.pointerId);
     }
     event.currentTarget.scrollLeft = startScrollLeftRef.current - distance;
   };
