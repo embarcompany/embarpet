@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { ArrowDown, ChevronRight, ClipboardCheck, Clock, FileText, ListChecks, MessageCircle, MessageCircleQuestion, Package, Route, Settings2, ShieldCheck } from "../../design-system/embarpet-icons";
+import { ArrowDown, ClipboardCheck, Clock, FileText, ListChecks, MessageCircleQuestion, Package, Route, Settings2, ShieldCheck } from "../../design-system/embarpet-icons";
 import { AdaptiveHeader } from "../../components/ui/navigation";
 import { SiteFooter } from "../../components/ui/footer";
-import { AnalysisButton, InterfaceButton } from "../../components/ui/buttons";
+import { AnalysisButton } from "../../components/ui/buttons";
+import { SiteFaq } from "../../components/ui/site-faq";
 import { AnalysisModal, type AnalysisRouteContext } from "../../components/ui/analysis-modal";
 import { openWhatsAppModal } from "../../components/ui/whatsapp-float";
 import { setPageMetadata } from "../../lib/seo";
@@ -59,23 +60,6 @@ function BagagemDecisionMap({ copy, onStartPlanning }: { copy: ModalityPageCopy[
   </section>;
 }
 
-function FaqAccordion({ faqs }: { faqs: Array<{ question: string; answer: string }> }) {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-  return <div className="ep-modality-faq__list">
-    {faqs.map((faq, index) => {
-      const isOpen = index === openIndex;
-      return <div key={faq.question} className={`ep-modality-faq__item${isOpen ? " is-open" : ""}`}>
-        <button type="button" id={`faq-question-${index}`} className="ep-modality-faq__question" aria-expanded={isOpen} aria-controls={`faq-panel-${index}`} onClick={() => setOpenIndex(isOpen ? null : index)}>
-          <span>{faq.question}</span>
-          <ChevronRight aria-hidden="true" />
-        </button>
-        <div className="ep-modality-faq__answer-wrap" id={`faq-panel-${index}`} role="region" aria-labelledby={`faq-question-${index}`} aria-hidden={!isOpen} inert={!isOpen}>
-          <div className="ep-modality-faq__answer-inner"><p>{faq.answer}</p></div>
-        </div>
-      </div>;
-    })}
-  </div>;
-}
 
 export function ModalityPage({ modality: baseModality, isLp = false }: { modality: ModalityContent; isLp?: boolean }) {
   const { locale, path } = useLocale();
@@ -167,26 +151,7 @@ export function ModalityPage({ modality: baseModality, isLp = false }: { modalit
 
       <GoogleReviewsSection onStartPlanning={() => startPlanning("google_reviews")} />
 
-      <section className="ep-section ep-modality-faq" id="faq">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: modality.faqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })),
-        }) }} />
-        <div className="ep-container ep-modality-faq__grid">
-          <div className="ep-modality-faq__head">
-            <p className="ep-eyebrow">{copy.faqEyebrow(modality.label)}</p>
-            <h2 className="ep-title-lg">{copy.faqTitle}</h2>
-          </div>
-          <FaqAccordion faqs={modality.faqs} />
-          <div className="ep-modality-faq__support">
-            <MessageCircleQuestion aria-hidden="true" />
-            <h3>{copy.faqSupportTitle}</h3>
-            <p>{copy.faqSupportCopy(modality.label)}</p>
-            <InterfaceButton tone="primary" leadingIcon={MessageCircle} onClick={() => startPlanning("whatsapp")}>{copy.whatsappCta}</InterfaceButton>
-          </div>
-        </div>
-      </section>
+      <SiteFaq eyebrow={copy.faqEyebrow(modality.label)} title={copy.faqTitle} items={modality.faqs} ctaLabel={copy.analysisCta} onCta={() => startPlanning("faq")} withSchema />
 
       <PetLuxoSection />
 

@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ConversionHero } from "../../design-system/patterns";
 import { ModalityRail, type RouteData } from "../../design-system/components";
-import { Button, SectionHeading } from "../../design-system/primitives";
-import { FAQItem } from "../../components/ui/system";
+import { SiteFaq } from "../../components/ui/site-faq";
 import { ArrowRight, ClipboardCheck, FileText, Globe2, Headset, MapPin, Pause, Play } from "../../design-system/embarpet-icons";
 import { AdaptiveHeader } from "../../components/ui/navigation";
 import { SiteFooter } from "../../components/ui/footer";
@@ -14,7 +13,7 @@ import { CaseDragCards } from "../../components/ui/case-drag-cards";
 import { partnerCases } from "./partners";
 import { countryFlagSvg } from "../../lib/country-flag";
 import { AnalysisModal } from "../../components/ui/analysis-modal";
-import { AnalysisButton, FaqAnalysisLink, InternalLink } from "../../components/ui/buttons";
+import { AnalysisButton, InternalLink } from "../../components/ui/buttons";
 import { HeroVsl } from "./HeroVsl";
 import { PetLuxoSection } from "../../components/ui/pet-luxo-section";
 import { PreFooterCta } from "../../components/ui/pre-footer-cta";
@@ -288,7 +287,7 @@ export default function EmbarpetHome({ isLp = false }: { isLp?: boolean }) {
 
     <section className="ep-home-service" id="servicos"><div className="ep-container ep-home-service__grid"><figure className="ep-home-ceo" aria-label={c.service.figureLabel}><div className="ep-home-ceo__glow" aria-hidden="true" /><img loading="lazy" decoding="async" className="ep-home-ceo__portrait" src="/embarpet-thamires-felix.webp" alt={c.service.portraitAlt} /><span className="ep-home-ceo__fade" aria-hidden="true" /><figcaption className="ep-home-service__identity"><strong>{c.service.name}</strong><span>{c.service.role}</span></figcaption></figure><div className="ep-home-service__content"><p className="ep-eyebrow">{c.service.eyebrow}</p><h2 className="ep-title-lg">{c.service.title}</h2><p className="ep-copy">{c.service.copy[0]}<strong>{c.service.copy[1]}</strong>{c.service.copy[2]}<strong>{c.service.copy[3]}</strong>{c.service.copy[4]}</p><InternalLink className="ep-ds-button--on-dark" href={path("/sobre")}>{c.service.cta}</InternalLink></div></div></section>
 
-    <section className="ep-section ep-container ep-home-faq" id="faq"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: c.faq.items.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) }) }} /><div><SectionHeading eyebrow={c.faq.eyebrow} title={c.faq.title} copy={c.faq.copy} /></div><div className="ds-faq">{c.faq.items.map((item) => <FAQItem key={item.question} question={item.question} action={<FaqAnalysisLink label={c.analysisCta} onClick={() => openAnalysis()} />}><p>{item.answer}</p></FAQItem>)}</div></section>
+    <SiteFaq eyebrow={c.faq.eyebrow} title={c.faq.title} copy={c.faq.copy} items={c.faq.items} ctaLabel={c.analysisCta} onCta={() => openAnalysis()} withSchema />
     <PreFooterCta onStart={() => openAnalysis()} />
   </main><SiteFooter onAnalysisClick={() => openAnalysis()} /></>;
 }
