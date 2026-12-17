@@ -67,7 +67,8 @@
   .ep-thank-you-hero { gap:0; }
   .ep-thank-you-hero__copy { display:contents; }
   .ep-thank-you-hero__copy > h1 { order:1; }
-  .ep-thank-you-hero__copy > p:not(.ep-thank-you-hero__security) { order:2; }
+  .ep-thank-you-hero__copy > p:not(.ep-thank-you-hero__security):not(.ep-thank-you-hero__speedup) { order:2; }
+  .ep-thank-you-hero__speedup { order:5; }
   .ep-thank-you-hero__vsl { order:3; margin-top:22px; }
   .ep-thank-you-incoming { order:4; }
   .ep-thank-you-whatsapp { order:5; }
@@ -126,3 +127,9 @@
 
 /* Menos vazio entre "O que acontece agora" e as histórias. */
 .ep-thank-you-page .ep-thank-you-cases { margin-top:0!important; padding-top:0!important; }
+/* Passo já feito (sucesso): círculo cheio com o check. */
+.ep-thank-you-steps li.is-done > span { border-color:var(--ep-turq-text); background:var(--ep-turq-text); color:#fff; }
+/* Bloco "Quer adiantar?" antes do botão do WhatsApp no sucesso. */
+.ep-thank-you-hero__speedup { margin-top:20px!important; font-size:15px!important; }
+.ep-thank-you-hero__speedup b { color:var(--ep-teal); }
+.ep-thank-you-hero__speedup + .ep-thank-you-whatsapp--quiet { margin-top:10px; }

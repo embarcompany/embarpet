@@ -1227,6 +1227,8 @@ export function WhatsAppChatFlow({
     });
     if (petBreed.trim()) thankYouQuery.set("raca", petBreed.trim());
     if (registration !== "ok") thankYouQuery.set("registro", registration);
+    // Falhou: guarda o lead só nesta aba para a /obrigado tentar mais uma vez (nada vai para a URL).
+    if (registration === "falhou") { try { window.sessionStorage.setItem("ep_lead_retry", JSON.stringify(lead)); } catch { /* sem storage: fica só o WhatsApp */ } }
     window.location.assign(`${path("/obrigado")}?${thankYouQuery.toString()}`);
     return;
 

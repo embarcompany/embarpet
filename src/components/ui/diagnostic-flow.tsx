@@ -615,6 +615,8 @@ export function DiagnosticFlow({
     if (lead.breed) query.set("raca", lead.breed);
     if (lead.size) query.set("peso", lead.size);
     if (registration !== "ok") query.set("registro", registration);
+    // Falhou: guarda o lead só nesta aba para a /obrigado tentar mais uma vez (nada vai para a URL).
+    if (registration === "falhou") { try { window.sessionStorage.setItem("ep_lead_retry", JSON.stringify(lead)); } catch { /* sem storage: fica só o WhatsApp */ } }
     trackConversionEvent("form_submitted", {
       source: analyticsSource,
       pet_count: pets.length,

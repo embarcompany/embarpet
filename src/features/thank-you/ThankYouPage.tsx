@@ -1,4 +1,5 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { submitLead, type PublicLead } from "../../lead-contract";
 import { ArrowRight, CheckCheck, ShieldCheck, Star } from "../../design-system/embarpet-icons";
 import { trackConversionEvent } from "../../lib/analytics";
 import { setPageMetadata } from "../../lib/seo";
@@ -33,10 +34,12 @@ function personalFromSession(): { name: string; pet: string } {
 }
 function cleanDestination(value: string) { return value.split("·")[0].trim() || "seu destino"; }
 const withKg = (weight: string) => (/kg/i.test(weight) ? weight : `${weight} kg`);
-function toWhatsappMessage(context: ThankYouContext) {
+function toWhatsappMessage(context: ThankYouContext, personal: { name: string; pet: string }) {
   const route = context.origin ? `${context.origin} para ${cleanDestination(context.destination)}` : cleanDestination(context.destination);
   const details = [`Rota: ${route}.`, `Animal: ${context.animal}.`, context.breed ? `Raça: ${context.breed}.` : "", context.weight ? `Peso: ${withKg(context.weight)}.` : "", context.modality ? `Modalidade de interesse: ${context.modality}.` : "", context.period ? `Data prevista: ${context.period}.` : ""].filter(Boolean).join(" ");
-  return `Olá, Embarpet! Acabei de preencher o diagnóstico no site. ${details} Quero continuar o atendimento com a equipe.`;
+  // Nome e pet entram na mensagem: se o registro falhou, nada do formulário se perde.
+  const who = [personal.name ? `Meu nome é ${personal.name}.` : "", personal.pet ? `Meu pet se chama ${personal.pet}.` : ""].filter(Boolean).join(" ");
+  return `Olá, Embarpet! Acabei de preencher a análise no site. ${who ? `${who} ` : ""}${details} Quero continuar o atendimento com a equipe.`;
 }
 
 /** Marca do WhatsApp: balão na cor e telefone vazado (o ícone de uma cor só virava um borrão). */
@@ -74,28 +77,51 @@ function ThankYouRecap({ context, destination }: { context: ThankYouContext; des
 }
 
 function NextSteps({ failed }: { failed: boolean }) {
-  const steps = [
-    [failed ? "Você manda a mensagem" : "A especialista te chama", failed ? "Pelo botão acima, com a rota e os dados do seu pet. A equipe lê e segue por lá." : "No WhatsApp, no horário comercial, já com a leitura da sua rota."],
-    ["Você recebe a proposta", "Com escopo, cronograma e o que o país de destino exige para o seu pet."],
-    ["A gente cuida do resto", "Documentos, preparação, reserva, embarque e acompanhamento até a chegada."],
+  const steps: Array<[string, string, boolean]> = failed ? [
+    ["Você chama no WhatsApp", "Pelo botão acima. A mensagem já vai com a rota e os dados do seu pet.", false],
+    ["A especialista segue por lá", "Com a leitura da sua rota e o que o país de destino exige.", false],
+    ["Plano da viagem", "Escopo, cronograma, documentos, embarque e acompanhamento até a chegada.", false],
+  ] : [
+    ["Recebemos sua análise", "A rota e os dados do seu pet já estão com a equipe.", true],
+    ["A especialista chama você", "No WhatsApp, no horário comercial, já com a leitura da sua rota.", false],
+    ["Plano da viagem", "Escopo, cronograma, documentos, embarque e acompanhamento até a chegada.", false],
   ];
   return <section className="ep-thank-you-steps" aria-labelledby="ep-thank-you-steps-title">
     <h2 id="ep-thank-you-steps-title">O que acontece agora</h2>
-    <ol>{steps.map(([title, copy], index) => <li key={title}><span aria-hidden="true">{index + 1}</span><b>{title}</b><p>{copy}</p></li>)}</ol>
+    <ol>{steps.map(([title, copy, done], index) => <li key={title} className={done ? "is-done" : undefined}><span aria-hidden="true">{done ? <CheckCheck size={16} /> : index + 1}</span><b>{title}{done ? <span className="sr-only"> (feito)</span> : null}</b><p>{copy}</p></li>)}</ol>
   </section>;
+}
+
+/** Lead guardado só nesta aba quando o envio falha, para uma nova tentativa na /obrigado. */
+const RETRY_KEY = "ep_lead_retry";
+function takeRetryLead(): PublicLead | null {
+  try {
+    const raw = window.sessionStorage.getItem(RETRY_KEY);
+    window.sessionStorage.removeItem(RETRY_KEY);
+    return raw ? JSON.parse(raw) as PublicLead : null;
+  } catch { return null; }
 }
 
 export default function ThankYouPage() {
   const { text, path, locale } = useLocale();
-  const context = useMemo(contextFromLocation, []);
+  const initial = useMemo(contextFromLocation, []);
   const personal = useMemo(personalFromSession, []);
+  // Envio falhou: tenta mais uma vez, em segundo plano. Deu certo, a página vira a de sucesso.
+  const [retried, setRetried] = useState(false);
+  useEffect(() => {
+    if (!initial.registrationFailed) return;
+    const lead = takeRetryLead();
+    if (!lead) return;
+    submitLead(lead).then(() => setRetried(true), () => undefined);
+  }, [initial.registrationFailed, initial.source]);
+  const context = useMemo(() => (retried ? { ...initial, registrationFailed: false, registrationPending: false } : initial), [initial, retried]);
   const destination = cleanDestination(context.destination);
-  const whatsappMessage = useMemo(() => toWhatsappMessage(context), [context]);
+  const whatsappMessage = useMemo(() => toWhatsappMessage(context, personal), [context, personal]);
   const whatsappUrl = useMemo(() => getSmartWhatsAppUrl(DEFAULT_EMBARPET_WHATSAPP, whatsappMessage), [whatsappMessage]);
   const home = homeContent[contentLocale(locale)];
-  const confirmed = !context.registrationFailed && !context.registrationPending;
+  const failed = context.registrationFailed;
   useEffect(() => {
-    const restoreMetadata = setPageMetadata({ title: `${context.registrationFailed ? "Falta um passo" : text.thankYouKicker} | Embarpet`, description: text.thankYouCopy, canonicalPath: path("/obrigado"), robots: "noindex, nofollow" });
+    const restoreMetadata = setPageMetadata({ title: `${context.registrationFailed ? "Ops, algo falhou" : text.thankYouKicker} | Embarpet`, description: text.thankYouCopy, canonicalPath: path("/obrigado"), robots: "noindex, nofollow" });
     trackConversionEvent("thank_you_view", { source: context.source, destination, animal: context.animal, has_period: Boolean(context.period) });
     return restoreMetadata;
   }, [context.animal, context.period, context.source, context.registrationFailed, destination, path, text.thankYouCopy, text.thankYouKicker]);
@@ -105,33 +131,29 @@ export default function ThankYouPage() {
     trackConversionEvent("lead_continued_whatsapp", { source: context.source, destination, animal: context.animal, has_period: Boolean(context.period) });
     openWhatsApp(DEFAULT_EMBARPET_WHATSAPP, whatsappMessage);
   };
-  const whatsappButton = <a className={`ep-thank-you-whatsapp${confirmed ? " ep-thank-you-whatsapp--quiet" : ""}`} href={whatsappUrl} target="_blank" rel="noopener noreferrer" onClick={continueToWhatsApp}><WhatsAppMark size={confirmed ? 22 : 26} color={confirmed ? "#25D366" : "#ffffff"} glyph={confirmed ? "#ffffff" : "#25D366"} /><span>{context.registrationFailed ? "Continuar pelo WhatsApp" : confirmed ? "Quer adiantar? Abra a conversa agora" : text.whatsapp}</span><ArrowRight size={17} aria-hidden="true" /></a>;
+  const whatsappButton = <a className={`ep-thank-you-whatsapp${failed ? "" : " ep-thank-you-whatsapp--quiet"}`} href={whatsappUrl} target="_blank" rel="noopener noreferrer" onClick={continueToWhatsApp}><WhatsAppMark size={failed ? 26 : 22} color={failed ? "#ffffff" : "#25D366"} glyph={failed ? "#25D366" : "#ffffff"} /><span>{failed ? "Chamar no WhatsApp" : "Adiantar pelo WhatsApp"}</span><ArrowRight size={17} aria-hidden="true" /></a>;
 
   return <><main className="ep-thank-you-page">
     <header className="ep-thank-you-page__header"><a href={path("/")} aria-label={text.backHome}><img src="/logo-embarpet-light.png" alt="Embarpet" /></a></header>
 
     <section className="ep-thank-you-hero">
       <div className="ep-thank-you-hero__copy">
-        {context.registrationFailed
-          ? <h1>{personal.name ? <><em>{personal.name}</em>, falta</> : "Falta"} um passo: envie pelo WhatsApp a viagem para <em>{destination}</em></h1>
+        {failed
+          ? <h1>Ops, algo falhou <em>do nosso lado</em></h1>
           : personal.name
             // Nome e pet na cor de destaque, como o destino (Igor, 16/12/2026).
             ? <h1><em>{personal.name}</em>, recebemos a viagem {personal.pet ? <>de <em>{personal.pet}</em></> : "do seu pet"} para <em>{destination}</em></h1>
             : <h1>{text.thankYouTitle} <em>{destination}</em></h1>}
-        {context.registrationFailed
-          // Falhou: o WhatsApp deixa de ser opcional, é o caminho garantido.
-          ? <p role="alert">Não conseguimos registrar seus dados. Abra o WhatsApp abaixo: a mensagem já vai com a rota e os dados do seu pet, e a equipe segue por lá.</p>
-          : context.registrationPending
-            // Pendente: o envio só demorou. Sem tom de falha.
-            ? <p role="status">Estamos confirmando o seu envio. Uma especialista da Embarpet vai te chamar no <b>WhatsApp no horário comercial</b>.</p>
-            : <p>Uma especialista da Embarpet vai te chamar no <b>WhatsApp no horário comercial</b>. Fique de olho no celular.</p>}
-        {confirmed ? <IncomingMessage context={context} destination={destination} name={personal.name} petName={personal.pet} /> : null}
-        {/* Sem link direto para o WhatsApp (regra do site): a especialista chama a pessoa.
-            O botão só aparece se o registro falhou, para o pedido não se perder. */}
-        {context.registrationFailed ? <>
-          {whatsappButton}
-          <p className="ep-thank-you-hero__security"><ShieldCheck size={15} aria-hidden="true" />{text.whatsappOfficial}</p>
-        </> : null}
+        {failed
+          // Erro: honesto e leve, uma ação só. Nunca culpa a pessoa (Igor, 16/12/2026).
+          ? <p role="alert">Sua viagem para <b>{destination}</b> pode não ter chegado até a equipe. Chame a gente no WhatsApp: a mensagem já vai com a rota e os dados do seu pet, e a especialista segue por lá.</p>
+          // Sucesso e pendente: tranquiliza primeiro. O WhatsApp vira opcional, só para adiantar.
+          : <p role={context.registrationPending ? "status" : undefined}>Sua análise já está com a nossa equipe. A especialista chama você no <b>WhatsApp no horário comercial</b>.</p>}
+        {failed ? null : <IncomingMessage context={context} destination={destination} name={personal.name} petName={personal.pet} />}
+        {/* Depois da triagem o botão do WhatsApp é permitido: no sucesso ele só adianta; no erro é o caminho. */}
+        {failed ? null : <p className="ep-thank-you-hero__speedup"><b>Quer adiantar?</b> Mande um oi no WhatsApp e a gente já começa por lá.</p>}
+        {whatsappButton}
+        <p className="ep-thank-you-hero__security"><ShieldCheck size={15} aria-hidden="true" />{text.whatsappOfficial}</p>
       </div>
       <aside className="ep-thank-you-hero__vsl" aria-label="Enquanto isso, conheça a Embarpet">
         <HeroVsl copy={{ label: home.hero.videoLabel, listen: "A Thami tem um recado para você", play: home.hero.playVideo, pause: home.hero.pauseVideo }} />
@@ -143,7 +165,7 @@ export default function ThankYouPage() {
 
     <section className="ep-thank-you-journey">
       <ThankYouRecap context={context} destination={destination} />
-      <NextSteps failed={context.registrationFailed} />
+      <NextSteps failed={failed} />
     </section>
 
     <section className="ep-home-cases ep-thank-you-cases"><CaseDragCards cases={[
@@ -154,7 +176,5 @@ export default function ThankYouPage() {
       ...partnerCases(contentLocale(locale)),
     ]} showProof={false} /></section>
 
-  </main>
-  <SiteFooter />
-  </>;
+  </main><SiteFooter /></>;
 }
