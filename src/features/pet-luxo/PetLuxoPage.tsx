@@ -161,7 +161,7 @@ export default function PetLuxoPage({ isLp = false }: { isLp?: boolean }) {
         </div>
         <div className="ep-container ep-pl-invite__stage">
           <div className="ep-pl-card">
-            <span className="ep-pl-card__seal" aria-hidden="true"><PawPrint size={14} />PetLuxo</span>
+            <span className="ep-pl-card__seal" aria-hidden="true"><PawPrint size={18} strokeWidth={2.2} />PetLuxo</span>
             <h1 id="pl-invite-title" className="ep-title-xl">{content.hero.titleLead} <em>{content.hero.titleHighlight}</em></h1>
             <p className="ep-copy">{content.hero.copy}</p>
             <ul className="ep-pl-criteria">{content.eligibility.points.map((point, index) => <li key={point}><b>{ui.criteriaLabels[index]}</b><span>{point}</span></li>)}</ul>

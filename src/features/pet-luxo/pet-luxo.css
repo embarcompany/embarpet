@@ -18,6 +18,9 @@
 .ep-pl-invite__media video { display:block; width:100%; height:100%; object-fit:cover; opacity:.58; filter:saturate(.85); }
 .ep-pl-invite__media::after { position:absolute; inset:0; background:linear-gradient(180deg,rgba(10,12,10,.5) 0%,rgba(10,12,10,.08) 45%,rgba(10,12,10,.9) 100%); content:""; pointer-events:none; }
 .ep-pl-invite__toggle { position:absolute; left:clamp(16px,3vw,40px); bottom:clamp(16px,3vw,32px); z-index:1; }
+/* Topo transparente (Igor, 17/12/2026): o vídeo sobe até o alto da tela, por trás do cabeçalho,
+   em vez de começar abaixo de uma faixa escura da altura do cabeçalho. */
+.ep-site-header + main.ep-petluxo-page > .ep-pl-invite { border-top:0!important; padding-top:calc(var(--ep-header-h) + clamp(112px,12vh,140px)); }
 .ep-pl-invite__stage { display:grid; justify-items:center; gap:clamp(28px,4vh,40px); }
 .ep-pl-card { position:relative; display:grid; justify-items:center; gap:var(--ep-stack-copy-content); width:min(100%,1000px); padding:clamp(48px,6vh,64px) clamp(28px,4.5vw,64px) clamp(36px,5vh,48px); border:1px solid var(--pl-line-strong); border-radius:28px; background:rgba(10,12,10,.88); text-align:center; }
 .ep-pl-card::before { position:absolute; inset:10px; border:1px solid rgba(243,210,142,.16); border-radius:20px; content:""; pointer-events:none; }
@@ -91,7 +94,7 @@
 
 /* Para quem é: os critérios no desenho dos cartões de serviço das páginas de destino (título, texto e uma tela
    ilustrativa saindo pela base), com a pele da submarca: noite, fio dourado, dourado só em ênfase. */
-.ep-pl-for { border-block:1px solid var(--pl-line); background:var(--pl-deep); }
+.ep-pl-for { background:transparent; } /* Fundo único da página: só o vídeo do topo tem divisão (Igor, 17/12/2026). */
 .ep-pl-for__heading { display:grid; justify-items:center; gap:var(--ep-stack-title-copy); max-width:780px; margin:0 auto; text-align:center; }
 .ep-pl-for__heading .ep-copy { max-width:60ch; }
 .ep-petluxo-page .ep-pl-for__grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:clamp(28px,3vw,40px); }
@@ -202,11 +205,12 @@
 }
 @media (max-width:640px) {
   /* Celular: o vídeo vira uma faixa no topo e o cartão sobe por cima dela. */
+  .ep-site-header + main.ep-petluxo-page > .ep-pl-invite { padding-top:0; }
   .ep-pl-invite { padding-block:0 36px; }
-  .ep-pl-invite__media { position:relative; inset:auto; height:236px; }
+  .ep-pl-invite__media { position:relative; inset:auto; height:calc(236px + var(--ep-header-h)); }
   .ep-pl-invite__media video { opacity:.8; }
   .ep-pl-invite__media::after { background:linear-gradient(180deg,rgba(10,12,10,.6) 0%,rgba(10,12,10,0) 35%,rgba(10,12,10,.95) 100%); }
-  .ep-pl-invite__toggle { top:84px; bottom:auto; right:16px; left:auto; }
+  .ep-pl-invite__toggle { top:calc(var(--ep-header-h) + 19px); bottom:auto; right:16px; left:auto; }
   .ep-pl-invite__stage { margin-top:-64px; gap:28px; }
   .ep-pl-card { padding:44px 20px 32px; border-radius:22px; }
   .ep-pl-card::before { inset:7px; border-radius:16px; }
@@ -245,7 +249,7 @@ body:has(.ep-petluxo-page) .ep-site-header .ep-nav-mobile-cta:focus-visible,
 body:has(.ep-petluxo-page) .ep-site-header .ep-mobile-menu__cta-btn:focus-visible { outline:2px solid #f3d28e; outline-offset:3px; box-shadow:none; }
 
 /* Rodapé desta página: escuro, a submarca vai até o fim. */
-body:has(.ep-petluxo-page) .ep-site-footer { border-top:1px solid rgba(218,177,91,.28); background:#0a0c0a; color:#d7c5a5; }
+body:has(.ep-petluxo-page) .ep-site-footer { border-top:0; background:#0a0c0a; color:#d7c5a5; }
 body:has(.ep-petluxo-page) .ep-site-footer .ep-footer-brand img { content:url("/brand/embarpet_full_logo_word-white_support-cyan_tagline-cyan.svg"); }
 body:has(.ep-petluxo-page) .ep-site-footer .ep-footer-brand p,
 body:has(.ep-petluxo-page) .ep-site-footer .ep-footer-bottom { color:#d7c5a5; }
@@ -335,3 +339,7 @@ body:has(.ep-petluxo-page) .ep-site-header .ep-mobile-menu :focus-visible { outl
   .ep-pl-bento__a { grid-column:1 / -1; grid-row:1; }
   .ep-pl-bento__f { grid-column:2; grid-row:2 / 4; }
 }
+
+/* Três tracinhos dourados nesta página: o petróleo sumia sobre o vídeo escuro do topo transparente. */
+body:has(.ep-petluxo-page) .ep-site-header:not(.is-menu-open) .ep-site-nav .ep-nav-mobile-toggle { color:#f3d28e; }
+body:has(.ep-petluxo-page) .ep-site-header.is-scrolled:not(.is-menu-open) .ep-site-nav .ep-nav-mobile-toggle { border-color:rgba(243,210,142,.55); background:#0a0c0a; }
