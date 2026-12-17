@@ -341,3 +341,12 @@ body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-language-
 .ep-site-header .ep-language-selector > button,
 .ep-site-header .ep-language-selector > button:hover,
 .ep-site-header .ep-language-selector > button[aria-expanded="true"] { border-color:transparent!important; background:transparent!important; box-shadow:none!important; }
+
+/* Três tracinhos sem contorno em todos os topos do celular: parado, flutuante e com o menu aberto,
+   em todas as páginas (Igor, 17/12/2026). Toque de 44 px mantido. */
+@media (max-width:1180px) {
+  .ep-site-header .ep-site-nav .ep-nav-mobile-toggle,
+  .ep-site-header .ep-site-nav .ep-nav-mobile-toggle:hover,
+  body:has(.ep-petluxo-page) .ep-site-header .ep-site-nav .ep-nav-mobile-toggle,
+  body:has(.ep-petluxo-page) .ep-site-header .ep-site-nav .ep-nav-mobile-toggle:hover { border-color:transparent!important; background:transparent!important; box-shadow:none!important; }
+}

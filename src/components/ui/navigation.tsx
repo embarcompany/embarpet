@@ -6,7 +6,6 @@ import {
   Award,
   Check,
   ChevronDown,
-  ChevronRight,
   ClipboardCheck,
   Compass,
   Crown,
@@ -674,7 +673,6 @@ export function SiteHeader({
                         onClick={() => setMobileOpen(false)}
                       >
                         <span>{item.label}</span>
-                        <ChevronRight size={18} />
                       </a>
                     );
                   }
