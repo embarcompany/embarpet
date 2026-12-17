@@ -19,6 +19,7 @@ export const petLuxoStorySlugs = ["ciri-los-angeles", "lindinha-orlando", "celes
 /** Textos da própria página (navegação, CTAs, provas, seções sem conteúdo editorial). */
 export type PetLuxoUi = {
   pageNavigation: { why: string; how: string; eligibility: string };
+  howCta: string;
   cta: string;
   heroVideoLabel: string;
   /** Rótulo do botão que pausa e retoma o vídeo do herói (aria-pressed indica pausado). */
@@ -270,7 +271,7 @@ export const petLuxoContent: Record<ContentLocale, PetLuxoContent> = {
 
 export const petLuxoUi: Record<ContentLocale, PetLuxoUi> = {
   "pt-BR": {
-    pageNavigation: { why: "Por que delegar com um consultor", how: "Como funciona", eligibility: "Elegibilidade" },
+    pageNavigation: { why: "Por que delegar com um consultor", how: "Como funciona", eligibility: "Elegibilidade" }, howCta: "Ver como funciona",
     cta: "Avaliar meu caso",
     heroVideoLabel: "Consultora Embarpet acompanhando pets no aeroporto",
     heroVideoPause: "Pausar vídeo",
@@ -293,7 +294,7 @@ export const petLuxoUi: Record<ContentLocale, PetLuxoUi> = {
     final: { eyebrow: "Próximo passo", titleLead: "A elegibilidade do PetLuxo", titleHighlight: "começa pela análise da sua rota", copy: "Em poucos passos, reunimos as informações que ajudam a avaliar se o PetLuxo faz sentido para o seu pet e a sua viagem" },
   },
   en: {
-    pageNavigation: { why: "Why use a consultant", how: "How it works", eligibility: "Eligibility" },
+    pageNavigation: { why: "Why use a consultant", how: "How it works", eligibility: "Eligibility" }, howCta: "See how it works",
     cta: "Assess my case",
     heroVideoLabel: "Embarpet consultant accompanying pets at the airport",
     heroVideoPause: "Pause video",
@@ -316,7 +317,7 @@ export const petLuxoUi: Record<ContentLocale, PetLuxoUi> = {
     final: { eyebrow: "Next step", titleLead: "PetLuxo eligibility", titleHighlight: "starts with assessing your route", copy: "In a few steps, we gather the information that helps us assess whether PetLuxo is right for your pet and your trip" },
   },
   es: {
-    pageNavigation: { why: "Por qué delegar en un consultor", how: "Cómo funciona", eligibility: "Elegibilidad" },
+    pageNavigation: { why: "Por qué delegar en un consultor", how: "Cómo funciona", eligibility: "Elegibilidad" }, howCta: "Ver cómo funciona",
     cta: "Evaluar mi caso",
     heroVideoLabel: "Consultora de Embarpet acompañando mascotas en el aeropuerto",
     heroVideoPause: "Pausar video",
@@ -339,7 +340,7 @@ export const petLuxoUi: Record<ContentLocale, PetLuxoUi> = {
     final: { eyebrow: "Próximo paso", titleLead: "La elegibilidad de PetLuxo", titleHighlight: "empieza por la evaluación de tu ruta", copy: "En pocos pasos, reunimos la información que ayuda a evaluar si PetLuxo tiene sentido para tu mascota y tu viaje" },
   },
   ja: {
-    pageNavigation: { why: "コンサルタントに任せる理由", how: "流れ", eligibility: "対象条件" },
+    pageNavigation: { why: "コンサルタントに任せる理由", how: "流れ", eligibility: "対象条件" }, howCta: "流れを見る",
     cta: "ケースを相談する",
     heroVideoLabel: "空港でペットに付き添うEmbarpetのコンサルタント",
     heroVideoPause: "動画を一時停止",

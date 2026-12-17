@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { CalendarDays, Check, ChevronRight, CircleAlert, ClipboardCheck, Globe2, Heart, Home, Pause, PawPrint, Plane, Play, Plus, Route, ShieldCheck, UserRound } from "../../design-system/embarpet-icons";
+import { CalendarDays, Check, ChevronRight, ClipboardCheck, Globe2, Heart, Home, Pause, PawPrint, Plane, Play, Plus, Route, ShieldCheck, UserRound } from "../../design-system/embarpet-icons";
 import { AdaptiveHeader } from "../../components/ui/navigation";
 import { SiteFooter } from "../../components/ui/footer";
 import { PreFooterCta } from "../../components/ui/pre-footer-cta";
-import { AnalysisButton } from "../../components/ui/buttons";
+import { AnalysisButton, InternalLink } from "../../components/ui/buttons";
 import { CtaStrip } from "../../components/ui/cta-strip";
 import { CountryFlag } from "../../components/ui/country-flag";
 import { SiteFaq } from "../../components/ui/site-faq";
@@ -131,7 +131,6 @@ export default function PetLuxoPage({ isLp = false }: { isLp?: boolean }) {
   };
 
   const pageNavigation = [
-    { label: ui.pageNavigation.why, href: "#dor" },
     { label: ui.pageNavigation.how, href: "#processo" },
     { label: ui.pageNavigation.eligibility, href: "#elegibilidade" },
   ];
@@ -158,21 +157,20 @@ export default function PetLuxoPage({ isLp = false }: { isLp?: boolean }) {
             <h1 id="pl-invite-title" className="ep-title-xl">{content.hero.titleLead} <em>{content.hero.titleHighlight}</em></h1>
             <p className="ep-copy">{content.hero.copy}</p>
             <ul className="ep-pl-criteria">{content.eligibility.points.map((point, index) => <li key={point}><b>{ui.criteriaLabels[index]}</b><span>{point}</span></li>)}</ul>
-            <AnalysisButton className="ep-ds-button--luxury" size="lg" onClick={() => startPlanning("hero")}>{ui.cta}</AnalysisButton>
+            <div className="ep-pl-card__actions">
+              <AnalysisButton className="ep-ds-button--luxury" size="lg" onClick={() => startPlanning("hero")}>{ui.cta}</AnalysisButton>
+              <InternalLink className="ep-ds-button--luxury" size="lg" href="#processo">{ui.howCta}</InternalLink>
+            </div>
           </div>
           {/* Provas do topo (antes eram uma seção própria): número e rótulo curto, selos com as cores originais numa cápsula clara. */}
           <ul className="ep-pl-proof" aria-label={ui.authority.aria}>
             <li><strong>{ui.authority.tripsValue}</strong><span>{ui.authority.tripsLabel}</span></li>
             <li><strong>{ui.authority.ratingValue}</strong><span>{ui.authority.ratingLabel}</span></li>
-            <li><span className="ep-pl-proof__logos"><img src="/logo-ipata.png" alt="IPATA" width="52" height="24" /><img src="/logo-iata.png" alt="IATA" width="36" height="24" /></span><span>{ui.authority.membership}</span></li>
+            <li><span className="ep-pl-proof__logos"><img src="/logo-ipata-white.png" alt="IPATA" width="52" height="24" /><img src="/logo-iata-white.png" alt="IATA" width="36" height="24" /></span><span>{ui.authority.membership}</span></li>
           </ul>
         </div>
       </section>
 
-      <section className="ep-pl-section ep-pl-worry" id="dor"><div className="ep-container ep-pl-worry__grid">
-        <div className="ep-pl-stack"><h2 className="ep-title-lg">{content.pain.title}</h2><p className="ep-copy">{content.pain.copy}</p></div>
-        <ul className="ep-pl-worry__list">{content.pain.points.map((point) => <li key={point}><CircleAlert aria-hidden="true" /><span>{point}</span></li>)}</ul>
-      </div></section>
 
       {flags.processSplit
         ? /* Opção B: de um lado o que a análise e a operação já validam, do outro o que o consultor soma. */
