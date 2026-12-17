@@ -39,6 +39,13 @@ function cookie(name: string) {
 
 export function getAttribution(): Record<string, string> {
   if (typeof window === "undefined") return {};
-  const all: Record<string, string> = { ...read(), fbp: cookie("_fbp"), fbc: cookie("_fbc") };
+  // Página do envio (caminho com ?lp=1, se tiver, e título da aba), pra a equipe saber de onde veio.
+  const all: Record<string, string> = {
+    ...read(),
+    page_url: window.location.pathname + window.location.search,
+    page_title: document.title,
+    fbp: cookie("_fbp"),
+    fbc: cookie("_fbc"),
+  };
   return Object.fromEntries(Object.entries(all).filter(([, value]) => value));
 }

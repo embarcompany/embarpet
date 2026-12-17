@@ -1,4 +1,5 @@
 import { defineConfig, type Plugin } from "vite";
+import { leadOrigin } from "./api/_lib/lead-origin";
 
 /**
  * No `npm run dev` não existe a função da Vercel (/api/public/leads), então o
@@ -6,6 +7,7 @@ import { defineConfig, type Plugin } from "vite";
  * Este plugin responde no lugar dela, só no computador: confere os mesmos campos
  * obrigatórios, mostra o lead no terminal e devolve um id falso. Não grava no
  * Supabase nem manda nada pro CRM ou pro WhatsApp.
+ * O terminal mostra também a frase de origem que vai para o CRM.
  * Para ver a tela de falha localmente, use um WhatsApp terminado em 0000.
  */
 function leadsDevMock(): Plugin {
@@ -38,9 +40,14 @@ function leadsDevMock(): Plugin {
           if (phone.endsWith("0000")) return reply(500, { error: "Falha simulada (WhatsApp terminado em 0000)." });
 
           const leadId = `dev-${Date.now()}`;
+          const origin = leadOrigin({
+            page: typeof body.page === "string" ? body.page : undefined,
+            attribution: (body.attribution ?? {}) as Record<string, string>,
+            userAgent: req.headers["user-agent"],
+          });
           server.config.logger.info(
             `[lead local, não gravado] ${leadId} · ${String(body.source ?? "desconhecido")} · ` +
-              `${String(body.origin ?? "?")} > ${String(body.destination ?? "?")}`,
+              `${String(body.origin ?? "?")} > ${String(body.destination ?? "?")}\n  Origem: ${origin.origin_summary}`,
           );
           reply(201, { leadId });
         });

@@ -1,6 +1,7 @@
 import { LEAD_CONSENT_TEXT, type PublicLead } from "../../src/lead-contract.js";
 import { sendToCrm } from "../_lib/crm.js";
 import { env } from "../_lib/env.js";
+import { leadOrigin } from "../_lib/lead-origin.js";
 import { countRecentByIp, findRecentByPhone, insertLead, updateLead } from "../_lib/supabase.js";
 
 /**
@@ -43,6 +44,29 @@ async function hashIp(ip: string) {
 
 const minutesAgo = (minutes: number) => new Date(Date.now() - minutes * 60_000).toISOString();
 
+// Se as colunas de origem ainda não existirem no Supabase (migração 0003 não rodou), grava sem
+// elas: o lead nunca se perde por causa disso, e a origem continua dentro de `attribution`.
+const missingColumn = (error: unknown) => /PGRST204|column .* does not exist|Could not find the .* column/i.test(String(error));
+
+async function insertLeadWithOrigin(row: Record<string, unknown>, origin: Record<string, unknown>) {
+  try {
+    return await insertLead({ ...row, ...origin });
+  } catch (error) {
+    if (!missingColumn(error)) throw error;
+    console.error("[leads] colunas de origem faltando no Supabase; gravando sem elas", error);
+    return insertLead(row);
+  }
+}
+
+async function updateLeadWithOrigin(id: string, patch: Record<string, unknown>, origin: Record<string, unknown>) {
+  try {
+    await updateLead(id, { ...patch, ...origin });
+  } catch (error) {
+    if (!missingColumn(error)) throw error;
+    await updateLead(id, patch);
+  }
+}
+
 export async function POST(request: Request) {
   let body: PublicLead;
   try {
@@ -69,6 +93,11 @@ export async function POST(request: Request) {
       return json(429, { error: "Muitos envios seguidos. Tente de novo em alguns minutos." });
     }
 
+    const attribution = cleanAttribution(body.attribution);
+    const userAgent = text(request.headers.get("user-agent"), 300);
+    const page = text(body.page, 300);
+    const { origin_summary, ...originColumns } = leadOrigin({ page, attribution, userAgent });
+
     const row = {
       origin: text(body.origin, 120),
       destination: text(body.destination, 120),
@@ -85,24 +114,25 @@ export async function POST(request: Request) {
       consent: true,
       consent_text: LEAD_CONSENT_TEXT,
       source,
-      page: text(body.page, 300),
+      page,
       locale: text(body.locale, 10),
-      attribution: cleanAttribution(body.attribution),
+      attribution,
       ip_hash: ipHash,
-      user_agent: text(request.headers.get("user-agent"), 300),
+      user_agent: userAgent,
     };
+    const originRow = { ...originColumns, origin_summary };
 
     // A mesma pessoa mandou de novo em 24 h: atualiza a linha e não manda outra mensagem.
     const previous = await findRecentByPhone(phone, minutesAgo(DUPLICATE_WINDOW_HOURS * 60));
     if (previous) {
       const { consent_text: _ct, ...changes } = row;
-      await updateLead(previous.id, { ...changes, resubmissions: previous.resubmissions + 1 });
+      await updateLeadWithOrigin(previous.id, { ...changes, resubmissions: previous.resubmissions + 1 }, originRow);
       return json(200, { leadId: previous.id });
     }
 
-    const lead = await insertLead(row);
+    const lead = await insertLeadWithOrigin(row, originRow);
 
-    const crm = await sendToCrm({ leadId: lead.id, ...row, email: row.email, source });
+    const crm = await sendToCrm({ leadId: lead.id, ...row, email: row.email, source, originInfo: { ...originColumns, summary: origin_summary } });
     await updateLead(lead.id, {
       crm_status: crm.status,
       crm_attempts: crm.status === "desligado" ? 0 : lead.crm_attempts + 1,

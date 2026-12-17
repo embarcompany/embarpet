@@ -34,6 +34,19 @@ export type CrmLead = {
   source: string;
   page?: string;
   attribution?: Record<string, unknown>;
+  /** De onde veio, já em palavras (ver lead-origin.ts). */
+  originInfo?: {
+    page_label?: string;
+    landing_page?: string;
+    landing_label?: string;
+    referrer?: string;
+    utm_source?: string;
+    utm_medium?: string;
+    utm_campaign?: string;
+    channel?: string;
+    device?: string;
+    summary?: string;
+  };
 };
 
 export type CrmResult = { status: "enviado" | "erro" | "desligado"; response?: unknown };
@@ -191,6 +204,24 @@ export function tagsFor(lead: CrmLead) {
   return [...tags];
 }
 
+/** Linhas de origem da anotação: página, primeira página, canal, aparelho e UTMs. */
+function originLines(lead: CrmLead) {
+  const o = lead.originInfo;
+  if (!o) return [];
+  const page = lead.page ? `${o.page_label ?? lead.page} (${lead.page})` : o.page_label;
+  const landingPath = o.landing_page?.split("?")[0];
+  const utms = [o.utm_source && `utm_source=${o.utm_source}`, o.utm_medium && `utm_medium=${o.utm_medium}`, o.utm_campaign && `utm_campaign=${o.utm_campaign}`]
+    .filter(Boolean)
+    .join(", ");
+  return [
+    page ? `Página do envio: ${page}` : "",
+    landingPath && landingPath !== lead.page ? `Entrou no site por: ${o.landing_label ?? landingPath} (${landingPath})` : "",
+    o.channel ? `Canal: ${o.channel}${o.referrer ? ` (veio de ${o.referrer})` : ""}` : "",
+    o.device ? `Aparelho: ${o.device}` : "",
+    utms ? `UTM: ${utms}` : "",
+  ];
+}
+
 function tripNote(lead: CrmLead) {
   const lines = [
     "Lead do site (análise grátis)",
@@ -201,6 +232,7 @@ function tripNote(lead: CrmLead) {
     lead.urgent ? "URGENTE: viagem em menos de 30 dias" : "",
     lead.email ? `E-mail: ${lead.email}` : "",
     `Veio de: ${lead.source}`,
+    ...originLines(lead),
   ];
   return lines.filter(Boolean).join("\n");
 }
@@ -240,7 +272,12 @@ export async function sendToCrm(lead: CrmLead): Promise<CrmResult> {
   // A JADI lê esses campos como contexto, então ela não pergunta de novo o que o site já pegou.
   const petCount = (lead.species ?? "").split(",").map((item) => item.trim()).filter(Boolean).length;
   const attribution = (lead.attribution ?? {}) as Record<string, unknown>;
-  const leadOrigin = ["Site", lead.source, attribution.utm_source, attribution.utm_campaign]
+  // Ex.: "Site | Pet Luxo | Meta Ads | campanha-dezembro" (sem a origem calculada, o formato antigo).
+  const leadOrigin = (
+    lead.originInfo
+      ? ["Site", lead.originInfo.page_label ?? lead.source, lead.originInfo.channel, attribution.utm_campaign]
+      : ["Site", lead.source, attribution.utm_source, attribution.utm_campaign]
+  )
     .filter(Boolean)
     .join(" | ");
   const notes = [
@@ -249,6 +286,7 @@ export async function sendToCrm(lead: CrmLead): Promise<CrmResult> {
     lead.breed && `Raça: ${lead.breed}`,
     lead.size && `Peso/porte: ${lead.size}`,
     lead.urgent ? "URGENTE (embarque em até 30 dias)" : undefined,
+    lead.originInfo?.summary && `Origem: ${lead.originInfo.summary}`,
     `Lead do site: ${lead.leadId}`,
   ]
     .filter(Boolean)
@@ -263,6 +301,10 @@ export async function sendToCrm(lead: CrmLead): Promise<CrmResult> {
     quantidadeDePets: petCount ? String(petCount) : undefined,
     origemDoLead: leadOrigin,
     observacoes: notes,
+    // Campos novos (16/12/2026): só aparecem no smbot depois de criados lá com esses nomes de
+    // integração; até lá o envio tira os dois sozinho e o contato entra normalmente.
+    paginaDeOrigem: lead.originInfo?.page_label && lead.page ? `${lead.originInfo.page_label} (${lead.page})` : undefined,
+    canalDoLead: lead.originInfo?.channel,
   };
   const fields = Object.entries(fieldValues)
     .filter(([, value]) => value)
