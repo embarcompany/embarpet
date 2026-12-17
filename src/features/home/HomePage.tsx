@@ -102,15 +102,6 @@ export default function EmbarpetHome({ isLp = false }: { isLp?: boolean }) {
     window.addEventListener("popstate", handlePopState);
     return () => { window.removeEventListener("embarp:open-analysis", handleOpen); window.removeEventListener("popstate", handlePopState); };
   }, [path]);
-  // Regra do Avião Único: no celular, o CTA do header some enquanto o da hero está na tela.
-  useEffect(() => {
-    const heroCta = document.querySelector(".ep-hero-mobile-analysis");
-    if (!heroCta || !("IntersectionObserver" in window)) return;
-    const root = document.documentElement;
-    const observer = new IntersectionObserver(([entry]) => root.classList.toggle("ep-hero-cta-in-view", entry.isIntersecting));
-    observer.observe(heroCta);
-    return () => { observer.disconnect(); root.classList.remove("ep-hero-cta-in-view"); };
-  }, []);
   // Igual à hero: destino estrangeiro já vem com o Brasil como origem.
   const startFromDestination = (destination = "") => {
     const origin = destination ? "Brasil" : "";

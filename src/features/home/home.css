@@ -1999,12 +1999,8 @@ main.ep-home-main p { text-wrap:pretty; }
 @keyframes ep-hero-flag-cycle { 0%,18% { opacity:1; transform:translateY(0) scale(1); } 21%,100% { opacity:0; transform:translateY(-3px) scale(.94); } }
 @media (prefers-reduced-motion:reduce) { .ep-hero-flags > img { animation:none; }.ep-hero-flags > img:first-child { opacity:1; } }
 
-/* Botão de análise do Método e regra do avião único no header do celular. */
+/* Botão de análise do Método. O "Análise grátis" do topo fica sempre à vista (Igor, 17/12/2026). */
 .ep-home-process__start { margin-top:28px; }
-@media (max-width:700px) {
-  .ep-nav-mobile-cta { transition:opacity .2s ease, visibility .2s ease; }
-  .ep-hero-cta-in-view .ep-nav-mobile-cta { visibility:hidden; opacity:0; }
-}
 
 /* FAQ: o último item leva o botão da análise grátis. */
 .ep-home-faq .ep-faq-item__action { margin-top:14px; }

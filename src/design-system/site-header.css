@@ -62,6 +62,9 @@ body:not(:has(.ep-petluxo-page)) .ep-site-header .ep-site-nav button[aria-label]
 .ep-site-header .ep-site-nav .ep-nav-mobile-toggle { width:44px; height:44px; border:1px solid rgba(5,67,74,.25); background:var(--ep-paper); color:var(--ep-teal); }
 .ep-site-header .ep-site-nav .ep-nav-mobile-toggle:hover { border-color:var(--ep-teal); background:var(--ep-soft); }
 .ep-site-header .ep-site-nav .ep-nav-mobile-toggle svg { width:18px; height:18px; }
+/* Topo transparente (antes de rolar): os três tracinhos direto no fundo, sem círculo (Igor, 17/12/2026). */
+.ep-site-header:not(.is-scrolled):not(.is-menu-open) .ep-site-nav .ep-nav-mobile-toggle,
+.ep-site-header:not(.is-scrolled):not(.is-menu-open) .ep-site-nav .ep-nav-mobile-toggle:hover { border-color:transparent; background:transparent; }
 /* Topo do celular, opção B (Igor, 16/12/2026): margem de 16 px, logo completo que não encolhe,
    8 px entre idioma, botão e menu, toque de 44 px em tudo. Abaixo de 480 px o botão diz
    "Análise grátis" (o texto curto vem do componente); acima, o texto completo. */
@@ -166,7 +169,8 @@ body:not(:has(.ep-petluxo-page)) .ep-site-header.is-scrolled .ep-site-nav {
 /* Some rolando para baixo e na primeira tela; volta rolando para cima ou com foco do teclado. */
 .ep-site-header .ep-site-nav { transition:background-color .2s ease, box-shadow .2s ease, margin .2s ease, min-height .2s ease, border-radius .2s ease, transform .32s cubic-bezier(.2,.8,.2,1), opacity .2s ease; }
 .ep-site-header.is-hidden .ep-site-nav { transform:translateY(calc(-100% - 28px)); opacity:0; pointer-events:none; }
-.ep-site-header.is-hidden:focus-within .ep-site-nav { transform:none; opacity:1; pointer-events:auto; }
+/* Volta só com foco de teclado: um toque no celular deixava o topo preso aparecendo ao rolar (17/12/2026). */
+.ep-site-header.is-hidden:has(:focus-visible) .ep-site-nav { transform:none; opacity:1; pointer-events:auto; }
 @media (prefers-reduced-motion:reduce) { .ep-site-header .ep-site-nav { transition:opacity .2s ease; } .ep-site-header.is-hidden .ep-site-nav { transform:none; } }
 
 /* Menu flutuante só com o símbolo (pedido do Igor, 14/12/2026). No topo, o logo completo continua. */

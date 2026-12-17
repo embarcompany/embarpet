@@ -203,6 +203,12 @@ export function SiteHeader({
       if (y <= window.innerHeight) setRevealed(false);
       else if (delta < -4) setRevealed(true);
       else if (delta > 4) setRevealed(false);
+      // Rolando para baixo, um botão do topo que ficou selecionado (ex.: depois de fechar a análise)
+      // segurava o topo na tela junto com a Maya. Solta a seleção para ele sumir (Igor, 17/12/2026).
+      if (delta > 4 && y > 40) {
+        const focused = document.activeElement;
+        if (focused instanceof HTMLElement && focused.closest(".ep-site-header")) focused.blur();
+      }
       if (Math.abs(delta) > 4) lastY = y;
     };
     update();

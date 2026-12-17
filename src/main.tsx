@@ -22,6 +22,22 @@ import { captureAttribution } from "./lib/attribution";
 
 captureAttribution();
 
+// Depois de cada publicação, as partes antigas do site (Maya, análise, páginas) deixam de existir.
+// Uma aba aberta antes disso não consegue abrir a Maya: recarrega a página uma vez e o toque volta a
+// funcionar (Igor, 17/12/2026). A marca na aba evita recarregar em looping se a falha for outra.
+window.addEventListener("vite:preloadError", (event) => {
+  const key = "embarp:reloaded-after-deploy";
+  try {
+    const last = Number(sessionStorage.getItem(key) ?? 0);
+    if (Date.now() - last < 60_000) return;
+    sessionStorage.setItem(key, String(Date.now()));
+  } catch {
+    // storage bloqueado: recarrega mesmo assim
+  }
+  event.preventDefault();
+  window.location.reload();
+});
+
 const root = document.getElementById("root")!;
 const app = <StrictMode><App /></StrictMode>;
 
