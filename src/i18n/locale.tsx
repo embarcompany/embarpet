@@ -26,7 +26,7 @@ export const languageOptions: Array<{ code: Locale; label: string; shortLabel: s
 const translatedCopy = {
   "pt-BR": {
     htmlLang: "pt-BR", title: "Transporte Internacional de Pets | Embarpet", description: "Planeje o transporte internacional do seu pet com análise de rota, documentação e possibilidades de embarque.",
-    notice: "Atendemos somente destinos internacionais. Voos nacionais são auxiliados apenas quando conectam a uma viagem internacional.", close: "Fechar aviso", closeAnalysis: "Fechar análise", analyze: "Quero minha análise grátis", startTrip: "Começar viagem", wherePetGoes: "Para onde seu pet vai?", language: "Idioma",
+    notice: "Atendemos somente destinos internacionais. Voos nacionais são auxiliados apenas quando conectam a uma viagem internacional.", close: "Fechar aviso", closeAnalysis: "Fechar análise", analyze: "Quero minha análise grátis", analyzeShort: "Análise grátis", startTrip: "Começar viagem", wherePetGoes: "Para onde seu pet vai?", language: "Idioma",
     navHow: "Como funciona", navModalities: "Modalidades", navServices: "Serviços", navDestinations: "Destinos", navContent: "Conteúdo", navQuestions: "Dúvidas",
     heroTitleBefore: "Vai viajar com seu ", heroTitleHighlight: "pet pra outro país?", heroTitleAfter: "Nós organizamos tudo", heroIntro: "Em 5 etapas curtas sobre a rota e o seu pet, a equipe ", heroIntroStrong: "chama você no WhatsApp", heroIntroAfter: " no horário comercial",
     period: "Quando deseja viajar?", periodOptions: ["Dentro de 1 a 3 meses", "De 3 a 6 meses", "Sem data definida"], origin: "De qual país seu pet parte?", destination: "Para qual país seu pet vai?", cityPlaceholder: "Digite um país", originRequired: "Informe o país de origem", destinationRequired: "Informe o país de destino", startAnalysis: "Quero minha análise grátis",
@@ -52,7 +52,7 @@ const translatedCopy = {
   },
   en: {
     htmlLang: "en", title: "International Pet Transport | Embarpet", description: "Plan your pet’s international trip with route analysis, documentation and air-travel options.",
-    notice: "We assist international destinations only. Domestic flights are supported only when connected to an international itinerary.", close: "Close notice", closeAnalysis: "Close assessment", analyze: "Get my free assessment", startTrip: "Start your trip", wherePetGoes: "Where is your pet going?", language: "Language",
+    notice: "We assist international destinations only. Domestic flights are supported only when connected to an international itinerary.", close: "Close notice", closeAnalysis: "Close assessment", analyze: "Get my free assessment", analyzeShort: "Free assessment", startTrip: "Start your trip", wherePetGoes: "Where is your pet going?", language: "Language",
     navHow: "How it works", navModalities: "Travel options", navServices: "Services", navDestinations: "Destinations", navContent: "Resources", navQuestions: "Questions",
     heroTitleBefore: "Is your ", heroTitleHighlight: "pet moving abroad?", heroTitleAfter: "We handle it all", heroIntro: "In 5 short steps about the route and your pet, our team ", heroIntroStrong: "messages you on WhatsApp", heroIntroAfter: " during Brazilian business hours",
     period: "When would you like to travel?", periodOptions: ["Within 1 to 3 months", "Within 3 to 6 months", "No date set"], origin: "Which country is your pet leaving from?", destination: "Which country is your pet going to?", cityPlaceholder: "Enter a country", originRequired: "Enter the origin country", destinationRequired: "Enter the destination country", startAnalysis: "Get my free assessment",
@@ -78,7 +78,7 @@ const translatedCopy = {
   },
   es: {
     htmlLang: "es", title: "Transporte Internacional de Mascotas | Embarpet", description: "Planifica el viaje internacional de tu mascota con análisis de ruta, documentación y opciones de transporte aéreo.",
-    notice: "Atendemos únicamente destinos internacionales. Los vuelos nacionales se apoyan solo cuando conectan con un viaje internacional.", close: "Cerrar aviso", closeAnalysis: "Cerrar evaluación", analyze: "Quiero mi análisis gratis", startTrip: "Comenzar viaje", wherePetGoes: "¿Adónde va tu mascota?", language: "Idioma",
+    notice: "Atendemos únicamente destinos internacionales. Los vuelos nacionales se apoyan solo cuando conectan con un viaje internacional.", close: "Cerrar aviso", closeAnalysis: "Cerrar evaluación", analyze: "Quiero mi análisis gratis", analyzeShort: "Análisis gratis", startTrip: "Comenzar viaje", wherePetGoes: "¿Adónde va tu mascota?", language: "Idioma",
     navHow: "Cómo funciona", navModalities: "Modalidades", navServices: "Servicios", navDestinations: "Destinos", navContent: "Contenido", navQuestions: "Preguntas",
     heroTitleBefore: "¿Tu ", heroTitleHighlight: "mascota viaja a otro país?", heroTitleAfter: "Nosotros lo organizamos todo", heroIntro: "En 5 pasos cortos sobre la ruta y tu mascota, el equipo ", heroIntroStrong: "te escribe por WhatsApp", heroIntroAfter: " en horario comercial de Brasil",
     period: "¿Cuándo deseas viajar?", periodOptions: ["Dentro de 1 a 3 meses", "Dentro de 3 a 6 meses", "Sin fecha definida"], origin: "¿De qué país sale tu mascota?", destination: "¿A qué país va tu mascota?", cityPlaceholder: "Escribe un país", originRequired: "Indica el país de origen", destinationRequired: "Indica el país de destino", startAnalysis: "Quiero mi análisis gratis",
@@ -104,7 +104,7 @@ const translatedCopy = {
   },
   ja: {
     htmlLang: "ja", title: "国際ペット輸送 | Embarpet", description: "ルート、書類、航空輸送の選択肢を確認しながら、ペットの国際移動を計画できます。",
-    notice: "国際便のみを対象としています。国内線は国際線に接続する場合のみサポートします。", close: "お知らせを閉じる", closeAnalysis: "相談を閉じる", analyze: "無料診断を受ける", startTrip: "旅を始める", wherePetGoes: "ペットの渡航先は？", language: "言語",
+    notice: "国際便のみを対象としています。国内線は国際線に接続する場合のみサポートします。", close: "お知らせを閉じる", closeAnalysis: "相談を閉じる", analyze: "無料診断を受ける", analyzeShort: "無料診断", startTrip: "旅を始める", wherePetGoes: "ペットの渡航先は？", language: "言語",
     navHow: "流れ", navModalities: "輸送方法", navServices: "サービス", navDestinations: "渡航先", navContent: "ガイド", navQuestions: "よくある質問",
     heroTitleBefore: "ペットは", heroTitleHighlight: "海外へ渡航しますか？", heroTitleAfter: "私たちがすべて手配します", heroIntro: "ルートとペットについての5つの短いステップのあと、", heroIntroStrong: "スタッフがWhatsAppでご連絡します", heroIntroAfter: "（ブラジルの営業時間内）",
     period: "渡航予定はいつですか？", periodOptions: ["1〜3か月以内", "3〜6か月以内", "日程未定"], origin: "ペットはどの国から出発しますか？", destination: "ペットはどの国へ渡航しますか？", cityPlaceholder: "国名を入力", originRequired: "出発国を入力してください", destinationRequired: "目的国を入力してください", startAnalysis: "無料診断を受ける",

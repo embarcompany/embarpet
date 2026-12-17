@@ -247,24 +247,77 @@ export function WhatsAppFloat({
     };
   }, []);
 
-  // No celular o botão cobre cards e bandeiras: recolhe enquanto a pessoa rola para baixo, volta ao subir ou parar.
+  // Maya sempre visível no celular (Igor, 16/12/2026). Só some enquanto um botão
+  // "Quero minha análise grátis" passa por baixo do canto de baixo à direita, onde ela fica.
   useEffect(() => {
-    const mobile = window.matchMedia("(max-width:620px)");
-    let lastY = window.scrollY;
-    let idleTimer: ReturnType<typeof setTimeout> | undefined;
-    const onScroll = () => {
-      if (!mobile.matches) return;
-      const y = window.scrollY;
-      if (y > lastY + 4) setTucked(true);
-      else if (y < lastY - 4) setTucked(false);
-      lastY = y;
-      if (idleTimer) clearTimeout(idleTimer);
-      idleTimer = setTimeout(() => setTucked(false), 1200);
+    if (typeof IntersectionObserver === "undefined") return;
+    const float = document.querySelector<HTMLElement>(".ep-whatsapp-float");
+    if (!float) return;
+    let observer: IntersectionObserver | null = null;
+    let rescanFrame = 0;
+    const overlapping = new Set<Element>();
+    const isOwnButton = (el: Element) => float.contains(el);
+
+    const build = () => {
+      observer?.disconnect();
+      overlapping.clear();
+      setTucked(false);
+      const style = window.getComputedStyle(float);
+      const right = parseFloat(style.right) || 16;
+      const bottom = parseFloat(style.bottom) || 16;
+      // Área do botão (54 px) mais uma folga de 12 px em volta: cerca de 78 x 78 px.
+      const zone = 54 + 24;
+      const vw = document.documentElement.clientWidth;
+      const vh = window.innerHeight;
+      const top = Math.max(0, vh - bottom - zone + 12);
+      const left = Math.max(0, vw - right - zone + 12);
+      const marginBottom = Math.max(0, bottom - 12);
+      const marginRight = Math.max(0, right - 12);
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) overlapping.add(entry.target);
+            else overlapping.delete(entry.target);
+          }
+          setTucked(overlapping.size > 0);
+        },
+        { rootMargin: `-${top}px -${marginRight}px -${marginBottom}px -${left}px` }
+      );
+      document.querySelectorAll(".ep-ds-button--analysis").forEach((el) => {
+        if (isOwnButton(el)) return;
+        observer?.observe(el);
+      });
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
+
+    build();
+    // Botões que entram depois (menu, seções carregadas sob demanda) também contam;
+    // observar de novo um botão já observado não faz nada.
+    const mutations = new MutationObserver(() => {
+      if (rescanFrame) return;
+      rescanFrame = window.requestAnimationFrame(() => {
+        rescanFrame = 0;
+        document.querySelectorAll(".ep-ds-button--analysis").forEach((el) => {
+          if (!isOwnButton(el)) observer?.observe(el);
+        });
+        overlapping.forEach((el) => {
+          if (!el.isConnected) overlapping.delete(el);
+        });
+        setTucked(overlapping.size > 0);
+      });
+    });
+    mutations.observe(document.body, { childList: true, subtree: true });
+    let resizeTimer: ReturnType<typeof setTimeout> | undefined;
+    const onResize = () => {
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(build, 150);
+    };
+    window.addEventListener("resize", onResize);
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (idleTimer) clearTimeout(idleTimer);
+      observer?.disconnect();
+      mutations.disconnect();
+      window.removeEventListener("resize", onResize);
+      if (resizeTimer) clearTimeout(resizeTimer);
+      if (rescanFrame) window.cancelAnimationFrame(rescanFrame);
     };
   }, []);
 

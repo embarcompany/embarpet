@@ -212,6 +212,33 @@ export function SiteHeader({
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const touchFocusRef = useRef(false);
 
+  // Menu do celular aberto: a página de trás não rola. Fecha sozinho ao voltar no navegador,
+  // ao trocar de âncora ou se a tela crescer até o menu do computador.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const html = document.documentElement;
+    const body = document.body;
+    const previous = { html: html.style.overflow, body: body.style.overflow };
+    html.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+    const close = () => setMobileOpen(false);
+    const desktop = window.matchMedia("(min-width:1181px)");
+    const onDesktop = (event: MediaQueryListEvent) => { if (event.matches) close(); };
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") close(); };
+    window.addEventListener("popstate", close);
+    window.addEventListener("hashchange", close);
+    window.addEventListener("keydown", onKey);
+    desktop.addEventListener("change", onDesktop);
+    return () => {
+      html.style.overflow = previous.html;
+      body.style.overflow = previous.body;
+      window.removeEventListener("popstate", close);
+      window.removeEventListener("hashchange", close);
+      window.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", onDesktop);
+    };
+  }, [mobileOpen]);
+
   const handleMenuEnter = (label: string) => {
     if (closeTimeoutRef.current) {
       clearTimeout(closeTimeoutRef.current);
@@ -352,6 +379,10 @@ export function SiteHeader({
   const currentActiveLabel = activeLabel ?? pathActiveLabel;
   const resolvedCta = cta ?? { label: text.analyze, href: path("/analise") };
   const isHome = typeof window !== "undefined" && window.location.pathname === path("/");
+  // Topo do celular (opção B, Igor 16/12/2026): abaixo de ~480 px o botão de análise vira
+  // "Análise grátis". O botão do menu aberto e os da página continuam com o texto completo.
+  const mobileCtaFull = mobileCtaLabel ?? resolvedCta.label;
+  const mobileCtaShort: string | undefined = mobileCtaFull === text.analyze ? text.analyzeShort : undefined;
 
   const openMobilePlanner = (route: unknown = {}) => {
     const detail = route && typeof route === "object" && ("origin" in route || "destination" in route) ? route : {};
@@ -388,7 +419,7 @@ export function SiteHeader({
   return (
     <>
       <a className="ep-skip-link" href="#conteudo" onClick={skipToContent}>{text.skipToContent}</a>
-      <header className={cn("ep-site-header", overlay && "ep-site-header--overlay", !showMobileJourney && "ep-site-header--compact-mobile", (scrolled || mobileOpen) && "is-scrolled", !atTop && !revealed && !mobileOpen && !open && "is-hidden")}>
+      <header className={cn("ep-site-header", overlay && "ep-site-header--overlay", !showMobileJourney && "ep-site-header--compact-mobile", scrolled && !mobileOpen && "is-scrolled", mobileOpen && "is-menu-open", !atTop && !revealed && !mobileOpen && !open && "is-hidden")}>
         <nav className="ep-site-nav ep-container" aria-label={nav.mainNav}>
           {/* Left: Logo + Desktop Menu */}
           <div className="ep-site-nav__left">
@@ -603,7 +634,8 @@ export function SiteHeader({
           <div className="ep-site-nav__mobile-controls">
             {showLanguage ? <LanguageSelector compact /> : null}
             <button className="ep-nav-mobile-cta ep-ds-button ep-ds-button--analysis ep-ds-button--sm" type="button" onClick={openPrimaryCta}>
-              <span>{mobileCtaLabel ?? resolvedCta.label}</span>
+              <span className={cn(mobileCtaShort && "ep-nav-mobile-cta__full")}>{mobileCtaFull}</span>
+              {mobileCtaShort ? <span className="ep-nav-mobile-cta__short">{mobileCtaShort}</span> : null}
             </button>
             <button
               className="ep-nav-mobile-toggle ep-ds-icon-button"
@@ -636,12 +668,7 @@ export function SiteHeader({
                         onClick={() => setMobileOpen(false)}
                       >
                         <span>{item.label}</span>
-                        <div className="ep-mega-menu__badges-wrap">
-                          {extractBadges(item).map((b, i) => (
-                            <span key={i} className="ep-mobile-menu__badge">{b}</span>
-                          ))}
-                        </div>
-                        <ChevronRight size={16} />
+                        <ChevronRight size={18} />
                       </a>
                     );
                   }
@@ -659,7 +686,7 @@ export function SiteHeader({
                         onClick={() => setMobileAccordion((curr) => (curr === item.label ? null : item.label))}
                       >
                         <span>{item.label}</span>
-                        <ChevronDown size={16} className="ep-mobile-menu__accordion-chevron" />
+                        <ChevronDown size={18} className="ep-mobile-menu__accordion-chevron" />
                       </button>
 
                       {isAccordionOpen ? (
@@ -681,7 +708,7 @@ export function SiteHeader({
                                   {child.flagSrc ? (
                                     <img loading="lazy" decoding="async" src={child.flagSrc} alt="" aria-hidden="true" />
                                   ) : (
-                                    <ChildIcon size={14} />
+                                    <ChildIcon size={20} />
                                   )}
                                 </span>
                                 <div>
@@ -714,9 +741,31 @@ export function SiteHeader({
                 })}
               </div>
 
-              {/* Bottom Actions in Drawer */}
+              {showLanguage ? (
+                <div className="ep-mobile-menu__language" role="group" aria-labelledby="ep-mobile-menu-language-label">
+                  <span id="ep-mobile-menu-language-label" className="ep-mobile-menu__language-label">{text.language}</span>
+                  <div className="ep-mobile-menu__language-options">
+                    {languageOptions.filter((option) => publishedLocales.includes(option.code)).map((option) => (
+                      <a
+                        key={option.code}
+                        className={cn("ep-mobile-menu__language-option", locale === option.code && "is-active")}
+                        href={localizePath(option.code, window.location.pathname + window.location.search)}
+                        hrefLang={option.code}
+                        lang={option.code}
+                        title={option.label}
+                        aria-current={locale === option.code ? "true" : undefined}
+                        onClick={() => setMobileOpen(false)}
+                      >
+                        {option.code === "pt-BR" ? "PT" : option.code === "ja" ? "JA" : option.shortLabel}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+
+              {/* Botão de análise preso no pé do menu (48 px no celular). */}
               <div className="ep-mobile-menu__bottom">
-                <AnalysisButton type="button" size="sm" fullWidth className="ep-mobile-menu__cta-btn" onClick={openPrimaryCta}>
+                <AnalysisButton type="button" fullWidth className="ep-mobile-menu__cta-btn" onClick={openPrimaryCta}>
                   {resolvedCta.label}
                 </AnalysisButton>
               </div>

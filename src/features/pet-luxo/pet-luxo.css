@@ -284,3 +284,38 @@ body:has(.ep-petluxo-page) .ep-site-footer .ep-footer-proof { color:#fff3dd; }
 .ep-petluxo-page .ep-home-faq--dark .ep-faq-item > div { color:var(--pl-soft); }
 .ep-petluxo-page .ep-home-faq--dark .ep-faq-link,.ep-petluxo-page .ep-home-faq--dark .ep-faq-link em { color:var(--pl-gold); }
 .ep-petluxo-page .ep-home-faq--dark .ep-section-heading > .ep-title-lg { margin-top:var(--ep-stack-eyebrow-title); }
+
+/* Menu do celular nesta página (Igor, 16/12/2026): fundo noite, fios dourados, cartões escuros,
+   idioma ativo em dourado e botão dourado preso no pé. Nenhum ciano. */
+body:has(.ep-petluxo-page) .ep-site-header.is-menu-open { background:#0a0c0a!important; }
+body:has(.ep-petluxo-page) .ep-site-header.is-menu-open .ep-site-nav { background:#0a0c0a; }
+body:has(.ep-petluxo-page) .ep-site-header.is-menu-open .ep-nav-mobile-toggle { border-color:rgba(243,210,142,.55); background:transparent; color:#f3d28e; }
+body:has(.ep-petluxo-page) .ep-site-header.is-menu-open .ep-nav-mobile-toggle:hover { border-color:#f3d28e; background:rgba(243,210,142,.08); }
+body:has(.ep-petluxo-page) .ep-site-header .ep-mobile-menu { border-top-color:rgba(243,210,142,.28); background:#0a0c0a; color:#fff3dd; }
+body:has(.ep-petluxo-page) .ep-site-header .ep-mobile-menu__direct-link,
+body:has(.ep-petluxo-page) .ep-site-header .ep-mobile-menu__accordion-trigger,
+body:has(.ep-petluxo-page) .ep-site-header .ep-mobile-menu__language-label { color:#fff3dd; }
+body:has(.ep-petluxo-page) .ep-site-header .ep-mobile-menu__direct-link,
+body:has(.ep-petluxo-page) .ep-site-header .ep-mobile-menu__accordion { border-bottom-color:rgba(243,210,142,.2); }
+body:has(.ep-petluxo-page) .ep-site-header .ep-mobile-menu__direct-link svg,
+body:has(.ep-petluxo-page) .ep-site-header .ep-mobile-menu__accordion-chevron { color:#f3d28e; }
+body:has(.ep-petluxo-page) .ep-site-header .ep-mobile-menu__child-link { border:1px solid rgba(243,210,142,.22); background:#101813; color:#fff3dd; }
+body:has(.ep-petluxo-page) .ep-site-header .ep-mobile-menu__child-link:hover { border-color:rgba(243,210,142,.5); }
+body:has(.ep-petluxo-page) .ep-site-header .ep-mobile-menu__child-title b { color:#fff3dd; }
+body:has(.ep-petluxo-page) .ep-site-header .ep-mobile-menu__child-link small { color:#d7c5a5; }
+body:has(.ep-petluxo-page) .ep-site-header .ep-mobile-menu__child-icon { color:#f3d28e; }
+body:has(.ep-petluxo-page) .ep-site-header .ep-mobile-menu__badge { background:rgba(243,210,142,.12); color:#f3d28e; }
+body:has(.ep-petluxo-page) .ep-site-header .ep-mobile-menu__language-option { border-color:rgba(243,210,142,.35); background:transparent; color:#fff3dd; }
+body:has(.ep-petluxo-page) .ep-site-header .ep-mobile-menu__language-option:hover { border-color:#f3d28e; }
+body:has(.ep-petluxo-page) .ep-site-header .ep-mobile-menu__language-option.is-active { border-color:#f3d28e; background:#f3d28e; color:#101813; }
+body:has(.ep-petluxo-page) .ep-site-header .ep-mobile-menu__language-option:focus-visible { outline-color:#f3d28e; }
+body:has(.ep-petluxo-page) .ep-site-header .ep-mobile-menu__bottom { border-top-color:rgba(243,210,142,.2); background:#0a0c0a; }
+body:has(.ep-petluxo-page) .ep-site-header .ep-mobile-menu :focus-visible { outline-color:#f3d28e; }
+
+/* Topo do celular estreito (até 374 px): "Avaliar meu caso" é mais longo que "Análise grátis".
+   Para manter logo de 88 px, idioma, letra de 13 px e toques de 44 px, só as folgas apertam. */
+@media (max-width:374px) {
+  body:has(.ep-petluxo-page) .ep-site-header:not(.is-scrolled) .ep-site-nav.ep-container { gap:6px; padding-inline:12px; }
+  body:has(.ep-petluxo-page) .ep-site-header:not(.is-scrolled) .ep-site-nav__mobile-controls { gap:6px; }
+  body:has(.ep-petluxo-page) .ep-site-header:not(.is-scrolled) .ep-site-nav .ep-nav-mobile-cta { padding:0 11px; }
+}

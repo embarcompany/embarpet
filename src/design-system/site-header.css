@@ -62,13 +62,22 @@ body:not(:has(.ep-petluxo-page)) .ep-site-header .ep-site-nav button[aria-label]
 .ep-site-header .ep-site-nav .ep-nav-mobile-toggle { width:44px; height:44px; border:1px solid rgba(5,67,74,.25); background:var(--ep-paper); color:var(--ep-teal); }
 .ep-site-header .ep-site-nav .ep-nav-mobile-toggle:hover { border-color:var(--ep-teal); background:var(--ep-soft); }
 .ep-site-header .ep-site-nav .ep-nav-mobile-toggle svg { width:18px; height:18px; }
-/* Celular estreito: o topo não comporta logo, idioma, botão e menu com a letra de 13px.
-   Mantém os 44px de altura e aperta só a letra e as laterais, para o logo não encolher. */
-@media (max-width:420px) {
-  .ep-site-header .ep-site-nav.ep-container { gap:8px; padding-inline:10px; }
-  .ep-site-header .ep-site-nav .ep-nav-mobile-cta { flex-shrink:0; padding:0 10px; font-size:12px; }
-  .ep-site-header .ep-site-nav__mobile-controls { gap:4px; }
-  .ep-site-header .ep-site-nav__mobile-controls .ep-language-selector--compact > button { padding:0 4px; }
+/* Topo do celular, opção B (Igor, 16/12/2026): margem de 16 px, logo completo que não encolhe,
+   8 px entre idioma, botão e menu, toque de 44 px em tudo. Abaixo de 480 px o botão diz
+   "Análise grátis" (o texto curto vem do componente); acima, o texto completo. */
+.ep-nav-mobile-cta__short { display:none; }
+@media (max-width:620px) {
+  .ep-site-header .ep-site-nav.ep-container { gap:8px; padding-inline:16px; }
+  .ep-site-header .ep-site-logo { flex-shrink:0; }
+  .ep-site-header:not(.is-scrolled) .ep-site-logo img { width:96px; }
+  .ep-site-header .ep-site-nav__mobile-controls { gap:8px; min-width:0; }
+  .ep-site-header .ep-site-nav .ep-nav-mobile-cta { flex-shrink:0; min-height:44px; padding:0 16px; font-size:13px; }
+  .ep-site-header .ep-site-nav__mobile-controls .ep-language-selector--compact > button { min-width:44px; min-height:44px!important; padding:0 4px; }
+}
+@media (max-width:480px) {
+  .ep-site-header:not(.is-scrolled) .ep-site-logo img { width:88px; }
+  .ep-nav-mobile-cta__full { display:none; }
+  .ep-nav-mobile-cta__short { display:inline; }
 }
 
 /* ---------- Cápsula flutuante ---------- */
@@ -218,4 +227,107 @@ body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-language-
   -webkit-backdrop-filter:blur(22px) saturate(1.15);
   backdrop-filter:blur(22px) saturate(1.15);
   box-shadow:0 24px 60px -18px rgba(2,35,39,.18);
+}
+
+/* ---------- Menu do celular aberto (Igor, 16/12/2026) ----------
+   Topo reto (não vira cápsula), sem sombra. O menu rola sozinho, a página de trás fica travada
+   (componente) e o botão de análise fica preso no pé, respeitando a barra do iPhone. */
+.ep-site-header.is-menu-open { background:var(--ep-paper)!important; }
+.ep-site-header.is-menu-open .ep-site-nav {
+  transform:none;
+  opacity:1;
+  border-radius:0;
+  background:var(--ep-paper);
+  box-shadow:none;
+}
+.ep-site-header.is-menu-open .ep-site-nav__mobile-controls .ep-language-selector,
+.ep-site-header.is-menu-open .ep-site-nav .ep-nav-mobile-cta { display:none!important; }
+.ep-site-header .ep-mobile-menu {
+  top:calc(var(--ep-header-h) - 1px);
+  bottom:0;
+  max-height:calc(100vh - var(--ep-header-h) + 1px);
+  max-height:calc(100dvh - var(--ep-header-h) + 1px);
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  box-shadow:none;
+}
+.ep-site-header .ep-mobile-menu__inner {
+  height:auto;
+  min-height:100%;
+  gap:0;
+  padding:4px 16px 0;
+  overflow:visible;
+}
+.ep-site-header .ep-mobile-menu__links { flex:0 0 auto; }
+.ep-site-header .ep-mobile-menu__direct-link,
+.ep-site-header .ep-mobile-menu__accordion-trigger {
+  min-height:56px;
+  padding:0 4px;
+  font-size:16px;
+  line-height:1.25;
+}
+.ep-site-header .ep-mobile-menu__accordion-content { gap:8px; padding:0 0 16px; }
+.ep-site-header .ep-mobile-menu__child-link {
+  min-height:60px;
+  align-items:center;
+  gap:12px;
+  padding:12px;
+  border-radius:12px;
+}
+.ep-site-header .ep-mobile-menu__child-icon { width:28px; height:28px; flex:0 0 28px; margin-top:0; }
+.ep-site-header .ep-mobile-menu__child-icon img { width:28px; height:28px; border-radius:50%; }
+.ep-site-header .ep-mobile-menu__child-title { gap:4px 8px; }
+.ep-site-header .ep-mobile-menu__child-title b { font-size:14px; line-height:1.3; }
+.ep-site-header .ep-mobile-menu__child-link small { margin-top:2px; font-size:13px; line-height:1.35; }
+.ep-site-header .ep-mobile-menu__child-title .ep-mobile-menu__badge { margin:0; }
+
+/* Idioma dentro do menu: os 4 idiomas publicados, botões de 44 px. */
+.ep-mobile-menu__language {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-height:68px;
+  padding:12px 4px;
+}
+.ep-mobile-menu__language-label { color:var(--ep-teal); font-size:16px; font-weight:700; }
+.ep-mobile-menu__language-options { display:flex; gap:8px; }
+.ep-mobile-menu__language-option {
+  display:inline-grid;
+  width:44px;
+  height:44px;
+  place-items:center;
+  border:1px solid var(--ep-line);
+  border-radius:999px;
+  background:var(--ep-paper);
+  color:var(--ep-teal);
+  font-size:13px;
+  font-weight:700;
+  text-decoration:none;
+  transition:border-color .2s ease, background-color .2s ease;
+}
+.ep-mobile-menu__language-option:hover { border-color:var(--ep-teal); }
+.ep-mobile-menu__language-option.is-active { border-color:var(--ep-teal); background:var(--ep-teal); color:var(--ep-paper); }
+.ep-mobile-menu__language-option:focus-visible { outline:2px solid var(--ep-turq); outline-offset:2px; }
+
+/* Botão de análise no pé do menu: 48 px e letra de 15 px (tamanho padrão do celular). */
+.ep-site-header .ep-mobile-menu__bottom {
+  position:sticky;
+  bottom:0;
+  z-index:1;
+  margin:auto 0 0;
+  padding:12px 0 calc(12px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--ep-line);
+  background:var(--ep-paper);
+}
+/* O fundo do pé vai de ponta a ponta (o que rola por baixo não aparece nas laterais);
+   a linha fica na largura do conteúdo, igual às linhas do menu. */
+.ep-site-header .ep-mobile-menu__bottom::before {
+  position:absolute;
+  z-index:-1;
+  inset:0 -100vw 0;
+  background:inherit;
+  content:"";
 }
