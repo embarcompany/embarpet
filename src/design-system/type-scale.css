@@ -134,3 +134,12 @@ main :is(.ep-eyebrow, .ep-us-kicker:not(.ep-us-google-reviews__trust), .ep-thank
     color: inherit !important;
   }
 }
+
+/* Celular: todo campo de digitar com letra de 16 px (Igor, 17/12/2026: "Letra 16 no celular").
+   Abaixo de 16 px o Safari do iPhone dá zoom ao tocar no campo. Vale para o formulário de análise,
+   a Maya e qualquer outro campo. Caixa de marcar, opção, botões e o computador não mudam. */
+@media (max-width:900px), (pointer:coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="color"]):not([type="file"]):not([type="image"]),
+  select,
+  textarea { font-size:16px!important; }
+}

@@ -38,6 +38,19 @@ window.addEventListener("vite:preloadError", (event) => {
   window.location.reload();
 });
 
+// Celular: o campo tocado fica à vista acima do teclado (formulário de análise e Maya).
+if (window.matchMedia("(max-width:900px), (pointer:coarse)").matches) {
+  const isField = (el: Element | null): el is HTMLElement =>
+    el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement ||
+    (el instanceof HTMLInputElement && !["checkbox", "radio", "range", "button", "submit", "reset", "hidden"].includes(el.type));
+  const reveal = () => {
+    const el = document.activeElement;
+    if (isField(el)) el.scrollIntoView({ block: "center", behavior: "smooth" });
+  };
+  document.addEventListener("focusin", (event) => { if (isField(event.target as Element)) window.setTimeout(reveal, 320); });
+  window.visualViewport?.addEventListener("resize", () => window.setTimeout(reveal, 60));
+}
+
 const root = document.getElementById("root")!;
 const app = <StrictMode><App /></StrictMode>;
 

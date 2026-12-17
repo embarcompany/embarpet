@@ -136,7 +136,7 @@ const isBrachycephalic = (breed: string) =>
 const breedPlaceholder: Partial<Record<PetKind, string>> = {
   Cachorro: "Ex.: Shih-tzu, Golden",
   Gato: "Ex.: Persa, Siamês",
-  Roedor: "Ex.: Hamster, Porquinho-da-índia",
+  Roedor: "Ex.: Hamster, Chinchila",
 };
 
 // Valores que chegam de outros CTAs (e opções antigas) viram uma das quatro opções.
@@ -815,7 +815,7 @@ export function DiagnosticFlow({
                   value={otherPets[0] ?? ""}
                   onChange={(event) => setOtherPets([event.target.value])}
                   maxLength={50}
-                  placeholder="Qual animal? Ex.: coelho, ave"
+                  placeholder="Qual animal? Ex.: coelho"
                   autoFocus
                   required
                   aria-invalid={otherAnimalError ? true : undefined}
@@ -915,7 +915,7 @@ export function DiagnosticFlow({
                 value={otherSpeciesDraft}
                 onChange={(event) => setOtherSpeciesDraft(event.target.value)}
                 maxLength={50}
-                placeholder="Ex.: coelho, ave, tartaruga"
+                placeholder="Ex.: coelho"
                 autoFocus
                 aria-invalid={showErrors && identifiedOtherPets !== totalOtherPets ? true : undefined}
                 aria-describedby={showErrors && identifiedOtherPets !== totalOtherPets ? "other-species-error" : undefined}
@@ -1108,7 +1108,7 @@ export function DiagnosticFlow({
                           changePet(index, "name", event.target.value)
                         }
                         maxLength={40}
-                        placeholder="Nome do pet (opcional)"
+                        placeholder="Nome do pet"
                         aria-label={`Nome do ${index === 0 ? "pet principal" : `pet ${index + 1}`} (opcional)`}
                       />
                     </span>
@@ -1246,7 +1246,8 @@ export function DiagnosticFlow({
                     }))
                   }
                   maxLength={80}
-                  placeholder="Como podemos chamar você?"
+                  placeholder="Como te chamamos?"
+                  autoComplete="name"
                   required
                   aria-invalid={nameError ? true : undefined}
                   aria-describedby={nameError ? "contact-name-error" : undefined}
@@ -1327,6 +1328,7 @@ export function DiagnosticFlow({
                 ) : null}
                 <input
                   aria-label="Número do WhatsApp"
+                  autoComplete="tel-national"
                   inputMode="tel"
                   maxLength={20}
                   value={formatPhoneNumber(contact.phone, phoneCountry.code)}
@@ -1336,7 +1338,7 @@ export function DiagnosticFlow({
                       phone: normalizePhoneNumber(event.target.value, phoneCountry.code),
                     }))
                   }
-                  placeholder="Número do WhatsApp"
+                  placeholder="DDD + número"
                   required
                   aria-invalid={phoneError ? true : undefined}
                   aria-describedby={phoneError ? "contact-phone-error" : undefined}

@@ -2583,3 +2583,8 @@ main.ep-home-main p { text-wrap:pretty; }
   .ep-analysis-modal__content .ep-flow-card > .ep-flow-actions { margin-top:8px!important; }
 }
 @media (min-width:701px) and (prefers-reduced-motion:reduce) { .ep-analysis-modal__panel { transition:none; } }
+
+/* Letra 16 no celular (Igor, 17/12/2026): o nome do pet ganha mais espaço ao lado da espécie para caber. */
+@media (max-width:480px) {
+  .ep-analysis-modal__content .ep-pet-detail__select input { width:54%; padding-inline:12px; }
+}

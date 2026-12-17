@@ -1463,7 +1463,7 @@ export function WhatsAppChatFlow({
                       className="ep-wa-msg-composer__input"
                       type="text"
                       maxLength={50}
-                      placeholder="Ex: Ferret, Mini Pig, Coelho..."
+                      placeholder="Ex: Ferret, Coelho"
                       value={otherPetName}
                       onChange={(e) => setOtherPetName(e.target.value)}
                       autoFocus
@@ -1491,11 +1491,7 @@ export function WhatsAppChatFlow({
                           className="ep-wa-msg-composer__input"
                           type="text"
                           maxLength={60}
-                          placeholder={
-                            isMultiPetFlow
-                              ? `Digite a raça do seu ${activeSpecies.toLowerCase()}...`
-                              : `Digite a raça ${getPetGrammar(petSpecies)}...`
-                          }
+                          placeholder="Digite a raça..."
                           value={petBreed}
                           onChange={(e) => {
                             setIsBreedSelected(false);
@@ -1589,7 +1585,7 @@ export function WhatsAppChatFlow({
                           className="ep-wa-msg-composer__input"
                           type="text"
                           maxLength={70}
-                          placeholder="Digite o país de saída..."
+                          placeholder="País de saída"
                           value={customOriginInput}
                           onChange={(e) => setCustomOriginInput(e.target.value)}
                           onKeyDown={(e) => {
@@ -1689,7 +1685,7 @@ export function WhatsAppChatFlow({
                             className="ep-wa-msg-composer__input"
                             type="text"
                             maxLength={70}
-                            placeholder="Digite o país de destino no exterior..."
+                            placeholder="País de destino"
                             value={customDestinationInput}
                             onChange={(e) => setCustomDestinationInput(e.target.value)}
                             onKeyDown={(e) => {
@@ -1821,6 +1817,7 @@ export function WhatsAppChatFlow({
                     required
                     maxLength={80}
                     placeholder="Seu Nome Completo"
+                    autoComplete="name"
                     value={tutorName}
                     onChange={(e) => setTutorName(e.target.value)}
                   />
@@ -1876,10 +1873,12 @@ export function WhatsAppChatFlow({
 
                     <input
                       className="ep-wa-unified-phone__input"
+                      inputMode="tel"
+                      autoComplete="tel-national"
                       type="tel"
                       required
                       maxLength={20}
-                      placeholder="DDD + WhatsApp"
+                      placeholder="DDD + número"
                       value={tutorPhone}
                       onChange={(e) => setTutorPhone(formatPhoneNumber(e.target.value, phoneCountry.code))}
                     />
@@ -1891,6 +1890,8 @@ export function WhatsAppChatFlow({
                     type="email"
                     maxLength={100}
                     placeholder="E-mail (opcional)"
+                    inputMode="email"
+                    autoComplete="email"
                     value={tutorEmail}
                     onChange={(e) => setTutorEmail(e.target.value)}
                   />
