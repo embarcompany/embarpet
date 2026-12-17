@@ -260,6 +260,17 @@ async function post(url: string, token: string, body: unknown) {
   }
 }
 
+/** A mesma data (AAAA-MM-DD) nos formatos que o campo Data do smbot pode aceitar, na ordem de tentativa. */
+function dateCandidates(iso: string) {
+  const [y, m, d] = iso.split("-");
+  return [
+    { label: "DD/MM/AAAA", value: `${d}/${m}/${y}` },
+    { label: "ISO com hora (meia-noite de Brasília)", value: `${iso}T03:00:00.000Z` },
+    { label: "AAAA-MM-DD 00:00:00", value: `${iso} 00:00:00` },
+    { label: "AAAA-MM-DD", value: iso },
+  ];
+}
+
 export async function sendToCrm(lead: CrmLead): Promise<CrmResult> {
   const token = env("SMBOT_API_TOKEN");
   const botNumber = env("SMBOT_BOT_NUMBER")?.replace(/\D/g, "");
@@ -315,24 +326,43 @@ export async function sendToCrm(lead: CrmLead): Promise<CrmResult> {
     // tira esse campo e manda de novo, pra o contato sempre entrar.
     let sendFields = fields;
     const skipped: string[] = [];
-    let contact = await post(`${base}/contacts`, token, {
-      channel,
-      contact: { id: lead.phone, name: lead.name, lead: true, ignoreBot: false, ignoreLead: false, fields: sendFields },
-    });
-    for (let tries = 0; !contact.ok && tries < fields.length; tries++) {
-      const message = String((contact.body as { message?: unknown } | null)?.message ?? "");
-      let invalid = message.match(/Invalid field name\s+(\S+)/i)?.[1];
-      // Formato da data ainda não confirmado no smbot: se recusar por outro motivo, tira a
-      // previsão de embarque e tenta de novo (o contato nunca deixa de entrar por causa dela).
-      if (!invalid && sendFields.some((field) => field.name === "previsaoDeEmbarque")) invalid = "previsaoDeEmbarque";
-      if (!invalid || !sendFields.some((field) => field.name === invalid)) break;
-      skipped.push(invalid);
-      sendFields = sendFields.filter((field) => field.name !== invalid);
-      contact = await post(`${base}/contacts`, token, {
+    // Previsão de embarque: o campo do smbot é do tipo Data e recusou "AAAA-MM-DD" (17/12/2026), e a
+    // documentação não diz o formato. Tenta um formato por vez; o primeiro aceito fica anotado em
+    // `formatoDaData`, e os recusados em `tentativasDaData`, pra fixar o certo depois.
+    const isoDate = fields.find((field) => field.name === "previsaoDeEmbarque")?.value;
+    const dateFormats = isoDate ? dateCandidates(isoDate) : [];
+    let dateFormat = 0;
+    const dateTries: { formato: string; erro: string }[] = [];
+    const withDate = (list: typeof fields) =>
+      list.map((field) => (field.name === "previsaoDeEmbarque" ? { ...field, value: dateFormats[dateFormat].value } : field));
+    if (dateFormats.length) sendFields = withDate(sendFields);
+    const sendContact = () =>
+      post(`${base}/contacts`, token, {
         channel,
         contact: { id: lead.phone, name: lead.name, lead: true, ignoreBot: false, ignoreLead: false, fields: sendFields },
       });
+    let contact = await sendContact();
+    for (let tries = 0; !contact.ok && tries < fields.length + dateFormats.length; tries++) {
+      const message = String((contact.body as { message?: unknown } | null)?.message ?? "");
+      const invalid = message.match(/Invalid field name\s+(\S+)/i)?.[1];
+      if (invalid && sendFields.some((field) => field.name === invalid)) {
+        skipped.push(invalid);
+        sendFields = sendFields.filter((field) => field.name !== invalid);
+      } else if (sendFields.some((field) => field.name === "previsaoDeEmbarque")) {
+        // Recusou por outro motivo com a data no pacote: troca o formato; sem formato sobrando, tira a data.
+        dateTries.push({ formato: dateFormats[dateFormat].label, erro: message.slice(0, 200) });
+        dateFormat++;
+        if (dateFormat < dateFormats.length) sendFields = withDate(sendFields);
+        else {
+          skipped.push("previsaoDeEmbarque");
+          sendFields = sendFields.filter((field) => field.name !== "previsaoDeEmbarque");
+        }
+      } else break;
+      contact = await sendContact();
     }
+    if (dateTries.length) Object.assign(contact, { tentativasDaData: dateTries });
+    if (contact.ok && sendFields.some((field) => field.name === "previsaoDeEmbarque"))
+      Object.assign(contact, { formatoDaData: dateFormats[dateFormat].label });
     if (!contact.ok) return { status: "erro", response: { step: "contato", skipped, ...contact } };
     if (skipped.length) Object.assign(contact, { camposQueNaoExistemNoSmbot: skipped });
 
