@@ -1,16 +1,6 @@
-import sys; sys.path.insert(0, '.icon-work/tools')
-from geom import stroke_outline as so, circle, ellipse, rellipse, smooth
-COLLAR = lambda y: so([(8.2, y), (10, y+.8), (12, y+1.1), (14, y+.8), (15.8, y)], 1.1)  # same as dog/cat
-ICONS = {
-  'bird': dict(label='Pássaro',
-    body=["M10.4 5.3C10.8 3.7 12.2 2.4 14.2 2.4C13.6 3.3 13.5 4.4 13.8 5.4C16.5 6.1 18.3 8.4 18.3 11C18.3 12.6 17.9 13.8 17.4 14.8C18.6 16.2 19.2 18.2 19.2 20.4V21.6H4.8V20.4C4.8 18.2 5.4 16.2 6.6 14.8C6.1 13.8 5.7 12.6 5.7 11C5.7 8.1 7.8 5.8 10.4 5.3Z"],
-    holes=[circle(9.3, 10, 1.05), circle(14.7, 10, 1.05),
-           "M10.8 12.1h2.4c.5 0 .8.6.5 1l-1.2 1.5c-.25.3-.75.3-1 0l-1.2-1.5c-.3-.4 0-1 .5-1z",
-           so([(8.1, 15.7), (9.1, 17.5), (9.5, 19.7)], 1.1), so([(15.9, 15.7), (14.9, 17.5), (14.5, 19.7)], 1.1)]),
-  'rabbit': dict(label='Coelho',
-    body=["M12 7.3C12.5 7.3 13 7.35 13.5 7.45C13.4 4.6 14 2.3 15.9 2.3C17.8 2.3 18.2 4.6 17.7 6.7C17.5 7.6 17.2 8.3 16.8 8.9C18.1 10 18.8 11.6 18.8 13.2C18.8 15 17.8 16.4 16.5 17.1L18.6 19.4C19 19.9 19.2 20.6 19.2 21.2V21.6H4.8V21.2C4.8 20.6 5 19.9 5.4 19.4L7.5 17.1C6.2 16.4 5.2 15 5.2 13.2C5.2 11.6 5.9 10 7.2 8.9C6.8 8.3 6.5 7.6 6.3 6.7C5.8 4.6 6.2 2.3 8.1 2.3C10 2.3 10.6 4.6 10.5 7.45C11 7.35 11.5 7.3 12 7.3Z"],
-    holes=[so([(8.15, 4.4), (8.35, 6.6), (8.8, 8.6)], 1.1), so([(15.85, 4.4), (15.65, 6.6), (15.2, 8.6)], 1.1),
-           circle(9.6, 12.3, 1.05), circle(14.4, 12.3, 1.05),
-           "M11 13.9h2c.4 0 .6.5.3.8l-1 .9c-.2.2-.4.2-.6 0l-1-.9c-.3-.3-.1-.8.3-.8z",
-           so([(10.3, 16.1), (11.15, 16.7), (12, 16.1), (12.85, 16.7), (13.7, 16.1)], .9), COLLAR(18.8)]),
-}
+import json, os
+# Pet faces: front-facing outline heads, drawn in ChatGPT from the brief in
+# .icon-work/trace/, vectorized with .icon-work/trace/trace.py (outline thickened to the
+# set's weight, fitted to the 24 grid). Filled evenodd paths, one color.
+_T = json.load(open(os.path.join(os.path.dirname(__file__), '..', 'trace', 'pets-traced.json'), encoding='utf-8'))
+ICONS = {k: dict(label=v['label'], body=[v['d']]) for k, v in _T.items()}
