@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { CalendarDays, Check, ChevronRight, ClipboardCheck, Globe2, Heart, Home, Pause, PawPrint, Plane, Play, Plus, Route, ShieldCheck, UserRound } from "../../design-system/embarpet-icons";
+import { CalendarDays, Check, ChevronRight, ClipboardCheck, Globe2, Heart, Home, Pause, PawPrint, Plane, Play, Plus, Route, ShieldCheck, UserRound, VolumeX } from "../../design-system/embarpet-icons";
 import { AdaptiveHeader } from "../../components/ui/navigation";
 import { SiteFooter } from "../../components/ui/footer";
 import { PreFooterCta } from "../../components/ui/pre-footer-cta";
@@ -16,6 +16,14 @@ import { contentLocale, useLocale } from "../../i18n/locale";
 import { petLuxoContent, petLuxoSeo, petLuxoStorySlugs, petLuxoUi, type PetLuxoUi } from "./pet-luxo-content";
 
 const frameIcons = [PawPrint, Route, CalendarDays] as const;
+const petLuxoCasePhotos = [
+  { src: "/petluxo-casos/shihtzu.webp", area: "a", w: 675, h: 1200, position: "center 38%" },
+  { src: "/petluxo-casos/dupla.webp", area: "b", w: 675, h: 1200, position: "center 45%" },
+  { src: "/petluxo-casos/persa.webp", area: "c", w: 900, h: 1200, position: "center 45%" },
+  { src: "/petluxo-casos/lulu.webp", area: "f", w: 675, h: 1200, position: "center 35%" },
+  { src: "/petluxo-casos/bolsa-gru.webp", area: "d", w: 900, h: 1200, position: "center 30%" },
+  { src: "/petluxo-casos/bolsa-porto.webp", area: "e", w: 843, h: 1124, position: "center 30%" },
+];
 const petLuxoStories = petLuxoStorySlugs.map((slug) => getStory(slug)).filter((story): story is Story => Boolean(story));
 
 /** Variações para o Igor escolher (16/12/2026): ?opcao=b troca a seção de como funciona, ?cards=hero troca os cartões das histórias.
@@ -194,11 +202,10 @@ export default function PetLuxoPage({ isLp = false }: { isLp?: boolean }) {
               <video ref={journeyVideoRef} poster="/embarpet-petluxo-baeta-poster.jpg" aria-label={ui.journey.label} playsInline preload="none" onPlay={() => setJourneyPlaying(true)} onPause={() => setJourneyPlaying(false)} onEnded={() => setJourneyPlaying(false)}>
                 <source src="/embarpet-petluxo-baeta-alpargata-540.mp4" type="video/mp4" />
               </video>
-              <button type="button" className={`ep-pl-journey__play${journeyPlaying ? " is-playing" : ""}`} aria-label={journeyPlaying ? ui.journey.pause : ui.journey.play} onClick={toggleJourney}>
-                <span className="ep-pl-round-btn" aria-hidden="true">{journeyPlaying ? <Pause size={18} /> : <Play size={18} />}</span>
-                <span className="ep-pl-journey__play-label">{ui.journey.play}</span>
-              </button>
-              <figcaption>{ui.journey.caption}</figcaption>
+              {journeyPlaying
+                ? <button type="button" className="ep-pl-round-btn ep-pl-journey__pause" aria-label={ui.journey.pause} onClick={toggleJourney}><Pause size={18} aria-hidden="true" /></button>
+                // Igual ao botão da VSL da home: cartão no centro, pulsando, com o ícone de som (Igor, 17/12/2026).
+                : <button type="button" className="ep-pl-journey__listen" onClick={toggleJourney}><span>{ui.journey.play}</span><VolumeX size={30} strokeWidth={1.8} aria-hidden="true" /></button>}
             </figure>
             <div className="ep-pl-service__menu">
               {processHeading}
@@ -212,7 +219,6 @@ export default function PetLuxoPage({ isLp = false }: { isLp?: boolean }) {
                 </li>)}
                 <li className="ep-pl-route__end"><span className="ep-pl-route__pin" aria-hidden="true"><Heart size={18} /></span><span>{ui.journeyRoute.end}</span></li>
               </ol>
-              <p className="ep-pl-route__legend"><span aria-hidden="true" />{ui.journeyRoute.present}</p>
             </div>
           </div></section>}
 
@@ -231,9 +237,8 @@ export default function PetLuxoPage({ isLp = false }: { isLp?: boolean }) {
 
       <section className="ep-pl-section ep-pl-cases"><div className="ep-container">
         <div className="ep-pl-cases__heading"><h2 className="ep-title-lg">{ui.casesSection.title}</h2><p className="ep-copy">{ui.casesSection.copy}</p></div>
-        {flags.heroCards
-          ? <ul className="ep-pl-cases__grid ep-pl-cases__grid--hero">{petLuxoStories.map((story) => <li key={story.slug}><PetLuxoStoryCard story={story} /></li>)}</ul>
-          : <ul className="ep-stories-grid ep-stories-grid--folders ep-pl-cases__grid">{petLuxoStories.map((story) => <li key={story.slug}><StoryFolderCard story={story} /></li>)}</ul>}
+        {/* Casos PetLuxo reais em grade (bento), fotos enviadas pelo Igor em 17/12/2026. */}
+        <ul className="ep-pl-bento">{petLuxoCasePhotos.map((photo, index) => <li key={photo.src} className={`ep-pl-bento__${photo.area}`}><img src={photo.src} alt={ui.casesSection.alts[index]} width={photo.w} height={photo.h} loading="lazy" decoding="async" style={{ objectPosition: photo.position }} /></li>)}</ul>
       </div></section>
 
       <SiteFaq className="ep-home-faq--dark" eyebrow={ui.faqSection.eyebrow} title={ui.faqSection.title} items={content.faqs.map(([question, answer]) => ({ question, answer }))} ctaLabel={ui.cta} onCta={() => startPlanning("faq")} withSchema />

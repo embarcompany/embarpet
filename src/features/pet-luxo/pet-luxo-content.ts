@@ -36,7 +36,7 @@ export type PetLuxoUi = {
   frames: { profile: string; sizes: [string, string, string]; status: string; inAnalysis: string; route: string; destination: string; airline: string; agenda: string; consultant: string };
   /** Provas do topo (antes eram uma seção própria; Igor, 16/12/2026). */
   authority: { tripsValue: string; tripsLabel: string; ratingValue: string; ratingLabel: string; membership: string; aria: string };
-  casesSection: { eyebrow: string; title: string; copy: string };
+  casesSection: { eyebrow: string; title: string; copy: string; alts: [string, string, string, string, string, string] };
   faqSection: { eyebrow: string; title: string };
   final: { eyebrow: string; titleLead: string; titleHighlight: string; copy: string };
 };
@@ -289,7 +289,7 @@ export const petLuxoUi: Record<ContentLocale, PetLuxoUi> = {
     },
     frames: { profile: "Perfil do pet", sizes: ["Pequeno", "Médio", "Grande"], status: "Status", inAnalysis: "Na análise", route: "Rota", destination: "Destino", airline: "Companhia aérea", agenda: "Agenda do consultor", consultant: "Consultor" },
     authority: { tripsValue: "+2.000", tripsLabel: "embarques realizados", ratingValue: "4,9", ratingLabel: "avaliação no Google", membership: "Membro IPATA e IATA", aria: "Provas da Embarpet" },
-    casesSection: { eyebrow: "Clientes Embarpet", title: "Famílias que já confiaram a viagem do pet à Embarpet", copy: "Histórias reais contadas com as fotos das próprias famílias, da preparação em casa ao reencontro do outro lado da viagem" },
+    casesSection: { eyebrow: "Clientes Embarpet", title: "Famílias que já confiaram a viagem do pet à Embarpet", copy: "Pets pequenos que viajaram com o PetLuxo, com uma pessoa da equipe junto no embarque e nos marcos combinados", alts: ["Shih-tzu no colo, no saguão do aeroporto", "Dois cães pequenos no colo, prontos para o embarque", "Gato persa no colo, no aeroporto", "Lulu-da-pomerânia no colo, no check-in do aeroporto", "Bolsa de transporte do pet pronta para o embarque em Guarulhos", "Bolsa de transporte do pet com os documentos da viagem"] },
     faqSection: { eyebrow: "Dúvidas sobre o PetLuxo", title: "Respostas antes de decidir" },
     final: { eyebrow: "Próximo passo", titleLead: "A elegibilidade do PetLuxo", titleHighlight: "começa pela análise da sua rota", copy: "Em poucos passos, reunimos as informações que ajudam a avaliar se o PetLuxo faz sentido para o seu pet e a sua viagem" },
   },
@@ -312,7 +312,7 @@ export const petLuxoUi: Record<ContentLocale, PetLuxoUi> = {
     },
     frames: { profile: "Pet profile", sizes: ["Small", "Medium", "Large"], status: "Status", inAnalysis: "In review", route: "Route", destination: "Destination", airline: "Airline", agenda: "Consultant schedule", consultant: "Consultant" },
     authority: { tripsValue: "+2,000", tripsLabel: "pet trips completed", ratingValue: "4.9", ratingLabel: "Google rating", membership: "IPATA and IATA member", aria: "Embarpet credentials" },
-    casesSection: { eyebrow: "Embarpet clients", title: "Families who have trusted Embarpet with their pet's trip", copy: "Real stories told with the families' own photos, from preparing at home to the reunion on the other side of the trip" },
+    casesSection: { eyebrow: "Embarpet clients", title: "Families who have trusted Embarpet with their pet's trip", copy: "Small pets that traveled with PetLuxo, with a team member by their side at check-in and at the agreed milestones", alts: ["Shih tzu held in the airport hall", "Two small dogs held, ready to board", "Persian cat held at the airport", "Pomeranian held at airport check-in", "Pet carrier ready to board in Guarulhos", "Pet carrier with the travel documents"] },
     faqSection: { eyebrow: "Questions about PetLuxo", title: "Answers before you decide" },
     final: { eyebrow: "Next step", titleLead: "PetLuxo eligibility", titleHighlight: "starts with assessing your route", copy: "In a few steps, we gather the information that helps us assess whether PetLuxo is right for your pet and your trip" },
   },
@@ -335,7 +335,7 @@ export const petLuxoUi: Record<ContentLocale, PetLuxoUi> = {
     },
     frames: { profile: "Perfil de la mascota", sizes: ["Pequeño", "Mediano", "Grande"], status: "Estado", inAnalysis: "En análisis", route: "Ruta", destination: "Destino", airline: "Aerolínea", agenda: "Agenda del consultor", consultant: "Consultor" },
     authority: { tripsValue: "+2.000", tripsLabel: "embarques realizados", ratingValue: "4,9", ratingLabel: "valoración en Google", membership: "Miembro de IPATA e IATA", aria: "Credenciales de Embarpet" },
-    casesSection: { eyebrow: "Clientes de Embarpet", title: "Familias que ya confiaron el viaje de su mascota a Embarpet", copy: "Historias reales contadas con las fotos de las propias familias, de la preparación en casa al reencuentro al otro lado del viaje" },
+    casesSection: { eyebrow: "Clientes de Embarpet", title: "Familias que ya confiaron el viaje de su mascota a Embarpet", copy: "Mascotas pequeñas que viajaron con PetLuxo, con una persona del equipo a su lado en el embarque y en los hitos acordados", alts: ["Shih tzu en brazos, en el vestíbulo del aeropuerto", "Dos perros pequeños en brazos, listos para embarcar", "Gato persa en brazos, en el aeropuerto", "Pomerania en brazos, en el check-in del aeropuerto", "Bolso de transporte de la mascota listo para embarcar en Guarulhos", "Bolso de transporte de la mascota con los documentos del viaje"] },
     faqSection: { eyebrow: "Dudas sobre PetLuxo", title: "Respuestas antes de decidir" },
     final: { eyebrow: "Próximo paso", titleLead: "La elegibilidad de PetLuxo", titleHighlight: "empieza por la evaluación de tu ruta", copy: "En pocos pasos, reunimos la información que ayuda a evaluar si PetLuxo tiene sentido para tu mascota y tu viaje" },
   },
@@ -358,7 +358,7 @@ export const petLuxoUi: Record<ContentLocale, PetLuxoUi> = {
     },
     frames: { profile: "ペットの情報", sizes: ["小型", "中型", "大型"], status: "状況", inAnalysis: "確認中", route: "ルート", destination: "渡航先", airline: "航空会社", agenda: "コンサルタントの予定", consultant: "コンサルタント" },
     authority: { tripsValue: "+2,000", tripsLabel: "件の渡航実績", ratingValue: "4.9", ratingLabel: "Google評価", membership: "IPATA・IATA会員", aria: "Embarpetの実績" },
-    casesSection: { eyebrow: "Embarpetのお客様", title: "ペットの渡航をEmbarpetに任せたご家族", copy: "ご家族自身の写真でたどる実際のストーリー、ご自宅での準備から渡航先での再会まで" },
+    casesSection: { eyebrow: "Embarpetのお客様", title: "ペットの渡航をEmbarpetに任せたご家族", copy: "PetLuxoで旅した小型のペットたち。搭乗手続きと事前に決めた節目に、スタッフが付き添いました", alts: ["空港ロビーで抱かれたシーズー", "搭乗前に抱かれた2匹の小型犬", "空港で抱かれたペルシャ猫", "空港のチェックインで抱かれたポメラニアン", "グアルーリョスで搭乗準備のできたペット用キャリー", "渡航書類とペット用キャリー"] },
     faqSection: { eyebrow: "PetLuxoについてのご質問", title: "ご検討の前にお答えします" },
     final: { eyebrow: "次のステップ", titleLead: "PetLuxoの対象可否は", titleHighlight: "ルートの確認から始まります", copy: "いくつかの質問にお答えいただくだけで、PetLuxoがペットと渡航計画に合うかを判断するための情報をお預かりします" },
   },

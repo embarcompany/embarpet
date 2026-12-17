@@ -9,8 +9,7 @@ import { openWhatsAppModal } from "../../components/ui/whatsapp-float";
 import { trackConversionEvent } from "../../lib/analytics";
 import { DEFAULT_EMBARPET_WHATSAPP, openWhatsApp } from "../../lib/whatsapp";
 import { HeroRouteStarter } from "../../components/ui/hero-route-starter";
-import { CaseDragCards } from "../../components/ui/case-drag-cards";
-import { partnerCases } from "./partners";
+import { EmbarkationMarquee, HomeStoriesSection } from "../../components/ui/home-showcase";
 import { countryFlagSvg } from "../../lib/country-flag";
 import { AnalysisModal } from "../../components/ui/analysis-modal";
 import { AnalysisButton, InternalLink } from "../../components/ui/buttons";
@@ -19,7 +18,7 @@ import { PetLuxoSection } from "../../components/ui/pet-luxo-section";
 import { PreFooterCta } from "../../components/ui/pre-footer-cta";
 import { AuthorityProof } from "../../components/ui/authority-proof";
 import { contentLocale, useLocale } from "../../i18n/locale";
-import { embarkationGallerySrcs, homeContent, type EmbarkationGallerySrc, type HomeCountryCode, type HomeRegionId } from "./home-content";
+import { homeContent, type HomeCountryCode, type HomeRegionId } from "./home-content";
 
 const images = {
   planning: "/embarpet-trip-planning.webp",
@@ -39,120 +38,6 @@ const priorityDestinations: Array<{ code: HomeCountryCode; region: HomeRegionId 
   { code:"uy", region:"mercosul" },
   { code:"py", region:"mercosul" },
 ];
-
-// Apenas pets em deslocamento, embarque ou cabine entram na sequência editorial.
-const embarkationGallery: readonly EmbarkationGallerySrc[] = embarkationGallerySrcs;
-
-function EmbarkationMarquee({ label, alts }: { label: string; alts: Record<EmbarkationGallerySrc, string> }) {
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  // Carrossel infinito nunca pausa (decisão do Igor, 11/12/2026): sem botão e sem parar no mouse.
-  // A segunda trilha é a cópia técnica do loop. A sequência-base é longa o
-  // bastante para que as fotos não se repitam visualmente durante a navegação.
-  const rails = [0, 1];
-  useEffect(() => {
-    const viewport = viewportRef.current;
-    const track = trackRef.current;
-    const rail = track?.querySelector<HTMLElement>(".ep-embarkation-marquee__rail");
-    if (!viewport || !track || !rail) return;
-
-    let frame = 0;
-    let offset = 0;
-    let lastFrame = performance.now();
-    let railWidth = rail.getBoundingClientRect().width;
-    let isVisible = true;
-    let isDragging = false;
-    let dragPointerId: number | null = null;
-    let lastPointerX = 0;
-    let lastPointerTime = 0;
-    let velocity = 0;
-    let resumeAt = 0;
-    const speed = 46;
-    // Arrastar continua funcionando; depois de soltar, a faixa volta a andar sozinha.
-    const normalizeOffset = () => {
-      if (railWidth <= 0) return;
-      while (offset <= -railWidth) offset += railWidth;
-      while (offset > 0) offset -= railWidth;
-    };
-    const render = (now: number) => {
-      const elapsed = Math.min(now - lastFrame, 40);
-      lastFrame = now;
-      if (isVisible && !document.hidden && railWidth > 0 && !isDragging) {
-        if (Math.abs(velocity) > .015) {
-          offset += velocity * elapsed;
-          velocity *= Math.pow(.9, elapsed / 16.67);
-        } else if (now >= resumeAt) {
-          velocity = 0;
-          offset -= (elapsed / 1000) * speed;
-        }
-        normalizeOffset();
-        track.style.transform = `translate3d(${offset}px,0,0)`;
-      }
-      frame = window.requestAnimationFrame(render);
-    };
-    const resizeObserver = new ResizeObserver(() => {
-      railWidth = rail.getBoundingClientRect().width;
-      if (railWidth > 0) offset = -(Math.abs(offset) % railWidth);
-    });
-    const intersectionObserver = new IntersectionObserver(([entry]) => {
-      isVisible = entry.isIntersecting;
-      lastFrame = performance.now();
-    }, { threshold: 0.01 });
-    const resetFrameTime = () => { lastFrame = performance.now(); };
-    const startDrag = (event: PointerEvent) => {
-      if (event.pointerType === "mouse" && event.button !== 0) return;
-      isDragging = true;
-      dragPointerId = event.pointerId;
-      lastPointerX = event.clientX;
-      lastPointerTime = performance.now();
-      velocity = 0;
-      viewport.classList.add("is-dragging");
-      viewport.setPointerCapture(event.pointerId);
-    };
-    const moveDrag = (event: PointerEvent) => {
-      if (!isDragging || dragPointerId !== event.pointerId) return;
-      const now = performance.now();
-      const delta = event.clientX - lastPointerX;
-      const elapsed = Math.max(now - lastPointerTime, 1);
-      offset += delta;
-      normalizeOffset();
-      velocity = delta / elapsed;
-      lastPointerX = event.clientX;
-      lastPointerTime = now;
-      track.style.transform = `translate3d(${offset}px,0,0)`;
-      event.preventDefault();
-    };
-    const endDrag = (event: PointerEvent) => {
-      if (!isDragging || dragPointerId !== event.pointerId) return;
-      isDragging = false;
-      dragPointerId = null;
-      resumeAt = performance.now() + 650;
-      viewport.classList.remove("is-dragging");
-      if (viewport.hasPointerCapture(event.pointerId)) viewport.releasePointerCapture(event.pointerId);
-    };
-
-    resizeObserver.observe(rail);
-    intersectionObserver.observe(viewport);
-    document.addEventListener("visibilitychange", resetFrameTime);
-    viewport.addEventListener("pointerdown", startDrag);
-    viewport.addEventListener("pointermove", moveDrag);
-    viewport.addEventListener("pointerup", endDrag);
-    viewport.addEventListener("pointercancel", endDrag);
-    frame = window.requestAnimationFrame(render);
-    return () => {
-      window.cancelAnimationFrame(frame);
-      resizeObserver.disconnect();
-      intersectionObserver.disconnect();
-      document.removeEventListener("visibilitychange", resetFrameTime);
-      viewport.removeEventListener("pointerdown", startDrag);
-      viewport.removeEventListener("pointermove", moveDrag);
-      viewport.removeEventListener("pointerup", endDrag);
-      viewport.removeEventListener("pointercancel", endDrag);
-    };
-  }, []);
-
-  return <section className="ep-embarkation-marquee" aria-label={label}><div className="ep-embarkation-marquee__viewport" ref={viewportRef}><div className="ep-embarkation-marquee__track" ref={trackRef}>{rails.map((rail) => <div className="ep-embarkation-marquee__rail" key={rail} aria-hidden={rail ? "true" : undefined}>{embarkationGallery.map((src) => <figure className="ep-embarkation-marquee__item" key={`${src}-${rail}`}><img src={src} alt={rail ? "" : alts[src]} loading="lazy" decoding="async" draggable="false" /></figure>)}</div>)}</div></div></section>;
-}
 
 export default function EmbarpetHome({ isLp = false }: { isLp?: boolean }) {
   const { locale, text, path } = useLocale();
@@ -249,7 +134,7 @@ export default function EmbarpetHome({ isLp = false }: { isLp?: boolean }) {
       <AnalysisButton className="ep-hero-mobile-analysis ep-ds-button--legacy" size="lg" fullWidth onClick={() => openAnalysis()}>{c.analysisCta}</AnalysisButton>
       <div className="ep-conversion-hero__form"><HeroRouteStarter /></div>
     </ConversionHero>
-    <EmbarkationMarquee label={c.marqueeLabel} alts={c.galleryAlts} />
+    <EmbarkationMarquee />
 
     <section className="ep-home-destinations ep-home-dest" id="destinos" aria-labelledby="home-destinations-title"><div className="ep-container">
       <div className="ep-home-dest__intro"><p className="ep-eyebrow">{c.destinations.eyebrow}</p><h2 id="home-destinations-title" className="ep-title-lg">{c.destinations.title}</h2><p className="ep-copy">{c.destinations.description}</p></div>
@@ -263,13 +148,7 @@ export default function EmbarpetHome({ isLp = false }: { isLp?: boolean }) {
       { icon:Headset, title:c.process.steps[3].title, copy:c.process.steps[3].copy, number:"04" },
     ].map(({ icon: Icon, title, copy, number }) => <li key={title}><div className="ep-home-process__framework-step"><span className="ep-home-process__framework-number">{number}</span><span className="ep-home-process__framework-icon"><Icon size={21} strokeWidth={1.8} /></span><span className="ep-home-process__framework-copy"><strong>{title}</strong><small>{copy}</small></span></div></li>)}</ol></div></div></section>
 
-    <section className="ep-home-cases" id="historias"><CaseDragCards cases={[
-      { id:"leandro-hassum", title:"Leandro Hassum", subtitle:c.cases["leandro-hassum"].subtitle, instagramHandle:"@leandrohassum", instagramUrl:"https://www.instagram.com/leandrohassum/", imageSrc:"/case-leandro-hassum.webp", imageAlt:c.cases["leandro-hassum"].imageAlt },
-      { id:"kiliquinha", title:"Kiliquinha", subtitle:c.cases["kiliquinha"].subtitle, instagramHandle:"@kiliquinha", instagramUrl:"https://www.instagram.com/kiliquinha/", imageSrc:images.service, videoSrc:"/case-kiliquinha-preview-5s.mp4", previewWebmSrc:"/case-kiliquinha-preview-5s.webm", fullVideoSrc:"/case-kiliquinha-540.mp4", imageAlt:c.cases["kiliquinha"].imageAlt },
-      { id:"talles-magno", title:"Talles Magno", subtitle:c.cases["talles-magno"].subtitle, instagramHandle:"@talles_magno", instagramUrl:"https://www.instagram.com/talles_magno/", imageSrc:"/case-talles-magno.jpg", imageAlt:c.cases["talles-magno"].imageAlt },
-      { id:"renato-paiva", title:"Renato Paiva", subtitle:c.cases["renato-paiva"].subtitle, instagramHandle:"@renatopaiva009", instagramUrl:"https://www.instagram.com/renatopaiva009/", imageSrc:"/case-renato-paiva.jpeg", imageAlt:c.cases["renato-paiva"].imageAlt },
-      ...partnerCases(contentLocale(locale)),
-    ]} showProof={false} /></section>
+    <HomeStoriesSection />
 
     <PetLuxoSection />
 

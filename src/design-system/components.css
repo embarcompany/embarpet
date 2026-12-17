@@ -816,6 +816,20 @@ main[tabindex="-1"]:focus { outline:none; }
 .ep-cookie-consent__option input:focus-visible { outline:2px solid var(--ep-turq-text); outline-offset:2px; }
 /* No celular, fica à esquerda e não cobre o botão do WhatsApp. */
 @media (max-width:620px) { .ep-cookie-consent { left:12px; right:84px; bottom:14px; width:auto; } .ep-cookie-consent__actions button { flex:1 1 auto; } }
+/* Aviso de cookies com o mesmo fundo do mega menu (Igor, 17/12/2026): vidro claro com o degradê do site; no PetLuxo, escuro com fio dourado. */
+.ep-cookie-consent { border-color:rgba(255,255,255,.7); background:linear-gradient(135deg, rgba(228,250,247,.86) 0%, rgba(239,246,215,.86) 100%); -webkit-backdrop-filter:blur(22px) saturate(1.15); backdrop-filter:blur(22px) saturate(1.15); box-shadow:0 24px 60px -18px rgba(2,35,39,.18); border-radius:16px; }
+body:has(.ep-petluxo-page) .ep-cookie-consent { border-color:rgba(243,210,142,.45); background:rgba(10,12,10,.9); color:#fff9ec; box-shadow:0 24px 60px -18px rgba(0,0,0,.6); }
+body:has(.ep-petluxo-page) .ep-cookie-consent__text { color:#d7c5a5; }
+body:has(.ep-petluxo-page) .ep-cookie-consent__text a { color:#f3d28e; }
+body:has(.ep-petluxo-page) .ep-cookie-consent__actions button { border-color:rgba(243,210,142,.45); color:#fff9ec; }
+body:has(.ep-petluxo-page) .ep-cookie-consent__actions button:hover,body:has(.ep-petluxo-page) .ep-cookie-consent__actions button:focus-visible { border-color:#f3d28e; background:rgba(243,210,142,.12); }
+body:has(.ep-petluxo-page) .ep-cookie-consent__actions .ep-cookie-consent__accept { border-color:#f3d28e; background:#f3d28e; color:#0a0c0a; }
+body:has(.ep-petluxo-page) .ep-cookie-consent__actions .ep-cookie-consent__accept:hover,body:has(.ep-petluxo-page) .ep-cookie-consent__actions .ep-cookie-consent__accept:focus-visible { border-color:#fff9ec; background:#fff9ec; color:#0a0c0a; }
+body:has(.ep-petluxo-page) .ep-cookie-consent__actions button:focus-visible { box-shadow:0 0 0 3px #0a0c0a,0 0 0 5px #f3d28e; }
+body:has(.ep-petluxo-page) .ep-cookie-consent__options,body:has(.ep-petluxo-page) .ep-cookie-consent__option { border-color:rgba(243,210,142,.2); }
+body:has(.ep-petluxo-page) .ep-cookie-consent__option b { color:#fff9ec; }
+body:has(.ep-petluxo-page) .ep-cookie-consent__option small,body:has(.ep-petluxo-page) .ep-cookie-consent__option em { color:#d7c5a5; }
+body:has(.ep-petluxo-page) .ep-cookie-consent__option input:checked { background:#f3d28e; }
 .ep-footer-cookies { padding:0; border:0; background:none; color:inherit; font:inherit; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
 
 /* Bandeira de país (CountryFlag): global, porque o chat da Maya, que tinha esta regra, só carrega quando abre. */

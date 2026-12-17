@@ -10,7 +10,7 @@ type Copy = {
 
 const copy: Partial<Record<Locale, Copy>> = {
   "pt-BR": {
-    text: "Usamos cookies para medir nossas campanhas.",
+    text: "Usamos cookies para medir nossas campanhas. Ao continuar navegando, você aceita.",
     acceptAll: "Aceitar", necessary: "Só necessários", customize: "Opções", save: "Salvar escolhas", policy: "Política de privacidade",
     alwaysOn: "Sempre ativos",
     categories: {
@@ -20,7 +20,7 @@ const copy: Partial<Record<Locale, Copy>> = {
     },
   },
   en: {
-    text: "We use cookies to measure our campaigns.",
+    text: "We use cookies to measure our campaigns. By continuing to browse, you accept.",
     acceptAll: "Accept", necessary: "Necessary only", customize: "Options", save: "Save choices", policy: "Privacy policy",
     alwaysOn: "Always on",
     categories: {
@@ -30,7 +30,7 @@ const copy: Partial<Record<Locale, Copy>> = {
     },
   },
   es: {
-    text: "Usamos cookies para medir nuestras campañas.",
+    text: "Usamos cookies para medir nuestras campañas. Al seguir navegando, aceptas.",
     acceptAll: "Aceptar", necessary: "Solo necesarias", customize: "Opciones", save: "Guardar elección", policy: "Política de privacidad",
     alwaysOn: "Siempre activas",
     categories: {
@@ -40,7 +40,7 @@ const copy: Partial<Record<Locale, Copy>> = {
     },
   },
   ja: {
-    text: "広告の効果測定とサイト改善のためにCookieを使用します。",
+    text: "広告の効果測定とサイト改善のためにCookieを使用します。閲覧を続けると同意したものとみなします。",
     acceptAll: "すべて許可", necessary: "必須のみ", customize: "カスタマイズ", save: "選択を保存", policy: "プライバシーポリシー",
     alwaysOn: "常に有効",
     categories: {
@@ -62,6 +62,8 @@ export function CookieConsentBanner() {
   const t = copy[locale] ?? (locale.startsWith("pt") ? copy["pt-BR"] : copy.en)!;
   const [open, setOpen] = useState(false);
   const [customizing, setCustomizing] = useState(false);
+  // Aviso aberto sozinho (primeira visita): continuar navegando vale como aceite. Reaberto pelo rodapé, não.
+  const [autoAccept, setAutoAccept] = useState(false);
   const [draft, setDraft] = useState<CookieConsent>(ONLY_NECESSARY);
   const textId = useId();
 
@@ -77,6 +79,7 @@ export function CookieConsentBanner() {
         const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
         const threshold = Math.min(window.innerHeight * 2, maxScroll * 0.8);
         if (window.scrollY >= threshold) {
+          setAutoAccept(true);
           setOpen(true);
           removeScroll();
         }
@@ -84,7 +87,7 @@ export function CookieConsentBanner() {
       // Só conta depois que a pessoa rola: na carga a página ainda pode estar sem o estilo e parecer curta.
       // Página que não rola (curta de verdade) mostra o aviso depois de 2 s.
       const shortPageTimer = window.setTimeout(() => {
-        if (document.documentElement.scrollHeight - window.innerHeight < 40) setOpen(true);
+        if (document.documentElement.scrollHeight - window.innerHeight < 40) { setAutoAccept(true); setOpen(true); }
       }, 2000);
       window.addEventListener("scroll", check, { passive: true });
       removeScroll = () => {
@@ -93,6 +96,7 @@ export function CookieConsentBanner() {
       };
     }
     const reopen = () => {
+      setAutoAccept(false);
       setDraft(readConsent() ?? ONLY_NECESSARY);
       setCustomizing(true);
       setOpen(true);
@@ -110,6 +114,30 @@ export function CookieConsentBanner() {
       window.removeEventListener(CONSENT_SAVED_EVENT, onSaved);
     };
   }, []);
+
+  // Aceite ao continuar navegando (decisão do Igor, 17/12/2026, avisado do risco na LGPD): rolar mais uma tela
+  // depois que o aviso apareceu, ou clicar num link do site, grava "aceitar todos". "Só necessários" e "Opções" seguem no aviso e no rodapé.
+  useEffect(() => {
+    if (!open || !autoAccept || customizing) return;
+    const startY = window.scrollY;
+    const accept = () => {
+      saveConsent(ACCEPT_ALL);
+      setOpen(false);
+      setAutoAccept(false);
+    };
+    const onScroll = () => { if (Math.abs(window.scrollY - startY) >= window.innerHeight) accept(); };
+    const onClick = (event: MouseEvent) => {
+      const target = event.target as Element | null;
+      if (!target || target.closest(".ep-cookie-consent")) return;
+      if (target.closest("a[href], button")) accept();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("click", onClick, true);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("click", onClick, true);
+    };
+  }, [open, autoAccept, customizing]);
 
   if (!open) return null;
   const choose = (choice: CookieConsent) => {

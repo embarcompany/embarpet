@@ -10,7 +10,7 @@
 .ep-pl-stack .ep-copy { max-width:56ch; }
 .ep-pl-round-btn { display:grid; width:44px; height:44px; place-items:center; padding:0; border:1px solid rgba(243,210,142,.6); border-radius:50%; background:rgba(10,12,10,.72); color:var(--pl-gold); cursor:pointer; transition:background-color .18s ease,border-color .18s ease,color .18s ease; }
 .ep-pl-round-btn:hover { border-color:var(--pl-gold); background:rgba(10,12,10,.92); color:var(--pl-ink); }
-.ep-pl-round-btn:focus-visible,.ep-pl-journey__play:focus-visible { outline:2px solid var(--pl-gold); outline-offset:3px; }
+.ep-pl-round-btn:focus-visible,.ep-pl-journey__listen:focus-visible { outline:2px solid var(--pl-gold); outline-offset:3px; }
 
 /* Convite: vídeo em tela cheia escurecido, cartão no centro das 12 colunas (ocupa 8). */
 .ep-pl-invite { position:relative; isolation:isolate; overflow:hidden; padding-block:clamp(112px,12vh,140px) clamp(40px,5vh,56px); }
@@ -52,14 +52,7 @@
 .ep-pl-service__grid { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); align-items:center; gap:clamp(40px,6vw,96px); }
 .ep-pl-journey { position:relative; margin:0; justify-self:center; width:min(100%,380px); }
 .ep-pl-journey video { display:block; width:100%; aspect-ratio:9/16; height:auto; object-fit:cover; border:1px solid var(--pl-line-strong); border-radius:24px; background:var(--pl-deep); }
-.ep-pl-journey__play { position:absolute; inset:0 0 auto; display:flex; aspect-ratio:9/16; width:100%; flex-direction:column; align-items:center; justify-content:flex-end; gap:12px; padding:0 0 28px; border:0; border-radius:24px; background:linear-gradient(180deg,rgba(10,12,10,0) 40%,rgba(10,12,10,.7)); color:var(--pl-ink); cursor:pointer; transition:opacity .25s ease; }
-.ep-pl-journey__play .ep-pl-round-btn { width:64px; height:64px; background:var(--pl-gold); border-color:var(--pl-gold); color:var(--pl-night); }
-.ep-pl-journey__play-label { font-size:14px; font-weight:700; }
 .ep-pl-card__seal svg { flex:0 0 auto; }
-.ep-pl-journey__play.is-playing { align-items:flex-end; justify-content:flex-end; padding:16px; background:none; }
-.ep-pl-journey__play.is-playing .ep-pl-round-btn { width:44px; height:44px; background:rgba(10,12,10,.72); color:var(--pl-gold); }
-.ep-pl-journey__play.is-playing .ep-pl-journey__play-label { display:none; }
-.ep-pl-journey figcaption { margin-top:14px; color:#bfae8f; font-size:13px; text-align:center; }
 .ep-pl-service__menu { display:grid; gap:clamp(24px,3vw,32px); }
 
 /* Trajeto (opção A): da casa da família ao encontro. Fio tracejado no caminho todo; o trecho em que o
@@ -77,8 +70,6 @@
 .ep-pl-route p { margin:0; max-width:52ch; color:var(--pl-soft); }
 .ep-pl-route__presence { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 0; padding:0; list-style:none; }
 .ep-pl-route__presence li { display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:999px; background:var(--pl-gold); color:var(--pl-night); font-size:12px; font-weight:700; }
-.ep-pl-route__legend { display:flex; align-items:center; gap:10px; margin:0; color:#bfae8f; font-size:13px; }
-.ep-pl-route__legend span { flex:0 0 auto; width:24px; height:3px; border-radius:3px; background:var(--pl-gold); }
 
 /* Opção B: o que já vem validado (fio simples) ao lado do que o consultor soma (moldura dourada dupla). */
 .ep-pl-split__heading .ep-pl-stack { justify-items:center; max-width:780px; margin:0 auto; text-align:center; }
@@ -171,13 +162,17 @@
 .ep-petluxo-page .ep-ds-button--luxury .ep-ds-button__arrow { background:var(--pl-night); color:var(--pl-gold); }
 .ep-petluxo-page .ep-ds-button--luxury:hover,.ep-petluxo-page .ep-ds-button--luxury:focus-visible { border-color:var(--pl-ink); background:var(--pl-ink); color:var(--pl-night); }
 .ep-petluxo-page .ep-ds-button--luxury:focus-visible { outline:2px solid var(--pl-gold); outline-offset:3px; box-shadow:none; }
+/* Secundário ("Ver como funciona") é vazado: só o contorno dourado, nunca a mesma cor do botão da análise (Igor, 17/12/2026). */
+.ep-petluxo-page .ep-ds-button--internal.ep-ds-button--luxury { border-color:rgba(243,210,142,.76); background:transparent; color:#fff9ec; }
+.ep-petluxo-page .ep-ds-button--internal.ep-ds-button--luxury .ep-ds-button__arrow { background:var(--pl-gold); color:var(--pl-night); }
+.ep-petluxo-page .ep-ds-button--internal.ep-ds-button--luxury:hover,.ep-petluxo-page .ep-ds-button--internal.ep-ds-button--luxury:focus-visible { border-color:var(--pl-gold); background:rgba(243,210,142,.12); color:#fff9ec; }
 /* Bloco final do PetLuxo: mesmo botão principal da submarca (dourado, creme no mouse), sem nenhum ciano. */
 .ep-home-final--luxury .ep-ds-button--analysis { border-color:#f3d28e; background:#f3d28e; color:#101813; }
 .ep-home-final--luxury .ep-ds-button--analysis:hover,.ep-home-final--luxury .ep-ds-button--analysis:focus-visible { border-color:#fff9ec; background:#fff9ec; color:#101813; }
 .ep-home-final--luxury .ep-ds-button--analysis:focus-visible { outline:2px solid #f3d28e; outline-offset:3px; box-shadow:none; }
 
 @media (prefers-reduced-motion:reduce) {
-  .ep-pl-round-btn,.ep-pl-journey__play,.ep-pl-casecard,.ep-pl-casecard__photo img { transition:none; }
+  .ep-pl-round-btn,.ep-pl-journey__listen,.ep-pl-casecard,.ep-pl-casecard__photo img { transition:none; }
   .ep-pl-casecard:hover .ep-pl-casecard__photo img,.ep-pl-casecard:focus-visible .ep-pl-casecard__photo img { transform:none; }
 }
 
@@ -226,14 +221,10 @@
   .ep-pl-proof li { flex-direction:column; gap:4px; text-align:center; font-size:13px; }
   .ep-pl-proof li:last-child { grid-column:1 / -1; }
   .ep-pl-route > li { padding-left:54px; }
-  /* O vídeo da viagem vira uma linha (vídeo menor e legenda ao lado) para a seção não passar de uma tela e meia. */
+  /* Vídeo da viagem menor no celular, para a seção não passar de uma tela e meia. */
   .ep-pl-service__grid { gap:28px; }
-  .ep-pl-journey { display:grid; grid-template-columns:150px minmax(0,1fr); align-items:center; gap:18px; width:100%; }
-  .ep-pl-journey video,.ep-pl-journey__play { border-radius:18px; }
-  .ep-pl-journey__play { width:150px; padding-bottom:14px; }
-  .ep-pl-journey__play .ep-pl-round-btn { width:48px; height:48px; }
-  .ep-pl-journey__play-label { display:none; }
-  .ep-pl-journey figcaption { margin:0; color:var(--pl-ink); font-size:var(--ep-type-card); font-weight:600; line-height:1.45; text-align:left; }
+  .ep-pl-journey { width:min(100%,240px); }
+  .ep-pl-journey video { border-radius:18px; }
   .ep-petluxo-page .ep-pl-frame { padding:16px; }
 
 }
@@ -321,4 +312,26 @@ body:has(.ep-petluxo-page) .ep-site-header .ep-mobile-menu :focus-visible { outl
   body:has(.ep-petluxo-page) .ep-site-header:not(.is-scrolled) .ep-site-nav.ep-container { gap:6px; padding-inline:12px; }
   body:has(.ep-petluxo-page) .ep-site-header:not(.is-scrolled) .ep-site-nav__mobile-controls { gap:6px; }
   body:has(.ep-petluxo-page) .ep-site-header:not(.is-scrolled) .ep-site-nav .ep-nav-mobile-cta { padding:0 11px; }
+}
+
+/* Botão do vídeo como o da VSL da home: cartão central pulsando, na pele dourada do PetLuxo. */
+.ep-pl-journey__listen { position:absolute; top:50%; left:50%; display:flex; flex-direction:column; align-items:center; gap:10px; width:min(70%,220px); padding:20px 16px 18px; border:1px solid var(--pl-line-strong); border-radius:16px; background:rgba(10,12,10,.88); color:#fff9ec; font:inherit; font-size:18px; font-weight:700; line-height:1.2; text-align:center; cursor:pointer; transform:translate(-50%,-50%); box-shadow:0 18px 40px -16px rgba(0,0,0,.6); animation:ep-pl-listen-pulse 2.4s ease-in-out infinite; }
+.ep-pl-journey__listen svg { color:var(--pl-gold); }
+.ep-pl-journey__listen:hover { background:#141812; border-color:var(--pl-gold); }
+@keyframes ep-pl-listen-pulse { 0%,100% { transform:translate(-50%,-50%) scale(1); } 50% { transform:translate(-50%,-50%) scale(1.04); } }
+.ep-pl-journey__pause { position:absolute; right:14px; bottom:14px; width:44px; height:44px; background:rgba(10,12,10,.72); color:var(--pl-gold); }
+@media (prefers-reduced-motion:reduce) { .ep-pl-journey__listen { animation:none; } }
+@media (max-width:900px) { .ep-pl-journey__listen { width:min(80%,200px); padding:14px 12px; font-size:15px; } .ep-pl-journey__listen svg { width:22px; height:22px; } }
+
+/* Casos PetLuxo em grade (bento): uma foto grande, uma alta e quatro menores; cantos arredondados nos 4 lados. */
+.ep-pl-bento { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); grid-template-rows:repeat(2,clamp(200px,28vh,260px)); gap:14px; margin:clamp(28px,4vw,44px) 0 0; padding:0; list-style:none; }
+.ep-pl-bento li { overflow:hidden; border:1px solid var(--pl-line); border-radius:20px; background:var(--pl-deep); }
+.ep-pl-bento img { display:block; width:100%; height:100%; object-fit:cover; }
+.ep-pl-bento__a { grid-column:1 / 3; grid-row:1 / 3; }
+.ep-pl-bento__f { grid-column:5; grid-row:1 / 3; }
+@media (max-width:900px) {
+  .ep-pl-bento { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:240px repeat(3,170px); gap:10px; }
+  .ep-pl-bento li { border-radius:16px; }
+  .ep-pl-bento__a { grid-column:1 / -1; grid-row:1; }
+  .ep-pl-bento__f { grid-column:2; grid-row:2 / 4; }
 }

@@ -6,8 +6,6 @@ import {
   Compass,
   Eye,
   Heart,
-  Pause,
-  Play,
   HeartHandshake,
   Luggage,
   Plane,
@@ -15,7 +13,7 @@ import {
   Stethoscope,
   Target,
 } from "../../design-system/embarpet-icons";
-import { CaseDragCards } from "../../components/ui/case-drag-cards";
+import { EmbarkationMarquee, HomeStoriesSection } from "../../components/ui/home-showcase";
 import { AdaptiveHeader } from "../../components/ui/navigation";
 import { SiteFooter } from "../../components/ui/footer";
 import { PreFooterCta } from "../../components/ui/pre-footer-cta";
@@ -25,98 +23,7 @@ import { CtaStrip } from "../../components/ui/cta-strip";
 import { AuthorityProof } from "../../components/ui/authority-proof";
 import { setPageMetadata } from "../../lib/seo";
 import { useLocale } from "../../i18n/locale";
-import { aboutContent, aboutContentLocale, aboutSeo, type AboutCaseId, type AboutContent } from "./about-content";
-
-const embarkationGallery = [
-  "/embarpet-marquee-airport-crate.webp",
-  "/embarpet-marquee-road-trip.webp",
-  "/embarpet-marquee-cockatiel.webp",
-  "/embarpet-marquee-carrier-car.webp",
-  "/embarpet-marquee-window-flight.webp",
-  "/embarpet-marquee-cabin-pomeranian.webp",
-  "/embarpet-marquee-cabin-dog.webp",
-  "/embarpet-viagem-cabine.jpg",
-];
-
-function EmbarkationMarquee({ content }: { content: AboutContent["marquee"] }) {
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const rails = [0, 1];
-  // Carrossel infinito nunca pausa (decisão do Igor, 11/12/2026): sem botão e sem parar no mouse.
-
-  useEffect(() => {
-    const viewport = viewportRef.current;
-    const track = trackRef.current;
-    const rail = track?.querySelector<HTMLElement>(".ep-embarkation-marquee__rail");
-    if (!viewport || !track || !rail) return;
-
-    let frame = 0;
-    let offset = 0;
-    let lastFrame = performance.now();
-    let railWidth = rail.getBoundingClientRect().width;
-    let isVisible = true;
-    const speed = 46;
-
-    const normalizeOffset = () => {
-      if (railWidth <= 0) return;
-      while (offset <= -railWidth) offset += railWidth;
-      while (offset > 0) offset -= railWidth;
-    };
-
-    const render = (now: number) => {
-      const elapsed = Math.min(now - lastFrame, 40);
-      lastFrame = now;
-      if (isVisible && !document.hidden && railWidth > 0) {
-        offset -= (elapsed / 1000) * speed;
-        normalizeOffset();
-        track.style.transform = `translate3d(${offset}px,0,0)`;
-      }
-      frame = window.requestAnimationFrame(render);
-    };
-
-    const resizeObserver = new ResizeObserver(() => {
-      railWidth = rail.getBoundingClientRect().width;
-      if (railWidth > 0) offset = -(Math.abs(offset) % railWidth);
-    });
-    resizeObserver.observe(rail);
-
-    const intersectionObserver = new IntersectionObserver(([entry]) => {
-      isVisible = Boolean(entry?.isIntersecting);
-    });
-    intersectionObserver.observe(viewport);
-
-    frame = window.requestAnimationFrame(render);
-    return () => {
-      window.cancelAnimationFrame(frame);
-      resizeObserver.disconnect();
-      intersectionObserver.disconnect();
-    };
-  }, []);
-
-  return (
-    <section
-      className="ep-embarkation-marquee"
-      aria-label={content.ariaLabel}
-      ref={viewportRef}
-    >
-      <div className="ep-embarkation-marquee__track" ref={trackRef}>
-        {rails.map((railIndex) => (
-          <div key={railIndex} className="ep-embarkation-marquee__rail" aria-hidden={railIndex === 1}>
-            {embarkationGallery.map((src, itemIndex) => {
-              const { alt, destination } = content.items[itemIndex];
-              return (
-              <figure key={`${railIndex}-${itemIndex}`} className="ep-embarkation-marquee__item">
-                <img src={src} alt={alt} loading="lazy" />
-                <figcaption><span>{destination}</span></figcaption>
-              </figure>
-              );
-            })}
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
+import { aboutContent, aboutContentLocale, aboutSeo, type AboutContent } from "./about-content";
 
 const methodologySteps = [
   { number: "01", icon: Compass },
@@ -126,13 +33,6 @@ const methodologySteps = [
   { number: "05", icon: Luggage },
   { number: "06", icon: ShieldCheck },
   { number: "07", icon: HeartHandshake },
-];
-
-const aboutCases: Array<{ id: AboutCaseId; title: string; instagramHandle: string; instagramUrl: string; imageSrc: string; videoSrc?: string; previewWebmSrc?: string; fullVideoSrc?: string }> = [
-  { id: "leandro-hassum", title: "Leandro Hassum", instagramHandle: "@leandrohassum", instagramUrl: "https://www.instagram.com/leandrohassum/", imageSrc: "/case-leandro-hassum.webp" },
-  { id: "talles-magno", title: "Talles Magno", instagramHandle: "@talles_magno", instagramUrl: "https://www.instagram.com/talles_magno/", imageSrc: "/case-talles-magno.jpg" },
-  { id: "renato-paiva", title: "Renato Paiva", instagramHandle: "@renatopaiva009", instagramUrl: "https://www.instagram.com/renatopaiva009/", imageSrc: "/case-renato-paiva.jpeg" },
-  { id: "kiliquinha", title: "Kiliquinha", instagramHandle: "@kiliquinha", instagramUrl: "https://www.instagram.com/kiliquinha/", imageSrc: "/embarpet-service-management.webp", videoSrc: "/case-kiliquinha-preview-5s.mp4", previewWebmSrc: "/case-kiliquinha-preview-5s.webm", fullVideoSrc: "/case-kiliquinha-540.mp4" },
 ];
 
 function CenteredMethodologyTimeline({ content }: { content: AboutContent["methodology"] }) {
@@ -312,7 +212,7 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
         {/* ==================================================================
             2. EMBARKATION MARQUEE: Galeria contínua de embarques reais
             ================================================================== */}
-        <EmbarkationMarquee content={content.marquee} />
+        <EmbarkationMarquee />
 
         {/* ==================================================================
             3. A FUNDAÇÃO: foto à esquerda, história à direita
@@ -500,13 +400,9 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
         </section>
 
         {/* ==================================================================
-            8. CASOS REAIS: CaseDragCards
+            8. CASOS REAIS: a mesma seção de histórias da home
             ================================================================== */}
-        <section className="ep-about-cases-section" id="historias">
-          <CaseDragCards
-            cases={aboutCases.map((item) => ({ ...item, ...content.cases[item.id] }))}
-          />
-        </section>
+        <HomeStoriesSection />
 
         <PreFooterCta onStart={() => openAnalysis()} />
       </main>

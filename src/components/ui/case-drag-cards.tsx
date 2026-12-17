@@ -28,10 +28,12 @@ const positions: Position[] = [{ x: 7, y: 9 }, { x: 9, y: 48 }, { x: 74, y: 9 },
 const rotations = [-7, 5, 7, -5, 3];
 // Com mais de 5 cartões (home com as parcerias, 11/12/2026): três faixas de cada lado do texto central,
 // alternando esquerda e direita. Os primeiros da lista ficam por cima da pilha.
+// Respiro em volta do texto (pedido do Igor, 17/12/2026): os cartões do meio abrem para os lados
+// e as faixas de cima e de baixo se afastam do título, deixando cerca de 56px livres no computador.
 const manyPositions: Position[] = [
-  { x: 4, y: 6 }, { x: 77, y: 6 }, { x: 5, y: 61 }, { x: 76, y: 61 }, { x: 15, y: 34 }, { x: 68, y: 34 },
-  { x: 29, y: 3 }, { x: 53, y: 3 }, { x: 29, y: 62 }, { x: 53, y: 62 }, { x: 17, y: 4 }, { x: 65, y: 4 },
-  { x: 17, y: 62 }, { x: 65, y: 62 }, { x: 3, y: 34 }, { x: 77, y: 34 },
+  { x: 4, y: 6 }, { x: 77, y: 6 }, { x: 5, y: 61 }, { x: 76, y: 61 }, { x: 10, y: 34 }, { x: 73, y: 34 },
+  { x: 29, y: 1 }, { x: 53, y: 1 }, { x: 29, y: 65 }, { x: 53, y: 65 }, { x: 17, y: 1 }, { x: 65, y: 1 },
+  { x: 17, y: 65 }, { x: 65, y: 65 }, { x: 3, y: 34 }, { x: 77, y: 34 },
 ];
 const manyRotations = [-6, 5, 4, -5, 3, -3, 6, -4, -5, 4, 5, -6, -3, 3, -4, 5];
 
@@ -105,7 +107,8 @@ export function CaseDragCards({ cases, showProof = true }: { cases: CaseCard[]; 
     else xPixels = Math.max(xPixels, Math.min(bounds.width - card.width - inset, bounds.width / 2 + centerGap));
     const protectedCopy = area.querySelector<HTMLElement>(".ep-case-canvas__center")?.getBoundingClientRect();
     if (protectedCopy) {
-      const gap = 22;
+      // Mesmo respiro da posição inicial: arrastado, o cartão também não encosta no texto.
+      const gap = 48;
       const safe = { left: protectedCopy.left - bounds.left - gap, right: protectedCopy.right - bounds.left + gap, top: protectedCopy.top - bounds.top - gap, bottom: protectedCopy.bottom - bounds.top + gap };
       const overlapsCopy = xPixels < safe.right && xPixels + card.width > safe.left && yPixels < safe.bottom && yPixels + card.height > safe.top;
       if (overlapsCopy) {

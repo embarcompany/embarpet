@@ -646,13 +646,6 @@
 }
 
 /* --------------------------------------------------------------------------
-   6. CASOS REAIS
-   -------------------------------------------------------------------------- */
-.ep-about-cases-section {
-  padding-block: clamp(40px, 5vw, 64px);
-}
-
-/* --------------------------------------------------------------------------
    7. RESPONSIVE BREAKPOINTS
    -------------------------------------------------------------------------- */
 @media (max-width: 991px) {
@@ -825,7 +818,6 @@
 .ep-about-main :is(p,small,strong,b,span,li,label,a,button,h3,h4):not(:is(h1,h2) *) { letter-spacing:0 !important; }
 .ep-about-main strong { font-weight:700; }
 .ep-about-main .ep-final-fly-in h2 { font-size:clamp(28px,calc(1.8vw + 16px),46px) !important; line-height:1.08 !important; }
-.ep-about-main .ep-case-carousel__heading h2 { font-size:clamp(26px,8vw,32px) !important; }
 
 /* Galeria: botão de pausa (WCAG 2.2.2) */
 .ep-about-page-v2 .ep-embarkation-marquee { position: relative; }
@@ -960,8 +952,7 @@
 
 .ep-about-main > .ep-about-split-origin,
 .ep-about-main > .ep-about-methodology-section,
-.ep-about-main > .ep-about-split-authority,
-.ep-about-main > .ep-about-cases-section {
+.ep-about-main > .ep-about-split-authority {
   margin-top: var(--ep-about-gap);
   padding-block: 0;
 }
@@ -1076,4 +1067,29 @@
   .ep-about-timeline-item__card { width: calc(100% - 40px); margin-left: 40px; }
   .ep-about-timeline-item__card-icon { width: 26px; height: 26px; border-radius: 8px; }
   .ep-about-timeline-item__card-icon svg { width: 15px; height: 15px; }
+}
+
+/* Histórias: a mesma seção da home (pedido do Igor, 17/12/2026). Só o respiro de cima segue a página. */
+.ep-about-main > .ep-home-cases { margin-top: calc(var(--ep-about-gap) - clamp(54px, 5.5vw, 76px)); }
+
+/* Hero centralizada (pedido do Igor, 17/12/2026): texto e foto mais próximos, o par no meio da página
+   e no meio da altura da tela, sem a foto encostada na borda direita. */
+@media (min-width: 901px) {
+  .ep-about-centered-hero {
+    display: flex;
+    align-items: center;
+    min-height: min(100svh, 860px);
+    /* A borda de cima (73px) já reserva o menu; o mesmo respiro em cima e embaixo centraliza o par. */
+    padding-top: 56px;
+    padding-bottom: 56px;
+    box-sizing: border-box;
+  }
+  .ep-about-centered-hero__container {
+    grid-template-columns: minmax(0, 580px) minmax(0, 460px);
+    justify-content: center;
+    gap: clamp(40px, 4.5vw, 64px);
+    width: calc(100% - 64px);
+    max-width: 1120px;
+  }
+  .ep-about-centered-hero__photo { justify-self: stretch; }
 }

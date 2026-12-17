@@ -19,3 +19,12 @@
 .ep-case-carousel .sr-only { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
 
 @media (prefers-reduced-motion:reduce) { .ep-case-canvas__nav-button { transition:none; } }
+
+/* Histórias no computador (pedido do Igor, 17/12/2026): mais altura para os cartões abrirem
+   espaço em volta do texto, e a dica "Arraste os cartões" separada do botão. */
+.ep-case-canvas .ep-case-canvas__center > p { margin:0 0 20px; }
+@media (min-width:801px) { section.ep-home-cases .ep-case-canvas { min-height:1120px; } }
+/* Celular: a coluna do carrossel cabe na caixa; antes o cartão e a frase saíam cortados à direita. */
+.ep-case-carousel { grid-template-columns:minmax(0,1fr); }
+/* Mesmo tracking do título em toda página que usa a seção (na home vinha do polimento da página). */
+.ep-home-cases h2 { letter-spacing:-.035em !important; }
