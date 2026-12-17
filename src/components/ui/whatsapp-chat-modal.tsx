@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { X } from "lucide-react";
+import { X } from "../../design-system/embarpet-icons";
 import { useLocale } from "../../i18n/locale";
 import { WhatsAppChatFlow } from "./whatsapp-chat-flow";
 import "./whatsapp-chat.css";
@@ -94,7 +94,7 @@ export function WhatsAppChatModal({
       role="dialog"
       aria-modal="true"
       aria-hidden={!open}
-      aria-label="Atendimento WhatsApp com Thamires Felix"
+      aria-label="Atendimento WhatsApp com Maya"
     >
       <button
         className="ep-wa-modal__backdrop"
@@ -103,22 +103,22 @@ export function WhatsAppChatModal({
         aria-label={text.close}
       />
 
-      <section className="ep-wa-modal__panel" data-lenis-prevent>
-        {/* Minimalist WhatsApp Top Bar with Thamires Felix */}
+      <section className="ep-wa-modal__panel">
+        {/* Minimalist WhatsApp Top Bar with Maya */}
         <header className="ep-wa-header">
           <div className="ep-wa-header__profile">
             <div className="ep-wa-header__avatar-wrap">
               <img
                 className="ep-wa-header__avatar"
-                src="/embarpet-thamires-felix.webp"
-                alt="Thamires Felix — Especialista Embarpet"
+                src="/embarpet-maya.webp"
+                alt="Maya — Especialista Embarpet"
               />
               <span className="ep-wa-header__online-dot" aria-label="Online" />
             </div>
 
             <div className="ep-wa-header__info">
               <div className="ep-wa-header__name-row">
-                <span className="ep-wa-header__name">Thamires Felix</span>
+                <span className="ep-wa-header__name">Maya</span>
                 <WhatsAppVerifiedBadge size={16} />
               </div>
               <span className={`ep-wa-header__status ${headerStatus !== "Online" ? "ep-wa-header__status--active" : ""}`}>

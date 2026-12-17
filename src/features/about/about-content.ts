@@ -1,0 +1,534 @@
+import { contentLocale, type ContentLocale } from "../../i18n/locale";
+
+export type { ContentLocale };
+export const aboutContentLocale = contentLocale;
+
+type TitleParts = { lead: string; em: string };
+type PillarCopy = { label: string; title: string; copy: string };
+type MethodologyStepCopy = { title: string; subtitle: string; copy: string };
+type CaseCopy = { subtitle: string; imageAlt: string };
+
+export type AboutCaseId = "leandro-hassum" | "talles-magno" | "renato-paiva" | "kiliquinha";
+
+export type AboutContent = {
+  navActiveLabel: string;
+  headerCta: string;
+  pageNavigation: { story: string; method: string; cases: string };
+  /** Eight entries, matched by index to the gallery photos in AboutPage. */
+  marquee: {
+    ariaLabel: string;
+    pauseLabel: string;
+    playLabel: string;
+    items: [
+      { alt: string; destination: string },
+      { alt: string; destination: string },
+      { alt: string; destination: string },
+      { alt: string; destination: string },
+      { alt: string; destination: string },
+      { alt: string; destination: string },
+      { alt: string; destination: string },
+      { alt: string; destination: string },
+    ];
+  };
+  hero: {
+    ariaLabel: string;
+    titleLead: string;
+    /** Rendered between titleLead and titleHighlight. */
+    titleSeparator: string;
+    titleHighlight: string;
+    copy: string;
+    primaryCta: string;
+    secondaryCta: string;
+    photoAlt: string;
+    /** Linha de prova logo abaixo dos botões. Só fatos confirmados. */
+    proof: {
+      ariaLabel: string;
+      shippedValue: string;
+      shippedLabel: string;
+      ratingValue: string;
+      ratingLabel: string;
+      membershipValue: string;
+      membershipLabel: string;
+    };
+  };
+  origin: {
+    photoAlt: string;
+    eyebrow: string;
+    title: TitleParts;
+    leadBefore: string;
+    leadStrong: string;
+    leadAfter: string;
+    journeyBefore: string;
+    journeyQuote: string;
+    today: string;
+  };
+  pillars: {
+    eyebrow: string;
+    title: TitleParts;
+    intro: string;
+    purpose: PillarCopy;
+    mission: PillarCopy;
+    vision: PillarCopy;
+    valuesLabel: string;
+    values: [
+      { name: string; copy: string },
+      { name: string; copy: string },
+      { name: string; copy: string },
+      { name: string; copy: string },
+    ];
+  };
+  methodology: {
+    eyebrow: string;
+    title: TitleParts;
+    intro: string;
+    stepLabel: string;
+    cta: string;
+    /** Frase da faixa de chamada no fim da metodologia (sem ponto final). */
+    strip: string;
+    /** Seven steps, matched by index to the step numbers and icons in AboutPage. */
+    steps: [
+      MethodologyStepCopy,
+      MethodologyStepCopy,
+      MethodologyStepCopy,
+      MethodologyStepCopy,
+      MethodologyStepCopy,
+      MethodologyStepCopy,
+      MethodologyStepCopy,
+    ];
+  };
+  authority: {
+    eyebrow: string;
+    title: TitleParts;
+    leadBefore: string;
+    leadStrong: string;
+    leadAfter: string;
+    mapTitle: string;
+    photoAlt: string;
+  };
+  cases: Record<AboutCaseId, CaseCopy>;
+};
+
+export const aboutSeo: Record<ContentLocale, { title: string; description: string }> = {
+  "pt-BR": {
+    title: "Quem Somos | Embarpet: especialistas em transporte internacional de pets",
+    description: "Conheça a Embarpet: empresa do Grupo Embarcompany especializada em mobilidade aérea internacional de animais. Conheça nossa base em Guarulhos, equipe, valores e credenciais.",
+  },
+  en: {
+    title: "About us | Embarpet: international pet transport specialists",
+    description: "Meet Embarpet, the Embarcompany Group company dedicated to international air travel for animals. Learn about our Guarulhos base, our team, our values and our credentials.",
+  },
+  es: {
+    title: "Quiénes somos | Embarpet: especialistas en transporte internacional de mascotas",
+    description: "Conoce Embarpet, la empresa del Grupo Embarcompany especializada en el transporte aéreo internacional de animales. Conoce nuestra base en Guarulhos, nuestro equipo, valores y credenciales.",
+  },
+  ja: {
+    title: "会社概要 | Embarpet：ペットの国際輸送の専門チーム",
+    description: "Embarpetは、Embarcompanyグループの一員として動物の国際航空輸送を専門に行う会社です。グアルーリョスの拠点、チーム、大切にしている価値観と資格についてご紹介します。",
+  },
+};
+
+export const aboutContent: Record<ContentLocale, AboutContent> = {
+  "pt-BR": {
+    navActiveLabel: "Sobre",
+    headerCta: "Quero minha análise grátis",
+    pageNavigation: { story: "Nossa história", method: "Como atuamos", cases: "Casos reais" },
+    marquee: {
+      ariaLabel: "Galeria de embarques internacionais de pets",
+      pauseLabel: "Pausar galeria", playLabel: "Continuar galeria",
+      items: [
+        { alt: "Pet e caixa de transporte prontos para o embarque", destination: "Canadá" },
+        { alt: "Pet em deslocamento para o aeroporto", destination: "Portugal" },
+        { alt: "Ave em transporte especializado", destination: "Espanha" },
+        { alt: "Pet em caixa de transporte durante o deslocamento", destination: "França" },
+        { alt: "Pet contemplando a vista pela janela do avião", destination: "Itália" },
+        { alt: "Pet viajando confortavelmente na cabine", destination: "Argentina" },
+        { alt: "Cão viajando dentro da cabine do avião", destination: "Uruguai" },
+        { alt: "Pet em contexto de viagem na cabine", destination: "Estados Unidos" },
+      ],
+    },
+    hero: {
+      ariaLabel: "Apresentação institucional da Embarpet",
+      titleLead: "Mais do que transportar animais,",
+      titleSeparator: " ",
+      titleHighlight: "conectamos famílias pelo mundo",
+      copy: "Segurança veterinária e logística aérea internacional para o seu pet viajar em paz ao seu lado",
+      primaryCta: "Quero minha análise grátis",
+      secondaryCta: "Conhecer nossa história",
+      photoAlt: "Duas pessoas agachadas ao lado de caixas de transporte com pets no saguão de embarque do aeroporto",
+      proof: { ariaLabel: "Números da Embarpet", shippedValue: "+2.000", shippedLabel: "embarques", ratingValue: "4,9", ratingLabel: "no Google", membershipValue: "IATA e IPATA", membershipLabel: "membro" },
+    },
+    origin: {
+      photoAlt: "Thamires Felix, Daiane Sarmento e cão no estúdio de TV na fundação da Embarpet",
+      eyebrow: "A fundação",
+      title: { lead: "Onde o amor aos animais ganhou ", em: "coragem de transformar a aviação" },
+      leadBefore: "Fundada por ",
+      leadStrong: "Daiane Sarmento e Thamires Felix",
+      leadAfter: ", a Embarpet nasceu para tirar o medo das viagens internacionais com pets, com rigor veterinário e cuidado humano",
+      journeyBefore: "A jornada começou com um ponto de partida simples e desafiador: um foco obsessivo em segurança e bem-estar. Desde o primeiro dia, um princípio inegociável norteou cada etapa: ",
+      journeyQuote: "“A vida de um animal não aceita margem de erro.”",
+      today: "Essa determinação transformou um propósito genuíno em uma equipe especializada em logística aérea pet. Hoje, com mais de 2.000 embarques, base própria em Guarulhos e como membro da IATA e da IPATA, a Embarpet oferece a tranquilidade necessária para que toda a família viaje unida.",
+    },
+    pillars: {
+      eyebrow: "Identidade e princípios",
+      title: { lead: "O que guia cada decisão da equipe ", em: "Embarpet" },
+      intro: "Nossos valores não são apenas palavras em uma parede: são as diretrizes inegociáveis que garantem o bem-estar do seu pet do primeiro contato ao desembarque",
+      purpose: {
+        label: "Propósito inegociável",
+        title: "Manter famílias unidas em qualquer lugar do mundo",
+        copy: "Garantir que nenhuma mudança de país signifique deixar para trás quem você ama, conduzindo cada jornada com respeito, carinho e responsabilidade.",
+      },
+      mission: {
+        label: "Nossa missão",
+        title: "Transformar burocracia em um caminho seguro e previsível",
+        copy: "Oferecer clareza, rigor técnico e acolhimento humano para que viajar com pets seja uma experiência tranquila para toda a família.",
+      },
+      vision: {
+        label: "Nossa visão",
+        title: "Ser a maior autoridade global em acolhimento e logística pet",
+        copy: "Elevar continuamente os padrões de segurança e conforto na aviação internacional para transporte de animais vivos.",
+      },
+      valuesLabel: "Nossos valores",
+      values: [
+        { name: "Bem-estar animal:", copy: "Prioridade zero em qualquer decisão." },
+        { name: "Rigor técnico:", copy: "Seguimos as regras dos órgãos oficiais." },
+        { name: "Empatia ativa:", copy: "Cuidado genuíno com o tutor e sua família." },
+        { name: "Presença real:", copy: "Acompanhamento presencial no aeroporto." },
+      ],
+    },
+    methodology: {
+      eyebrow: "Metodologia Embarpet",
+      title: { lead: "Do diagnóstico inicial ao ", em: "abraço no destino" },
+      intro: "Conheça a jornada completa que conecta inteligência de rota, controle de prazos e acompanhamento presencial para reduzir imprevistos na viagem",
+      stepLabel: "Etapa",
+      cta: "Quero minha análise grátis",
+      strip: "Do diagnóstico ao abraço no destino, a equipe acompanha cada etapa",
+      steps: [
+        { title: "Diagnóstico e mapeamento da rota", subtitle: "Análise estratégica de perfil e destino", copy: "Avaliamos a rota, a raça e as exigências oficiais para desenhar o plano ideal e antecipar qualquer necessidade com antecedência." },
+        { title: "Planejamento cronológico de prazos", subtitle: "Sincronia e previsibilidade em cada etapa", copy: "Estruturamos todas as datas e prazos em um cronograma claro, respeitando o tempo de cada processo." },
+        { title: "Orientação clínica e bem-estar", subtitle: "Saúde e preparação tranquila", copy: "Orientamos veterinários de confiança para que laudos e atestados sigam o mesmo padrão e cumpram as exigências sanitárias." },
+        { title: "Reserva aérea e rota otimizada", subtitle: "Conexões pensadas para o pet", copy: "Intermediação formal com companhias aéreas internacionais, priorizando itinerários confortáveis e conexões climatizadas." },
+        { title: "Ambientação e caixa de transporte", subtitle: "Conforto e caixa do tamanho certo", copy: "Dimensionamento correto da caixa nos padrões internacionais e orientação de adaptação positiva para o pet viajar calmo." },
+        { title: "Acompanhamento no aeroporto de Guarulhos (GRU)", subtitle: "Equipe presente no maior aeroporto do país", copy: "Nossa equipe de solo acompanha a vistoria oficial do pet no aeroporto e recebe vocês pessoalmente na nossa base em Guarulhos." },
+        { title: "Voo assistido e reencontro no destino", subtitle: "Tranquilidade até o primeiro abraço", copy: "Notícias nos momentos combinados durante o trajeto, com suporte contínuo até a família se abraçar no novo país." },
+      ],
+    },
+    authority: {
+      eyebrow: "Base operacional",
+      title: { lead: "Estrutura própria e ", em: "base em Guarulhos, perto do aeroporto" },
+      leadBefore: "A Embarpet é do ",
+      leadStrong: "Grupo Embarcompany",
+      leadAfter: " e tem sede em Guarulhos, a minutos do aeroporto, para acompanhar de perto o MAPA e a vistoria do pet",
+      mapTitle: "Localização Embarpet - Base Guarulhos",
+      photoAlt: "Daiane Sarmento e Thamires Felix na sede do Grupo Embarcompany",
+    },
+    cases: {
+      "leandro-hassum": { subtitle: "Brasil → Estados Unidos", imageAlt: "Leandro Hassum e equipe Embarpet no aeroporto" },
+      "talles-magno": { subtitle: "Brasil → Estados Unidos", imageAlt: "Tutor com pet em Nova York" },
+      "renato-paiva": { subtitle: "Jornada internacional com a Embarpet", imageAlt: "Renato Paiva com a equipe Embarpet" },
+      kiliquinha: { subtitle: "Brasil → Estados Unidos", imageAlt: "Vídeo da Kiliquinha em contexto de viagem" },
+    },
+  },
+
+  en: {
+    navActiveLabel: "About",
+    headerCta: "Get my free assessment",
+    pageNavigation: { story: "Our story", method: "How we work", cases: "Family stories" },
+    marquee: {
+      ariaLabel: "Gallery of international pet journeys",
+      pauseLabel: "Pause gallery", playLabel: "Play gallery",
+      items: [
+        { alt: "Pet and travel crate ready for boarding", destination: "Canada" },
+        { alt: "Pet on the way to the airport", destination: "Portugal" },
+        { alt: "Bird travelling with specialized care", destination: "Spain" },
+        { alt: "Pet in a travel crate on the way to the airport", destination: "France" },
+        { alt: "Pet looking out of the airplane window", destination: "Italy" },
+        { alt: "Pet travelling comfortably in the cabin", destination: "Argentina" },
+        { alt: "Dog travelling inside the airplane cabin", destination: "Uruguay" },
+        { alt: "Pet ready for a trip in the cabin", destination: "United States" },
+      ],
+    },
+    hero: {
+      ariaLabel: "About Embarpet",
+      titleLead: "More than moving animals,",
+      titleSeparator: " ",
+      titleHighlight: "we bring families together around the world",
+      copy: "Veterinary care and international air logistics so your pet can travel calmly, right alongside you",
+      primaryCta: "Get my free assessment",
+      secondaryCta: "Read our story",
+      photoAlt: "Two people crouching beside pet travel crates in the airport departures hall",
+      proof: { ariaLabel: "Embarpet in numbers", shippedValue: "2,000+", shippedLabel: "pets flown", ratingValue: "4.9", ratingLabel: "on Google", membershipValue: "IATA & IPATA", membershipLabel: "member" },
+    },
+    origin: {
+      photoAlt: "Thamires Felix, Daiane Sarmento and a dog in a TV studio when Embarpet was founded",
+      eyebrow: "Our founding",
+      title: { lead: "Where a love for animals found the ", em: "courage to change air travel" },
+      leadBefore: "Founded by ",
+      leadStrong: "Daiane Sarmento and Thamires Felix",
+      leadAfter: ", Embarpet was created to take the fear out of international travel with animals, with veterinary rigor and human care",
+      journeyBefore: "The journey began from a simple and demanding starting point: a relentless focus on safety and well-being. From day one, one principle has guided every step: ",
+      journeyQuote: "“An animal’s life leaves no room for error.”",
+      today: "That commitment turned a heartfelt purpose into a team dedicated to pet air logistics. Today, with more than 2,000 pets flown, our own base in Guarulhos and membership in IATA and IPATA, Embarpet gives families the peace of mind to travel together.",
+    },
+    pillars: {
+      eyebrow: "Identity and principles",
+      title: { lead: "What guides every decision at ", em: "Embarpet" },
+      intro: "Our values are more than words on a wall: they are the firm commitments that protect your pet’s well-being from the first conversation to arrival",
+      purpose: {
+        label: "Our purpose",
+        title: "Keeping families together, wherever they go",
+        copy: "Making sure a move abroad never means leaving behind someone you love, and guiding every journey with respect, care and responsibility.",
+      },
+      mission: {
+        label: "Our mission",
+        title: "Turning paperwork into a safe, predictable path",
+        copy: "Offering clarity, technical rigor and human care so that travelling with pets feels calm for the whole family.",
+      },
+      vision: {
+        label: "Our vision",
+        title: "To be the global reference in pet care and air logistics",
+        copy: "Continuously raising safety and comfort standards for live animals in international aviation.",
+      },
+      valuesLabel: "Our values",
+      values: [
+        { name: "Animal welfare:", copy: "The first priority in every decision." },
+        { name: "Technical rigor:", copy: "We follow the rules of official authorities." },
+        { name: "Active empathy:", copy: "Genuine care for each pet parent and their family." },
+        { name: "Real presence:", copy: "In-person support at the airport." },
+      ],
+    },
+    methodology: {
+      eyebrow: "The Embarpet method",
+      title: { lead: "From the first assessment to the ", em: "reunion at the destination" },
+      intro: "See the full journey, combining route planning, deadline control and in-person support to reduce surprises on the trip",
+      stepLabel: "Step",
+      cta: "Get my free assessment",
+      strip: "From assessment to reunion, our team is with you at every step",
+      steps: [
+        { title: "Assessment and route mapping", subtitle: "A careful look at your pet and destination", copy: "We review the route, breed and official requirements to design the right plan and anticipate every need well in advance." },
+        { title: "Timeline planning", subtitle: "Clear timing at every stage", copy: "We organize every date and deadline into a clear schedule, respecting the time each process needs." },
+        { title: "Veterinary guidance and well-being", subtitle: "Health and calm preparation", copy: "We guide trusted veterinarians so reports and certificates follow the same standard and meet every health requirement." },
+        { title: "Flight booking and route planning", subtitle: "Connections chosen with your pet in mind", copy: "We work directly with international airlines, prioritizing comfortable itineraries and climate-controlled connections." },
+        { title: "Crate fitting and familiarization", subtitle: "Comfort and the right size", copy: "We size the crate to international standards and guide a positive adjustment period so your pet travels calmly." },
+        { title: "On-site support at Guarulhos airport (GRU)", subtitle: "In-person help at Brazil’s busiest airport", copy: "Our ground team accompanies inspection procedures and welcomes you in person at our Guarulhos base." },
+        { title: "Monitored flight and reunion", subtitle: "Peace of mind until the first hug", copy: "Updates at agreed moments during the journey, with ongoing support until your family is together again in the new country." },
+      ],
+    },
+    authority: {
+      eyebrow: "Operations base",
+      title: { lead: "Our own structure, a local base and ", em: "international experience" },
+      leadBefore: "Embarpet is part of the ",
+      leadStrong: "Embarcompany Group",
+      leadAfter: " and is based in Guarulhos, minutes from the airport, so we follow MAPA procedures and your pet’s inspection in person",
+      mapTitle: "Embarpet location - Guarulhos base",
+      photoAlt: "Daiane Sarmento and Thamires Felix at the Embarcompany Group headquarters",
+    },
+    cases: {
+      "leandro-hassum": { subtitle: "Brazil → United States", imageAlt: "Leandro Hassum and the Embarpet team at the airport" },
+      "talles-magno": { subtitle: "Brazil → United States", imageAlt: "Pet parent with their pet in New York" },
+      "renato-paiva": { subtitle: "An international journey with Embarpet", imageAlt: "Renato Paiva with the Embarpet team" },
+      kiliquinha: { subtitle: "Brazil → United States", imageAlt: "Video of Kiliquinha on her trip" },
+    },
+  },
+
+  es: {
+    navActiveLabel: "Quiénes somos",
+    headerCta: "Quiero mi análisis gratis",
+    pageNavigation: { story: "Nuestra historia", method: "Cómo trabajamos", cases: "Casos reales" },
+    marquee: {
+      ariaLabel: "Galería de viajes internacionales de mascotas",
+      pauseLabel: "Pausar galería", playLabel: "Reanudar galería",
+      items: [
+        { alt: "Mascota y transportín listos para el embarque", destination: "Canadá" },
+        { alt: "Mascota de camino al aeropuerto", destination: "Portugal" },
+        { alt: "Ave en transporte especializado", destination: "España" },
+        { alt: "Mascota en su transportín durante el trayecto", destination: "Francia" },
+        { alt: "Mascota mirando por la ventanilla del avión", destination: "Italia" },
+        { alt: "Mascota viajando cómodamente en la cabina", destination: "Argentina" },
+        { alt: "Perro viajando dentro de la cabina del avión", destination: "Uruguay" },
+        { alt: "Mascota preparada para viajar en cabina", destination: "Estados Unidos" },
+      ],
+    },
+    hero: {
+      ariaLabel: "Presentación institucional de Embarpet",
+      titleLead: "Mucho más que transportar animales,",
+      titleSeparator: " ",
+      titleHighlight: "conectamos familias en todo el mundo",
+      copy: "Seguridad veterinaria y logística aérea internacional para que tu mascota viaje tranquila a tu lado",
+      primaryCta: "Quiero mi análisis gratis",
+      secondaryCta: "Conocer nuestra historia",
+      photoAlt: "Dos personas agachadas junto a jaulas de transporte con mascotas en la sala de embarque del aeropuerto",
+      proof: { ariaLabel: "Embarpet en números", shippedValue: "+2.000", shippedLabel: "embarques", ratingValue: "4,9", ratingLabel: "en Google", membershipValue: "IATA e IPATA", membershipLabel: "miembro" },
+    },
+    origin: {
+      photoAlt: "Thamires Felix, Daiane Sarmento y un perro en un estudio de TV en la fundación de Embarpet",
+      eyebrow: "La fundación",
+      title: { lead: "Donde el amor por los animales encontró el ", em: "valor para transformar la aviación" },
+      leadBefore: "Fundada por ",
+      leadStrong: "Daiane Sarmento y Thamires Felix",
+      leadAfter: ", Embarpet nació para quitar el miedo a los viajes internacionales con animales, con rigor veterinario y atención humana",
+      journeyBefore: "El camino comenzó con un punto de partida sencillo y exigente: un enfoque constante en la seguridad y el bienestar. Desde el primer día, un principio innegociable ha guiado cada etapa: ",
+      journeyQuote: "“La vida de un animal no admite margen de error.”",
+      today: "Ese compromiso convirtió un propósito genuino en un equipo especializado en logística aérea de mascotas. Hoy, con más de 2.000 embarques, base propia en Guarulhos y como miembro de IATA e IPATA, Embarpet ofrece la tranquilidad necesaria para que toda la familia viaje unida.",
+    },
+    pillars: {
+      eyebrow: "Identidad y principios",
+      title: { lead: "Lo que guía cada decisión en ", em: "Embarpet" },
+      intro: "Nuestros valores no son solo palabras en una pared: son los compromisos innegociables que protegen el bienestar de tu mascota desde el primer contacto hasta la llegada",
+      purpose: {
+        label: "Nuestro propósito",
+        title: "Mantener a las familias unidas en cualquier lugar del mundo",
+        copy: "Que ningún cambio de país signifique dejar atrás a quien amas, acompañando cada viaje con respeto, cariño y responsabilidad.",
+      },
+      mission: {
+        label: "Nuestra misión",
+        title: "Convertir los trámites en un camino seguro y previsible",
+        copy: "Ofrecer claridad, rigor técnico y atención humana para que viajar con mascotas sea una experiencia tranquila para toda la familia.",
+      },
+      vision: {
+        label: "Nuestra visión",
+        title: "Ser la referencia global en cuidado y logística de mascotas",
+        copy: "Elevar de forma continua los estándares de seguridad y confort en la aviación internacional para el transporte de animales vivos.",
+      },
+      valuesLabel: "Nuestros valores",
+      values: [
+        { name: "Bienestar animal:", copy: "La primera prioridad en cada decisión." },
+        { name: "Rigor técnico:", copy: "Seguimos las reglas de los organismos oficiales." },
+        { name: "Empatía activa:", copy: "Cuidado genuino del tutor y su familia." },
+        { name: "Presencia real:", copy: "Acompañamiento presencial en el aeropuerto." },
+      ],
+    },
+    methodology: {
+      eyebrow: "Metodología Embarpet",
+      title: { lead: "Del análisis inicial al ", em: "abrazo en el destino" },
+      intro: "Conoce el recorrido completo que une planificación de ruta, control de plazos y acompañamiento presencial para reducir imprevistos en el viaje",
+      stepLabel: "Etapa",
+      cta: "Quiero mi análisis gratis",
+      strip: "Del análisis al abrazo en el destino, el equipo acompaña cada etapa",
+      steps: [
+        { title: "Análisis y mapeo de la ruta", subtitle: "Evaluación del perfil y del destino", copy: "Evaluamos la ruta, la raza y los requisitos oficiales para diseñar el plan adecuado y anticipar cada necesidad con tiempo." },
+        { title: "Planificación de plazos", subtitle: "Orden y previsibilidad en cada etapa", copy: "Organizamos todas las fechas y plazos en un cronograma claro, respetando el tiempo que necesita cada proceso." },
+        { title: "Orientación veterinaria y bienestar", subtitle: "Salud y una preparación tranquila", copy: "Orientamos a veterinarios de confianza para unificar informes y certificados y cumplir todos los requisitos sanitarios." },
+        { title: "Reserva aérea y ruta optimizada", subtitle: "Conexiones pensadas para tu mascota", copy: "Gestionamos directamente con aerolíneas internacionales, priorizando itinerarios cómodos y conexiones climatizadas." },
+        { title: "Transportín y adaptación", subtitle: "Comodidad y la medida adecuada", copy: "Dimensionamos el transportín según los estándares internacionales y orientamos una adaptación positiva para que tu mascota viaje tranquila." },
+        { title: "Acompañamiento en el aeropuerto de Guarulhos (GRU)", subtitle: "Apoyo presencial en el mayor aeropuerto de Brasil", copy: "Nuestro equipo de tierra acompaña los procedimientos de inspección y te recibe en persona en nuestra base de Guarulhos." },
+        { title: "Vuelo acompañado y reencuentro", subtitle: "Tranquilidad hasta el primer abrazo", copy: "Noticias en los momentos acordados durante el trayecto, con apoyo continuo hasta que la familia vuelva a abrazarse en el nuevo país." },
+      ],
+    },
+    authority: {
+      eyebrow: "Base operativa",
+      title: { lead: "Estructura propia, base operativa y ", em: "experiencia internacional" },
+      leadBefore: "Embarpet es del ",
+      leadStrong: "Grupo Embarcompany",
+      leadAfter: " y tiene sede en Guarulhos, a minutos del aeropuerto, para acompañar de cerca el MAPA y la inspección de tu mascota",
+      mapTitle: "Ubicación de Embarpet - Base Guarulhos",
+      photoAlt: "Daiane Sarmento y Thamires Felix en la sede del Grupo Embarcompany",
+    },
+    cases: {
+      "leandro-hassum": { subtitle: "Brasil → Estados Unidos", imageAlt: "Leandro Hassum y el equipo de Embarpet en el aeropuerto" },
+      "talles-magno": { subtitle: "Brasil → Estados Unidos", imageAlt: "Tutor con su mascota en Nueva York" },
+      "renato-paiva": { subtitle: "Un viaje internacional con Embarpet", imageAlt: "Renato Paiva con el equipo de Embarpet" },
+      kiliquinha: { subtitle: "Brasil → Estados Unidos", imageAlt: "Video de Kiliquinha durante su viaje" },
+    },
+  },
+
+  ja: {
+    navActiveLabel: "会社概要",
+    headerCta: "無料診断を受ける",
+    pageNavigation: { story: "私たちの歩み", method: "サポートの流れ", cases: "実際の事例" },
+    marquee: {
+      ariaLabel: "ペットの国際渡航ギャラリー",
+      pauseLabel: "ギャラリーを一時停止", playLabel: "ギャラリーを再生",
+      items: [
+        { alt: "搭乗の準備が整ったペットとキャリー", destination: "カナダ" },
+        { alt: "空港へ向かうペット", destination: "ポルトガル" },
+        { alt: "専門的な輸送中の鳥", destination: "スペイン" },
+        { alt: "移動中のキャリーに入ったペット", destination: "フランス" },
+        { alt: "飛行機の窓から景色を眺めるペット", destination: "イタリア" },
+        { alt: "機内で快適に過ごすペット", destination: "アルゼンチン" },
+        { alt: "飛行機の客室内で過ごす犬", destination: "ウルグアイ" },
+        { alt: "機内持ち込みで旅をするペット", destination: "アメリカ" },
+      ],
+    },
+    hero: {
+      ariaLabel: "Embarpetのご紹介",
+      titleLead: "動物を運ぶだけでなく、",
+      titleSeparator: "",
+      titleHighlight: "世界中の家族をつなぎます",
+      copy: "獣医学に基づく安全管理と国際航空輸送で、ペットが安心してあなたと一緒に旅立てるようサポートします",
+      primaryCta: "無料診断を受ける",
+      secondaryCta: "私たちの歩みを見る",
+      photoAlt: "空港の出発ロビーで、ペット輸送用クレートの横にしゃがむ2人",
+      proof: { ariaLabel: "数字で見るEmbarpet", shippedValue: "2,000+", shippedLabel: "件の輸送実績", ratingValue: "4.9", ratingLabel: "Google評価", membershipValue: "IATA・IPATA", membershipLabel: "加盟" },
+    },
+    origin: {
+      photoAlt: "Embarpet創業時、テレビスタジオで犬と一緒に写るThamires FelixとDaiane Sarmento",
+      eyebrow: "創業",
+      title: { lead: "動物への愛情が、", em: "航空輸送を変える勇気になりました" },
+      leadBefore: "",
+      leadStrong: "Daiane SarmentoとThamires Felix",
+      leadAfter: "が創業したEmbarpetは、獣医学的な厳密さと人に寄り添うサポートで、動物との海外渡航の不安をなくすために生まれました",
+      journeyBefore: "安全と動物福祉への徹底したこだわりから歩みが始まりました。創業当初から、すべての工程を導いてきた揺るがない原則があります。",
+      journeyQuote: "「動物の命に、誤差は許されない」",
+      today: "その思いが、ペット航空輸送の専門チームへと成長しました。現在は2,000件以上の搭乗実績、グアルーリョスの自社拠点、IATA・IPATA加盟をもとに、家族そろって安心して旅立てるようお手伝いしています。",
+    },
+    pillars: {
+      eyebrow: "私たちの理念",
+      title: { lead: "Embarpetのすべての判断を", em: "支えるもの" },
+      intro: "私たちの価値観は、壁に掲げるだけの言葉ではありません。最初のご相談から到着まで、ペットの健やかさを守るための揺るがない指針です",
+      purpose: {
+        label: "存在意義",
+        title: "世界のどこにいても、家族が一緒にいられるように",
+        copy: "海外への移住が、大切な家族を置いていくことにならないように。一つひとつの旅に、敬意と愛情、責任を持って向き合います。",
+      },
+      mission: {
+        label: "ミッション",
+        title: "複雑な手続きを、安全で見通しのよい道のりに",
+        copy: "わかりやすさ、技術的な正確さ、人に寄り添うサポートで、ペットとの旅を家族みんなにとって穏やかな体験にします。",
+      },
+      vision: {
+        label: "ビジョン",
+        title: "ペットのケアと航空輸送で、世界の信頼される存在に",
+        copy: "国際航空における生体輸送の安全性と快適さの基準を、これからも高め続けます。",
+      },
+      valuesLabel: "大切にしている価値観",
+      values: [
+        { name: "動物福祉：", copy: "あらゆる判断で最優先にします。" },
+        { name: "技術的な正確さ：", copy: "公的機関の要件を確実に満たします。" },
+        { name: "寄り添う姿勢：", copy: "飼い主さまとご家族に心を込めて向き合います。" },
+        { name: "現場での対応：", copy: "空港でスタッフが直接サポートします。" },
+      ],
+    },
+    methodology: {
+      eyebrow: "Embarpetのサポートの流れ",
+      title: { lead: "最初のご相談から", em: "到着先での再会まで" },
+      intro: "ルート設計、スケジュール管理、現地での立ち会いを組み合わせ、予期せぬトラブルを減らすための一連の流れをご紹介します",
+      stepLabel: "ステップ",
+      cta: "無料診断を受ける",
+      strip: "最初の診断から到着後の再会まで、チームが各ステップに寄り添います",
+      steps: [
+        { title: "状況の確認とルート設計", subtitle: "ペットと渡航先に合わせた検討", copy: "ルート、犬種・猫種、公的な要件を確認し、最適な計画を立てて必要な準備を前もってご案内します。" },
+        { title: "スケジュールの計画", subtitle: "各ステップを見通しよく", copy: "すべての日程と期限を、それぞれの手続きに必要な期間を踏まえたわかりやすいスケジュールにまとめます。" },
+        { title: "獣医学的なサポートと健康管理", subtitle: "健康と穏やかな準備のために", copy: "信頼できる獣医師と連携し、診断書や証明書の書式をそろえて衛生要件を確実に満たします。" },
+        { title: "航空便の手配とルートの最適化", subtitle: "安全な乗り継ぎと短い移動時間", copy: "国際航空会社と正式にやり取りし、快適な旅程と空調の整った乗り継ぎを優先します。" },
+        { title: "キャリー選びと慣らし", subtitle: "快適さと適切なサイズ", copy: "国際基準に合ったキャリーのサイズを選び、ペットが落ち着いて旅立てるよう前向きな慣らし方をご案内します。" },
+        { title: "グアルーリョス国際空港（GRU）での立ち会い", subtitle: "ブラジル最大の空港でのサポート", copy: "地上スタッフが検査手続きに立ち会い、グアルーリョスの拠点で直接お迎えします。" },
+        { title: "フライト中の見守りと再会", subtitle: "最初のハグまで安心を", copy: "移動中は事前に決めたタイミングで状況をお知らせし、新しい国でご家族が再会するまでサポートを続けます。" },
+      ],
+    },
+    authority: {
+      eyebrow: "拠点と実績",
+      title: { lead: "自社の体制と拠点、そして", em: "国際的な経験" },
+      leadBefore: "Embarpetは",
+      leadStrong: "Embarcompanyグループ",
+      leadAfter: "の一員で、空港から数分のグアルーリョスに拠点を置き、MAPAでの手続きやペットの検査に直接立ち会います",
+      mapTitle: "Embarpetの所在地 - グアルーリョス拠点",
+      photoAlt: "Embarcompanyグループ本社でのDaiane SarmentoとThamires Felix",
+    },
+    cases: {
+      "leandro-hassum": { subtitle: "ブラジル → アメリカ", imageAlt: "空港でのLeandro HassumとEmbarpetチーム" },
+      "talles-magno": { subtitle: "ブラジル → アメリカ", imageAlt: "ニューヨークでペットと過ごす飼い主さま" },
+      "renato-paiva": { subtitle: "Embarpetと歩んだ海外への旅", imageAlt: "Embarpetチームと一緒のRenato Paiva" },
+      kiliquinha: { subtitle: "ブラジル → アメリカ", imageAlt: "旅の途中のKiliquinhaの動画" },
+    },
+  },
+};

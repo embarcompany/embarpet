@@ -11,17 +11,24 @@ import {
   Cat,
   Check,
   ChevronDown,
+  CircleAlert,
   CircleHelp,
   Dog,
   MapPin,
+  Loader2,
   Minus,
   Plane,
+  PlaneTakeoff,
   Plus,
   Rabbit,
+  Send,
   UserRound,
-  type LucideIcon,
-} from "lucide-react";
-import type { PublicLead } from "../../lead-contract";
+  type EpIcon,
+} from "../../design-system/embarpet-icons";
+import { submitLead, type PublicLead } from "../../lead-contract";
+import { LeadConsentText } from "./lead-consent-text";
+import { getAttribution } from "../../lib/attribution";
+import { PRIVACY_POLICY_APPROVED } from "../../features/privacy/privacy-policy";
 import {
   resolveCountryCode,
   useCountrySuggestions,
@@ -29,9 +36,21 @@ import {
 import { trackConversionEvent } from "../../lib/analytics";
 import { CountryFlag } from "./country-flag";
 import { useLocale } from "../../i18n/locale";
+import { ACCEPT_ALL, ONLY_NECESSARY, readConsent, saveConsent } from "../../lib/consent";
 
-type Step = 1 | 2 | 3 | 4;
-type PetKind = "Cachorro" | "Gato" | "Hamster" | "Exótico" | "Outro";
+/** 0 = "sair ou vir para o Brasil" (só no fluxo que começa pela rota). */
+type Step = 0 | 1 | 2 | 3 | 4;
+/** Toda viagem passa pelo Brasil: exportação (sai do Brasil) ou importação (chega no Brasil). */
+type Direction = "export" | "import" | "";
+const directionFromRoute = (route: Partial<RouteData>): Direction =>
+  route.originCode === "BR" ? "export" : route.destinationCode === "BR" ? "import" : "";
+/** Um lado estrangeiro já escolhido (CTA de destino, hero) completa o outro lado com Brasil. */
+function withBrazilCounterpart(route: RouteData): RouteData {
+  if (route.destinationCode && route.destinationCode !== "BR" && !route.origin) return { ...route, origin: "Brasil", originCode: "BR" };
+  if (route.originCode && route.originCode !== "BR" && !route.destination) return { ...route, destination: "Brasil", destinationCode: "BR" };
+  return route;
+}
+type PetKind = "Cachorro" | "Gato" | "Roedor" | "Exótico" | "Outro";
 type PetDetail = {
   kind: PetKind;
   name?: string;
@@ -45,6 +64,41 @@ type RouteData = {
   originCode?: string;
   destinationCode?: string;
 };
+
+/** Rascunho do diagnóstico: fechar o modal ou trocar de app não apaga o que a pessoa já preencheu. */
+const DRAFT_KEY = "embarp:diagnostic-draft";
+type FlowDraft = {
+  step: Step;
+  direction?: Direction;
+  firstKind: PetKind | "";
+  hasMultiplePets: boolean;
+  petCounts: Partial<Record<PetKind, number>>;
+  otherPets: string[];
+  route: RouteData;
+  pets: PetDetail[];
+  contact: { name: string; phone: string };
+  phoneCountryCode: string;
+  hasSpecificDate: boolean;
+};
+function readDraft(initialRoute?: Partial<RouteData>): FlowDraft | undefined {
+  if (typeof window === "undefined") return undefined;
+  try {
+    const draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? "null") as FlowDraft | null;
+    if (!draft) return undefined;
+    // Um CTA com outro destino começa uma análise nova.
+    if (initialRoute?.destination && initialRoute.destination !== draft.route.destination) return undefined;
+    return draft;
+  } catch {
+    return undefined;
+  }
+}
+function clearDraft() {
+  try {
+    sessionStorage.removeItem(DRAFT_KEY);
+  } catch {
+    // storage bloqueado: nada a limpar
+  }
+}
 
 const phoneCountries = [
   { code: "BR", dial: "+55", name: "Brasil" },
@@ -62,18 +116,39 @@ const dialFromOrigin = (origin: string) =>
     origin.toLocaleLowerCase().includes(country.name.toLocaleLowerCase()),
   ) ?? phoneCountries[0];
 
-const petKinds: { label: PetKind; icon: LucideIcon }[] = [
+const petKinds: { label: PetKind; icon: EpIcon }[] = [
   { label: "Cachorro", icon: Dog },
   { label: "Gato", icon: Cat },
-  { label: "Hamster", icon: Rabbit },
+  { label: "Roedor", icon: Rabbit },
   { label: "Exótico", icon: Bird },
 ];
 
+/** Nomes curtos das 5 etapas do pop-up, na ordem em que aparecem. */
+const JOURNEY_LABELS = ["Viagem", "País", "Pets", "Detalhes", "Contato"] as const;
+const URGENT_PERIOD = "Em menos de 30 dias";
+const LATER_PERIOD = "Mais de 6 meses ou sem data";
+const travelPeriodOptions = [URGENT_PERIOD, "Dentro de 1 a 3 meses", "De 3 a 6 meses", LATER_PERIOD];
+
+// Raças de focinho curto: várias companhias têm regra própria, então o fluxo avisa sem prometer nada.
+const BRACHYCEPHALIC = /buldog|bulldog|pug|boxer|shih|lhasa|pequin|pekin|boston|cavalier|dogue|chow|persa|himalai|ex[oó]tico de pelo curto|exotic/;
+const isBrachycephalic = (breed: string) =>
+  BRACHYCEPHALIC.test(breed.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase());
+const breedPlaceholder: Partial<Record<PetKind, string>> = {
+  Cachorro: "Ex.: Shih-tzu, Golden",
+  Gato: "Ex.: Persa, Siamês",
+  Roedor: "Ex.: Hamster, Porquinho-da-índia",
+};
+
+// Valores que chegam de outros CTAs (e opções antigas) viram uma das quatro opções.
 const normalizedTravelPeriods: Record<string, string> = {
+  "Em até 30 dias": URGENT_PERIOD,
+  "Em até 30 dias (Urgente)": URGENT_PERIOD,
   "1 a 3 meses": "Dentro de 1 a 3 meses",
   "3 a 6 meses": "De 3 a 6 meses",
-  "Mais de 6 meses": "De 6 a 12 meses",
-  "Ainda não sei": "Sem data definida",
+  "Mais de 6 meses": LATER_PERIOD,
+  "De 6 a 12 meses": LATER_PERIOD,
+  "Ainda não sei": LATER_PERIOD,
+  "Sem data definida": LATER_PERIOD,
 };
 
 const normalizeTravelPeriod = (period: string) => normalizedTravelPeriods[period] ?? period;
@@ -143,33 +218,66 @@ export function DiagnosticFlow({
   analyticsSource?: string;
 }) {
   const { path, text, locale } = useLocale();
-  // O pop-up móvel começa pela rota; o formulário da hero desktop preserva a ordem original.
-  const [step, setStep] = useState<Step>(routeFirst && !startAtPet ? 2 : 1);
-  const [firstKind, setFirstKind] = useState<PetKind | "">("");
-  const [hasMultiplePets, setHasMultiplePets] = useState(false);
-  const [petCounts, setPetCounts] = useState<Partial<Record<PetKind, number>>>(
-    {},
-  );
-  const [otherPets, setOtherPets] = useState<string[]>([]);
-  const [isChoosingOtherSpecies, setIsChoosingOtherSpecies] = useState(false);
-  const [editingOtherSpecies, setEditingOtherSpecies] = useState<string | null>(null);
-  const [otherSpeciesDraft, setOtherSpeciesDraft] = useState("");
-  const [otherSpeciesQuantity, setOtherSpeciesQuantity] = useState(1);
-  const [route, setRoute] = useState<RouteData>({
+  const [draft] = useState(() => readDraft(initialRoute));
+  const initialRouteData = (): RouteData => withBrazilCounterpart({
     origin: initialRoute?.origin ?? "",
     destination: initialRoute?.destination ?? "",
     period: normalizeTravelPeriod(initialRoute?.period ?? ""),
     originCode: initialRoute?.originCode ?? resolveCountryCode(initialRoute?.origin ?? "", locale),
     destinationCode: initialRoute?.destinationCode ?? resolveCountryCode(initialRoute?.destination ?? "", locale),
   });
-  const [pets, setPets] = useState<PetDetail[]>([]);
+  // O pop-up começa com uma pergunta só (sair ou vir para o Brasil, pedido do Igor em 15/12/2026);
+  // se a página já trouxe o país, pula direto para a rota. O formulário da hero desktop preserva a ordem original.
+  const firstStep = (): Step => (routeFirst && !startAtPet ? (directionFromRoute(initialRouteData()) ? 2 : 0) : 1);
+  const [direction, setDirection] = useState<Direction>(() => draft?.direction ?? directionFromRoute(draft?.route ?? initialRouteData()));
+  const [step, setStep] = useState<Step>(() => {
+    if (!draft) return firstStep();
+    // Rascunho antigo parado na rota sem saber o sentido volta para a primeira pergunta.
+    if (routeFirst && draft.step === 2 && !(draft.direction ?? directionFromRoute(draft.route))) return 0;
+    return draft.step;
+  });
+  const [firstKind, setFirstKind] = useState<PetKind | "">(draft?.firstKind ?? "");
+  const [hasMultiplePets, setHasMultiplePets] = useState(draft?.hasMultiplePets ?? false);
+  const [petCounts, setPetCounts] = useState<Partial<Record<PetKind, number>>>(
+    draft?.petCounts ?? {},
+  );
+  const [otherPets, setOtherPets] = useState<string[]>(draft?.otherPets ?? []);
+  const [isChoosingOtherSpecies, setIsChoosingOtherSpecies] = useState(false);
+  // Rascunho retomado: avisa e deixa recomeçar, em vez de cair na etapa salva em silêncio.
+  const [resumed, setResumed] = useState(Boolean(draft));
+  const [editingOtherSpecies, setEditingOtherSpecies] = useState<string | null>(null);
+  const [otherSpeciesDraft, setOtherSpeciesDraft] = useState("");
+  const [otherSpeciesQuantity, setOtherSpeciesQuantity] = useState(1);
+  const [route, setRoute] = useState<RouteData>(() => draft ? { ...draft.route, period: normalizeTravelPeriod(draft.route.period) } : initialRouteData());
+  const [pets, setPets] = useState<PetDetail[]>(draft?.pets ?? []);
   const [activePetDetail, setActivePetDetail] = useState(0);
-  const [contact, setContact] = useState({ name: "", phone: "" });
-  const [phoneCountry, setPhoneCountry] = useState(phoneCountries[0]);
+  // Erros aparecem no próprio campo (ou no título da pergunta) depois que a pessoa tenta seguir (pedido do Igor, 16/12/2026).
+  const [showErrors, setShowErrors] = useState(false);
+  const flagErrors = () => setShowErrors(true);
+  const [contact, setContact] = useState(draft?.contact ?? { name: "", phone: "" });
+  const [website, setWebsite] = useState("");
+  const [phoneCountry, setPhoneCountry] = useState(
+    phoneCountries.find((country) => country.code === draft?.phoneCountryCode) ?? phoneCountries[0],
+  );
   const [phoneCountryOpen, setPhoneCountryOpen] = useState(false);
-  const [sent, setSent] = useState(false);
-  const [hasSpecificDate, setHasSpecificDate] = useState(false);
+  const [hasSpecificDate, setHasSpecificDate] = useState(draft?.hasSpecificDate ?? false);
+  useEffect(() => {
+    const touched = Boolean(direction || firstKind || pets.length || contact.name || contact.phone || route.period);
+    if (!touched) return;
+    const next: FlowDraft = { step, direction, firstKind, hasMultiplePets, petCounts, otherPets, route, pets, contact, phoneCountryCode: phoneCountry.code, hasSpecificDate };
+    try {
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify(next));
+    } catch {
+      // storage bloqueado: segue sem rascunho
+    }
+  }, [step, direction, firstKind, hasMultiplePets, petCounts, otherPets, route, pets, contact, phoneCountry, hasSpecificDate]);
   const hasTrackedStart = useRef(false);
+  useEffect(() => setShowErrors(false), [step, activePetDetail, isChoosingOtherSpecies]);
+  // Prazo curto: com a altura fixa, o aviso pode ficar abaixo da dobra; rola até ele.
+  const urgentNoteRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (route.period === URGENT_PERIOD) urgentNoteRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+  }, [route.period]);
   const otherPetCount = petCounts.Outro ?? 0;
   const totalOtherPets = hasMultiplePets
     ? otherPetCount
@@ -199,7 +307,7 @@ export function DiagnosticFlow({
     });
   };
   const go = (next: Step) => {
-    if (next === 4 && !sent)
+    if (next === 4)
       trackConversionEvent("pets_completed", {
         source: analyticsSource,
         pet_count: pets.length,
@@ -357,6 +465,11 @@ export function DiagnosticFlow({
     setActivePetDetail(0);
   };
   const advancePets = () => {
+    if (!hasMultiplePets && firstKind === "Outro") {
+      createPetsFromKinds();
+      go(routeFirst ? 3 : 2);
+      return;
+    }
     if (totalOtherPets > 0) {
       beginOtherSpeciesStep();
       return;
@@ -370,6 +483,22 @@ export function DiagnosticFlow({
         petIndex === index ? ({ ...pet, [field]: value } as PetDetail) : pet,
       ),
     );
+  const chooseDirection = (next: Exclude<Direction, "">) => {
+    trackStart();
+    trackConversionEvent("direction_selected", { source: analyticsSource, direction: next });
+    setDirection(next);
+    setRoute((current) => {
+      const foreign = next === "export"
+        ? (current.destinationCode && current.destinationCode !== "BR" ? { name: current.destination, code: current.destinationCode } : undefined)
+        : (current.originCode && current.originCode !== "BR" ? { name: current.origin, code: current.originCode } : undefined)
+          ?? (current.destinationCode && current.destinationCode !== "BR" ? { name: current.destination, code: current.destinationCode } : undefined);
+      return next === "export"
+        ? { ...current, origin: "Brasil", originCode: "BR", destination: foreign?.name ?? "", destinationCode: foreign?.code }
+        : { ...current, destination: "Brasil", destinationCode: "BR", origin: foreign?.name ?? "", originCode: foreign?.code };
+    });
+    setPhoneCountry(phoneCountries[0]);
+    go(2);
+  };
   const advanceRoute = () => {
     trackConversionEvent("route_completed", {
       source: analyticsSource,
@@ -380,6 +509,46 @@ export function DiagnosticFlow({
     onRouteChange?.(route);
     go(routeFirst ? 1 : 3);
   };
+  /** Erro de um lado da rota, para mostrar embaixo do próprio campo. */
+  const countryFieldError = (field: "origin" | "destination") => {
+    const value = route[field].trim();
+    const code = route[field === "origin" ? "originCode" : "destinationCode"] ?? resolveCountryCode(route[field], locale);
+    if (!value) return field === "destination" ? "Escreva o país de destino" : "Escreva o país de origem";
+    if (!code) return "Escolha o país na lista";
+    if (route.origin && route.destination && !hasValidInternationalRoute()) return "Escolha um país fora do Brasil";
+    return undefined;
+  };
+  const originError = showErrors ? countryFieldError("origin") : undefined;
+  const destinationError = showErrors ? countryFieldError("destination") : undefined;
+  const periodError = showErrors && !route.period ? "Escolha quando pretende viajar" : undefined;
+  const petKindError = showErrors
+    ? hasMultiplePets
+      ? (Object.values(petCounts).every((count) => !count) ? "Indique quantos pets de cada tipo vão viajar" : undefined)
+      : (!firstKind ? "Escolha quem vai viajar" : undefined)
+    : undefined;
+  const otherAnimalError = showErrors && !hasMultiplePets && firstKind === "Outro" && !otherPets[0]?.trim() ? "Escreva qual é o animal" : undefined;
+  const activePet = pets[activePetDetail];
+  const breedError = showErrors && !activePet?.breed ? "Escreva a raça ou marque a opção abaixo" : undefined;
+  const weightError = showErrors && !activePet?.weight ? "Escreva o peso em kg" : undefined;
+  const nameError = showErrors && !contact.name.trim() ? "Escreva seu nome" : undefined;
+  // Diz exatamente o que falta na rota, em vez de "Preencha as informações" com tudo preenchido.
+  const routeProblem = () => {
+    if (!route.origin.trim() && !route.destination.trim()) return "Informe a origem e o destino.";
+    if (!route.origin.trim()) return "Informe de qual país o pet parte.";
+    if (!route.destination.trim()) return "Informe para qual país o pet vai.";
+    const originCode = route.originCode ?? resolveCountryCode(route.origin, locale);
+    const destinationCode = route.destinationCode ?? resolveCountryCode(route.destination, locale);
+    if (!originCode) return `Não encontramos “${route.origin}”. Escolha a origem na lista de países.`;
+    if (!destinationCode) return `Não encontramos “${route.destination}”. Escolha o destino na lista de países.`;
+    if (!hasValidInternationalRoute()) return "A rota precisa ter o Brasil na origem ou no destino.";
+    if (!route.period) return "Escolha quando pretende viajar.";
+    return undefined;
+  };
+  const phoneMinDigits = phoneCountry.code === "BR" ? 10 : (phoneMasks[phoneCountry.code]?.max ?? 8);
+  const phoneIsComplete = contact.phone.length >= phoneMinDigits;
+  const phoneError = showErrors && !phoneIsComplete
+    ? (contact.phone ? "Número incompleto: confira o DDD e os dígitos" : "Escreva seu WhatsApp com DDD")
+    : undefined;
   const swapRoute = () => {
     const nextOrigin = route.destination;
     setRoute((current) => ({
@@ -391,23 +560,63 @@ export function DiagnosticFlow({
     }));
     setPhoneCountry(dialFromOrigin(nextOrigin));
   };
-  const complete = () => {
+  const restart = () => {
+    clearDraft();
+    setResumed(false);
+    setStep(firstStep());
+    setDirection(directionFromRoute(initialRouteData()));
+    setFirstKind("");
+    setHasMultiplePets(false);
+    setPetCounts({});
+    setOtherPets([]);
+    setPets([]);
+    setActivePetDetail(0);
+    setContact({ name: "", phone: "" });
+    setHasSpecificDate(false);
+    setRoute(initialRouteData());
+  };
+  const completing = useRef(false);
+  const [submitting, setSubmitting] = useState(false);
+  const complete = async () => {
+    if (completing.current) return;
+    completing.current = true;
+    setSubmitting(true);
     const lead: PublicLead = {
       source: analyticsSource,
       page: typeof window === "undefined" ? "/" : window.location.pathname,
       ...route,
       species: pets.map((pet) => pet.kind).join(", "),
-      size: pets.map((pet) => pet.weight).join(", "),
-      name: contact.name,
+      size: pets.map((pet) => pet.weight).filter(Boolean).join(", "),
+      breed: pets.map((pet) => pet.breed.trim()).filter(Boolean).join(", "),
+      petName: pets.map((pet) => pet.name?.trim()).filter(Boolean).join(", "),
+      urgent: route.period === URGENT_PERIOD,
+      name: contact.name.trim(),
       phone: `${phoneCountry.dial}${contact.phone}`,
+      locale,
+      attribution: getAttribution(),
+      website,
       consent: true,
     };
+    clearDraft();
+    // Espera o registro por até 3 s. Falhou ou ainda não respondeu: a /obrigado não promete
+    // retorno e põe o WhatsApp (com a mensagem completa) como caminho principal.
+    const registration = await Promise.race([
+      submitLead(lead).then(() => "ok" as const, () => "falhou" as const),
+      new Promise<"pendente">((resolve) => window.setTimeout(() => resolve("pendente"), 3000)),
+    ]);
+    // Sem nome nem telefone na URL: só dados da viagem.
     const query = new URLSearchParams({
       destino: route.destination,
+      origem: route.origin,
       animal: lead.species ?? "Pet",
       prazo: route.period,
       source: analyticsSource,
     });
+    if (lead.breed) query.set("raca", lead.breed);
+    if (lead.size) query.set("peso", lead.size);
+    if (registration !== "ok") query.set("registro", registration);
+    // Falhou: guarda o lead só nesta aba para a /obrigado tentar mais uma vez (nada vai para a URL).
+    if (registration === "falhou") { try { window.sessionStorage.setItem("ep_lead_retry", JSON.stringify(lead)); } catch { /* sem storage: fica só o WhatsApp */ } }
     trackConversionEvent("form_submitted", {
       source: analyticsSource,
       pet_count: pets.length,
@@ -429,15 +638,18 @@ export function DiagnosticFlow({
       travel_period: route.period,
     });
     onComplete?.(lead);
+    // Primeiro nome e nome do pet personalizam a /obrigado. Ficam só nesta aba (sessionStorage),
+    // nunca na URL, que vai para o histórico e para as ferramentas de medição.
+    try {
+      window.sessionStorage.setItem("ep_obrigado", JSON.stringify({ name: (lead.name ?? "").trim().split(/\s+/)[0] ?? "", pet: lead.petName ?? "" }));
+    } catch { /* aba anônima sem storage: a página sai sem o nome */ }
     window.location.assign(`${path("/obrigado")}?${query.toString()}`);
   };
+  // Ordem do pop-up: sentido (0) → rota (2) → quem viaja (1) → cada pet (3) → contato (4).
+  const journeyTotal = routeFirst ? 5 : 4;
   const journeyStep = routeFirst
-    ? step === 2
-      ? 1
-      : step === 1
-        ? 2
-        : step
-    : step;
+    ? ({ 0: 1, 2: 2, 1: 3, 3: 4, 4: 5 } as const)[step]
+    : Math.max(step, 1);
 
   return (
     <section
@@ -450,20 +662,68 @@ export function DiagnosticFlow({
           aria-label="Resumo atualizado da viagem"
         >
           <div className="ep-flow-journey-progress">
-            <span>Etapa {journeyStep} de 4</span>
+            <span>Etapa {journeyStep} de {journeyTotal}</span>
             <span aria-hidden="true">
-              <i style={{ width: `${journeyStep * 25}%` }} />
+              <i style={{ width: `${(journeyStep / journeyTotal) * 100}%` }} />
             </span>
           </div>
-          <RoutePreview {...route} petCount={selectedPetCount} />
+          {/* Nomes das etapas: a pessoa vê o caminho inteiro e sente que é curto. */}
+          <ol className="ep-flow-journey-steps" aria-label="Etapas da análise">
+            {JOURNEY_LABELS.map((label, index) => {
+              const position = index + 1;
+              const state = position < journeyStep ? "is-done" : position === journeyStep ? "is-current" : "";
+              return (
+                <li key={label} className={state} aria-current={position === journeyStep ? "step" : undefined}>
+                  <span aria-hidden="true">{position < journeyStep ? <Check size={11} strokeWidth={3} /> : position}</span>
+                  <b>{label}</b>
+                </li>
+              );
+            })}
+          </ol>
+          {/* Só aparece com a rota preenchida: o cartão vazio ("Origem > Destino") parecia um campo. */}
+          {route.origin && route.destination ? <RoutePreview {...route} petCount={selectedPetCount} onRestart={resumed ? restart : undefined} /> : null}
         </header>
       ) : null}
+      {/* Com o cartão da rota no topo, o "Recomeçar" vai dentro dele: a faixa separada roubava altura. */}
+      {resumed && !(routeFirst && route.origin && route.destination) ? (
+        <p className="ep-flow-resume" role="status">
+          <span>Continuando sua análise{route.destination ? ` para ${route.destination}` : ""}.</span>
+          <button type="button" onClick={restart}>Recomeçar</button>
+        </p>
+      ) : null}
+      {step === 0 && (
+        <div className="ep-flow-card">
+          <h2 className="ep-flow-title">
+            Seu pet vai sair ou <em>vir para o Brasil?</em>
+          </h2>
+          <p className="ep-flow-intro">Um toque e a gente segue.</p>
+          <div className="ep-pet-choice-grid ep-direction-grid">
+            {([
+              { value: "export", label: "Sair do Brasil", hint: "Do Brasil para outro país", Icon: PlaneTakeoff },
+              { value: "import", label: "Vir para o Brasil", hint: "De outro país para o Brasil", Icon: MapPin },
+            ] as const).map(({ value, label, hint, Icon }) => (
+              <div className={direction === value ? "ep-pet-choice is-selected" : "ep-pet-choice"} key={value}>
+                <button type="button" onClick={() => chooseDirection(value)} aria-pressed={direction === value}>
+                  <span className="ep-pet-choice__icon">
+                    <Icon size={28} strokeWidth={1.6} />
+                  </span>
+                  <span>{label}<small>{hint}</small></span>
+                </button>
+              </div>
+            ))}
+          </div>
+          <p className="ep-direction-note">
+            <CircleAlert size={15} aria-hidden="true" />
+            <span>A Embarpet faz só viagens internacionais, saindo do Brasil ou chegando ao Brasil. Não atendemos trechos dentro do país.</span>
+          </p>
+        </div>
+      )}
       {step === 1 && !isChoosingOtherSpecies && (
         <div className="ep-flow-card">
-          <p className="ep-flow-kicker">Sobre seu pet</p>
-          <h2 className="ep-flow-title">
+          <h2 className="ep-flow-title" tabIndex={-1} data-error-anchor={petKindError ? "" : undefined} aria-describedby={petKindError ? "pet-kind-error" : undefined}>
             Quem <em>vai viajar?</em> <RequiredMark />
           </h2>
+          {petKindError ? <FieldError id="pet-kind-error">{petKindError}</FieldError> : null}
           <p className="ep-flow-intro">Comece escolhendo o tipo do seu pet.</p>
           <div
             className={
@@ -530,7 +790,7 @@ export function DiagnosticFlow({
           </div>
           <div
             className={
-              hasMultiplePets && otherPetCount > 0
+              (hasMultiplePets ? otherPetCount > 0 : firstKind === "Outro")
                 ? "ep-other-pet is-selected"
                 : "ep-other-pet"
             }
@@ -547,6 +807,23 @@ export function DiagnosticFlow({
                 <span>Outro</span>
               </button>
             </div>
+            {/* Um pet só: o nome do animal vai aqui mesmo, sem uma tela a mais. */}
+            {!hasMultiplePets && firstKind === "Outro" ? (
+              <label className="ep-other-pet__species">
+                <span className="sr-only">Qual é o animal?</span>
+                <input
+                  value={otherPets[0] ?? ""}
+                  onChange={(event) => setOtherPets([event.target.value])}
+                  maxLength={50}
+                  placeholder="Qual animal? Ex.: coelho, ave"
+                  autoFocus
+                  required
+                  aria-invalid={otherAnimalError ? true : undefined}
+                  aria-describedby={otherAnimalError ? "other-animal-error" : undefined}
+                />
+                {otherAnimalError ? <FieldError id="other-animal-error">{otherAnimalError}</FieldError> : null}
+              </label>
+            ) : null}
             {hasMultiplePets ? (
               <div className="ep-pet-choice__quantity">
                 <button
@@ -582,18 +859,19 @@ export function DiagnosticFlow({
             back={routeFirst ? () => go(2) : undefined}
             next={advancePets}
             nextLabel="Continuar"
+            cookieNote={!routeFirst}
             disabled={
               hasMultiplePets
                 ? Object.values(petCounts).every((count) => !count)
-                : !firstKind
+                : !firstKind || (firstKind === "Outro" && !otherPets[0]?.trim())
             }
+            onInvalid={flagErrors}
           />
         </div>
       )}
 
       {step === 1 && isChoosingOtherSpecies && (
         <div className="ep-flow-card ep-other-species-step">
-          <p className="ep-flow-kicker">Outros pets</p>
           <h2 className="ep-flow-title">
             Quais outros pets <em>vão viajar?</em>
           </h2>
@@ -639,7 +917,10 @@ export function DiagnosticFlow({
                 maxLength={50}
                 placeholder="Ex.: coelho, ave, tartaruga"
                 autoFocus
+                aria-invalid={showErrors && identifiedOtherPets !== totalOtherPets ? true : undefined}
+                aria-describedby={showErrors && identifiedOtherPets !== totalOtherPets ? "other-species-error" : undefined}
               />
+              {showErrors && identifiedOtherPets !== totalOtherPets ? <FieldError id="other-species-error">Escreva a espécie de cada pet e toque em Salvar</FieldError> : null}
             </label>
             <div className="ep-other-species-editor__quantity">
               <span>Quantidade</span>
@@ -684,43 +965,56 @@ export function DiagnosticFlow({
             }}
             nextLabel="Continuar"
             disabled={identifiedOtherPets !== totalOtherPets}
+            onInvalid={flagErrors}
           />
         </div>
       )}
 
       {step === 2 && (
         <div className="ep-flow-card">
-          <p className="ep-flow-kicker">Sobre a viagem</p>
-          <h2 className="ep-flow-title">Para onde <em>vocês vão?</em></h2>
+          <h2 className="ep-flow-title">
+            {direction === "import" ? <>De onde <em>vocês vêm?</em></> : <>Para onde <em>vocês vão?</em></>}
+          </h2>
           <p className="ep-flow-intro">
-            A rota e o prazo já ajudam a abrir a conversa certa.
+            A rota e o prazo já ajudam a abrir a conversa certa
           </p>
-          <p className="ep-flow-international-notice" role="note">
-            <AlertTriangle size={16} aria-hidden="true" />
-            <span>
-              <b>Aviso importante:</b> {text.notice}
-            </span>
-          </p>
+          {route.origin && route.destination && !hasValidInternationalRoute() ? (
+            <p className="ep-flow-international-notice" role="alert">
+              <AlertTriangle size={16} aria-hidden="true" />
+              <span>{text.notice}</span>
+            </p>
+          ) : null}
           <RoutePreview {...route} petCount={selectedPetCount} />
           <div className="ep-flow-fields ep-flow-fields--stack">
             <div className="ep-route-inline ep-route-inline--airport">
-              <CityAirportField
-                label="Origem"
-                value={route.origin}
-                onChange={(value, code) =>
-                  setRouteCountry("origin", value, code)
-                }
-                counterpartCode={route.destinationCode}
-              />
-              <CityAirportField
-                label="Destino"
-                value={route.destination}
-                onChange={(value, code) =>
-                  setRouteCountry("destination", value, code)
-                }
-                counterpartCode={route.originCode}
-              />
-              {route.origin && route.destination ? (
+              {/* Com o sentido escolhido, o Brasil já está no lugar certo: a pessoa só informa o outro país. */}
+              {direction !== "export" ? (
+                <CityAirportField
+                  label="Origem"
+                  title={direction === "import" ? "De qual país?" : undefined}
+                  error={originError}
+                  value={route.origin}
+                  onChange={(value, code) =>
+                    setRouteCountry("origin", value, code)
+                  }
+                  counterpartCode={route.destinationCode}
+                  foreignOnly={direction !== ""}
+                />
+              ) : null}
+              {direction !== "import" ? (
+                <CityAirportField
+                  label="Destino"
+                  title={direction === "export" ? "Para qual país?" : undefined}
+                  error={destinationError}
+                  value={route.destination}
+                  onChange={(value, code) =>
+                    setRouteCountry("destination", value, code)
+                  }
+                  counterpartCode={route.originCode}
+                  foreignOnly={direction !== ""}
+                />
+              ) : null}
+              {!direction && route.origin && route.destination ? (
                 <button
                   type="button"
                   className="ep-route-inline__swap"
@@ -734,9 +1028,10 @@ export function DiagnosticFlow({
             </div>
             <div className="ep-travel-timing">
               <div className="ep-field">
-                <span>
+                <span id="period-question" tabIndex={-1} data-error-anchor={periodError ? "" : undefined}>
                   Quando pretende viajar? <RequiredMark />
                 </span>
+                {periodError ? <FieldError id="period-error">{periodError}</FieldError> : null}
                 {hasSpecificDate ? (
                   <CompactWheelDatePicker
                     value={route.period}
@@ -766,19 +1061,26 @@ export function DiagnosticFlow({
               </button>
             </div>
           </div>
+          {route.period === URGENT_PERIOD ? (
+            <p ref={urgentNoteRef} className="ep-flow-context-note ep-flow-context-note--risk" role="status">
+              <AlertTriangle size={17} aria-hidden="true" />
+              <span><b>Prazo curto: vale concluir agora.</b> Algumas exigências levam semanas, e a equipe precisa ver a sua rota logo.</span>
+            </p>
+          ) : null}
           <FlowActions
-            back={routeFirst ? undefined : () => go(1)}
+            back={routeFirst ? () => go(0) : () => go(1)}
             next={advanceRoute}
             nextLabel="Continuar"
+            cookieNote={routeFirst}
             disabled={!hasValidInternationalRoute() || !route.period}
+            onInvalid={flagErrors}
           />
         </div>
       )}
 
       {step === 3 && (
         <div className="ep-flow-card">
-          <p className="ep-flow-kicker">Detalhes que ajudam a analisar</p>
-          <h2 className="ep-flow-title">Vamos conhecer <em>{pets.length > 1 ? "cada pet." : "seu pet."}</em></h2>
+          <h2 className="ep-flow-title">Vamos conhecer <em>{pets.length > 1 ? "cada pet" : "seu pet"}</em></h2>
           {pets.length > 1 ? (
             <div className="ep-pet-detail-progress" aria-label={`Pet ${activePetDetail + 1} de ${pets.length}`}>
               <span>Pet {activePetDetail + 1} de {pets.length}</span>
@@ -812,21 +1114,41 @@ export function DiagnosticFlow({
                     </span>
                   </div>
                   <div className="ep-pet-detail__fields">
-                    <label className={pet.breed === "Sem raça definida" ? "is-undefined" : ""}>
-                      <span>
-                        Raça ou espécie <RequiredMark />
-                      </span>
+                    {/* "Sem raça definida" colado no campo de raça (pedido do Igor, 16/12/2026). */}
+                    <div className="ep-pet-detail__breed">
+                      <label className={pet.breed === "Sem raça definida" ? "is-undefined" : ""}>
+                        <span>
+                          Raça ou espécie <RequiredMark />
+                        </span>
+                        <input
+                          value={pet.breed}
+                          onChange={(event) =>
+                            changePet(index, "breed", event.target.value)
+                          }
+                          maxLength={60}
+                          placeholder={breedPlaceholder[pet.kind] ?? "Ex.: Calopsita, Coelho"}
+                          disabled={pet.breed === "Sem raça definida"}
+                          required
+                          aria-invalid={breedError ? true : undefined}
+                          aria-describedby={breedError ? `pet-breed-error-${index}` : undefined}
+                        />
+                        {breedError ? <FieldError id={`pet-breed-error-${index}`}>{breedError}</FieldError> : null}
+                      </label>
+                    <label className="ep-pet-detail__undefined">
                       <input
-                        value={pet.breed}
+                        type="checkbox"
+                        checked={pet.breed === "Sem raça definida"}
                         onChange={(event) =>
-                          changePet(index, "breed", event.target.value)
+                          changePet(
+                            index,
+                            "breed",
+                            event.target.checked ? "Sem raça definida" : "",
+                          )
                         }
-                        maxLength={60}
-                        placeholder="Ex.: Sírio, Anão Russo, Teddy..."
-                        disabled={pet.breed === "Sem raça definida"}
-                        required
                       />
+                      <span>Sem raça definida</span>
                     </label>
+                    </div>
                     <label>
                       <span>
                         Peso aproximado (kg) <RequiredMark />
@@ -840,28 +1162,24 @@ export function DiagnosticFlow({
                           }
                           maxLength={6}
                           placeholder="Ex.: 4,5"
-                          aria-describedby={`pet-weight-hint-${index}`}
+                          aria-describedby={weightError ? `pet-weight-error-${index}` : `pet-weight-hint-${index}`}
+                          aria-invalid={weightError ? true : undefined}
                           required
                         />
                         <i aria-hidden="true">kg</i>
                       </span>
-                      <small id={`pet-weight-hint-${index}`}>Use quilogramas, com vírgula se necessário.</small>
+                      {/* Com erro, a mensagem toma o lugar da dica: mesma altura, sem rolagem. */}
+                      {weightError
+                        ? <FieldError id={`pet-weight-error-${index}`}>{weightError}</FieldError>
+                        : <small id={`pet-weight-hint-${index}`}>Use quilogramas, com vírgula se necessário.</small>}
                     </label>
                   </div>
-                  <label className="ep-pet-detail__undefined">
-                    <input
-                      type="checkbox"
-                      checked={pet.breed === "Sem raça definida"}
-                      onChange={(event) =>
-                        changePet(
-                          index,
-                          "breed",
-                          event.target.checked ? "Sem raça definida" : "",
-                        )
-                      }
-                    />
-                    <span>Sem raça definida</span>
-                  </label>
+                  {/* Abaixo dos campos, para não deslocar o peso enquanto a pessoa digita a raça. */}
+                  {isBrachycephalic(pet.breed) ? (
+                    <p className="ep-flow-context-note" role="status">
+                      Raças de focinho curto têm regras próprias em várias companhias aéreas. A equipe confere isso na sua rota.
+                    </p>
+                  ) : null}
                 </div>
               );
             })}
@@ -883,14 +1201,14 @@ export function DiagnosticFlow({
             }}
             nextLabel={activePetDetail < pets.length - 1 ? "Próximo pet" : "Continuar"}
             disabled={!pets[activePetDetail]?.breed || !pets[activePetDetail]?.weight}
+            onInvalid={flagErrors}
           />
         </div>
       )}
 
-      {step === 4 && !sent && (
+      {step === 4 && (
         <div className="ep-flow-card">
-          <p className="ep-flow-kicker">Quase pronto</p>
-          <h2 className="ep-flow-title">Para quem enviamos <em>a análise?</em></h2>
+          <h2 className="ep-flow-title">Com quem a equipe <em>fala no WhatsApp?</em></h2>
           <div className="ep-flow-summary">
             <span className="ep-flow-summary__icon">
               <Plane size={21} aria-hidden="true" />
@@ -899,7 +1217,7 @@ export function DiagnosticFlow({
               <small>Sua rota</small>
               <b className="ep-flow-summary__route">
                 <CountryFlag code={route.originCode} name={route.origin} />
-                {route.origin} <i>→</i>
+                {route.origin} <i><ArrowRight size={14} aria-hidden="true" /><span className="sr-only">para</span></i>
                 <CountryFlag
                   code={route.destinationCode}
                   name={route.destination}
@@ -930,8 +1248,11 @@ export function DiagnosticFlow({
                   maxLength={80}
                   placeholder="Como podemos chamar você?"
                   required
+                  aria-invalid={nameError ? true : undefined}
+                  aria-describedby={nameError ? "contact-name-error" : undefined}
                 />
               </span>
+              {nameError ? <FieldError id="contact-name-error">{nameError}</FieldError> : null}
             </label>
             <div className="ep-field">
               <span>
@@ -1017,43 +1338,47 @@ export function DiagnosticFlow({
                   }
                   placeholder="Número do WhatsApp"
                   required
+                  aria-invalid={phoneError ? true : undefined}
+                  aria-describedby={phoneError ? "contact-phone-error" : undefined}
                 />
               </span>
-              <small className="ep-phone-hint">
-                Preenchido pelo país de origem. Você pode alterar o país.
-              </small>
+              {/* Com erro, a mensagem toma o lugar da dica do DDI. */}
+              {phoneError ? (
+                <FieldError id="contact-phone-error">{phoneError}</FieldError>
+              ) : (
+                <small className="ep-phone-hint">
+                  Preenchido pelo país de origem. Você pode alterar o país.
+                </small>
+              )}
             </div>
+            <input
+              className="ep-lead-trap"
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              value={website}
+              onChange={(event) => setWebsite(event.target.value)}
+            />
+            <p className="ep-lead-consent">
+              <LeadConsentText />
+            </p>
           </div>
           <FlowActions
             back={() => go(3)}
             next={complete}
-            nextLabel="Ver meu resumo"
-            disabled={!contact.name || !contact.phone}
+            nextLabel="Enviar para a equipe"
+            submit
+            cookieNote
+            busy={submitting}
+            busyLabel="Enviando para a equipe…"
+            disabled={!contact.name.trim() || !phoneIsComplete}
+            onInvalid={flagErrors}
           />
         </div>
       )}
 
-      {step === 4 && sent && (
-        <div className="ep-flow-card ep-flow-success">
-          <span>
-            <Check size={23} />
-          </span>
-          <p className="ep-eyebrow">Resumo preparado</p>
-          <h2 className="ep-flow-title">
-            Sua viagem está pronta <em>para análise.</em>
-          </h2>
-          <p className="ep-flow-intro">
-            {route.origin} → {route.destination} · {pets.length}{" "}
-            {pets.length === 1 ? "pet" : "pets"}
-          </p>
-          <button type="button" className="ep-button ep-button--primary">
-            Continuar no WhatsApp <ArrowRight size={16} />
-          </button>
-          <small>
-            Fluxo de frontend: o envio ao banco será conectado na próxima fase.
-          </small>
-        </div>
-      )}
     </section>
   );
 }
@@ -1065,7 +1390,8 @@ function RoutePreview({
   originCode,
   destinationCode,
   petCount,
-}: RouteData & { petCount: number }) {
+  onRestart,
+}: RouteData & { petCount: number; onRestart?: () => void }) {
   const petLabel = petCount
     ? `${petCount} ${petCount === 1 ? "pet" : "pets"}`
     : "";
@@ -1076,14 +1402,19 @@ function RoutePreview({
         <Plane size={18} aria-hidden="true" />
       </span>
       <span className="ep-flow-route-preview__content">
-        <small>Sua rota</small>
+        <small>
+          Sua rota
+          {onRestart ? (
+            <button type="button" className="ep-flow-route-preview__restart" onClick={onRestart}>Recomeçar</button>
+          ) : null}
+        </small>
         <span className="ep-flow-route-preview__main">
           <b>
             <span title={origin}>
               <CountryFlag code={originCode} name={origin} />
               {origin || "Origem"}
             </span>
-            <i>→</i>
+            <i><ArrowRight size={14} aria-hidden="true" /><span className="sr-only">para</span></i>
             <span title={destination}>
               <CountryFlag code={destinationCode} name={destination} />
               {destination || "Destino"}
@@ -1108,12 +1439,7 @@ function TravelPeriodSelect({
   value: string;
   onChange: (value: string) => void;
 }) {
-  const options = [
-    "Dentro de 1 a 3 meses",
-    "De 3 a 6 meses",
-    "De 6 a 12 meses",
-    "Sem data definida",
-  ];
+  const options = travelPeriodOptions;
   return (
     <div
       className="ep-period-pills"
@@ -1141,18 +1467,28 @@ function TravelPeriodSelect({
 
 function CityAirportField({
   label,
+  title,
+  error,
   value,
   onChange,
   counterpartCode,
+  foreignOnly = false,
 }: {
   label: "Origem" | "Destino";
+  /** Texto visível no lugar de "Origem"/"Destino" quando o fluxo já sabe o sentido. */
+  title?: string;
+  /** Erro do campo, mostrado logo abaixo dele. */
+  error?: string;
   value: string;
   onChange: (value: string, code?: string) => void;
   counterpartCode?: string;
+  /** Com o sentido escolhido (sair ou vir para o Brasil), este campo é o outro país: o Brasil nunca aparece. */
+  foreignOnly?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const { locale, text } = useLocale();
   const suggestions = useCountrySuggestions(value, open, locale).filter((suggestion) => {
+    if (foreignOnly) return suggestion.code !== "BR";
     if (!counterpartCode) return true;
     // Se um lado é Brasil, o outro precisa ser internacional; se já há um
     // país estrangeiro, a única contraparte válida é Brasil.
@@ -1167,7 +1503,7 @@ function CityAirportField({
   return (
     <label className="ep-airport-field">
       <span>
-        {label} <RequiredMark />
+        {title ?? label} <RequiredMark />
       </span>
       <span className="ep-airport-field__input">
         <MapPin size={15} aria-hidden="true" />
@@ -1182,12 +1518,15 @@ function CityAirportField({
           onBlur={() => window.setTimeout(() => setOpen(false), 120)}
           placeholder={text.cityPlaceholder}
           autoComplete="off"
-          aria-label={`${label}. ${text.cityPlaceholder}`}
+          aria-label={`${title ?? label}. ${text.cityPlaceholder}`}
           aria-expanded={open && canSuggest && suggestions.length > 0}
           aria-controls={`${label.toLowerCase()}-country-options`}
           required
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? `${label.toLowerCase()}-country-error` : undefined}
         />
       </span>
+      {error ? <FieldError id={`${label.toLowerCase()}-country-error`}>{error}</FieldError> : null}
       {open && canSuggest && suggestions.length > 0 ? (
         <span
           className="ep-airport-field__options"
@@ -1351,33 +1690,101 @@ function CompactWheelDatePicker({
   );
 }
 
+/** Mensagem de erro curta, colada no campo; o campo aponta para ela com aria-describedby. */
+function FieldError({ id, children }: { id: string; children: string }) {
+  return (
+    <small className="ep-field-error" id={id} role="alert">
+      <CircleAlert size={13} aria-hidden="true" />
+      {children}
+    </small>
+  );
+}
+
 function FlowActions({
   back,
   next,
   nextLabel,
   disabled,
+  message,
+  busy = false,
+  busyLabel,
+  cookieNote = false,
+  onInvalid,
+  submit = false,
 }: {
   back?: () => void;
   next: () => void;
   nextLabel: string;
   disabled?: boolean;
+  message?: string;
+  /** Envio em andamento: o botão diz o que está acontecendo e não aceita outro clique. */
+  busy?: boolean;
+  busyLabel?: string;
+  /** Primeiro e último passo: aviso de cookies junto ao botão (pedido do Igor, 14/12/2026). */
+  cookieNote?: boolean;
+  /** Erro no próprio campo: a etapa marca os campos e o foco vai para o primeiro errado. */
+  onInvalid?: () => void;
+  /** Último passo: o botão envia, então leva o ícone de envio no lugar da seta (Igor, 16/12/2026). */
+  submit?: boolean;
 }) {
+  const { path } = useLocale();
   const [showValidation, setShowValidation] = useState(false);
+  const [consentPending, setConsentPending] = useState(false);
+  useEffect(() => {
+    if (cookieNote) setConsentPending(readConsent() === null);
+  }, [cookieNote]);
+  const actionsRef = useRef<HTMLDivElement>(null);
+  // Corrigiu a etapa? O alerta some sem precisar clicar de novo.
+  useEffect(() => {
+    if (!disabled) setShowValidation(false);
+  }, [disabled]);
+  // Campo preenchido deixa de ser marcado como inválido.
+  useEffect(() => {
+    const card = actionsRef.current?.closest(".ep-flow-card");
+    if (!card) return;
+    const onInput = (event: Event) => {
+      const target = event.target as HTMLInputElement;
+      if (target.value?.trim()) target.removeAttribute("aria-invalid");
+    };
+    card.addEventListener("input", onInput);
+    return () => card.removeEventListener("input", onInput);
+  }, []);
+  const pointToFirstGap = () => {
+    const card = actionsRef.current?.closest(".ep-flow-card");
+    if (!card) return;
+    const required = [...card.querySelectorAll<HTMLInputElement>("input[required]")].filter((input) => input.offsetParent !== null && !input.disabled);
+    required.forEach((input) => input.setAttribute("aria-invalid", String(!input.value.trim())));
+    required.find((input) => !input.value.trim())?.focus();
+  };
   const advance = () => {
+    if (busy) return;
     if (disabled) {
+      if (onInvalid) {
+        onInvalid();
+        // Depois que a etapa desenha os erros, leva o foco ao primeiro campo (ou pergunta) com problema.
+        window.requestAnimationFrame(() => {
+          const card = actionsRef.current?.closest(".ep-flow-card");
+          card?.querySelector<HTMLElement>('[aria-invalid="true"], [data-error-anchor]')?.focus();
+        });
+        return;
+      }
       setShowValidation(true);
+      pointToFirstGap();
       return;
     }
     setShowValidation(false);
+    // Seguir com o aviso de cookies na tela, sem ter recusado, é o aceite.
+    if (cookieNote && readConsent() === null) saveConsent(ACCEPT_ALL);
     next();
   };
   return (
     <div
+      ref={actionsRef}
       className={`ep-flow-actions ${back ? "ep-flow-actions--split" : "ep-flow-actions--single"}`}
     >
       {showValidation ? (
         <small className="ep-flow-validation" role="alert">
-          Preencha as informações desta etapa para continuar.
+          {message ?? "Preencha as informações desta etapa para continuar."}
         </small>
       ) : null}
       {back ? (
@@ -1393,12 +1800,23 @@ function FlowActions({
       <button
         className="ep-button ep-button--primary"
         type="button"
-        aria-disabled={disabled}
+        aria-disabled={disabled || busy}
+        aria-busy={busy}
         onClick={advance}
       >
-        {nextLabel}
-        <ArrowRight size={16} />
+        {busy ? busyLabel ?? nextLabel : nextLabel}
+        {busy ? <Loader2 className="ep-flow-spinner" size={16} aria-hidden="true" /> : submit ? <Send size={16} aria-hidden="true" /> : <ArrowRight size={16} />}
       </button>
+      <span className="sr-only" role="status">{busy ? busyLabel : ""}</span>
+      {cookieNote && consentPending ? (
+        <p className="ep-flow-cookie-note">
+          {PRIVACY_POLICY_APPROVED
+            // Com a política aprovada, o aviso cobre a política inteira (pedido do Igor, 15/12/2026).
+            ? <>Ao seguir, você concorda com a nossa <a href={path("/privacidade")} target="_blank" rel="noopener">Política de privacidade</a>, que explica como tratamos seus dados, e com os cookies que medem nossas campanhas.</>
+            : "Ao seguir, você aceita os cookies que medem nossas campanhas."}{" "}
+          <button type="button" onClick={() => { saveConsent(ONLY_NECESSARY); setConsentPending(false); }}>Prefiro só os necessários</button>
+        </p>
+      ) : null}
     </div>
   );
 }

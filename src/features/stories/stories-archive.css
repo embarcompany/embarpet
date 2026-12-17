@@ -1,0 +1,112 @@
+/* Página /historias: destaque no topo e ajustes do arquivo (pedido do Igor, 16/12/2026).
+   No lugar de busca e filtros, a história mais bonita abre a página numa pasta grande. */
+
+.ep-stories-feature { display:flex; align-items:center; min-height:88vh; padding-block:clamp(32px,4vw,56px); background:var(--ep-gradient-idv); border-bottom:1px solid var(--ep-line); overflow:hidden; }
+.ep-stories-feature__grid { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); align-items:center; gap:clamp(32px,5vw,88px); width:100%; }
+.ep-stories-feature__intro { display:flex; flex-direction:column; gap:20px; }
+.ep-stories-feature__intro .ep-title-xl { max-width:14ch; }
+.ep-stories-feature__intro .ep-copy { max-width:42ch; }
+
+/* Pasta grande */
+.ep-feature-folder { --folder:color-mix(in srgb,var(--ep-turq) 18%,#fff); --folder-line:color-mix(in srgb,var(--ep-turq-deep) 28%,#fff); position:relative; box-sizing:border-box; display:flex; flex-direction:column; width:100%; padding:clamp(16px,1.6vw,22px); border:1px solid var(--ep-line); border-radius:32px; background:var(--ep-paper); color:inherit; text-decoration:none; box-shadow:0 40px 80px -56px rgba(5,67,74,.55); transition:box-shadow .4s cubic-bezier(.16,1,.3,1), border-color .3s ease; }
+.ep-feature-folder--vindo { --folder:#f3e8cf; --folder-line:#dfcfa9; }
+.ep-feature-folder:hover,.ep-feature-folder:focus-visible { border-color:var(--folder-line); box-shadow:0 48px 90px -50px rgba(5,67,74,.6); }
+.ep-feature-folder:focus-visible { outline:2px solid var(--ep-turq); outline-offset:4px; }
+.ep-feature-folder__label { display:inline-flex; flex-wrap:wrap; align-items:center; gap:8px; margin:2px 0 0 4px; color:var(--ep-muted); font-size:14px; font-weight:700; }
+.ep-feature-folder__tag { display:inline-flex; align-items:center; min-height:26px; margin-right:4px; padding:0 12px; border-radius:999px; background:var(--ep-teal); color:#fff; font-size:12px; font-weight:700; letter-spacing:.02em; }
+
+.ep-feature-folder__prints { position:relative; display:block; height:clamp(240px,23vw,350px); margin-top:-4px; }
+.ep-feature-folder__print { position:absolute; bottom:-48px; display:block; overflow:hidden; padding:8px; border-radius:18px; background:#fff; box-shadow:0 14px 30px -14px rgba(5,67,74,.5), 0 0 0 1px rgba(5,67,74,.06); transition:transform .55s cubic-bezier(.16,1,.3,1); }
+.ep-feature-folder__print img { display:block; width:100%; height:100%; border-radius:11px; object-fit:cover; }
+.ep-feature-folder__print--front { z-index:2; right:6%; width:44%; height:92%; transform:rotate(3deg); }
+.ep-feature-folder__print--back { z-index:1; right:39%; width:34%; height:80%; transform:rotate(-4deg); }
+.ep-feature-folder__print--far { right:63%; width:30%; height:66%; transform:rotate(-9deg); }
+
+.ep-feature-folder__front { position:relative; z-index:3; display:flex; flex-direction:column; gap:16px; padding:clamp(22px,2.2vw,32px) clamp(20px,2.2vw,32px) 0; border-radius:0 22px 22px 22px; background:var(--folder); transition:transform .45s cubic-bezier(.16,1,.3,1); }
+/* Aba: sobrepõe a frente em 1px para não sobrar linha transparente. */
+.ep-feature-folder__front::before { position:absolute; bottom:calc(100% - 1px); left:0; width:40%; height:40px; border-radius:22px 0 0 0; background:var(--folder); clip-path:polygon(0 0,calc(100% - 44px) 0,100% 100%,0 100%); content:""; }
+.ep-feature-folder__title { display:block; margin:0; color:var(--ep-teal); font-size:clamp(22px,calc(1vw + 16px),30px); font-weight:700; letter-spacing:-.025em; line-height:1.15; text-wrap:balance; }
+.ep-feature-folder__route { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; padding-top:16px; border-top:1px solid var(--folder-line); color:var(--ep-turq-text); font-size:14px; font-weight:700; }
+.ep-feature-folder__route > span { display:inline-flex; align-items:center; gap:7px; }
+.ep-feature-folder__footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 16px; padding:4px 0 clamp(20px,2vw,28px); }
+.ep-feature-folder__footer .ep-story-card__pets { font-size:14px; }
+.ep-feature-folder__more { display:inline-flex; flex:0 0 auto; align-items:center; gap:6px; min-height:44px; padding:0 20px; border-radius:999px; background:var(--ep-teal); color:#fff; font-size:15px; font-weight:700; white-space:nowrap; }
+.ep-feature-folder__more svg { transition:transform .3s cubic-bezier(.16,1,.3,1); }
+
+.ep-feature-folder:hover .ep-feature-folder__front,.ep-feature-folder:focus-visible .ep-feature-folder__front { transform:translateY(6px); }
+.ep-feature-folder:hover .ep-feature-folder__print--front,.ep-feature-folder:focus-visible .ep-feature-folder__print--front { transform:translateY(-16px) rotate(1deg); }
+.ep-feature-folder:hover .ep-feature-folder__print--back,.ep-feature-folder:focus-visible .ep-feature-folder__print--back { transform:translateY(-10px) rotate(-6deg); }
+.ep-feature-folder:hover .ep-feature-folder__print--far,.ep-feature-folder:focus-visible .ep-feature-folder__print--far { transform:translateY(-6px) rotate(-11deg); }
+.ep-feature-folder:hover .ep-feature-folder__more svg { transform:translateX(2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ep-feature-folder,.ep-feature-folder__front,.ep-feature-folder__print,.ep-feature-folder__more svg { transition:none; }
+  .ep-feature-folder:hover .ep-feature-folder__front,.ep-feature-folder:focus-visible .ep-feature-folder__front,
+  .ep-feature-folder:hover .ep-feature-folder__more svg { transform:none; }
+  .ep-feature-folder:hover .ep-feature-folder__print--front,.ep-feature-folder:focus-visible .ep-feature-folder__print--front { transform:rotate(3deg); }
+  .ep-feature-folder:hover .ep-feature-folder__print--back,.ep-feature-folder:focus-visible .ep-feature-folder__print--back { transform:rotate(-4deg); }
+  .ep-feature-folder:hover .ep-feature-folder__print--far,.ep-feature-folder:focus-visible .ep-feature-folder__print--far { transform:rotate(-9deg); }
+}
+
+/* Arquivo abaixo do destaque */
+.ep-stories-archive { padding-top:clamp(48px,6vw,88px); }
+.ep-stories-archive__title { margin:0; }
+.ep-stories-archive .ep-stories-grid--folders { margin-top:clamp(24px,3vw,40px); }
+.ep-stories-grid--folders > li { min-width:0; }
+@media (max-width:600px) { .ep-stories-archive .ep-stories-grid--folders { grid-template-columns:minmax(0,1fr); } }
+
+@media (max-width:900px) {
+  .ep-stories-feature { min-height:auto; }
+  .ep-stories-feature__grid { grid-template-columns:1fr; }
+  .ep-stories-feature__intro .ep-title-xl { max-width:18ch; }
+  .ep-feature-folder { max-width:760px; }
+  .ep-feature-folder__prints { height:clamp(240px,40vw,360px); }
+}
+
+@media (max-width:600px) {
+  .ep-stories-feature { padding-block:32px 40px; }
+  .ep-feature-folder { padding:14px; border-radius:26px; }
+  .ep-feature-folder__prints { height:230px; }
+  .ep-feature-folder__print { bottom:-36px; padding:6px; border-radius:14px; }
+  .ep-feature-folder__print img { border-radius:9px; }
+  .ep-feature-folder__print--front { right:4%; width:52%; }
+  .ep-feature-folder__print--back { right:42%; width:40%; }
+  .ep-feature-folder__print--far { right:66%; width:32%; }
+  .ep-feature-folder__front { padding:22px 18px 0; border-radius:0 18px 18px 18px; }
+  .ep-feature-folder__front::before { width:46%; height:30px; border-radius:18px 0 0 0; clip-path:polygon(0 0,calc(100% - 32px) 0,100% 100%,0 100%); }
+  .ep-feature-folder__more { width:100%; justify-content:center; }
+}
+
+/* Cartões do mesmo tamanho: título sempre em 2 linhas, ocupando a largura toda da frente da pasta (pedido do Igor, 16/12). */
+.ep-stories-grid--folders { align-items:stretch; }
+.ep-case-folder__title { max-width:none; text-wrap:pretty; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; min-height:calc(2 * 1.22em); }
+/* Rota numa linha só, para nenhum cartão crescer: a cidade de origem encurta com reticências se faltar espaço. */
+.ep-case-folder__route { flex-wrap:nowrap; min-width:0; white-space:nowrap; }
+.ep-case-folder__route > span { min-width:0; }
+.ep-case-folder__route > span:first-child { overflow:hidden; display:inline-flex; }
+.ep-case-folder__route > svg, .ep-case-folder__route > span:last-child { flex:0 0 auto; }
+
+/* ---------- Topo do /historias (pedido do Igor, 16/12): igual ao topo da história, foto de fundo + pasta menor por cima ---------- */
+.ep-stories-page { background:var(--ep-page); }
+.ep-stories-page .ep-stories-archive { background:none; border:0; }
+.ep-arch-hero { position:relative; width:var(--ep-column); margin:clamp(12px,2vw,24px) auto 0; }
+.ep-arch-hero__frame { position:relative; isolation:isolate; display:flex; align-items:center; min-height:clamp(520px,74vh,760px); overflow:hidden; border-radius:28px; background:#0b2f33; color:#fff; }
+.ep-arch-hero__intro { display:grid; gap:18px; max-width:min(560px,48%); padding:clamp(28px,5vw,72px); }
+.ep-arch-hero__intro h1 { margin:0; color:#fff !important; }
+.ep-arch-hero__intro h1 em { color:var(--ep-turq) !important; }
+.ep-arch-hero__intro p { margin:0; max-width:44ch; color:rgba(255,255,255,.88) !important; }
+.ep-arch-hero__folder { position:absolute; z-index:2; top:50%; right:clamp(24px,4vw,64px); width:min(380px,34%); transform:translateY(-50%); }
+.ep-arch-hero__folder .ep-feature-folder { animation:ep-folder-in .7s cubic-bezier(.16,1,.3,1) both; box-shadow:0 40px 80px -40px rgba(0,0,0,.55); }
+.ep-arch-hero__folder .ep-feature-folder__prints { height:clamp(150px,14vw,200px); }
+.ep-arch-hero__folder .ep-feature-folder__print { bottom:-34px; padding:6px; border-radius:14px; }
+.ep-arch-hero__folder .ep-feature-folder__front::before { height:30px; }
+.ep-arch-hero__folder .ep-feature-folder__title { font-size:clamp(18px,calc(.6vw + 12px),22px); }
+.ep-arch-hero__folder .ep-feature-folder__front { gap:12px; }
+.ep-arch-hero__folder .ep-feature-folder__more { min-height:38px; padding:0 16px; font-size:14px; }
+@keyframes ep-folder-in { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+@media (prefers-reduced-motion:reduce) { .ep-arch-hero__folder .ep-feature-folder { animation:none; } }
+@media (max-width:900px) {
+  .ep-arch-hero__frame { align-items:flex-end; min-height:min(70vh,560px); }
+  .ep-arch-hero__intro { max-width:none; padding:28px 22px 96px; }
+  .ep-arch-hero__folder { position:relative; top:auto; right:auto; width:auto; margin:-72px 14px 0; transform:none; }
+}

@@ -1,0 +1,333 @@
+/*
+ * Dois headers (decisão do Igor, 11/12/2026).
+ * Topo: transparente, apoiado no degradê do topo da página, texto petróleo e logo escuro.
+ * Depois de rolar (classe .is-scrolled): cápsula flutuante branca, menor, com sombra leve.
+ * A cápsula só aparece rolando para cima depois da primeira dobra (classe .is-hidden esconde).
+ * A caixa do header mantém sempre a mesma altura, então nada da página pula na troca.
+ * PetLuxo: o topo já é escuro, então fica com texto claro e a cápsula em preto e dourado.
+ */
+
+:root { --ep-header-h:73px; }
+@media (max-width:620px) { :root { --ep-header-h:65px; } }
+
+/* A caixa do header nunca pinta fundo: quem pinta é a cápsula. */
+.ep-site-header,
+.ep-site-header--overlay {
+  box-sizing:border-box;
+  height:var(--ep-header-h);
+  border-bottom:0 !important;
+  background:transparent !important;
+}
+
+/* O topo da página sobe para baixo do header e ganha uma borda transparente da mesma altura:
+   o degradê aparece atrás do header e o conteúdo fica exatamente onde estava. */
+.ep-site-header + main { margin-top:calc(-1 * var(--ep-header-h)); }
+.ep-site-header + main > :first-child {
+  border-top:var(--ep-header-h) solid transparent !important;
+  background-origin:border-box !important;
+}
+
+/* Logo: claro na cápsula, escuro no topo claro. */
+.ep-site-logo__dark { display:none !important; }
+
+/* ---------- Header de topo e cápsula (páginas claras) ----------
+   Desde 11/12/2026 a cápsula também é branca (pedido do Igor): mesmas cores do topo. */
+body:not(:has(.ep-petluxo-page)) .ep-site-header { color:var(--ep-teal); }
+body:not(:has(.ep-petluxo-page)) .ep-site-header .ep-site-logo__light { display:none !important; }
+body:not(:has(.ep-petluxo-page)) .ep-site-header .ep-site-logo__dark { display:block !important; }
+body:not(:has(.ep-petluxo-page)) .ep-site-header .ep-site-nav > * > .ep-nav-link,
+body:not(:has(.ep-petluxo-page)) .ep-site-header .ep-site-nav__desktop .ep-nav-link,
+body:not(:has(.ep-petluxo-page)) .ep-site-header .ep-language-selector > button,
+body:not(:has(.ep-petluxo-page)) .ep-site-header button[aria-haspopup],
+body:not(:has(.ep-petluxo-page)) .ep-site-header .ep-nav-menu-toggle,
+body:not(:has(.ep-petluxo-page)) .ep-site-header .ep-site-nav button[aria-label] { color:var(--ep-teal); }
+/* Botão da análise no topo (computador e celular) e no menu: papel 1 compacto do sistema de botões
+   (Igor, 16/12/2026). 44 px, petróleo, ciano só no mouse e no foco, sem seta e sem brilho. */
+.ep-site-header .ep-site-nav .ep-nav-cta,
+.ep-site-header .ep-site-nav .ep-nav-mobile-cta {
+  min-height:var(--ep-button-height-compact);
+  padding:0 var(--ep-button-pad-compact);
+  border:1px solid var(--ep-teal);
+  background:var(--ep-teal);
+  color:var(--ep-paper);
+  font-size:var(--ep-button-font-compact);
+  box-shadow:none;
+}
+.ep-site-header .ep-site-nav .ep-nav-cta:hover,
+.ep-site-header .ep-site-nav .ep-nav-cta:focus-visible,
+.ep-site-header .ep-site-nav .ep-nav-mobile-cta:hover,
+.ep-site-header .ep-site-nav .ep-nav-mobile-cta:focus-visible { border-color:var(--ep-turq); background:var(--ep-turq); color:var(--ep-teal); }
+.ep-site-header .ep-site-nav .ep-nav-mobile-cta:active { transform:none; }
+/* Abrir e fechar o menu: botão de ícone de 44 px. */
+.ep-site-header .ep-site-nav .ep-nav-mobile-toggle { width:44px; height:44px; border:1px solid rgba(5,67,74,.25); background:var(--ep-paper); color:var(--ep-teal); }
+.ep-site-header .ep-site-nav .ep-nav-mobile-toggle:hover { border-color:var(--ep-teal); background:var(--ep-soft); }
+.ep-site-header .ep-site-nav .ep-nav-mobile-toggle svg { width:18px; height:18px; }
+/* Topo do celular, opção B (Igor, 16/12/2026): margem de 16 px, logo completo que não encolhe,
+   8 px entre idioma, botão e menu, toque de 44 px em tudo. Abaixo de 480 px o botão diz
+   "Análise grátis" (o texto curto vem do componente); acima, o texto completo. */
+.ep-nav-mobile-cta__short { display:none; }
+@media (max-width:620px) {
+  .ep-site-header .ep-site-nav.ep-container { gap:8px; padding-inline:16px; }
+  .ep-site-header .ep-site-logo { flex-shrink:0; }
+  .ep-site-header:not(.is-scrolled) .ep-site-logo img { width:96px; }
+  .ep-site-header .ep-site-nav__mobile-controls { gap:8px; min-width:0; }
+  .ep-site-header .ep-site-nav .ep-nav-mobile-cta { flex-shrink:0; min-height:44px; padding:0 16px; font-size:13px; }
+  .ep-site-header .ep-site-nav__mobile-controls .ep-language-selector--compact > button { min-width:44px; min-height:44px!important; padding:0 4px; }
+}
+@media (max-width:480px) {
+  .ep-site-header:not(.is-scrolled) .ep-site-logo img { width:88px; }
+  .ep-nav-mobile-cta__full { display:none; }
+  .ep-nav-mobile-cta__short { display:inline; }
+}
+
+/* ---------- Cápsula flutuante ---------- */
+.ep-site-header .ep-site-nav {
+  transition:background-color .2s ease, box-shadow .2s ease, margin .2s ease, min-height .2s ease, border-radius .2s ease;
+}
+.ep-site-header.is-scrolled { pointer-events:none; padding-top:16px; }
+.ep-site-header.is-scrolled .ep-site-nav {
+  pointer-events:auto;
+  box-sizing:border-box;
+  width:min(880px,calc(100% - 32px));
+  height:52px;
+  min-height:52px;
+  margin:0 auto;
+  padding-inline:20px 7px;
+  border-radius:999px;
+  background:var(--ep-nav-background);
+  color:var(--ep-paper);
+  box-shadow:0 10px 30px rgba(5,67,74,.18);
+}
+.ep-site-header.is-scrolled .ep-site-logo img { width:96px; }
+.ep-site-header.is-scrolled .ep-mobile-menu,
+.ep-site-header.is-scrolled .ep-mega-menu { pointer-events:auto; }
+/* A cápsula fica 16px abaixo do topo: o menu aberto começa logo abaixo dela. */
+.ep-site-header.is-scrolled .ep-mobile-menu { top:76px; }
+
+@media (max-width:620px) {
+  .ep-site-header.is-scrolled .ep-site-nav.ep-container {
+    width:calc(100% - 24px);
+    height:52px;
+    min-height:52px;
+    margin:0 auto;
+    padding-inline:14px 4px;
+  }
+  .ep-site-header.is-scrolled { padding-top:10px; }
+  .ep-site-header.is-scrolled .ep-site-logo img { width:74px; }
+  .ep-site-header.is-scrolled .ep-mobile-menu { top:70px; }
+}
+
+/* PetLuxo: cápsula preta com filete dourado. */
+body:has(.ep-petluxo-page) .ep-site-header.is-scrolled .ep-site-nav {
+  border:1px solid rgba(218,177,91,.4);
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .ep-site-header .ep-site-nav { transition:none; }
+}
+
+/* Topos com altura de uma tela: o espaço do menu conta dentro da altura, então a hero ocupa
+   exatamente uma tela e o conteúdo fica centralizado no espaço abaixo do menu. */
+.ep-site-header + main > .ep-conversion-hero,
+.ep-site-header + main > .ep-modality-hero { box-sizing:border-box; }
+/* Destinos: o topo ocupa a tela inteira; a altura dele ganha a do header. */
+@media (min-width:901px) and (min-height:680px) {
+  .ep-site-header + main > .ep-us-hero { height:calc(100svh - 72px + var(--ep-header-h)); }
+}
+
+/* "hidden" no invólucro da página prendia o header (deixa de acompanhar a rolagem).
+   "clip" corta o que vaza para os lados do mesmo jeito, sem prender o header. */
+.ep-about-page-v2 { overflow-x:clip !important; overflow-y:visible !important; }
+
+/* Home em telas baixas (notebook 1366x768, 1280x720): título e espaços um pouco menores,
+   para o botão da análise caber com folga na primeira tela. */
+@media (min-width:901px) and (max-height:880px) {
+  .ep-conversion-hero .ep-title-xl { font-size:min(57px,6.3vh); }
+  .ep-conversion-hero .ep-hero-route-intro { margin-top:12px; }
+  .ep-conversion-hero .ep-conversion-hero__form { margin-top:18px; }
+  .ep-conversion-hero .ep-hero-route-starter { gap:8px; }
+}
+
+/* Botão da hero da home: cantos de 12px, iguais aos campos de origem e destino (pedido do Igor). */
+.ep-conversion-hero .ep-hero-route-starter__submit { border-radius:12px; }
+
+/* Título da home: a segunda frase ("Nós organizamos tudo") começa numa linha própria, no mesmo tamanho do título. */
+.ep-conversion-hero .ep-hero-title-after { display:block; }
+
+/* Cápsula branca (pedido do Igor, 11/12/2026): borda na cor Linha e sombra suave. */
+body:not(:has(.ep-petluxo-page)) .ep-site-header.is-scrolled .ep-site-nav {
+  border:1px solid var(--ep-line);
+  background:var(--ep-paper);
+  color:var(--ep-teal);
+  box-shadow:0 10px 30px rgba(5,67,74,.12);
+}
+
+/* Some rolando para baixo e na primeira tela; volta rolando para cima ou com foco do teclado. */
+.ep-site-header .ep-site-nav { transition:background-color .2s ease, box-shadow .2s ease, margin .2s ease, min-height .2s ease, border-radius .2s ease, transform .32s cubic-bezier(.2,.8,.2,1), opacity .2s ease; }
+.ep-site-header.is-hidden .ep-site-nav { transform:translateY(calc(-100% - 28px)); opacity:0; pointer-events:none; }
+.ep-site-header.is-hidden:focus-within .ep-site-nav { transform:none; opacity:1; pointer-events:auto; }
+@media (prefers-reduced-motion:reduce) { .ep-site-header .ep-site-nav { transition:opacity .2s ease; } .ep-site-header.is-hidden .ep-site-nav { transform:none; } }
+
+/* Menu flutuante só com o símbolo (pedido do Igor, 14/12/2026). No topo, o logo completo continua. */
+.ep-site-header .ep-site-logo .ep-site-logo__symbol { display:none !important; }
+.ep-site-header.is-scrolled .ep-site-logo :is(.ep-site-logo__light, .ep-site-logo__dark) { display:none !important; }
+.ep-site-header.is-scrolled .ep-site-logo .ep-site-logo__symbol { display:block !important; width:auto; height:34px; }
+@media (max-width:620px) { .ep-site-header.is-scrolled .ep-site-logo .ep-site-logo__symbol { height:30px; } }
+
+/* Megamenu no menu flutuante (pedido do Igor, 14/12/2026): mesma largura da cápsula (880px),
+   alinhado embaixo dela, com cartões mais compactos. */
+@media (min-width:901px) {
+  .ep-site-header.is-scrolled .ep-site-nav { position:relative; }
+  .ep-site-header.is-scrolled .ep-mega-menu { top:calc(100% + 10px); width:100%; max-width:none; border-radius:22px; }
+  .ep-site-header.is-scrolled .ep-mega-menu__container { padding:18px 20px; }
+  .ep-site-header.is-scrolled .ep-mega-menu__columns { grid-template-columns:minmax(0,1fr) 220px; gap:18px; }
+  .ep-site-header.is-scrolled .ep-mega-menu__promo-col { padding-left:18px; }
+  .ep-site-header.is-scrolled .ep-mega-menu__grid { gap:8px; }
+  .ep-site-header.is-scrolled .ep-mega-menu__item { gap:10px; padding:10px 12px; border-radius:12px; }
+  .ep-site-header.is-scrolled .ep-mega-menu__item-head b { font-size:13px; }
+  .ep-site-header.is-scrolled .ep-mega-menu__promo-card { gap:10px; padding:12px 12px 14px; }
+  .ep-site-header.is-scrolled .ep-mega-menu__promo-media { height:76px; }
+}
+
+/* Megamenu no topo da página (pedido do Igor, 14/12/2026): segue o fundo da hero em vez de
+   branco puro. Fosco e translúcido, então pega o tom de qualquer topo (degradê da home,
+   destinos, modalidades); os cartões ficam em branco translúcido. PetLuxo mantém o próprio. */
+body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-mega-menu {
+  border-color:rgba(255,255,255,.7);
+  background:linear-gradient(135deg, rgba(228,250,247,.72) 0%, rgba(239,246,215,.72) 100%);
+  -webkit-backdrop-filter:blur(22px) saturate(1.15);
+  backdrop-filter:blur(22px) saturate(1.15);
+  box-shadow:0 24px 60px -18px rgba(2,35,39,.18);
+}
+body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-mega-menu__item:not(.ep-mega-menu__item--luxury) {
+  border-color:rgba(0,73,77,.1);
+  background:rgba(255,255,255,.55);
+}
+body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-mega-menu__item:not(.ep-mega-menu__item--luxury):hover { background:rgba(255,255,255,.9); }
+body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-mega-menu__promo-col { border-left-color:rgba(0,73,77,.1); }
+
+/* Margens do menu flutuante (pedido do Igor, 14/12/2026): símbolo e botão com a mesma folga das
+   bordas da cápsula, e a lista de idiomas solta da cápsula, alinhada à direita do seletor. */
+@media (min-width:901px) {
+  .ep-site-header.is-scrolled .ep-site-nav { padding-inline:10px 7px; }
+  .ep-site-header.is-scrolled .ep-language-selector__menu { top:calc(100% + 16px); right:0; left:auto; transform:none; }
+}
+
+/* Item da página atual em cápsula, como na referência (pedido do Igor, 14/12/2026). */
+
+/* Menu nunca marca a página ativa com pílula (regra do Igor, 14/12/2026). */
+.ep-site-header .ep-site-nav__desktop .ep-nav-link.is-active { box-shadow:none!important; background:transparent!important; }
+
+/* Menu de idiomas segue a mesma lógica de fundo do megamenu (pedido do Igor, 14/12/2026):
+   no topo, fosco translúcido no tom da hero; rolado, igual ao megamenu da cápsula. */
+body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-language-selector__menu {
+  border-color:rgba(255,255,255,.7);
+  background:linear-gradient(135deg, rgba(228,250,247,.72) 0%, rgba(239,246,215,.72) 100%);
+  -webkit-backdrop-filter:blur(22px) saturate(1.15);
+  backdrop-filter:blur(22px) saturate(1.15);
+  box-shadow:0 24px 60px -18px rgba(2,35,39,.18);
+}
+
+/* ---------- Menu do celular aberto (Igor, 16/12/2026) ----------
+   Topo reto (não vira cápsula), sem sombra. O menu rola sozinho, a página de trás fica travada
+   (componente) e o botão de análise fica preso no pé, respeitando a barra do iPhone. */
+.ep-site-header.is-menu-open { background:var(--ep-paper)!important; }
+.ep-site-header.is-menu-open .ep-site-nav {
+  transform:none;
+  opacity:1;
+  border-radius:0;
+  background:var(--ep-paper);
+  box-shadow:none;
+}
+.ep-site-header.is-menu-open .ep-site-nav__mobile-controls .ep-language-selector,
+.ep-site-header.is-menu-open .ep-site-nav .ep-nav-mobile-cta { display:none!important; }
+.ep-site-header .ep-mobile-menu {
+  top:calc(var(--ep-header-h) - 1px);
+  bottom:0;
+  max-height:calc(100vh - var(--ep-header-h) + 1px);
+  max-height:calc(100dvh - var(--ep-header-h) + 1px);
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  box-shadow:none;
+}
+.ep-site-header .ep-mobile-menu__inner {
+  height:auto;
+  min-height:100%;
+  gap:0;
+  padding:4px 16px 0;
+  overflow:visible;
+}
+.ep-site-header .ep-mobile-menu__links { flex:0 0 auto; }
+.ep-site-header .ep-mobile-menu__direct-link,
+.ep-site-header .ep-mobile-menu__accordion-trigger {
+  min-height:56px;
+  padding:0 4px;
+  font-size:16px;
+  line-height:1.25;
+}
+.ep-site-header .ep-mobile-menu__accordion-content { gap:8px; padding:0 0 16px; }
+.ep-site-header .ep-mobile-menu__child-link {
+  min-height:60px;
+  align-items:center;
+  gap:12px;
+  padding:12px;
+  border-radius:12px;
+}
+.ep-site-header .ep-mobile-menu__child-icon { width:28px; height:28px; flex:0 0 28px; margin-top:0; }
+.ep-site-header .ep-mobile-menu__child-icon img { width:28px; height:28px; border-radius:50%; }
+.ep-site-header .ep-mobile-menu__child-title { gap:4px 8px; }
+.ep-site-header .ep-mobile-menu__child-title b { font-size:14px; line-height:1.3; }
+.ep-site-header .ep-mobile-menu__child-link small { margin-top:2px; font-size:13px; line-height:1.35; }
+.ep-site-header .ep-mobile-menu__child-title .ep-mobile-menu__badge { margin:0; }
+
+/* Idioma dentro do menu: os 4 idiomas publicados, botões de 44 px. */
+.ep-mobile-menu__language {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-height:68px;
+  padding:12px 4px;
+}
+.ep-mobile-menu__language-label { color:var(--ep-teal); font-size:16px; font-weight:700; }
+.ep-mobile-menu__language-options { display:flex; gap:8px; }
+.ep-mobile-menu__language-option {
+  display:inline-grid;
+  width:44px;
+  height:44px;
+  place-items:center;
+  border:1px solid var(--ep-line);
+  border-radius:999px;
+  background:var(--ep-paper);
+  color:var(--ep-teal);
+  font-size:13px;
+  font-weight:700;
+  text-decoration:none;
+  transition:border-color .2s ease, background-color .2s ease;
+}
+.ep-mobile-menu__language-option:hover { border-color:var(--ep-teal); }
+.ep-mobile-menu__language-option.is-active { border-color:var(--ep-teal); background:var(--ep-teal); color:var(--ep-paper); }
+.ep-mobile-menu__language-option:focus-visible { outline:2px solid var(--ep-turq); outline-offset:2px; }
+
+/* Botão de análise no pé do menu: 48 px e letra de 15 px (tamanho padrão do celular). */
+.ep-site-header .ep-mobile-menu__bottom {
+  position:sticky;
+  bottom:0;
+  z-index:1;
+  margin:auto 0 0;
+  padding:12px 0 calc(12px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--ep-line);
+  background:var(--ep-paper);
+}
+/* O fundo do pé vai de ponta a ponta (o que rola por baixo não aparece nas laterais);
+   a linha fica na largura do conteúdo, igual às linhas do menu. */
+.ep-site-header .ep-mobile-menu__bottom::before {
+  position:absolute;
+  z-index:-1;
+  inset:0 -100vw 0;
+  background:inherit;
+  content:"";
+}

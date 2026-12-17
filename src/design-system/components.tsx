@@ -3,6 +3,14 @@ import { Icon, type IconName } from "./icons";
 import { Button, Notice, SelectField, TextField } from "./primitives";
 import { trackConversionEvent } from "../lib/analytics";
 import { InternalLink } from "../components/ui/buttons";
+import { contentLocale, useLocale, type ContentLocale } from "../i18n/locale";
+
+const modalityRailGoTo: Record<ContentLocale, (title: string) => string> = {
+  "pt-BR": (title) => `Ir para ${title}`,
+  en: (title) => `Go to ${title}`,
+  es: (title) => `Ir a ${title}`,
+  ja: (title) => `${title}へ移動`,
+};
 
 export type RouteData = { origin: string; destination: string; period: string };
 
@@ -22,6 +30,7 @@ export function TrustStrip({ items }: { items: Array<{ icon: IconName; children:
 
 export function ModalityRail({ items, onItemAction }: { items: Array<{ icon: IconName; title: string; copy: string; detailHref: string; imageSrc: string; imageAlt: string; ctaLabel: string; featured?: boolean; videoSrc?: string }>; onItemAction?: (title: string) => void }) {
   const railRef = useRef<HTMLDivElement>(null);
+  const goTo = modalityRailGoTo[contentLocale(useLocale().locale)];
   const [activeIndex, setActiveIndex] = useState(0);
   const isDraggingRef = useRef(false);
   const startXRef = useRef(0);
@@ -65,7 +74,7 @@ export function ModalityRail({ items, onItemAction }: { items: Array<{ icon: Ico
     isDraggingRef.current = true;
     startXRef.current = event.clientX;
     startScrollLeftRef.current = event.currentTarget.scrollLeft;
-    event.currentTarget.setPointerCapture(event.pointerId);
+    // Sem capturar o ponteiro aqui: a captura desviava o clique para o carrossel e o botão "Avaliar modalidade" não abria a página.
   };
 
   const moveDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -73,6 +82,8 @@ export function ModalityRail({ items, onItemAction }: { items: Array<{ icon: Ico
     const distance = event.clientX - startXRef.current;
     if (Math.abs(distance) > 5) {
       suppressClickRef.current = true;
+      // Só captura o ponteiro quando vira arraste de verdade.
+      if (!event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.setPointerCapture(event.pointerId);
     }
     event.currentTarget.scrollLeft = startScrollLeftRef.current - distance;
   };
@@ -93,9 +104,6 @@ export function ModalityRail({ items, onItemAction }: { items: Array<{ icon: Ico
       <div
         ref={railRef}
         className="ep-modality-rail"
-        data-lenis-prevent
-        data-lenis-prevent-wheel
-        data-lenis-prevent-touch
         onPointerDown={startDrag}
         onPointerMove={moveDrag}
         onPointerUp={endDrag}
@@ -131,6 +139,7 @@ export function ModalityRail({ items, onItemAction }: { items: Array<{ icon: Ico
               <p>{item.copy}</p>
               <div className="ep-modality-actions">
                 <InternalLink
+                  fullWidth
                   href={onItemAction ? "#planejar" : item.detailHref}
                   onClick={(event) => {
                     if (onItemAction) {
@@ -157,7 +166,8 @@ export function ModalityRail({ items, onItemAction }: { items: Array<{ icon: Ico
             type="button"
             className={`ep-modality-rail__dot ${activeIndex === idx ? "is-active" : ""}`}
             onClick={() => scrollToCard(idx)}
-            aria-label={`Ir para ${item.title}`}
+            aria-label={goTo(item.title)}
+            tabIndex={-1}
           />
         ))}
       </div>

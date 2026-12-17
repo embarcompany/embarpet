@@ -1,7 +1,12 @@
+/* Montserrat servida pelo próprio site (fonte variável: um arquivo por alfabeto cobre 400 a 800). */
+@font-face { font-family:"Montserrat"; font-style:normal; font-weight:400 800; font-display:swap; src:url("/fonts/montserrat-latin.woff2") format("woff2"); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family:"Montserrat"; font-style:normal; font-weight:400 800; font-display:swap; src:url("/fonts/montserrat-latin-ext.woff2") format("woff2"); unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 :root {
   --ep-turq:#00d1e2;
   --ep-turq-deep:#009dac;
-  --ep-nav-background:#009dac;
+  /* Turquesa para texto pequeno sobre fundo claro: #009dac fica em 3,3:1; este passa 4,5:1 até sobre o gradiente do topo. */
+  --ep-turq-text:#007a86;
+  --ep-nav-background:var(--ep-turq-text); /* branco passa 5,1:1; o turquesa profundo dava 3,3:1 */
   --ep-nav-action:#fff;
   --ep-teal:#05434a;
   --ep-teal-soft:#0b5b62;
@@ -9,7 +14,7 @@
   /* Gradiente institucional extraído da IDV: apoio turquesa claro → lima suave. */
   --ep-gradient-idv:linear-gradient(135deg,#e4faf7 0%,#eff6d7 100%);
   --ep-ink:#193f43;
-  --ep-muted:#5e7f82;
+  --ep-muted:#4f7073;
   --ep-line:#d8e8e5;
   --ep-page:#f7fbfb;
   --ep-soft:#f4faf8;
@@ -65,20 +70,18 @@ button,input,select,textarea { font:inherit; }
 
 .ep-container { width:min(var(--ep-content),calc(100% - 64px)); margin-inline:auto; }
 .ep-section { padding-block:var(--ep-section-space); }
-.ep-eyebrow { margin:0; color:var(--ep-turq-deep); font-size:var(--ep-font-size-xs); font-weight:var(--ep-weight-semibold); letter-spacing:.06em; line-height:1; text-transform:uppercase; }
-.ep-title-xl,.ep-title-lg,.ep-title-md,.ep-title-sm { margin:var(--ep-space-2) 0 0; letter-spacing:var(--ep-tracking-title); line-height:var(--ep-leading-title); }
+.ep-eyebrow { margin:0; color:var(--ep-turq-deep); font-size:var(--ep-font-size-xs); font-weight:var(--ep-weight-semibold); letter-spacing:0; line-height:1; text-transform:none; }
+.ep-title-xl,.ep-title-lg { margin:var(--ep-space-2) 0 0; letter-spacing:var(--ep-tracking-title); line-height:var(--ep-leading-title); }
 .ep-title-xl { font-size:var(--ep-font-size-h1); font-weight:var(--ep-weight-semibold); line-height:var(--ep-leading-tight); text-wrap:balance; }
 .ep-title-lg { font-size:var(--ep-font-size-h2); font-weight:var(--ep-weight-semibold); text-wrap:balance; }
-.ep-title-md { font-size:var(--ep-font-size-h3); font-weight:var(--ep-weight-semibold); text-wrap:balance; }
-.ep-title-sm { font-size:var(--ep-font-size-h4); font-weight:var(--ep-weight-semibold); }
 .ep-copy { max-width:62ch; color:var(--ep-muted); font-size:var(--ep-font-size-body); font-weight:var(--ep-weight-regular); line-height:var(--ep-leading-body); }
 
 /* Peso tipográfico único para toda a hierarquia de títulos. */
 h1,h2,h3,h4,h5,h6,
-.ep-title-xl,.ep-title-lg,.ep-title-md,.ep-title-sm,
+.ep-title-xl,.ep-title-lg,
 .ep-flow-title { font-weight:var(--ep-weight-bold)!important; }
 h1 strong,h2 strong,h3 strong,h4 strong,h5 strong,h6 strong,
-.ep-title-xl strong,.ep-title-lg strong,.ep-title-md strong,.ep-title-sm strong,
+.ep-title-xl strong,.ep-title-lg strong,
 .ep-flow-title strong { font-weight:inherit; }
 
 @media (max-width:700px) {

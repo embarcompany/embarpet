@@ -13,9 +13,7 @@ import {
   Globe2,
   HeartHandshake,
   HelpCircle,
-  MapPin,
   Menu,
-  MessageCircle,
   Package,
   Plane,
   Route,
@@ -25,23 +23,32 @@ import {
   Stethoscope,
   Users,
   X,
-  type LucideIcon,
-} from "lucide-react";
+  type EpIcon,
+} from "../../design-system/embarpet-icons";
 import { cn } from "../../lib/utils";
-import { DEFAULT_EMBARPET_WHATSAPP, getSmartWhatsAppUrl, openWhatsApp } from "../../lib/whatsapp";
-import { languageOptions, localizePath, useLocale } from "../../i18n/locale";
+import { AnalysisButton } from "./buttons";
+import { contentLocale, languageOptions, localizePath, publishedLocales, useLocale, type ContentLocale } from "../../i18n/locale";
+
+const navCopy: Record<ContentLocale, { searchLanguage: string; noLanguage: string; openMenu: string; mainNav: string; breadcrumb: string; logoTitle: string }> = {
+  "pt-BR": { searchLanguage: "Buscar idioma", noLanguage: "Nenhum idioma encontrado.", openMenu: "Abrir menu", mainNav: "Navegação principal", breadcrumb: "Você está em", logoTitle: "Embarpet — Transporte Aéreo Internacional de Pets" },
+  en: { searchLanguage: "Search language", noLanguage: "No language found.", openMenu: "Open menu", mainNav: "Main navigation", breadcrumb: "Breadcrumb", logoTitle: "Embarpet — International Pet Air Transport" },
+  es: { searchLanguage: "Buscar idioma", noLanguage: "No se encontró ningún idioma.", openMenu: "Abrir menú", mainNav: "Navegación principal", breadcrumb: "Estás en", logoTitle: "Embarpet — Transporte aéreo internacional de mascotas" },
+  ja: { searchLanguage: "言語を検索", noLanguage: "該当する言語がありません。", openMenu: "メニューを開く", mainNav: "メインナビゲーション", breadcrumb: "現在の位置", logoTitle: "Embarpet — ペットの国際航空輸送" },
+};
 import { countryFlagSvg } from "../../lib/country-flag";
 
 export type NavigationLink = {
   label: string;
   href: string;
   description?: string;
-  icon?: LucideIcon;
+  icon?: EpIcon;
   flagSrc?: string;
   badge?: string;
   badges?: string[];
   highlight?: boolean;
   colSpan?: number;
+  /** "analysis": em vez de navegar, abre a análise (ex.: "Outros destinos", rota fora da lista). */
+  action?: "analysis";
 };
 
 export type NavigationItem = NavigationLink & {
@@ -50,7 +57,7 @@ export type NavigationItem = NavigationLink & {
   promoAction?: {
     badge?: string;
     badges?: string[];
-    icon?: LucideIcon;
+    icon?: EpIcon;
     title: string;
     description: string;
     buttonLabel: string;
@@ -71,37 +78,35 @@ export function extractBadges(item?: { badge?: string; badges?: string[] } | nul
 
 export function LanguageSelector({ compact = false }: { compact?: boolean }) {
   const { locale, text } = useLocale();
+  const nav = navCopy[contentLocale(locale)];
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const current = languageOptions.find((option) => option.code === locale) ?? languageOptions[0];
   const normalize = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase();
-  const filteredOptions = languageOptions.filter((option) =>
+  const filteredOptions = languageOptions.filter((option) => publishedLocales.includes(option.code)).filter((option) =>
     normalize(`${option.label} ${option.shortLabel} ${option.code}`).includes(normalize(query.trim()))
   );
   const cancelScheduledClose = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
     closeTimer.current = null;
   };
-  const openMenu = () => {
-    cancelScheduledClose();
-    setOpen(true);
-  };
   const close = () => {
     cancelScheduledClose();
     setOpen(false);
     setQuery("");
   };
-  const scheduleClose = () => {
-    cancelScheduledClose();
-    closeTimer.current = setTimeout(close, 180);
-  };
   useEffect(() => () => cancelScheduledClose(), []);
   return (
     <div
       className={cn("ep-language-selector", compact && "ep-language-selector--compact")}
-      onMouseEnter={openMenu}
-      onMouseLeave={scheduleClose}
+      // Abre só com clique (pedido do Igor, 14/12/2026): passar o mouse não abre mais.
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          event.stopPropagation();
+          close();
+        }
+      }}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) close();
       }}
@@ -125,8 +130,8 @@ export function LanguageSelector({ compact = false }: { compact?: boolean }) {
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Buscar idioma"
-              aria-label="Buscar idioma"
+              placeholder={nav.searchLanguage}
+              aria-label={nav.searchLanguage}
             />
           </label>
           <div className="ep-language-selector__list" role="listbox" aria-label={text.language}>
@@ -139,13 +144,13 @@ export function LanguageSelector({ compact = false }: { compact?: boolean }) {
                 onClick={close}
               >
                 <span>
-                  <img src={option.flagSrc} alt="" aria-hidden="true" />
+                  <img loading="lazy" decoding="async" src={option.flagSrc} alt="" aria-hidden="true" />
                 </span>
                 <b>{option.label}</b>
                 {locale === option.code ? <Check size={14} aria-hidden="true" /> : null}
               </a>
             ))}
-            {filteredOptions.length === 0 ? <p>Nenhum idioma encontrado.</p> : null}
+            {filteredOptions.length === 0 ? <p>{nav.noLanguage}</p> : null}
           </div>
         </div>
       ) : null}
@@ -176,11 +181,63 @@ export function SiteHeader({
   mobileCtaLabel?: string;
   onCtaClick?: () => void;
 }) {
-  const { text, path } = useLocale();
+  const { locale, text, path } = useLocale();
+  const nav = navCopy[contentLocale(locale)];
   const [open, setOpen] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileAccordion, setMobileAccordion] = useState<string | null>(null);
+  // Dois headers: no topo, transparente sobre o degradê; depois de rolar, cápsula flutuante.
+  // Liga em 120px e só desliga abaixo de 40px, para não piscar perto do limite.
+  const [scrolled, setScrolled] = useState(false);
+  // A cápsula só aparece quando a pessoa rola para cima e já passou da primeira dobra
+  // (pedido do Igor, 11/12/2026). Rolando para baixo, ou ainda na primeira tela, ela some.
+  const [revealed, setRevealed] = useState(false);
+  const [atTop, setAtTop] = useState(true);
+  useEffect(() => {
+    let lastY = window.scrollY;
+    const update = () => {
+      const y = window.scrollY;
+      setScrolled((was) => (was ? y > 40 : y > 120));
+      setAtTop(y <= 40);
+      const delta = y - lastY;
+      if (y <= window.innerHeight) setRevealed(false);
+      else if (delta < -4) setRevealed(true);
+      else if (delta > 4) setRevealed(false);
+      if (Math.abs(delta) > 4) lastY = y;
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const touchFocusRef = useRef(false);
+
+  // Menu do celular aberto: a página de trás não rola. Fecha sozinho ao voltar no navegador,
+  // ao trocar de âncora ou se a tela crescer até o menu do computador.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const html = document.documentElement;
+    const body = document.body;
+    const previous = { html: html.style.overflow, body: body.style.overflow };
+    html.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+    const close = () => setMobileOpen(false);
+    const desktop = window.matchMedia("(min-width:1181px)");
+    const onDesktop = (event: MediaQueryListEvent) => { if (event.matches) close(); };
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") close(); };
+    window.addEventListener("popstate", close);
+    window.addEventListener("hashchange", close);
+    window.addEventListener("keydown", onKey);
+    desktop.addEventListener("change", onDesktop);
+    return () => {
+      html.style.overflow = previous.html;
+      body.style.overflow = previous.body;
+      window.removeEventListener("popstate", close);
+      window.removeEventListener("hashchange", close);
+      window.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", onDesktop);
+    };
+  }, [mobileOpen]);
 
   const handleMenuEnter = (label: string) => {
     if (closeTimeoutRef.current) {
@@ -219,31 +276,32 @@ export function SiteHeader({
     () => [
       {
         label: text.navDestinations,
-        href: path("/#destinos"),
+        href: path("/destinos/estados-unidos"),
         children: [
-          { label: "Estados Unidos", href: path("/destinos/estados-unidos"), description: "Conformidade CDC e entrada ágil", flagSrc: countryFlagSvg("US") },
-          { label: "Portugal & Europa", href: path("/destinos/portugal"), description: "Porta de entrada na UE com microchip", flagSrc: countryFlagSvg("PT") },
-          { label: "Espanha", href: path("/destinos/espanha"), description: "Planejamento e CVI oficial", flagSrc: countryFlagSvg("ES") },
-          { label: "Itália", href: path("/destinos/italia"), description: "Rotas e trânsito comunitário", flagSrc: countryFlagSvg("IT") },
-          { label: "Argentina", href: path("/destinos/argentina"), description: "Conexões e MERCOSUL", flagSrc: countryFlagSvg("AR") },
-          { label: "Uruguai", href: path("/destinos/uruguai"), description: "Documentação fronteiriça", flagSrc: countryFlagSvg("UY") },
-          { label: "Paraguai", href: path("/destinos/paraguai"), description: "Requisitos de entrada", flagSrc: countryFlagSvg("PY") },
+          { label: text.destUsaLabel, href: path("/destinos/estados-unidos"), description: text.destUsaDesc, flagSrc: countryFlagSvg("US") },
+          { label: text.destPortugalLabel, href: path("/destinos/portugal"), description: text.destPortugalDesc, flagSrc: countryFlagSvg("PT") },
+          { label: text.destSpainLabel, href: path("/destinos/espanha"), description: text.destSpainDesc, flagSrc: countryFlagSvg("ES") },
+          { label: text.destItalyLabel, href: path("/destinos/italia"), description: text.destItalyDesc, flagSrc: countryFlagSvg("IT") },
+          { label: text.destArgentinaLabel, href: path("/destinos/argentina"), description: text.destArgentinaDesc, flagSrc: countryFlagSvg("AR") },
+          { label: text.destUruguayLabel, href: path("/destinos/uruguai"), description: text.destUruguayDesc, flagSrc: countryFlagSvg("UY") },
+          { label: text.destParaguayLabel, href: path("/destinos/paraguai"), description: text.destParaguayDesc, flagSrc: countryFlagSvg("PY") },
           {
-            label: "Outros 80+ Destinos",
-            href: path("/#destinos"),
-            description: "Consulte sua rota sob medida para mais de 80 países atendidos",
-            badge: "Rotas Globais",
+            label: text.destOtherLabel,
+            href: "#planejar",
+            action: "analysis",
+            description: text.destOtherDesc,
+            badge: text.destOtherBadge,
             icon: Globe2,
             colSpan: 2,
           },
         ],
         promoAction: {
-          badge: "Planejamento Sob Medida",
+          badge: text.destPromoBadge,
           icon: Compass,
-          title: "Vai para outro país?",
-          description: "Planejamos rotas personalizadas com sincronia de laudos, vacinas e microchip para mais de 80 destinos internacionais.",
-          buttonLabel: "Consultar Especialista",
-          imageSrc: "/embarpet-megamenu-destinos.jpg",
+          title: text.destPromoTitle,
+          description: text.destPromoDesc,
+          buttonLabel: text.destPromoButton,
+          imageSrc: "/embarpet-megamenu-destinos.webp",
         },
       },
       {
@@ -251,62 +309,80 @@ export function SiteHeader({
         href: path("/#modalidades"),
         children: [
           {
-            label: "Viagem na Cabine",
+            label: text.modCabinLabel,
             href: path("/modalidades/viagem-na-cabine"),
-            badge: "Até 8–10kg",
-            description: "Com o tutor dentro da cabine de passageiros, quando rota e porte permitem.",
+            badge: text.modCabinBadge,
+            description: text.modCabinDesc,
             icon: Plane,
           },
           {
-            label: "Bagagem Acompanhada",
+            label: text.modLuggageLabel,
             href: path("/modalidades/bagagem-acompanhada"),
-            badge: "Mesmo Voo",
-            description: "No mesmo voo do tutor, em compartimento apropriado, pressurizado e climatizado.",
+            badge: text.modLuggageBadge,
+            description: text.modLuggageDesc,
             icon: Package,
           },
           {
-            label: "Compartimento de Cargas",
+            label: text.modCargoLabel,
             href: path("/modalidades/compartimento-de-cargas"),
-            badge: "Carga Viva",
-            description: "Operação dedicada para portes médios/grandes ou quando o tutor viaja em outra data.",
+            badge: text.modCargoBadge,
+            description: text.modCargoDesc,
             icon: Route,
           },
           {
-            label: "Suporte Emocional & Cão Guia",
+            label: text.modEmotionalLabel,
             href: path("/modalidades/suporte-emocional"),
-            badge: "Casos Especiais",
-            description: "Orientação e conformidade técnica para animais de assistência em viagens internacionais.",
+            badge: text.modEmotionalBadge,
+            description: text.modEmotionalDesc,
             icon: HeartHandshake,
           },
           {
-            label: "PetLuxo",
-            href: path("/#modalidades"),
-            badges: ["Exclusivo", "Acompanhamento VIP"],
-            description: "Consultor dedicado acompanhando cada marco da jornada até a entrega com a família.",
+            label: text.modPetluxoLabel,
+            href: path("/pet-luxo"),
+            badges: [...text.modPetluxoBadges],
+            description: text.modPetluxoDesc,
             icon: Crown,
           },
         ],
         promoAction: {
-          badge: "Diagnóstico Veterinário",
+          badge: text.modPromoBadge,
           icon: Stethoscope,
-          title: "Dúvida sobre a modalidade?",
-          description: "Nossa equipe avalia raça, medidas anatômicas e peso para indicar a modalidade 100% segura para seu pet.",
-          buttonLabel: "Avaliar Modalidade",
-          imageSrc: "/embarpet-megamenu-modalidades.jpg",
+          title: text.modPromoTitle,
+          description: text.modPromoDesc,
+          buttonLabel: text.modPromoButton,
+          imageSrc: "/embarpet-megamenu-modalidades.webp",
         },
       },
       {
-        label: "Sobre Nós",
+        label: text.navAboutLabel,
         href: path("/sobre"),
-        badges: ["Aeroporto GRU", "Desde 2018"],
+        badges: [...text.navAboutBadges],
       },
+      // Histórias reais: piloto só em português por enquanto.
+      ...(locale === "pt-BR" ? [{ label: "Histórias", href: path("/historias") }] : []),
     ],
-    [path, text.navDestinations, text.navModalities]
+    [locale, path, text]
   );
 
   const navigationItems = items ?? standardItems;
+  // Item da página atual em cápsula (pedido do Igor, 14/12/2026): sem activeLabel, descobre pelo endereço.
+  const [pathActiveLabel, setPathActiveLabel] = useState<string | undefined>(undefined);
+  useEffect(() => {
+    const current = window.location.pathname.replace(/\/$/, "");
+    const matches = (href: string) => {
+      const target = href.split(/[?#]/)[0]!.replace(/\/$/, "");
+      return Boolean(target) && target !== path("/").replace(/\/$/, "") && current === target;
+    };
+    const found = navigationItems.find((item) => matches(item.href) || [...(item.children ?? []), ...(item.featuredChildren ?? [])].some((child) => matches(child.href)));
+    setPathActiveLabel(found?.label);
+  }, [navigationItems, path]);
+  const currentActiveLabel = activeLabel ?? pathActiveLabel;
   const resolvedCta = cta ?? { label: text.analyze, href: path("/analise") };
   const isHome = typeof window !== "undefined" && window.location.pathname === path("/");
+  // Topo do celular (opção B, Igor 16/12/2026): abaixo de ~480 px o botão de análise vira
+  // "Análise grátis". O botão do menu aberto e os da página continuam com o texto completo.
+  const mobileCtaFull = mobileCtaLabel ?? resolvedCta.label;
+  const mobileCtaShort: string | undefined = mobileCtaFull === text.analyze ? text.analyzeShort : undefined;
 
   const openMobilePlanner = (route: unknown = {}) => {
     const detail = route && typeof route === "object" && ("origin" in route || "destination" in route) ? route : {};
@@ -316,6 +392,14 @@ export function SiteHeader({
       return;
     }
     window.dispatchEvent(new CustomEvent("embarp:open-analysis", { detail }));
+  };
+
+  const skipToContent = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    const main = document.querySelector("main");
+    if (!main) return;
+    event.preventDefault();
+    if (!main.hasAttribute("tabindex")) main.setAttribute("tabindex", "-1");
+    main.focus();
   };
 
   const openPrimaryCta = () => {
@@ -334,12 +418,15 @@ export function SiteHeader({
 
   return (
     <>
-      <header className={cn("ep-site-header", overlay && "ep-site-header--overlay", !showMobileJourney && "ep-site-header--compact-mobile")}>
-        <nav className="ep-site-nav ep-container" aria-label="Main navigation">
+      <a className="ep-skip-link" href="#conteudo" onClick={skipToContent}>{text.skipToContent}</a>
+      <header className={cn("ep-site-header", overlay && "ep-site-header--overlay", !showMobileJourney && "ep-site-header--compact-mobile", scrolled && !mobileOpen && "is-scrolled", mobileOpen && "is-menu-open", !atTop && !revealed && !mobileOpen && !open && "is-hidden")}>
+        <nav className="ep-site-nav ep-container" aria-label={nav.mainNav}>
           {/* Left: Logo + Desktop Menu */}
           <div className="ep-site-nav__left">
-            <a className="ep-site-logo" href={path("/")} title="Embarpet — Transporte Aéreo Internacional de Pets">
-              <img src={logoSrc} alt="Embarpet" />
+            <a className="ep-site-logo" href={path("/")} title={nav.logoTitle}>
+              <img className="ep-site-logo__light" src={logoSrc} alt="Embarpet" />
+              <img className="ep-site-logo__dark" src="/brand/embarpet_full_logo_word-gray_support-cyan_tagline-cyan.svg" alt="" aria-hidden="true" />
+              <img className="ep-site-logo__symbol" src="/brand/embarpet_isotipo_original.svg" alt="" aria-hidden="true" />
             </a>
 
             <div className="ep-site-nav__desktop">
@@ -350,7 +437,7 @@ export function SiteHeader({
                   return (
                     <a
                       key={item.label}
-                      className={cn("ep-nav-link", activeLabel === item.label && "is-active")}
+                      className={cn("ep-nav-link", currentActiveLabel === item.label && "is-active")}
                       href={item.href}
                     >
                       {item.label}
@@ -364,16 +451,26 @@ export function SiteHeader({
                   <div
                     key={item.label}
                     className="ep-nav-dropdown"
-                    onMouseEnter={() => handleMenuEnter(item.label)}
-                    onMouseLeave={handleMenuLeave}
-                    onFocus={() => handleMenuEnter(item.label)}
+                    onPointerEnter={(event) => event.pointerType === "mouse" && handleMenuEnter(item.label)}
+                    onPointerLeave={(event) => event.pointerType === "mouse" && handleMenuLeave()}
+                    onPointerDown={(event) => {
+                      touchFocusRef.current = event.pointerType !== "mouse";
+                    }}
+                    onFocus={() => {
+                      // Toque já foca o botão antes do clique; abrir aqui faria o clique fechar logo em seguida.
+                      if (touchFocusRef.current) {
+                        touchFocusRef.current = false;
+                        return;
+                      }
+                      handleMenuEnter(item.label);
+                    }}
                     onBlur={(event) => {
                       if (!event.currentTarget.contains(event.relatedTarget)) handleMenuLeave();
                     }}
                   >
                     <button
                       type="button"
-                      className={cn("ep-nav-link", activeLabel === item.label && "is-active", isOpen && "is-open")}
+                      className={cn("ep-nav-link", currentActiveLabel === item.label && "is-active", isOpen && "is-open")}
                       aria-expanded={isOpen}
                       onClick={() => (isOpen ? closeMenuImmediately() : handleMenuEnter(item.label))}
                     >
@@ -392,7 +489,7 @@ export function SiteHeader({
                             {/* Main Options Grid */}
                             <div className="ep-mega-menu__main-col">
                               <span className="ep-mega-menu__section-label">
-                                {item.label === text.navDestinations ? "Destinos Internacionais" : "Modalidades de Voo"}
+                                {item.label === text.navDestinations ? text.megaDestSectionLabel : text.megaModSectionLabel}
                               </span>
                               <div className="ep-mega-menu__grid">
                                 {item.children?.map((child) => {
@@ -410,11 +507,14 @@ export function SiteHeader({
                                         isColSpan2 && "ep-mega-menu__item--span-2",
                                         isFullWidth && "ep-mega-menu__item--span-all"
                                       )}
-                                      onClick={closeMenuImmediately}
+                                      onClick={(event) => {
+                                        closeMenuImmediately();
+                                        if (child.action === "analysis") { event.preventDefault(); openPrimaryCta(); }
+                                      }}
                                     >
                                       <span className={cn("ep-mega-menu__icon", isLuxury && "ep-mega-menu__icon--luxury")}>
                                         {child.flagSrc ? (
-                                          <img src={child.flagSrc} alt="" aria-hidden="true" />
+                                          <img loading="lazy" decoding="async" src={child.flagSrc} alt="" aria-hidden="true" />
                                         ) : (
                                           <ChildIcon size={18} />
                                         )}
@@ -450,13 +550,13 @@ export function SiteHeader({
                             {item.promoAction ? (
                               <div className="ep-mega-menu__promo-col">
                                 <span className="ep-mega-menu__section-label">
-                                  {item.label === text.navDestinations ? "Assessoria Personalizada" : "Diagnóstico Seguro"}
+                                  {item.label === text.navDestinations ? text.megaDestPromoLabel : text.megaModPromoLabel}
                                 </span>
-                                <div className="ep-mega-menu__promo-card">
+                                <div className="ep-mega-menu__promo-card ep-on-dark">
                                   <div className="ep-mega-menu__promo-top">
                                     {item.promoAction.imageSrc ? (
                                       <div className="ep-mega-menu__promo-media">
-                                        <img src={item.promoAction.imageSrc} alt="" />
+                                        <img loading="lazy" decoding="async" src={item.promoAction.imageSrc} alt="" />
                                       </div>
                                     ) : null}
                                     <div className="ep-mega-menu__badges-wrap">
@@ -473,8 +573,10 @@ export function SiteHeader({
                                     <b>{item.promoAction.title}</b>
                                     <p>{item.promoAction.description}</p>
                                   </div>
-                                  <button
+                                  <AnalysisButton
                                     type="button"
+                                    size="sm"
+                                    fullWidth
                                     className="ep-mega-menu__promo-btn"
                                     onClick={() => {
                                       closeMenuImmediately();
@@ -482,7 +584,7 @@ export function SiteHeader({
                                     }}
                                   >
                                     {item.promoAction.buttonLabel}
-                                  </button>
+                                  </AnalysisButton>
                                 </div>
                               </div>
                             ) : null}
@@ -514,7 +616,7 @@ export function SiteHeader({
             </div>
 
             <a
-              className="ep-nav-cta"
+              className="ep-nav-cta ep-ds-button ep-ds-button--analysis ep-ds-button--sm"
               href={resolvedCta.href}
               onClick={(event) => {
                 if (onCtaClick || (resolvedCta.href === path("/analise") && isHome)) {
@@ -524,19 +626,21 @@ export function SiteHeader({
               }}
             >
               <span>{resolvedCta.label}</span>
-              <img className="ep-nav-cta__plane" src="/embarpet-cta-plane-top.webp" alt="" aria-hidden="true" />
+              <img loading="lazy" decoding="async" className="ep-nav-cta__plane" src="/embarpet-cta-plane-top.webp" alt="" aria-hidden="true" />
             </a>
           </div>
 
-          {/* Mobile Right Controls: Fast CTA + Burger Trigger */}
+          {/* Mobile Right Controls: Language + Fast CTA + Burger Trigger */}
           <div className="ep-site-nav__mobile-controls">
-            <button className="ep-nav-mobile-cta" type="button" onClick={openPrimaryCta}>
-              <span>{mobileCtaLabel ?? (resolvedCta.label === text.analyze ? "Analisar viagem" : resolvedCta.label)}</span>
+            {showLanguage ? <LanguageSelector compact /> : null}
+            <button className="ep-nav-mobile-cta ep-ds-button ep-ds-button--analysis ep-ds-button--sm" type="button" onClick={openPrimaryCta}>
+              <span className={cn(mobileCtaShort && "ep-nav-mobile-cta__full")}>{mobileCtaFull}</span>
+              {mobileCtaShort ? <span className="ep-nav-mobile-cta__short">{mobileCtaShort}</span> : null}
             </button>
             <button
-              className="ep-nav-mobile-toggle"
+              className="ep-nav-mobile-toggle ep-ds-icon-button"
               type="button"
-              aria-label={mobileOpen ? text.close : "Abrir menu"}
+              aria-label={mobileOpen ? text.close : nav.openMenu}
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((value) => !value)}
             >
@@ -549,51 +653,6 @@ export function SiteHeader({
         {mobileOpen ? (
           <div className="ep-mobile-menu">
             <div className="ep-container ep-mobile-menu__inner">
-              {/* Quick Trip Search inside Megamenu */}
-              <div className="ep-mobile-menu__search">
-                <MapPin size={17} className="ep-mobile-menu__search-icon" aria-hidden="true" />
-                <button
-                  className="ep-mobile-menu__search-trigger"
-                  type="button"
-                  onClick={openPrimaryCta}
-                >
-                  Analisar a viagem
-                </button>
-                <button
-                  className="ep-mobile-menu__search-cta"
-                  type="button"
-                  onClick={openPrimaryCta}
-                >
-                  {text.startTrip}
-                </button>
-              </div>
-
-
-              {/* WhatsApp Fast Header on Mobile */}
-              <a
-                href={getSmartWhatsAppUrl(
-                  DEFAULT_EMBARPET_WHATSAPP,
-                  "Olá, gostaria de informações sobre viagem internacional com meu pet."
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ep-mobile-menu__whatsapp-bar"
-                onClick={(e) => {
-                  e.preventDefault();
-                  openWhatsApp(
-                    DEFAULT_EMBARPET_WHATSAPP,
-                    "Olá, gostaria de informações sobre viagem internacional com meu pet."
-                  );
-                }}
-              >
-                <MessageCircle size={18} />
-                <div>
-                  <b>Falar com Especialista</b>
-                  <small>Atendimento direto no WhatsApp</small>
-                </div>
-                <ArrowRight size={15} />
-              </a>
-
               {/* Navigation Items with Accordions */}
               <div className="ep-mobile-menu__links">
                 {navigationItems.map((item) => {
@@ -609,12 +668,7 @@ export function SiteHeader({
                         onClick={() => setMobileOpen(false)}
                       >
                         <span>{item.label}</span>
-                        <div className="ep-mega-menu__badges-wrap">
-                          {extractBadges(item).map((b, i) => (
-                            <span key={i} className="ep-mobile-menu__badge">{b}</span>
-                          ))}
-                        </div>
-                        <ChevronRight size={16} />
+                        <ChevronRight size={18} />
                       </a>
                     );
                   }
@@ -632,7 +686,7 @@ export function SiteHeader({
                         onClick={() => setMobileAccordion((curr) => (curr === item.label ? null : item.label))}
                       >
                         <span>{item.label}</span>
-                        <ChevronDown size={16} className="ep-mobile-menu__accordion-chevron" />
+                        <ChevronDown size={18} className="ep-mobile-menu__accordion-chevron" />
                       </button>
 
                       {isAccordionOpen ? (
@@ -645,13 +699,16 @@ export function SiteHeader({
                                 key={child.label}
                                 href={child.href}
                                 className={cn("ep-mobile-menu__child-link", isLuxury && "ep-mobile-menu__child-link--luxury")}
-                                onClick={() => setMobileOpen(false)}
+                                onClick={(event) => {
+                                  setMobileOpen(false);
+                                  if (child.action === "analysis") { event.preventDefault(); openPrimaryCta(); }
+                                }}
                               >
                                 <span className={cn("ep-mobile-menu__child-icon", isLuxury && "ep-mobile-menu__child-icon--luxury")}>
                                   {child.flagSrc ? (
-                                    <img src={child.flagSrc} alt="" aria-hidden="true" />
+                                    <img loading="lazy" decoding="async" src={child.flagSrc} alt="" aria-hidden="true" />
                                   ) : (
-                                    <ChildIcon size={14} />
+                                    <ChildIcon size={20} />
                                   )}
                                 </span>
                                 <div>
@@ -684,18 +741,33 @@ export function SiteHeader({
                 })}
               </div>
 
-              {/* Bottom Actions in Drawer */}
-              <div className="ep-mobile-menu__bottom">
-                {showLanguage ? (
-                  <div className="ep-mobile-menu__lang-wrap">
-                    <LanguageSelector />
+              {showLanguage ? (
+                <div className="ep-mobile-menu__language" role="group" aria-labelledby="ep-mobile-menu-language-label">
+                  <span id="ep-mobile-menu-language-label" className="ep-mobile-menu__language-label">{text.language}</span>
+                  <div className="ep-mobile-menu__language-options">
+                    {languageOptions.filter((option) => publishedLocales.includes(option.code)).map((option) => (
+                      <a
+                        key={option.code}
+                        className={cn("ep-mobile-menu__language-option", locale === option.code && "is-active")}
+                        href={localizePath(option.code, window.location.pathname + window.location.search)}
+                        hrefLang={option.code}
+                        lang={option.code}
+                        title={option.label}
+                        aria-current={locale === option.code ? "true" : undefined}
+                        onClick={() => setMobileOpen(false)}
+                      >
+                        {option.code === "pt-BR" ? "PT" : option.code === "ja" ? "JA" : option.shortLabel}
+                      </a>
+                    ))}
                   </div>
-                ) : null}
+                </div>
+              ) : null}
 
-                <button type="button" className="ep-button ep-button--primary ep-mobile-menu__cta-btn" onClick={openPrimaryCta}>
-                  <span>Iniciar Análise da Viagem</span>
-                  <ArrowRight size={16} />
-                </button>
+              {/* Botão de análise preso no pé do menu (48 px no celular). */}
+              <div className="ep-mobile-menu__bottom">
+                <AnalysisButton type="button" fullWidth className="ep-mobile-menu__cta-btn" onClick={openPrimaryCta}>
+                  {resolvedCta.label}
+                </AnalysisButton>
               </div>
             </div>
           </div>
@@ -720,8 +792,8 @@ export function AdaptiveHeader({ logoSrc, isLp, sections, ctaLabel, onCtaClick, 
   activeLabel?: string;
 }) {
   return isLp
-    ? <SiteHeader logoSrc={logoSrc} overlay={overlay} items={sections} cta={{ label: ctaLabel, href: "#planejar" }} showMobileJourney={false} mobileCtaLabel="Começar análise" onCtaClick={onCtaClick} />
-    : <SiteHeader logoSrc={logoSrc} overlay={overlay} activeLabel={activeLabel} mobileCtaLabel="Começar análise" onCtaClick={onCtaClick} />;
+    ? <SiteHeader logoSrc={logoSrc} overlay={overlay} items={sections} cta={{ label: ctaLabel, href: "#planejar" }} showMobileJourney={false} mobileCtaLabel={ctaLabel} onCtaClick={onCtaClick} />
+    : <SiteHeader logoSrc={logoSrc} overlay={overlay} activeLabel={activeLabel} cta={{ label: ctaLabel, href: "#planejar" }} mobileCtaLabel={ctaLabel} onCtaClick={onCtaClick} />;
 }
 
 export function Breadcrumbs({ items }: { items: Array<{ label: string; href?: string }> }) {
