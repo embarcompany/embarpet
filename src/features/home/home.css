@@ -2178,6 +2178,12 @@ main.ep-home-main p { text-wrap:pretty; }
   .ep-conversion-hero .ep-hero-route-starter__field-content { gap:1px!important; }
   .ep-conversion-hero .ep-hero-route-starter__submit { min-height:50px!important; padding:0 16px!important; border-radius:12px!important; font-size:15px!important; line-height:1.15; box-shadow:none!important; }
 }
+/* Barra da hero (pedido do Igor, 17/12/2026): o botão de inverter ficava em cima do ícone do destino.
+   Vão próprio de 40px no meio para a linha e o botão; mesmo vão com ou sem botão, para nada pular ao digitar. */
+@media (min-width:1180px) {
+  .ep-conversion-hero .ep-hero-route-starter__route { grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr)!important; }
+  .ep-conversion-hero .ep-hero-route-starter__line { justify-self:center; }
+}
 
 /* Pop-up da análise mais simples (pedido do Igor, 15/12/2026): campo sem caixa dentro de caixa
    e, no celular, tela cheia de ponta a ponta. */
