@@ -12,7 +12,6 @@ import {
   Luggage,
   Plane,
   ShieldCheck,
-  Star,
   Stethoscope,
   Target,
 } from "../../design-system/embarpet-icons";
@@ -23,6 +22,7 @@ import { PreFooterCta } from "../../components/ui/pre-footer-cta";
 import { AnalysisModal } from "../../components/ui/analysis-modal";
 import { AnalysisButton, InternalLink } from "../../components/ui/buttons";
 import { CtaStrip } from "../../components/ui/cta-strip";
+import { AuthorityProof } from "../../components/ui/authority-proof";
 import { setPageMetadata } from "../../lib/seo";
 import { useLocale } from "../../i18n/locale";
 import { aboutContent, aboutContentLocale, aboutSeo, type AboutCaseId, type AboutContent } from "./about-content";
@@ -293,18 +293,7 @@ export default function AboutPage({ isLp = false }: { isLp?: boolean }) {
               <InternalLink size="lg" href="#origem">{content.hero.secondaryCta}</InternalLink>
             </div>
 
-            <ul className="ep-about-hero-proof" aria-label={content.hero.proof.ariaLabel}>
-              {[
-                { Icon: Plane, value: content.hero.proof.shippedValue, label: content.hero.proof.shippedLabel },
-                { Icon: Star, value: content.hero.proof.ratingValue, label: content.hero.proof.ratingLabel },
-                { Icon: Award, value: content.hero.proof.membershipValue, label: content.hero.proof.membershipLabel },
-              ].map(({ Icon, value, label }) => (
-                <li key={value}>
-                  <Icon size={18} strokeWidth={2.1} aria-hidden="true" />
-                  <span><strong>{value}</strong> <small>{label}</small></span>
-                </li>
-              ))}
-            </ul>
+            <AuthorityProof className="ep-about-authority-proof" />
             </div>
 
             <figure className="ep-about-centered-hero__photo">
