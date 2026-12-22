@@ -2588,3 +2588,7 @@ main.ep-home-main p { text-wrap:pretty; }
 @media (max-width:480px) {
   .ep-analysis-modal__content .ep-pet-detail__select input { width:54%; padding-inline:12px; }
 }
+
+/* Pílula "PetLuxo" na seção da home, no mesmo desenho do selo da página PetLuxo (Igor, 22/12/2026). */
+.ep-home-luxury__seal { display:inline-flex; align-items:center; gap:8px; width:max-content; padding:6px 16px; border:1px solid rgba(243,210,142,.45); border-radius:999px; background:#0a0c0a; color:#f3d28e; font-size:15px; font-weight:700; letter-spacing:-.01em; line-height:1.2; white-space:nowrap; }
+.ep-home-luxury__seal svg { flex:0 0 auto; }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { lockScroll } from "../../lib/scroll-lock";
 import { X } from "../../design-system/embarpet-icons";
 import { useLocale } from "../../i18n/locale";
 import { DiagnosticFlow } from "./diagnostic-flow";
@@ -30,7 +31,6 @@ export function AnalysisModal({ open, onClose, initialRoute = {}, analyticsSourc
 
   useEffect(() => {
     if (!open) return;
-    const previousOverflow = document.body.style.overflow;
     // Foco entra no painel, o Tab não escapa dele e volta ao botão que abriu ao fechar.
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const panel = panelRef.current;
@@ -45,10 +45,10 @@ export function AnalysisModal({ open, onClose, initialRoute = {}, analyticsSourc
       if (event.shiftKey && (document.activeElement === first || document.activeElement === panel)) { event.preventDefault(); last.focus(); }
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     };
-    document.body.style.overflow = "hidden";
+    const unlockScroll = lockScroll();
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      unlockScroll();
       window.removeEventListener("keydown", onKeyDown);
       opener?.focus({ preventScroll: true });
     };

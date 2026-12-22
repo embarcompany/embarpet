@@ -141,8 +141,6 @@ export default function EmbarpetHome({ isLp = false }: { isLp?: boolean }) {
 
     <HomeStoriesSection />
 
-    <PetLuxoSection />
-
     <section className="ep-home-modalities" id="modalidades"><div className="ep-container"><div className="ep-home-modalities__intro"><div><p className="ep-eyebrow">{c.modalities.eyebrow}</p><h2 className="ep-title-lg">{c.modalities.title}</h2></div><p className="ep-copy">{c.modalities.copy}</p></div>
       <ModalityRail items={[
         { icon:"plane", title:c.modalities.items.cabin.title, copy:c.modalities.items.cabin.copy, ctaLabel:c.modalities.ctaLabel, detailHref:path("/modalidades/viagem-na-cabine"), imageSrc:"/embarpet-viagem-cabine-hero.webp", imageAlt:c.modalities.items.cabin.imageAlt },
@@ -151,6 +149,9 @@ export default function EmbarpetHome({ isLp = false }: { isLp?: boolean }) {
         { icon:"shield", title:c.modalities.items.emotional.title, copy:c.modalities.items.emotional.copy, ctaLabel:c.modalities.ctaLabel, detailHref:path("/modalidades/suporte-emocional"), imageSrc:"/embarpet-suporte-emocional-hero.webp", imageAlt:c.modalities.items.emotional.imageAlt },
       ]} />
     </div></section>
+
+    {/* Ordem (Igor, 22/12/2026): primeiro as modalidades, depois o PetLuxo. */}
+    <PetLuxoSection />
 
     <section className="ep-home-authority"><div className="ep-container ep-home-authority__grid"><div className="ep-home-authority__mosaic" aria-label={c.authority.mosaicLabel}><figure className="ep-home-authority__tile ep-home-authority__tile--main"><img loading="lazy" decoding="async" src={images.documents} alt={c.authority.mainAlt} /></figure><figure className="ep-home-authority__tile ep-home-authority__tile--talles"><img loading="lazy" decoding="async" src="/embarpet-mosaico-cabine.jpeg" alt={c.authority.cabinAlt} /></figure><figure className="ep-home-authority__tile ep-home-authority__tile--leandro"><img loading="lazy" decoding="async" src="/embarpet-mosaico-cuidado.jpg" alt={c.authority.careAlt} /></figure><figure className="ep-home-authority__tile ep-home-authority__tile--renato"><img loading="lazy" decoding="async" src="/embarpet-mosaico-familia.webp" alt={c.authority.familyAlt} /></figure><figure className="ep-home-authority__tile ep-home-authority__tile--luxury"><img loading="lazy" decoding="async" src="/embarpet-mosaico-encontro.jpg" alt={c.authority.reunionAlt} /></figure></div><div className="ep-home-authority__content"><p className="ep-eyebrow">{c.authority.eyebrow}</p><h2 className="ep-title-lg">{c.authority.title}</h2><p className="ep-copy">{c.authority.copy}</p><AuthorityProof /><InternalLink href={path("/sobre")}>{c.authority.cta}</InternalLink></div></div></section>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { isScrollLockActive, lockScroll } from "../../lib/scroll-lock";
 import {
   ArrowRight,
   Award,
@@ -195,6 +196,8 @@ export function SiteHeader({
   useEffect(() => {
     let lastY = window.scrollY;
     const update = () => {
+      // Página presa por um modal ou pelo menu: a rolagem não é da pessoa, o topo fica como está.
+      if (isScrollLockActive()) { lastY = window.scrollY; return; }
       const y = window.scrollY;
       setScrolled((was) => (was ? y > 40 : y > 120));
       setAtTop(y <= 40);
@@ -221,11 +224,7 @@ export function SiteHeader({
   // ao trocar de âncora ou se a tela crescer até o menu do computador.
   useEffect(() => {
     if (!mobileOpen) return;
-    const html = document.documentElement;
-    const body = document.body;
-    const previous = { html: html.style.overflow, body: body.style.overflow };
-    html.style.overflow = "hidden";
-    body.style.overflow = "hidden";
+    const unlockScroll = lockScroll();
     const close = () => setMobileOpen(false);
     const desktop = window.matchMedia("(min-width:1181px)");
     const onDesktop = (event: MediaQueryListEvent) => { if (event.matches) close(); };
@@ -235,8 +234,7 @@ export function SiteHeader({
     window.addEventListener("keydown", onKey);
     desktop.addEventListener("change", onDesktop);
     return () => {
-      html.style.overflow = previous.html;
-      body.style.overflow = previous.body;
+      unlockScroll();
       window.removeEventListener("popstate", close);
       window.removeEventListener("hashchange", close);
       window.removeEventListener("keydown", onKey);

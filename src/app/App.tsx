@@ -15,6 +15,7 @@ const PetLuxoPage = lazy(() => import("../features/pet-luxo/PetLuxoPage"));
 const PrivacyPage = lazy(() => import("../features/privacy/PrivacyPage"));
 const StoriesPage = lazy(() => import("../features/stories/StoriesPage"));
 const StoryPage = lazy(() => import("../features/stories/StoryPage"));
+const NotFoundPage = lazy(() => import("../features/not-found/NotFoundPage"));
 import { getStory } from "../features/stories/stories-data";
 import { getLocaleFromPath, locales, LocaleProvider, type Locale } from "../i18n/locale";
 import { WhatsAppFloat } from "../components/ui/whatsapp-float";
@@ -46,7 +47,9 @@ export function App({ initialLocale = "pt-BR", initialPath = "/", initialSearch 
     : route === "/obrigado" ? <ThankYouPage />
     : route === "/privacidade" ? <PrivacyPage />
     : route === "/design-system/botoes" ? <ButtonsPage />
-    : <EmbarpetHome isLp={isLp} />;
+    : (route === "/" || route === "/analise") ? <EmbarpetHome isLp={isLp} />
+    // Endereço que não existe (inclusive destino, modalidade ou história com nome errado): página 404.
+    : <NotFoundPage />;
   return (
     <LocaleProvider locale={locale}>
       <Suspense fallback={null}>{page}</Suspense>

@@ -47,10 +47,10 @@ const pick = (locale: Locale): FooterCopy => footerCopy[locale as keyof typeof f
 
 const socials = [
   { label: "Instagram", href: "https://www.instagram.com/embar.pet/", iconSrc: "/icons/social/instagram-white.svg" },
-  { label: "Facebook", href: "https://www.facebook.com/embarpet/", iconSrc: "/icons/social/facebook-white.svg" },
+  { label: "Facebook", href: "https://www.facebook.com/embar.pet", iconSrc: "/icons/social/facebook-white.svg" },
   { label: "LinkedIn", href: "https://br.linkedin.com/company/embarpet", iconSrc: "/icons/social/linkedin-white.svg" },
   { label: "YouTube", href: "https://www.youtube.com/@embarpet", iconSrc: "/icons/social/youtube-white.svg" },
-  { label: "TikTok", href: "https://www.tiktok.com/@embarpet", iconSrc: "/icons/social/tiktok-white.svg" },
+  { label: "TikTok", href: "https://www.tiktok.com/@embar.pet", iconSrc: "/icons/social/tiktok-white.svg" },
 ];
 
 /** Rodapé único do site, institucional: marca e redes à esquerda; colunas Serviços e Institucional à direita; linha legal com CNPJ. Sem link direto de WhatsApp. */
@@ -91,7 +91,7 @@ export function SiteFooter({ onAnalysisClick }: { onAnalysisClick?: () => void }
           </nav>
         </div>
         <div className="ep-footer-bottom">
-          <span>© {new Date().getFullYear()} Embarpet · Grupo Embarcompany · CNPJ 29.922.919/0001-14 · {copy.rights}{showPrivacy ? <> · <a href={path("/privacidade")}>{copy.privacy}</a></> : null} · <button type="button" className="ep-footer-cookies" onClick={openConsentPreferences}>Cookies</button></span>
+          <span>© {new Date().getFullYear()} Embarpet · <a className="ep-footer-legal-link" href="https://embarcompany.com.br" target="_blank" rel="noopener noreferrer">Grupo Embarcompany</a> · CNPJ 29.922.919/0001-14 · {copy.rights}{showPrivacy ? <> · <a className="ep-footer-legal-link" href={path("/privacidade")}>{copy.privacy}</a></> : null} · <button type="button" className="ep-footer-cookies" onClick={openConsentPreferences}>Cookies</button></span>
           <span className="ep-footer-credit">Criado por <a href="https://igormarin.io" target="_blank" rel="noopener noreferrer">Igor Marin Santos</a> · Mensuração por <a href="https://montuan.com.br" target="_blank" rel="noopener noreferrer">Fernando Montuan</a></span>
         </div>
       </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { lockScroll } from "../../lib/scroll-lock";
 import { X } from "../../design-system/embarpet-icons";
 import { useLocale } from "../../i18n/locale";
 import { WhatsAppChatFlow } from "./whatsapp-chat-flow";
@@ -66,21 +67,16 @@ export function WhatsAppChatModal({
 
   useEffect(() => {
     if (!open) return;
-    const previousOverflow = document.body.style.overflow;
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
     };
 
     const isMobile = window.innerWidth <= 768;
-    if (isMobile) {
-      document.body.style.overflow = "hidden";
-    }
+    const unlockScroll = isMobile ? lockScroll() : () => {};
     window.addEventListener("keydown", closeOnEscape);
 
     return () => {
-      if (isMobile) {
-        document.body.style.overflow = previousOverflow;
-      }
+      unlockScroll();
       window.removeEventListener("keydown", closeOnEscape);
     };
   }, [onClose, open]);

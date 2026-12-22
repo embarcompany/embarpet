@@ -831,6 +831,8 @@ body:has(.ep-petluxo-page) .ep-cookie-consent__option b { color:#fff9ec; }
 body:has(.ep-petluxo-page) .ep-cookie-consent__option small,body:has(.ep-petluxo-page) .ep-cookie-consent__option em { color:#d7c5a5; }
 body:has(.ep-petluxo-page) .ep-cookie-consent__option input:checked { background:#f3d28e; }
 .ep-footer-cookies { padding:0; border:0; background:none; color:inherit; font:inherit; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+/* Links da linha legal (Grupo Embarcompany, Política de privacidade): sublinhados como "Cookies". */
+.ep-footer-legal-link { color:inherit; text-decoration:underline; text-underline-offset:3px; }
 
 /* Bandeira de país (CountryFlag): global, porque o chat da Maya, que tinha esta regra, só carrega quando abre. */
 .ep-wa-flag-icon { width:19px; height:auto; border-radius:2px; flex-shrink:0; }

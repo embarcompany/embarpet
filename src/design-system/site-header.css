@@ -350,3 +350,7 @@ body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-language-
   body:has(.ep-petluxo-page) .ep-site-header .ep-site-nav .ep-nav-mobile-toggle,
   body:has(.ep-petluxo-page) .ep-site-header .ep-site-nav .ep-nav-mobile-toggle:hover { border-color:transparent!important; background:transparent!important; box-shadow:none!important; }
 }
+
+/* Menu do celular aberto com a página presa (trava de rolagem): o topo fica preso no alto da tela
+   junto com o menu, em vez de subir junto com a página (22/12/2026). */
+.ep-site-header.is-menu-open { position:fixed!important; top:0!important; right:0; left:0; }

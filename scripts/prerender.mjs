@@ -106,6 +106,16 @@ for (const page of all) {
   await writeFile(destination, await renderPage(page), "utf8");
 }
 
+// Página 404 (Igor, 22/12/2026): a Vercel entrega o 404.html, com resposta 404, para todo endereço que
+// não é página real. Sai do sitemap e não entra no Google.
+{
+  const notFound = { path: "/404", bare: "/404", lang: "pt-BR", title: "Não encontramos essa página | Embarpet", description: "O endereço pode ter mudado ou ter sido digitado errado. Diga para onde o seu pet vai e a gente começa por aqui", robots: "noindex,follow" };
+  const html = (await renderPage({ ...notFound, bare: "/" }))
+    .replace(/\n\s*<link rel="alternate"[^>]*>/g, "")
+    .replace(/<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${siteUrl}/" />`);
+  await writeFile(resolve(dist, "404.html"), html, "utf8");
+}
+
 const priority = (page) => (page.bare === "/" ? (page.lang === "pt-BR" ? "1.0" : "0.8") : page.lang === "pt-BR" ? "0.9" : "0.7");
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
