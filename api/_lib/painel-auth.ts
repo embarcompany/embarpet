@@ -1,7 +1,7 @@
 import { env, envLookalike } from "./env.js";
 
 /**
- * Entrada da equipe no painel do site. Uma senha só, guardada na Vercel (PAINEL_SENHA, mínimo 12 caracteres).
+ * Entrada da equipe no painel do site. Uma senha só, guardada na Vercel (PAINEL_SENHA, mínimo 6 caracteres, escolha do Igor).
  * O navegador recebe um cookie assinado, que o JavaScript da página não lê. Trocar a senha derruba todo mundo.
  */
 const COOKIE = "embarpet_painel";
@@ -11,13 +11,13 @@ const hex = (buffer: ArrayBuffer) => [...new Uint8Array(buffer)].map((b) => b.to
 
 export function panelPassword() {
   const password = env("PAINEL_SENHA");
-  return password && password.length >= 12 && env("SUPABASE_SECRET_KEY") ? password : undefined;
+  return password && password.length >= 6 && env("SUPABASE_SECRET_KEY") ? password : undefined;
 }
 
 /** Por que o painel está fechado, para quem cadastra a senha na Vercel saber o que corrigir. */
 export function closedReason() {
   if (!env("SUPABASE_SECRET_KEY")) return "O painel está sem acesso ao banco.";
-  if (env("PAINEL_SENHA")) return "A senha cadastrada tem menos de 12 caracteres. Cadastre uma maior e publique de novo.";
+  if (env("PAINEL_SENHA")) return "A senha cadastrada tem menos de 6 caracteres. Cadastre uma maior e publique de novo.";
   if (envLookalike("PAINEL_SENHA")) return "O nome da senha está um pouco diferente. Ele precisa ser exatamente PAINEL_SENHA.";
   return "O site não encontrou a senha. Ela precisa estar no projeto do site, com o nome PAINEL_SENHA e Production marcado.";
 }
