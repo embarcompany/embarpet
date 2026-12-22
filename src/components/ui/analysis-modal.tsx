@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { lockScroll } from "../../lib/scroll-lock";
+import { panelStep } from "../../lib/panel";
 import { X } from "../../design-system/embarpet-icons";
 import { useLocale } from "../../i18n/locale";
 import { DiagnosticFlow } from "./diagnostic-flow";
@@ -31,6 +32,7 @@ export function AnalysisModal({ open, onClose, initialRoute = {}, analyticsSourc
 
   useEffect(() => {
     if (!open) return;
+    panelStep("form", "opened");
     // Foco entra no painel, o Tab não escapa dele e volta ao botão que abriu ao fechar.
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const panel = panelRef.current;

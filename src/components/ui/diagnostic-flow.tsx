@@ -36,6 +36,7 @@ import {
   useCountrySuggestions,
 } from "../../hooks/use-country-suggestions";
 import { trackConversionEvent } from "../../lib/analytics";
+import { panelStep } from "../../lib/panel";
 import { CountryFlag } from "./country-flag";
 import { useLocale } from "../../i18n/locale";
 import { ACCEPT_ALL, ONLY_NECESSARY, readConsent, saveConsent } from "../../lib/consent";
@@ -345,6 +346,15 @@ export function DiagnosticFlow({
   useEffect(() => {
     if (draft && resumedFrom === "chat") trackConversionEvent("resume_offered", { source: analyticsSource, from: "chat", to: "modal" });
   }, []);
+  // Painel do site: até onde a pessoa chegou (só o nome da etapa, nunca a resposta).
+  const openedAt = useRef(step);
+  useEffect(() => { if (draft) panelStep("return", "offered"); }, []);
+  useEffect(() => {
+    if (draft && step !== openedAt.current) panelStep("return", "continued");
+    if (step === 1 && routeFirst) panelStep("form", "route");
+    if (step === 3) panelStep("form", "pets");
+    if (step === 4) panelStep("form", "contact");
+  }, [step]);
   const hasTrackedStart = useRef(false);
   useEffect(() => setShowErrors(false), [step, activePetDetail, isChoosingOtherSpecies]);
   // Prazo curto: com a altura fixa, o aviso pode ficar abaixo da dobra; rola até ele.
@@ -375,6 +385,7 @@ export function DiagnosticFlow({
   const trackStart = () => {
     if (hasTrackedStart.current) return;
     hasTrackedStart.current = true;
+    if (analyticsSource === "analysis_page") panelStep("form", "opened");
     trackConversionEvent("analysis_started", {
       source: analyticsSource,
       route_first: routeFirst,
@@ -636,6 +647,7 @@ export function DiagnosticFlow({
   };
   const restart = () => {
     if (resumedFrom === "chat") trackConversionEvent("resume_restarted", { source: analyticsSource, from: "chat", to: "modal" });
+    panelStep("return", "restarted");
     // Recomeçar apaga tudo, aqui e na conversa com a Maya.
     clearTravelAnswers();
     setResumed(false);

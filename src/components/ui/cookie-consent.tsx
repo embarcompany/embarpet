@@ -10,32 +10,32 @@ type Copy = {
 
 const copy: Partial<Record<Locale, Copy>> = {
   "pt-BR": {
-    text: "Usamos cookies para medir nossas campanhas. Ao continuar navegando, você aceita.",
+    text: "Usamos cookies para medir o site e nossas campanhas. Ao continuar navegando, você aceita.",
     acceptAll: "Aceitar", necessary: "Só necessários", customize: "Opções", save: "Salvar escolhas", policy: "Política de privacidade",
     alwaysOn: "Sempre ativos",
     categories: {
       necessary: ["Necessários", "Fazem o site funcionar, como lembrar esta escolha."],
-      analytics: ["Medição", "Google: mostra quais páginas e campanhas trazem contatos."],
+      analytics: ["Medição", "Google e medição própria: mostram páginas, cliques e campanhas que trazem contatos."],
       ads: ["Anúncios", "Meta: mede os anúncios do Instagram e do Facebook."],
     },
   },
   en: {
-    text: "We use cookies to measure our campaigns. By continuing to browse, you accept.",
+    text: "We use cookies to measure our site and campaigns. By continuing to browse, you accept.",
     acceptAll: "Accept", necessary: "Necessary only", customize: "Options", save: "Save choices", policy: "Privacy policy",
     alwaysOn: "Always on",
     categories: {
       necessary: ["Necessary", "Keep the site working, like remembering this choice."],
-      analytics: ["Measurement", "Google: shows which pages and campaigns bring contacts."],
+      analytics: ["Measurement", "Google and our own measurement: show which pages, clicks and campaigns bring contacts."],
       ads: ["Ads", "Meta: measures Instagram and Facebook ads."],
     },
   },
   es: {
-    text: "Usamos cookies para medir nuestras campañas. Al seguir navegando, aceptas.",
+    text: "Usamos cookies para medir el sitio y nuestras campañas. Al seguir navegando, aceptas.",
     acceptAll: "Aceptar", necessary: "Solo necesarias", customize: "Opciones", save: "Guardar elección", policy: "Política de privacidad",
     alwaysOn: "Siempre activas",
     categories: {
       necessary: ["Necesarias", "Hacen funcionar el sitio, como recordar esta elección."],
-      analytics: ["Medición", "Google: muestra qué páginas y campañas traen contactos."],
+      analytics: ["Medición", "Google y medición propia: muestran qué páginas, clics y campañas traen contactos."],
       ads: ["Anuncios", "Meta: mide los anuncios de Instagram y Facebook."],
     },
   },
@@ -45,7 +45,7 @@ const copy: Partial<Record<Locale, Copy>> = {
     alwaysOn: "常に有効",
     categories: {
       necessary: ["必須", "この選択の記録など、サイトの動作に必要です。"],
-      analytics: ["測定", "Google：お問い合わせにつながったページや広告を把握します。"],
+      analytics: ["測定", "Googleと自社の測定：お問い合わせにつながったページ、クリック、広告を把握します。"],
       ads: ["広告", "Meta：InstagramとFacebookの広告効果を測定します。"],
     },
   },

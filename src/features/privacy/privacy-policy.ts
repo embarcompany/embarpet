@@ -26,8 +26,8 @@ export const privacyPolicy: {
   sections: readonly PolicySection[];
 } = {
   title: "Política de privacidade",
-  updatedAt: "17/12/2026",
-  version: "1.0",
+  updatedAt: "22/12/2026",
+  version: "1.1",
   intro:
     "Esta política explica como a Embarpet coleta, usa, guarda, compartilha e protege os dados pessoais de quem visita o site, pede uma análise de viagem ou contrata o transporte do seu pet, e como você pode exercer os seus direitos pela Lei Geral de Proteção de Dados (Lei nº 13.709/2018).",
   sections: [
@@ -99,7 +99,7 @@ export const privacyPolicy: {
         { h: "4.2. Dados da viagem e do pet" },
         "País de origem e de destino, quando você pretende viajar e se a viagem é urgente. Sobre o pet: espécie, raça, nome, peso, idade, vacinas, exames e microchip. Os dados de saúde do pet não são dados pessoais sensíveis do tutor: eles são tratados junto com o seu cadastro apenas para preparar a documentação e a viagem.",
         { h: "4.3. Dados de navegação" },
-        "Quando você usa o site: a página visitada, a origem da visita (parâmetros de campanha como utm_source e identificadores de clique dos anúncios do Google e da Meta), o tipo de navegador e de dispositivo, data e hora do acesso e uma versão cifrada do endereço IP, que não permite saber o IP original. Com o seu aceite, cookies e tecnologias parecidas também registram páginas vistas e cliques (veja o item 6).",
+        "Quando você usa o site: a página visitada, a origem da visita (parâmetros de campanha como utm_source e identificadores de clique dos anúncios do Google e da Meta), o tipo de navegador e de dispositivo, data e hora do acesso e uma versão cifrada do endereço IP, que não permite saber o IP original. Com o seu aceite, cookies e tecnologias parecidas também registram páginas vistas, partes da página que apareceram na tela, pontos onde você clicou e etapas da análise a que você chegou (veja o item 6). O que você digita não entra nesses registros.",
         { h: "4.4. Dados financeiros e de faturamento" },
         "Ao contratar: dados para pagamento ou restituição, histórico de serviços contratados e notas fiscais. Pagamentos com cartão são processados pelas instituições de pagamento; a Embarpet não guarda o número completo do seu cartão.",
         { h: "4.5. Dados sensíveis" },
@@ -139,7 +139,7 @@ export const privacyPolicy: {
         { h: "6.2. Categorias que usamos" },
         { list: [
           "Necessários: fazem o site funcionar e lembram a sua escolha sobre cookies e o idioma. Se um envio do formulário falhar, uma cópia dele fica guardada só naquela aba do navegador para uma nova tentativa, e é apagada quando a aba é fechada. As respostas do formulário da análise e a conversa com a Maya, a assistente do site, incluindo nome e contato se você já os preencheu, ficam guardadas só no seu navegador por até 7 dias, para você continuar de onde parou em outra página, no formulário ou na conversa; elas são apagadas quando a análise é enviada, quando você toca em Começar de novo ou Recomeçar, ou ao fim desse prazo. Pelo mesmo prazo, o navegador guarda também só a informação de que a análise já foi enviada e o dia em que a Maya chamou você, para ela não chamar de novo no mesmo dia. Sempre ativos.",
-          "Medição: Google (Tag Manager e ferramentas de medição) mostra, de forma agregada, quais páginas e campanhas trazem contatos.",
+          "Medição: Google (Tag Manager e ferramentas de medição) mostra, de forma agregada, quais páginas e campanhas trazem contatos. A Embarpet também tem uma medição própria, guardada em nosso banco de dados, que registra as páginas vistas, até onde a página apareceu na tela, os pontos clicados, as etapas da análise a que a pessoa chegou, o canal de chegada e se o acesso foi por celular ou computador. Ela usa um número sorteado que vale só enquanto a aba do navegador está aberta, e não guarda nome, telefone, e-mail, endereço IP nem o que foi digitado.",
           "Anúncios: Google Ads e Meta (Pixel) medem os anúncios do Google, do Instagram e do Facebook e ajudam a mostrar anúncios mais relevantes.",
         ] },
         { h: "6.3. Como você escolhe" },
@@ -155,7 +155,7 @@ export const privacyPolicy: {
         { h: "7.1. Fornecedores de tecnologia (operadores)" },
         { list: [
           "Vercel, que hospeda o site.",
-          "Supabase, onde ficam guardados os dados enviados pelo formulário.",
+          "Supabase, onde ficam guardados os dados enviados pelo formulário e os registros da nossa medição própria do site.",
           "Nosso sistema de atendimento (CRM), que organiza a conversa com você.",
           "WhatsApp (Meta), por onde a conversa acontece.",
           "Google e Meta, para medir campanhas, conforme o item 6.",
@@ -187,6 +187,7 @@ export const privacyPolicy: {
           "Depois disso, pelos prazos exigidos por lei, como os dados fiscais e contábeis e os registros de acesso ao site (seis meses, pelo Marco Civil da Internet).",
           "Pelo prazo necessário para a defesa dos direitos da Embarpet em processos, enquanto durarem os prazos legais.",
           "Os dados tratados com base no seu consentimento, até você retirá-lo, salvo se outra base legal permitir guardá-los.",
+          "Os registros da nossa medição própria do site: cliques e partes vistas das páginas, por até 91 dias; visitas e etapas da análise, por até 200 dias.",
           "Os dados de quem pediu uma análise e não contratou ficam guardados por 365 dias depois do último contato, ou até você pedir a exclusão, o que vier primeiro.",
         ] },
         "Os dados ficam em ambientes de nuvem de fornecedores especializados, com acesso restrito. Ao fim do prazo, eles são eliminados de forma definitiva, anonimizados (sem possibilidade de identificar você, podendo ser usados em estatísticas) ou bloqueados até terminar um prazo legal de guarda.",

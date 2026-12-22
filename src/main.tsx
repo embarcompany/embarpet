@@ -23,8 +23,11 @@ import { installLpMode } from "./lib/lp-mode";
 // Anúncio com ?lp=1: links internos mantêm o modo e links para fora não abrem.
 installLpMode();
 import { captureAttribution } from "./lib/attribution";
+import { installPanel } from "./lib/panel";
 
 captureAttribution();
+// Painel do site (/painel): coleta própria, só depois do aceite de medição.
+installPanel();
 
 // Depois de cada publicação, as partes antigas do site (Maya, análise, páginas) deixam de existir.
 // Uma aba aberta antes disso não consegue abrir a Maya: recarrega a página uma vez e o toque volta a

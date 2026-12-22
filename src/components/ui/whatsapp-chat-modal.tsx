@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { lockScroll } from "../../lib/scroll-lock";
 import { RotateCcw, X } from "../../design-system/embarpet-icons";
 import { clearTravelAnswers } from "../../lib/maya-memory";
+import { panelStep } from "../../lib/panel";
 import { useLocale } from "../../i18n/locale";
 import { WhatsAppChatFlow } from "./whatsapp-chat-flow";
 import "./whatsapp-chat.css";
@@ -63,6 +64,7 @@ export function WhatsAppChatModal({
   const [restartable, setRestartable] = useState(false);
   const [flowKey, setFlowKey] = useState(0);
   const restartConversation = () => {
+    panelStep("return", "restarted");
     clearTravelAnswers();
     setRestartable(false);
     setProgress(15);
@@ -77,6 +79,7 @@ export function WhatsAppChatModal({
 
   useEffect(() => {
     if (!open) return;
+    panelStep("maya", "opened");
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
     };

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel do site | Embarpet</title>
+<!-- Painel da equipe. Os números vêm de /api/painel/dados e só saem com a senha. Nada de dado pessoal aqui. -->
+<style>
+@font-face{font-family:Montserrat;src:url(/fonts/montserrat-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--petroleo:#05434a;--acao:#00d1e2;--barra:#0093a1;--clara:#a5dce1;--texto-t:#007a86;--lima:#c6d783;--tinta:#193f43;--suave:#4a6a6d;--linha:#d8e8e5;--pagina:#f7fbfb;--papel:#fff;--ruim:#b43333;--ruim-f:#fbeaea;--bom:#197a54;--bom-f:#e3f4ea;--meio:#7a5a00;--meio-f:#fbf3da}
+*{box-sizing:border-box}
+html{color-scheme:light;scrollbar-color:#a9bfc1 transparent}
+body{margin:0;background:var(--pagina);color:var(--tinta);font:500 1rem/1.5 Montserrat,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:#bfeef2}
+button,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #00a9b8;outline-offset:2px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}b{font-weight:700}
+h1,h2,h3{overflow-wrap:anywhere;color:var(--petroleo);font-weight:700;text-wrap:balance}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.topo{background:linear-gradient(135deg,#e4faf7,#eff6d7);overflow:hidden}
+.barra{display:flex;align-items:center;gap:32px;padding-top:16px;flex-wrap:wrap}
+.barra>img{height:46px;display:block}
+nav{display:flex;gap:26px}
+nav button{border:0;background:none;padding:10px 0;min-height:44px;font-weight:600;color:var(--tinta);border-bottom:3px solid transparent;white-space:nowrap}
+nav button:hover{color:var(--texto-t)}
+nav button[aria-selected=true]{color:var(--petroleo);font-weight:700;border-color:var(--acao)}
+nav .c{display:none}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid rgba(5,67,74,.14)}
+.seg button{border:0;background:none;border-radius:999px;padding:0 16px;min-height:38px;font-weight:600;font-size:.875rem;white-space:nowrap}
+.seg button:hover{color:var(--texto-t)}
+.seg button[aria-pressed=true]{background:var(--petroleo);color:#fff}
+.modo{margin-left:auto}
+.capa{display:grid;grid-template-columns:1fr 360px;gap:32px;align-items:end;min-height:330px}
+.capa .tx{padding:34px 0 40px;align-self:center}
+.capa h1{font-size:3rem;line-height:1.06;letter-spacing:-.035em;max-width:17ch}
+.capa h1 em{font-style:normal;color:var(--texto-t)}.capa h1 em.r{color:var(--ruim)}
+.capa .lead{font-size:1.125rem;margin-top:16px;max-width:52ch}
+.capa .foto{display:block;max-width:100%;max-height:300px;justify-self:center;margin-bottom:-4px}
+.ex{display:inline-flex;gap:8px;align-items:center;background:var(--meio-f);color:#5b4300;border-radius:999px;padding:7px 16px 7px 12px;font-size:.875rem;font-weight:700;margin-bottom:18px}
+.ex.real{background:#fff;color:var(--petroleo)}
+.filtros{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:22px 0}
+.filtros .seg{background:#fff}
+.filtros .datas{color:var(--suave);font-size:.875rem;margin-left:auto}
+select{appearance:none;border:1px solid rgba(5,67,74,.2);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2305434a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 16px center;border-radius:999px;min-height:48px;padding:0 42px 0 18px;font-weight:600;font-size:.875rem}
+main{padding-bottom:72px;display:grid;gap:24px}
+.bloco{background:var(--papel);border:1px solid var(--linha);border-radius:14px;padding:30px 32px 32px;min-width:0}
+.bloco h2{font-size:1.5rem;line-height:1.2;letter-spacing:-.025em}
+.bloco h2 em{font-style:normal;color:var(--texto-t)}.bloco h2 em.r{color:var(--ruim)}
+.sub{color:var(--suave);margin-top:6px;max-width:64ch}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+/* viagem: visitas, abriram, enviaram */
+.viagem{display:grid;grid-template-columns:1fr 1fr 1fr;position:relative;margin-top:30px}
+.viagem li{position:relative;padding-top:44px}
+.viagem li::before{content:"";position:absolute;top:9px;left:0;width:18px;height:18px;border-radius:50%;background:#fff;border:5px solid var(--barra);z-index:1}
+.viagem li:not(:last-child)::after{content:"";position:absolute;top:17px;left:26px;right:8px;border-top:2px dashed var(--clara)}
+.viagem li:last-child::before{background:var(--petroleo);border-color:var(--petroleo)}
+.viagem b{display:block;font-size:2.5rem;line-height:1.1;letter-spacing:-.035em;color:var(--petroleo)}
+.viagem span{font-weight:600}
+.viagem img{position:absolute;top:-6px;left:42%;width:52px;height:auto;z-index:2}
+/* cem pontinhos */
+.cem{display:grid;grid-template-columns:repeat(20,1fr);gap:8px;margin-top:24px}
+.cem i{aspect-ratio:1;border-radius:50%;background:#dfe9e8}.cem .a{background:var(--clara)}.cem .e{background:var(--petroleo)}
+.chave{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:20px;font-weight:600}
+.chave i{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:8px;vertical-align:-2px;background:#dfe9e8}.chave .a{background:var(--clara)}.chave .e{background:var(--petroleo)}
+/* arrume primeiro */
+.escuro{background:var(--petroleo);border-color:var(--petroleo);color:#e2f1f1;display:flex;flex-direction:column;align-items:flex-start}
+.escuro h2{color:#fff;font-size:1.75rem}.escuro h2 em{color:var(--lima)}
+.escuro p{margin-top:14px;font-size:1.0625rem;max-width:46ch}.escuro p b{color:#fff}
+.ir{margin-top:auto;display:inline-flex;align-items:center;gap:14px;border:1px solid rgba(255,255,255,.5);background:none;color:#fff;border-radius:999px;padding:0 6px 0 20px;min-height:48px;font-weight:700;font-size:.9375rem}
+.ir span{width:36px;height:36px;border-radius:50%;background:#fff;color:var(--petroleo);display:grid;place-items:center}
+.ir:hover{gap:20px}.ir{transition:gap .25s cubic-bezier(.22,.74,.24,1)}
+.escuro .ir{margin-top:auto}.escuro p+.ir{position:relative;top:0}
+.escuro .esp{height:24px;flex:none}
+/* colunas */
+.cols{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px;align-items:end;margin-top:26px}
+.cols li{display:grid;justify-items:center;gap:8px;font-weight:600;text-align:center;font-size:.875rem;color:var(--suave)}
+.cols b{font-size:1.125rem;color:var(--tinta)}
+.cols i{display:block;width:min(56px,82%);background:var(--clara);border-radius:8px 8px 0 0;min-height:3px}
+.cols .top i{background:var(--petroleo)}.cols .top{color:var(--petroleo);font-weight:700}
+.cols .eixo{border-top:1px solid var(--linha);width:100%;padding-top:8px}
+/* linhas com barra */
+.rank{margin-top:22px;display:grid}
+.rank li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:15px 0;border-top:1px solid #e8f1ef}
+.rank li:first-child{border:0}
+.rank .ic,.rank img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#e4faf7;color:var(--petroleo);display:grid;place-items:center;font-weight:700}
+.rank .n{font-weight:700;color:var(--petroleo)}
+.rank .q{font-size:.9375rem;color:var(--suave)}
+.rank .q b{color:var(--tinta)}
+.rank .bar{height:12px;border-radius:0 6px 6px 0;background:var(--barra);margin-top:7px;min-width:3px}
+.tag{display:inline-flex;gap:7px;align-items:center;border-radius:999px;padding:6px 14px 6px 10px;font-size:.875rem;font-weight:700;white-space:nowrap}
+.t-bom{background:var(--bom-f);color:var(--bom)}.t-ruim{background:var(--ruim-f);color:var(--ruim)}.t-meio{background:var(--meio-f);color:var(--meio)}.t-pouco{background:#ecf2f2;color:var(--suave)}
+/* dez bichos */
+.quem{display:flex;gap:14px;align-items:center}
+.quem .av{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#e4faf7;color:var(--petroleo);display:grid;place-items:center;flex:none}
+.dez{margin-top:24px;display:grid;gap:0}
+.dez .p{display:grid;grid-template-columns:124px 1fr;gap:6px 14px;align-items:center}
+.dez .p>b{color:var(--petroleo);line-height:1.2}
+.dez .p>b small{display:block;font-size:.8125rem;font-weight:500;color:var(--suave)}
+.bichos{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.bichos i{aspect-ratio:1;border-radius:50%;background:url(/painel/pet-cao.webp) center/cover #c4eeee}
+.bichos i:nth-child(even){background-image:url(/painel/pet-gatinho.webp)}
+.bichos i.x{filter:grayscale(1);opacity:.22}
+.dez .d{margin-left:138px;padding:9px 0;font-size:.875rem;color:var(--suave);font-weight:600}
+.dez .d.pior span{background:var(--ruim-f);color:var(--ruim);border-radius:999px;padding:6px 14px 6px 10px;display:inline-flex;gap:7px;align-items:center;font-weight:700}
+.resp{margin-top:24px;padding:16px 18px;border-radius:12px;background:#eff6d7;color:var(--petroleo);display:flex;gap:12px;font-weight:600}
+/* semaforo */
+.sema{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px;align-items:start}
+.sema section{border-radius:14px;padding:20px 20px 8px}
+.sema h3{font-size:1.25rem;letter-spacing:-.02em;display:flex;gap:10px;align-items:center;color:inherit}
+.sema h3 svg.i{width:26px;height:26px}
+.sema li{padding:13px 0;border-top:1px solid rgba(5,67,74,.12);color:var(--tinta)}
+.sema li>b{display:block;color:var(--petroleo)}.sema li span{font-size:.9375rem}
+.sema ul{margin-top:14px}
+.sema .vz{padding:13px 0;border-top:1px solid rgba(5,67,74,.12);color:var(--tinta)}
+.tit{display:flex;justify-content:space-between;gap:16px;align-items:start;flex-wrap:wrap}
+.tit .seg{background:#f3f8f8}
+details{margin-top:20px;font-size:.9375rem}summary{cursor:pointer;font-weight:700;color:var(--texto-t);min-height:44px;display:inline-flex;align-items:center}
+.rol{overflow:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:10px 8px;border-bottom:1px solid #e8f1ef;font-weight:600}th{color:var(--suave);font-size:.8125rem}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+/* calor */
+.calor{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:24px;align-items:start}
+.lado{display:grid;gap:24px}
+.palco{padding:0;overflow:hidden}
+.palco .cab{padding:18px 22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-bottom:1px solid var(--linha)}
+.palco .seg{background:#f3f8f8}
+.quadro{height:680px;overflow:auto;background:#dfe9e9;overscroll-behavior:contain}
+.pag{position:relative;margin:0 auto;background:#fff}
+.pag img{display:block;width:100%;filter:saturate(.45)}
+.pag canvas{position:absolute;inset:0;width:100%;height:100%}
+.faixa{position:absolute;left:0;right:0;border-top:2px solid rgba(5,67,74,.85)}
+.faixa span{position:absolute;right:8px;top:6px;background:var(--petroleo);color:#fff;font-size:.8125rem;font-weight:700;border-radius:999px;padding:3px 12px}
+.faixa.pior{border-color:var(--ruim)}.faixa.pior span{background:var(--ruim)}
+.escala{display:flex;align-items:center;gap:10px;font-size:.8125rem;font-weight:600;color:var(--suave);margin-left:auto}
+.escala i{width:100px;height:10px;border-radius:5px;background:linear-gradient(90deg,#ffe98a,#ffb02e,#f07810,#a63c06)}
+.escala.rola i{background:linear-gradient(90deg,rgba(5,67,74,.08),rgba(5,67,74,.75))}
+.lado .bloco{padding:24px}.lado h2{font-size:1.25rem}
+.lista{margin-top:12px}
+.lista li{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid #e8f1ef;font-weight:600}
+.lista li:last-child{border:0;padding-bottom:0}.lista b{white-space:nowrap}
+.lista .mal{color:var(--ruim)}
+.vazio{display:flex;gap:18px;align-items:start}
+.vazio .ic{width:48px;height:48px;border-radius:50%;background:#e4faf7;color:var(--petroleo);display:grid;place-items:center;flex:none}
+.sair{margin-left:auto;border:1px solid rgba(5,67,74,.2);background:rgba(255,255,255,.75);border-radius:999px;min-height:44px;padding:0 20px;font-weight:600;font-size:.875rem}
+.sair:hover{color:var(--texto-t)}
+.nota{color:var(--suave);font-size:.875rem;max-width:80ch}
+.entrada{min-height:100dvh;background:linear-gradient(135deg,#e4faf7,#eff6d7);display:grid;place-items:center;padding:32px 18px}
+.entrada form{width:min(420px,100%);display:grid;gap:16px}
+.entrada .logo{height:52px;justify-self:start}
+.entrada h1{font-size:2.25rem;line-height:1.1;letter-spacing:-.035em;margin-top:12px}
+.entrada label{font-weight:700;color:var(--petroleo)}
+.entrada input{width:100%;font:inherit;font-size:1rem;min-height:52px;border-radius:14px;border:1px solid rgba(5,67,74,.35);background:#fff;padding:0 18px;color:var(--tinta);margin-top:6px}
+.entrada button{min-height:52px;border:0;border-radius:999px;background:var(--petroleo);color:#fff;font-weight:700}
+.entrada button:hover{background:#07565f}.entrada button:disabled{opacity:.6}
+.entrada .erro{color:var(--ruim);font-weight:600;display:flex;gap:8px;align-items:center}
+.carregando #tela,.carregando #capa{opacity:.45;transition:opacity .2s}
+[hidden]{display:none!important}
+@media(max-width:1080px){.barra{gap:14px 24px}nav{order:3;width:100%}.calor{grid-template-columns:1fr}.quadro{height:560px}.capa{grid-template-columns:1fr 280px}}
+@media(max-width:760px){
+.wrap{padding:0 18px}.barra>img{height:38px}.modo .seg button{padding:0 12px;font-size:.8125rem}
+nav{gap:0;justify-content:space-between}nav .l{display:none}nav .c{display:inline}nav button{font-size:.8125rem;padding:10px 2px}
+.capa{grid-template-columns:1fr;gap:0;min-height:0}.capa .tx{padding:22px 0 14px}.capa h1{font-size:2.125rem}.capa .lead{font-size:1rem;margin-top:12px}.capa .foto{max-height:170px}
+.ex{font-size:.8125rem;margin-bottom:14px}
+.filtros{padding:18px 0}.filtros>.seg,.filtros>select{width:100%}.filtros .seg button{flex:1;padding:0 6px}.filtros .datas{margin:0;width:100%}
+main{gap:18px}.dois,.sema{grid-template-columns:1fr;gap:18px}.bloco{padding:22px 18px 24px}.bloco.palco{padding:0}.bloco h2{font-size:1.3125rem}.escuro h2{font-size:1.5rem}
+.viagem{grid-template-columns:1fr;gap:24px;margin-top:24px}.viagem li{padding:0 0 0 40px}.viagem li::before{top:7px}.viagem li:not(:last-child)::after{top:34px;left:8px;right:auto;bottom:-22px;border-top:0;border-left:2px dashed var(--clara)}.viagem b{font-size:2rem}.viagem img{left:-13px;top:auto;bottom:-26px;width:44px;transform:rotate(90deg)}
+.cem{grid-template-columns:repeat(10,1fr);gap:7px;max-width:320px}
+.cols{gap:5px}.cols li{font-size:.75rem}.cols b{font-size:.9375rem}
+.rank li{grid-template-columns:44px minmax(0,1fr)}.rank .tag{grid-column:2;justify-self:start;margin-top:6px}
+.dez .p{grid-template-columns:1fr}.dez .d{margin-left:0}.dez .p>b small{display:inline;margin-left:8px}
+.palco .cab .seg{width:100%}.palco .cab .seg button{flex:1}.escala{margin:0}.tit .seg{width:100%}.tit .seg button{flex:1}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="certo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16 9.5"/></symbol>
+<symbol id="errado" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+<symbol id="alerta" viewBox="0 0 24 24"><path d="M12 4 3 20h18L12 4ZM12 10v4.5M12 17.3v.1"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.7v.1"/></symbol>
+<symbol id="relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+<symbol id="saida" viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></symbol>
+<symbol id="seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+<symbol id="mega" viewBox="0 0 24 24"><path d="M4 10v4h3l9 5V5L7 10H4ZM19 9.5a4 4 0 0 1 0 5M8 14.5 9.5 20"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.6 7.4v.1"/></symbol>
+<symbol id="casa" viewBox="0 0 24 24"><path d="m4 11 8-7 8 7M6 9.5V20h12V9.5M10 20v-5h4v5"/></symbol>
+<symbol id="globo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+<symbol id="ficha" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V2.8h6V4M9 10h6M9 14h6"/></symbol>
+<symbol id="volta" viewBox="0 0 24 24"><path d="M4 9h10a5 5 0 0 1 0 10H8M8 5 4 9l4 4"/></symbol>
+<symbol id="ideia" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8.5 15a6 6 0 1 1 7 0c-.6.5-.8 1.200-.8 3h-5.400c0-1.800-.2-2.500-.8-3Z"/></symbol>
+</svg>
+<div class="entrada" id="entrada" hidden><form id="entrar"><img class="logo" src="/brand/embarpet-logo-horizontal.svg" alt="Embarpet"><h1>Painel do site</h1><p>Só para a equipe da Embarpet.</p><div><label for="senha">Senha da equipe</label><input id="senha" name="senha" type="password" autocomplete="current-password" required></div><p class="erro" id="erro" role="alert" hidden></p><button>Entrar</button></form></div>
+<div id="painel" hidden>
+<div class="topo"><div class="wrap">
+<header class="barra"><img src="/brand/embarpet-logo-horizontal.svg" alt="Embarpet"><nav role="tablist" aria-label="Partes do painel"></nav><button class="sair" id="sair">Sair</button></header>
+<div class="capa" id="capa" aria-live="polite"></div></div></div>
+<div class="wrap"><div class="filtros" id="filtros"></div><main id="tela"></main></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),ic=n=>`<svg class="i" aria-hidden="true"><use href="#${n}"/></svg>`;
+// Todo texto que vem do servidor passa por aqui: nomes de botão e de parte nunca viram código na página.
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n0=v=>Math.round(v).toLocaleString('pt-BR'),n1=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:1}),pc=v=>Math.round(v*100)+'%';
+const pl=(n,um,mais)=>`${n0(n)} ${Math.round(n)===1?um:mais}`,img=n=>`/painel/pet-${n}.webp`;
+const E={aba:'resumo',dias:30,ap:'todos',pag:'/',ver:'cliques',lista:'pg'};
+const ABAS=[['resumo','Resumo','Resumo'],['origem','De onde vêm','Origem'],['desiste','Onde desistem','Desistência'],['funciona','O que funciona','Funciona'],['calor','Onde clicam','Cliques']];
+const NP={'/':'Home','/destinos/estados-unidos':'Destino: Estados Unidos','/destinos/portugal':'Destino: Portugal','/destinos/espanha':'Destino: Espanha','/destinos/italia':'Destino: Itália','/destinos/argentina':'Destino: Argentina','/destinos/uruguai':'Destino: Uruguai','/destinos/paraguai':'Destino: Paraguai','/modalidades/viagem-na-cabine':'Viagem na cabine','/modalidades/bagagem-acompanhada':'Bagagem acompanhada','/modalidades/compartimento-de-cargas':'Compartimento de cargas','/modalidades/suporte-emocional':'Suporte emocional','/pet-luxo':'PetLuxo','/historias':'Histórias','/sobre':'Quem somos'};
+const CANAL={'Google Ads':['Google, anúncio','mega','o anúncio do Google'],'Busca orgânica':['Google e outras buscas','lupa','a busca do Google'],'Meta Ads':['Instagram e Facebook, anúncio','mega','o anúncio do Instagram e Facebook'],'Instagram/Facebook orgânico':['Instagram e Facebook, sem anúncio','camera','o Instagram e Facebook'],'Direto':['Direto no endereço','casa','quem digita o endereço'],'WhatsApp':['Link no WhatsApp','globo','o link no WhatsApp'],'TikTok':['TikTok','camera','o TikTok'],'Assistente de IA':['Assistentes de IA','ideia','o assistente de IA'],'Outro site':['Outros sites','globo','o link em outros sites'],'Campanha':['Outras campanhas','mega','as outras campanhas']};
+const BAND={'Estados Unidos':'us','Portugal':'pt','Espanha':'es','Itália':'it','Reino Unido':'gb','Canadá':'ca','Argentina':'ar','Uruguai':'uy','Paraguai':'py','Brasil':'br','França':'fr','Alemanha':'de','Irlanda':'ie','Japão':'jp','Chile':'cl','México':'mx','Austrália':'au','Suíça':'ch','Holanda':'nl','Bélgica':'be'};
+const DS=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const ETF=['Abriu','Rota','Pets','Contato','Enviou'],ETM=['Abriu','Pets','Rota','Contato','Enviou'];
+const ONDE={form:['','antes de dizer a rota','antes de dizer qual é o pet','nos detalhes do pet','na hora de deixar o contato'],maya:['','antes de dizer qual é o pet','na hora de dizer a rota','na hora de dizer a data','na hora de deixar o contato']};
+const FAZER={form:['','Teste uma primeira pergunta mais fácil, com os destinos mais pedidos já na tela.','Teste mostrar que falta pouco para terminar.','Teste perguntar menos coisas sobre o pet.','Teste explicar, ao lado do campo, por que o WhatsApp é pedido e quem vai chamar.'],maya:['','Teste uma primeira mensagem mais curta.','Teste mostrar os destinos mais pedidos como opção.','Teste aceitar "ainda não sei" como data.','Teste a Maya explicar por que pede o WhatsApp e quem vai chamar.']};
+const CEDO=30; // menos que isso não vira conclusão
+let D=null,MAPA=null,FOTOS=null,vez=0;
+
+const dm=d=>d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}),dt=s=>new Date(s+'T12:00:00');
+const tag=(t,m,v)=>v<200||!m?['pouco','Poucos dados','relogio']:t>=m?['bom','Funciona','certo']:t<m/2?['ruim','Não funciona','errado']:['meio','Dá para melhorar','alerta'];
+const tg=t=>`<span class="tag t-${t[0]}">${ic(t[2])}${t[1]}</span>`;
+const cada=(v,e,um,mais)=>e?`<b>1 análise a cada ${n0(Math.max(1,v/e))}</b> ${mais}`:`<b>nenhuma análise</b> em ${pl(v,um,mais)}`;
+const pior=f=>{let w=1,m=-1;for(let i=1;i<5;i++){if(!f[i-1])continue;const q=(f[i-1]-f[i])/f[i-1];if(q>m)m=q,w=i}return w};
+const capa=(h,l,f,alt)=>`<div class="tx"><div class="ex real">${ic('info')}${D?.desde?`Contando desde ${dm(new Date(D.desde))}`:'Esperando a primeira visita'}</div><h1>${h}</h1><p class="lead">${l}</p></div><img class="foto" src="${img(f)}" alt="${alt}">`;
+const vz=(h,p)=>`<section class="bloco vazio"><div class="ic">${ic('relogio')}</div><div><h2>${h}</h2><p class="sub">${p}</p></div></section>`;
+const colunas=l=>{const m=Math.max(...l.map(x=>x[1]));return`<ol class="cols">${l.map(x=>`<li class="${m&&x[1]===m?'top':''}"><b>${n1(x[1])}</b><i style="height:${m?Math.round(x[1]/m*150):0}px"></i><span class="eixo">${x[0]}</span></li>`).join('')}</ol>`};
+const bichos=(k,st='')=>`<div class="bichos" ${st} role="img" aria-label="${k} de cada 10">${Array.from({length:10},(_,j)=>`<i class="${j<k?'':'x'}"></i>`).join('')}</div>`;
+const dez=(f,et)=>{const w=pior(f);return`<div class="dez">${f.map((n,i)=>{const s=i?f[i-1]-n:0,p=i===w&&s>0;return(i?`<div class="d ${p?'pior':''}"><span>${p?ic('saida')+`Aqui sai mais gente: ${pl(s,'pessoa','pessoas')}`:s?pl(s,'saiu','saíram'):'Ninguém saiu'}</span></div>`:'')+`<div class="p"><b>${et[i]}<small>${pl(n,'pessoa','pessoas')}</small></b>${bichos(Math.round(n/f[0]*10))}</div>`}).join('')}</div>`};
+const de100=(x,v)=>{const r=Math.round(x/v*100);return x&&!r?'menos de 1':String(r)};
+
+const T={
+resumo(d){
+ const ab=Math.round(d.A/d.V*100),en=Math.round(d.S/d.V*100),b=d.antes,dl=d.comparavel&&b.S?(d.S-b.S)/b.S:0,sobe=dl>=.02,cai=dl<=-.02,w=pior(d.form),perd=d.form[w-1]-d.form[w];
+ const t=E.dias===7?1:E.dias===30?5:10,per=[];for(let i=0;i<d.dias.length;i+=t){const p=d.dias.slice(i,i+t);per.push([t===1?dm(dt(p[0].d)):`${dm(dt(p[0].d))} a ${dm(dt(p.at(-1).d))}`,p.reduce((a,x)=>a+x.e,0)])}
+ const best=per.reduce((a,x)=>x[1]>a[1]?x:a);
+ return[capa(`O site trouxe <em>${pl(d.S,'análise','análises')}</em> em ${E.dias} dias`,!d.comparavel?'Ainda não há um período anterior completo para comparar.':sobe?`Melhorou: foram ${n0(d.S-b.S)} a mais que no período anterior.`:cai?`Piorou: foram ${n0(b.S-d.S)} a menos que no período anterior.`:'Ficou igual ao período anterior.',cai?'spitz':'gato',cai?'Cachorro olhando para a câmera':'Gato com o visto na boca'),
+ `<section class="bloco"><h2>O caminho de quem entra no site</h2><ol class="viagem"><li><b>${n0(d.V)}</b><span>${d.V===1?'visita':'visitas'}</span></li><li><b>${n0(d.A)}</b><span>abriram a análise</span><img src="${img('aviao')}" alt=""></li><li><b>${n0(d.S)}</b><span>enviaram a análise</span></li></ol></section>
+ <div class="dois"><section class="bloco"><h2>De cada 100 visitas, <em>${d.S?`${de100(d.S,d.V)} ${en>1?'viram':'vira'}`:'nenhuma vira'} análise</em></h2><div class="cem" role="img" aria-label="De cada 100 visitas, ${de100(d.S,d.V)} enviam e ${ab-en} abrem e desistem">${Array.from({length:100},(_,i)=>`<i class="${i<en?'e':i<ab?'a':''}"></i>`).join('')}</div><div class="chave"><span><i class="e"></i>${de100(d.S,d.V)} enviaram</span><span><i class="a"></i>${ab-en} abriram e desistiram</span><span><i></i>${100-ab} só olharam</span></div></section>
+ ${d.form[0]>=CEDO&&perd>0?`<section class="bloco escuro"><h2>Arrume isto primeiro: gente saindo <em>${ONDE.form[w]}</em></h2><p><b>${pl(perd,'pessoa parou','pessoas pararam')}</b> nessa parte do formulário. Se metade tivesse enviado, ${perd/2<1.5?'seria':'seriam'} <b>mais ${pl(perd/2,'análise','análises')}</b>.</p><p>${FAZER.form[w]}</p><div class="esp"></div><button class="ir" data-aba="desiste">Ver onde desistem<span>${ic('seta')}</span></button></section>`
+ :`<section class="bloco escuro"><h2>Ainda é cedo para dizer <em>o que arrumar primeiro</em></h2><p>${d.form[0]>=CEDO?'Ninguém desistiu do formulário neste período.':`O painel aponta o que arrumar quando ${CEDO} pessoas abrirem o formulário. ${d.form[0]===1?'Até agora foi':'Até agora foram'} <b>${n0(d.form[0])}</b>.`}</p></section>`}</div>
+ <section class="bloco"><h2>${d.S?`Melhor momento: <em>${best[0]}</em>`:'Nenhuma análise enviada neste período'}</h2><p class="sub">Análises enviadas ${E.dias===7?'por dia':E.dias===30?'a cada 5 dias':'a cada 10 dias'}.</p>${colunas(per)}</section>
+ <p class="nota">Aqui entra só quem aceitou os cookies de medição. No mesmo período, o site guardou ${pl(d.contatos,'contato','contatos')} no total, contando também quem não aceitou e os testes da equipe.</p>`]},
+origem(d){
+ const m=d.S/d.V,c=d.canais.map(x=>({...x,i:CANAL[x.nome]||[x.nome,'globo','outra origem']})).map(x=>({...x,g:tag(x.e/x.v,m,x.v)})).sort((a,b)=>b.e-a.e||b.v-a.v),mx=Math.max(...c.map(x=>x.e)),mv=Math.max(...c.map(x=>x.v)),ru=c.filter(x=>x.g[0]==='ruim'||x.g[0]==='meio').sort((a,b)=>b.v-a.v)[0];
+ const tt=d.destinos.reduce((a,x)=>a+x[1],0),top=d.destinos.slice(0,5),re=tt-top.reduce((a,x)=>a+x[1],0),des=re?[...top,['Outros países',re]]:top,md=Math.max(1,...des.map(x=>x[1]));
+ const ini=new Date(D.desde).toLocaleDateString('sv'),vale=d.dias.filter(x=>x.d>=ini),sem=DS.map((n,k)=>{const l=vale.filter(x=>dt(x.d).getDay()===k);return[n,l.length?l.reduce((a,x)=>a+x.e,0)/l.length:0]}),sm=sem.reduce((a,x)=>x[1]>a[1]?x:a),cedo=d.S<CEDO||vale.length<14;
+ return[capa(c[0].e?`Quem mais traz análise é <em>${esc(c[0].i[2])}</em>`:`Quem mais traz visita é <em>${esc([...c].sort((a,b)=>b.v-a.v)[0].i[2])}</em>`,ru?`${esc(ru.i[0])}: ${pl(ru.v,'visita','visitas')}, mas só ${pl(ru.e,'análise','análises')}.`:c.some(x=>x.g[0]!=='pouco')?'Nenhuma origem com dados suficientes está abaixo da média.':'Cada origem ganha uma cor no semáforo quando passar de 200 visitas.','salsicha','Cachorro com mala e passaporte'),
+ `<section class="bloco"><h2>De onde vêm ${mx?'as análises':'as visitas'}</h2><p class="sub">Barra maior, mais ${mx?'análises enviadas':'visitas'}.</p><ol class="rank">${c.map(x=>`<li><div class="ic">${ic(x.i[1])}</div><div><div class="n">${esc(x.i[0])}: ${n0(mx?x.e:x.v)}</div><div class="q">${cada(x.v,x.e,'visita','visitas')}</div><div class="bar" style="width:${(mx?x.e/mx:x.v/mv)*100}%"></div></div>${tg(x.g)}</li>`).join('')}</ol></section>
+ <div class="dois">${des.length?`<section class="bloco"><h2>Para onde mais querem levar o pet: <em>${esc(des[0][0])}</em></h2><p class="sub">Todos os contatos do período, inclusive testes da equipe.</p><ol class="rank">${des.map(x=>`<li>${BAND[x[0]]?`<img src="/flags/${BAND[x[0]]}.svg" alt="">`:`<div class="ic">${ic('globo')}</div>`}<div><div class="n">${esc(x[0])}: ${n0(x[1])}</div><div class="bar" style="width:${x[1]/md*100}%"></div></div></li>`).join('')}</ol></section>`:vz('Destinos mais pedidos','Aparecem aqui quando chegar o primeiro contato do período.')}
+ ${cedo?vz('Melhor dia da semana',`Aparece com ${CEDO} análises e pelo menos duas semanas de coleta.`):`<section class="bloco"><h2>Dia que mais chega análise: <em>${sm[0]}</em></h2><p class="sub">Média de análises enviadas em cada dia da semana.</p>${colunas([1,2,3,4,5,6,0].map(i=>[DS[i].slice(0,3),sem[i][1]]))}<div class="resp">${ic('ideia')}<span>Tenha mais gente no WhatsApp ${/^(sábado|domingo)$/.test(sm[0])?'no':'na'} ${sm[0]}.</span></div></section>`}</div>`]},
+desiste(d){
+ const v=d.volta,q=x=>Math.round(x/v.vi*10),w=pior(d.form),wm=pior(d.maya),k=d.form[0]?Math.round(d.form[4]/d.form[0]*10):0;
+ const c=(f,fl,et,av,t,i)=>!f[0]?vz(t,'Ninguém abriu neste período.'):`<section class="bloco"><div class="quem">${av}<div><h2>${t}</h2><p class="sub">De cada 10 que abrem, ${Math.round(f[4]/f[0]*10)} ${Math.round(f[4]/f[0]*10)===1?'envia':'enviam'}.</p></div></div>${dez(f,et)}${f[0]>=CEDO&&f[i-1]>f[i]?`<div class="resp">${ic('ideia')}<span>${FAZER[fl][i]}</span></div>`:f[0]<CEDO?`<p class="sub" style="margin-top:20px">Ainda é pouca gente para tirar conclusão.</p>`:''}</section>`;
+ return[capa(d.form[0]?`De cada 10 que abrem o formulário, <em class="r">${10-k} ${10-k===1?'desiste':'desistem'}</em>`:'Ninguém abriu o formulário neste período',[d.form[0]>=CEDO&&`Mais gente sai ${ONDE.form[w]}.`,d.maya[0]>=CEDO&&`Com a Maya, é ${ONDE.maya[wm]}.`].filter(Boolean).join(' ')||'Ainda é pouca gente para dizer onde está o problema.','golden','Cachorro com documentos de viagem'),
+ `<div class="dois">${c(d.form,'form',ETF,`<div class="av">${ic('ficha')}</div>`,'Formulário da análise',w)}${c(d.maya,'maya',ETM,`<img class="av" src="${img('maya')}" alt="">`,'Conversa com a Maya',wm)}</div>
+ ${v.vi?`<section class="bloco"><div class="quem"><div class="av">${ic('volta')}</div><div><h2>Quem parou e voltou depois</h2><p class="sub">${pl(v.vi,'pessoa voltou e viu as respostas que já tinha dado','pessoas voltaram e viram as respostas que já tinham dado')}. De cada 10:</p></div></div><div class="dez" style="gap:16px">${[['Continuaram',v.co],['Recomeçaram',v.re],['Enviaram',v.en]].map(x=>`<div class="p"><b>${x[0]}<small>${pl(x[1],'pessoa','pessoas')}</small></b>${bichos(q(x[1]),'style="max-width:480px"')}</div>`).join('')}</div></section>`:vz('Quem parou e voltou depois','Ninguém voltou para uma análise começada neste período.')}`]},
+funciona(d){
+ const pg=E.lista==='pg',l0=pg?d.paginas:d.botoes,sv=l0.reduce((s,x)=>s+x.v,0),se=l0.reduce((s,x)=>s+x.e,0),m=sv?se/sv:0,l=l0.map(x=>({...x,g:tag(x.e/x.v,m,x.v)})).sort((a,b)=>b.e/b.v-a.e/a.v||b.v-a.v),q=pg?['visita','visitas']:['pessoa que viu','pessoas que viram'];
+ const f=k=>l.filter(x=>x.g[0]===k),bom=f('bom'),rm=f('ruim'),me=f('meio'),po=f('pouco');
+ const col=(k,t,i)=>`<section class="t-${k}"><h3>${ic(i)}${t}</h3><ul>${f(k).map(x=>`<li><b>${esc(x.nome)}</b><span>${cada(x.v,x.e,...q)}</span></li>`).join('')||'<li>Nada aqui neste período</li>'}</ul></section>`;
+ const tem=bom.length+rm.length+me.length;
+ return[capa(!tem?`Ainda é cedo para dizer <em>o que funciona</em>`:`${bom.length} ${pg?bom.length===1?'página funciona':'páginas funcionam':bom.length===1?'botão funciona':'botões funcionam'} e <em class="r">${rm.length} não</em>`,!tem?`${pg?'Cada página':'Cada botão'} entra no semáforo quando ${pg?'passar de 200 visitas':'for visto por 200 pessoas'} e o site já tiver análises enviadas.`:`${bom[0]?`Melhor resultado: ${esc(bom[0].nome)}. `:''}${rm.length?`Pior resultado: ${esc(rm.at(-1).nome)}.`:''}`,'spitz','Cachorro olhando para a câmera'),
+ `<section class="bloco"><div class="tit"><h2>${pg?'Suas páginas':'Seus botões'} no semáforo</h2><div class="seg" role="group" aria-label="O que avaliar"><button data-lista="pg" aria-pressed="${pg}">Páginas</button><button data-lista="bt" aria-pressed="${!pg}">Botões</button></div></div>
+ ${pg?'':'<p class="sub">Cada botão leva o nome da parte da página onde ele está.</p>'}
+ ${tem?`<div class="sema">${col('bom','Funciona','certo')}${col('meio','Dá para melhorar','alerta')}${col('ruim','Não funciona','errado')}</div>`:''}
+ ${po.length?`<p class="sub" style="margin-top:20px">Ainda com poucos dados: ${po.slice(0,12).map(x=>esc(x.nome)).join(', ')}${po.length>12?` e mais ${po.length-12}`:''}.</p>`:''}
+ ${tem?`<div class="resp">${ic('info')}<span>Verde: traz análise na média ${pg?'das páginas':'dos botões'} ou acima. Vermelho: traz menos da metade da média.</span></div>`:''}
+ <details><summary>Ver todos os números</summary><div class="rol" tabindex="0" aria-label="Tabela com todos os números"><table><thead><tr><th>${pg?'Página':'Botão'}</th><th>${pg?'Visitas':'Viram'}</th><th>Abriram</th><th>Enviaram</th></tr></thead><tbody>${l.map(x=>`<tr><td>${esc(x.nome)}</td><td>${n0(x.v)}</td><td>${n0(x.a)}</td><td>${n0(x.e)}</td></tr>`).join('')}</tbody></table></div></details></section>`]},
+calor(){
+ const h=mapa(),nm=NP[E.pag],cl=E.ver==='cliques',tem=h.v>0;if(!tem)return[capa('Ainda sem <em>visitas</em> nesta página',`${nm}, no ${E.ap}. Escolha outra página, outro aparelho ou um período maior.`,'beagle','Cachorro ao lado da caixa de transporte'),vz('O mapa aparece com a primeira visita','Ele mostra onde clicam e até onde a página é vista. Nada do que a pessoa digita entra aqui.')];
+ const sec=h.sec,cai=sec.reduce((w,s,i)=>i&&s.perda>(sec[w]?.perda??-1)?i:w,1),fim=sec.at(-1).r,cedo=h.v<CEDO;
+ return[capa(cl?h.mais[0]?`O mais clicado é <em>${esc(h.mais[0][0])}</em>`:'Ainda sem <em>cliques</em> nesta página':`De cada 10 pessoas, <em>${Math.round(fim*10)} ${Math.round(fim*10)===1?'chega':'chegam'} ao fim</em> da página`,`${nm}, no ${E.ap}: ${pl(h.v,'visita','visitas')}. ${cl?'Quanto mais escuro o laranja, mais gente clicou.':'Quanto mais escuro, menos gente chegou.'}`,'beagle','Cachorro ao lado da caixa de transporte'),
+ `<div class="calor"><section class="bloco palco"><div class="cab"><div class="seg" role="group" aria-label="O que mostrar no mapa"><button data-ver="cliques" aria-pressed="${cl}">Cliques</button><button data-ver="rolagem" aria-pressed="${!cl}">Até onde rolam</button></div><div class="escala ${cl?'':'rola'}">${cl?'Pouco<i></i>Muito':'Muita gente<i></i>Pouca'}</div></div><div class="quadro" tabindex="0" aria-label="Foto da página com o mapa por cima. A lista traz os mesmos números."><div class="pag" style="width:${E.ap==='celular'?'min(100%,340px)':'100%'};aspect-ratio:${h.W}/${h.T}"><img src="/painel/${h.foto}?v=${FOTOS.v}" alt="${nm} no ${E.ap}">${cl?'<canvas></canvas>':sec.map((s,i)=>`<div class="faixa ${!cedo&&i===cai?'pior':''}" style="top:${s.y/h.T*100}%;height:${s.h/h.T*100}%;background:rgba(5,67,74,${((1-s.r)*.75).toFixed(2)})"><span>${pc(s.r)} chegam aqui</span></div>`).join('')}</div></div></section>
+ <div class="lado">${cl?`<section class="bloco"><h2>Onde mais clicam</h2>${h.mais.length?`<ol class="lista">${h.mais.slice(0,6).map(x=>`<li><span>${esc(x[0])}</span><b>${n0(x[1])}</b></li>`).join('')}</ol>`:'<p class="sub">Nenhum clique em botão ou link.</p>'}</section><section class="bloco"><h2>Clicam, mas <em class="r">não é botão</em></h2>${h.mortos.length?`<p class="sub">A pessoa clicou e nada aconteceu.</p><ul class="lista">${h.mortos.map(x=>`<li class="mal"><span>${esc(x[0])}</span><b>${n0(x[1])}</b></li>`).join('')}</ul>`:'<p class="sub">Nenhum clique perdido neste período.</p>'}</section>${h.fora?`<p class="nota">${pl(h.fora,'clique ficou','cliques ficaram')} fora da foto, em partes que mudaram desde que ela foi tirada.</p>`:''}`:`<section class="bloco"><h2>${cedo?'Quantos chegam em cada parte':`Aqui mais gente para: <em class="r">${esc(sec[cai].t)}</em>`}</h2><p class="sub">${cedo?'Ainda é pouca gente para tirar conclusão.':'Quantos chegam em cada parte:'}</p><ol class="lista">${sec.map((s,i)=>`<li class="${!cedo&&i===cai?'mal':''}"><span>${esc(s.t)}</span><b>${pc(s.r)}</b></li>`).join('')}</ol></section>`}</div></div>`]}};
+
+/* Junta os cliques (posição dentro de cada parte) com a foto da página. */
+function mapa(){
+ const f=FOTOS.paginas[E.pag][E.ap],v=MAPA.visitas,onde=Object.fromEntries(f.s.map(s=>[s[0],s]));let fora=0;
+ const pts=[];for(const[p,x,y,c]of MAPA.pontos){const s=onde[p];if(!s){fora+=c;continue}pts.push({x:x*f.W,y:s[1]+y*s[2],c})}
+ const sec=f.s.filter(s=>s[0]!=='Menu do topo').sort((a,b)=>a[1]-b[1]).map(s=>({t:s[0],y:s[1],h:s[2],r:v?Math.min(1,(MAPA.partes[s[0]]||0)/v):0}));
+ // Quem viu uma parte passou pelas de cima, mesmo rolando rápido.
+ for(let i=sec.length-2;i>=0;i--)sec[i].r=Math.max(sec[i].r,sec[i+1].r);sec.forEach((s,i)=>s.perda=i?sec[i-1].r-s.r:0);
+ return{...f,v,sec,pts,fora,mais:MAPA.mais,mortos:MAPA.mortos}}
+function pinta(){const c=$('.pag canvas');if(!c)return;const h=mapa();if(!h.pts.length)return;const w=c.clientWidth||600,s=w/h.W;c.width=w;c.height=Math.round(h.T*s);const x=c.getContext('2d',{willReadFrequently:true}),mx=Math.max(...h.pts.map(p=>p.c)),R=E.ap==='celular'?20:18;
+ for(const p of h.pts){const X=p.x*s,Y=p.y*s,g=x.createRadialGradient(X,Y,0,X,Y,R);g.addColorStop(0,`rgba(0,0,0,${.22+.6*p.c/mx})`);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(X-R,Y-R,R*2,R*2)}
+ const cor=[[255,233,138],[255,176,46],[240,120,16],[166,60,6]],im=x.getImageData(0,0,c.width,c.height),q=im.data;for(let i=0;i<q.length;i+=4){const a=q[i+3]/255;if(a<.03){q[i+3]=0;continue}const t=Math.min(.999,a*1.15)*3,l=Math.floor(t),f=t-l;for(let z=0;z<3;z++)q[i+z]=cor[l][z]+(cor[l+1][z]-cor[l][z])*f;q[i+3]=Math.min(225,90+a*230)}x.putImageData(im,0,0)}
+
+// Menu e filtros. Mudam na hora; o miolo só muda quando os números novos chegam.
+function barra(){const cal=E.aba==='calor';
+ $('nav').innerHTML=ABAS.map(a=>`<button role="tab" data-aba="${a[0]}" aria-selected="${a[0]===E.aba}" aria-label="${a[1]}"><span class="l">${a[1]}</span><span class="c">${a[2]}</span></button>`).join('');
+ const seg=(n,l,v)=>l.map(x=>`<button data-${n}="${x[0]}" aria-pressed="${x[0]==v}">${x[1]}</button>`).join('');
+ $('#filtros').innerHTML=`<div class="seg" role="group" aria-label="Período">${seg('dias',[[7,'7 dias'],[30,'30 dias'],[90,'90 dias']],E.dias)}</div><div class="seg" role="group" aria-label="Aparelho">${seg('ap',[...(cal?[]:[['todos','Todos']]),['celular','Celular'],['computador','Computador']],E.ap)}</div>${cal?`<select id="pag" aria-label="Página">${Object.entries(NP).map(x=>`<option value="${x[0]}" ${x[0]===E.pag?'selected':''}>${x[1]}</option>`).join('')}</select>`:''}<span class="datas">${D?`${dm(dt(D.dias[0].d))} a ${dm(dt(D.dias.at(-1).d))}, até agora`:''}</span>`;
+}
+function render(){barra();const cal=E.aba==='calor';if(!D||(cal&&(!MAPA||!FOTOS)))return;
+ const[c,t]=D.V||cal?T[E.aba](D):[capa(D.desde?'Sem visitas <em>neste período</em>':'Tudo pronto, <em>esperando visitas</em>',D.desde?'Escolha um período maior ou outro aparelho.':'Os números aparecem aqui assim que a primeira pessoa aceitar os cookies de medição.','gato','Gato com o visto na boca'),vz('Como a contagem funciona','Entra só quem aceita os cookies de medição. Quem já abriu este painel não conta, para a equipe não inflar os números.')];
+ $('#capa').innerHTML=c;$('#tela').innerHTML=t;if(cal)pinta()}
+
+const falha=m=>{$('#capa').innerHTML=capa('Não consegui <em>ler os números</em>',m,'spitz','Cachorro olhando para a câmera');$('#tela').innerHTML=''};
+async function pede(q){const r=await fetch('/api/painel/dados?'+new URLSearchParams(q));if(r.status===401){tela(false);throw 0}const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.erro||'Tente de novo em alguns minutos.');return j}
+async function carrega(foco){const n=++vez;if(E.aba==='calor'&&E.ap==='todos')E.ap='celular';document.body.classList.add('carregando');barra();foca(foco);
+ try{const q={dias:E.dias,aparelho:E.ap},[d,m]=await Promise.all([pede(q),E.aba==='calor'?pede({...q,pagina:E.pag}):null,E.aba==='calor'&&!FOTOS?fetch('/painel/paginas.json').then(r=>r.json()).then(j=>{FOTOS=j}):null]);if(n!==vez)return;D=d;MAPA=m;tela(true);render();foca(foco)}
+ catch(e){if(n===vez&&e){tela(true);falha(esc(e.message==='Failed to fetch'?'Confira a internet e tente de novo.':e.message))}}
+ finally{if(n===vez)document.body.classList.remove('carregando')}}
+const foca=s=>s&&$(s)?.focus({preventScroll:true});
+function tela(ok){$('#painel').hidden=!ok;$('#entrada').hidden=ok;if(ok){try{localStorage.setItem('embarp:equipe','1')}catch{}}else $('#senha').focus()}
+
+$('#entrar').addEventListener('submit',async e=>{e.preventDefault();const b=e.target.querySelector('button'),er=$('#erro');b.disabled=true;er.hidden=true;
+ try{const r=await fetch('/api/painel/entrar',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({senha:$('#senha').value})});if(r.ok){$('#senha').value='';await carrega()}else{er.innerHTML=ic('alerta')+esc((await r.json().catch(()=>({}))).erro||'Tente de novo.');er.hidden=false}}
+ catch{er.innerHTML=ic('alerta')+'Confira a internet e tente de novo.';er.hidden=false}finally{b.disabled=false}});
+document.addEventListener('click',async e=>{const b=e.target.closest('#painel button');if(!b)return;if(b.id==='sair'){await fetch('/api/painel/entrar',{method:'DELETE'}).catch(()=>{});D=MAPA=null;tela(false);return}
+ const s=b.dataset,k=Object.keys(s)[0];if(!k)return;const foco=`[data-${k}="${s[k]}"]`;E[k]=k==='dias'?+s[k]:s[k];if(b.classList.contains('ir'))scrollTo({top:0});
+ if(k==='ver'||k==='lista'||(k==='aba'&&E.aba!=='calor'&&D)){render();foca(foco)}else carrega(foco)});
+document.addEventListener('change',e=>{if(e.target.id==='pag'){E.pag=e.target.value;carrega('#pag')}});
+let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;if(D)render()}});
+carrega();
+</script>
+</body></html>

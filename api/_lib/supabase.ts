@@ -35,6 +35,11 @@ export function insertLead(row: Record<string, unknown>) {
   }).then((rows) => rows[0]);
 }
 
+/** Chama uma função do banco (usado pelo painel do site). */
+export function rpc<T>(name: string, args: Record<string, unknown>) {
+  return request<T>(`/rpc/${name}`, { method: "POST", body: JSON.stringify(args) });
+}
+
 export function updateLead(id: string, patch: Record<string, unknown>) {
   return request<void>(`/leads?id=eq.${encodeURIComponent(id)}`, {
     method: "PATCH",

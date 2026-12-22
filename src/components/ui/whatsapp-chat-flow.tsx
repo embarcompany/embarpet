@@ -25,6 +25,7 @@ import { PRIVACY_POLICY_APPROVED } from "../../features/privacy/privacy-policy";
 import { useLocale } from "../../i18n/locale";
 import { getAttribution } from "../../lib/attribution";
 import { trackConversionEvent } from "../../lib/analytics";
+import { panelStep } from "../../lib/panel";
 import { CountryFlag } from "./country-flag";
 import { useCountrySuggestions } from "../../hooks/use-country-suggestions";
 import { searchAiBreedsDetailed, isSrdTerm, normalizeText } from "../../data/pet-species-database";
@@ -817,7 +818,16 @@ export function WhatsAppChatFlow({
     }
   };
 
+  // Painel do site: até onde a conversa chegou (só o nome da etapa, nunca a resposta).
+  const restoredConversation = useRef(false);
+  useEffect(() => {
+    if (currentStep === "origin" || currentStep === "destination") panelStep("maya", "pets");
+    if (currentStep === "period") panelStep("maya", "route");
+    if (currentStep === "contact") panelStep("maya", "contact");
+  }, [currentStep]);
+
   const pushStep = (nextStep: ChatStep, currentMsgCount: number) => {
+    if (restoredConversation.current) panelStep("return", "continued");
     setStepHistory((prev) => [...prev, { step: currentStep, msgCount: currentMsgCount }]);
     setCurrentStep(nextStep);
     // Prazo já respondido no pop-up: os pets e a rota terminam aqui, sem passar pela etapa do prazo.
@@ -943,6 +953,7 @@ export function WhatsAppChatFlow({
       setPhoneCountry(phoneCountries.find((country) => country.code === saved.phoneCountryCode) ?? phoneCountries[0]);
       setCarried(saved.carried ?? null);
       hasTrackedStart.current = saved.hasStarted;
+      if (saved.hasStarted) { restoredConversation.current = true; panelStep("return", "offered"); }
       setIsBotDelivering(false);
       onStatusChange?.("online");
       return;
