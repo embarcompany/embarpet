@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { CalendarDays, Check, ChevronRight, ClipboardCheck, Globe2, Heart, Home, Pause, PawPrint, Plane, Play, Plus, Route, ShieldCheck, UserRound, VolumeX } from "../../design-system/embarpet-icons";
+import { CalendarDays, Check, ChevronRight, ClipboardCheck, Crown, Globe2, Heart, Home, Pause, PawPrint, Plane, Play, Plus, Route, ShieldCheck, UserRound, VolumeX } from "../../design-system/embarpet-icons";
 import { AdaptiveHeader } from "../../components/ui/navigation";
 import { SiteFooter } from "../../components/ui/footer";
 import { PreFooterCta } from "../../components/ui/pre-footer-cta";
@@ -161,7 +161,7 @@ export default function PetLuxoPage({ isLp = false }: { isLp?: boolean }) {
         </div>
         <div className="ep-container ep-pl-invite__stage">
           <div className="ep-pl-card">
-            <span className="ep-pl-card__seal" aria-hidden="true"><PawPrint size={18} strokeWidth={2.2} />PetLuxo</span>
+            <span className="ep-pl-card__seal" aria-hidden="true"><Crown size={18} strokeWidth={2.2} />PetLuxo</span>
             <h1 id="pl-invite-title" className="ep-title-xl">{content.hero.titleLead} <em>{content.hero.titleHighlight}</em></h1>
             <p className="ep-copy">{content.hero.copy}</p>
             <ul className="ep-pl-criteria">{content.eligibility.points.map((point, index) => <li key={point}><b>{ui.criteriaLabels[index]}</b><span>{point}</span></li>)}</ul>
