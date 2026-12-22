@@ -54,7 +54,7 @@ function FeaturedFolder({ story }: { story: Story }) {
 }
 
 /** Arquivo de histórias reais: a história em destaque no topo, em pasta grande, e as outras pastas abaixo. */
-export default function StoriesPage() {
+export default function StoriesPage({ isLp = false }: { isLp?: boolean }) {
   const { path } = useLocale();
   const [analysisOpen, setAnalysisOpen] = useState(false);
 
@@ -77,7 +77,7 @@ export default function StoriesPage() {
   const heroPositions = pinned?.heroImages?.map((image) => image.position);
 
   return <>
-    <AdaptiveHeader logoSrc="/brand/embarpet_full_logo_word-white_support-cyan_tagline-cyan.svg" isLp={false} sections={[]} ctaLabel="Quero minha análise grátis" onCtaClick={() => setAnalysisOpen(true)} />
+    <AdaptiveHeader logoSrc="/brand/embarpet_full_logo_word-white_support-cyan_tagline-cyan.svg" isLp={isLp} sections={[]} ctaLabel="Quero minha análise grátis" onCtaClick={() => setAnalysisOpen(true)} />
     <main className="ep-stories-page">
       {/* Topo igual ao da página de cada história: foto de fundo trocando a cada 5 s e a pasta da mesma história por cima. */}
       <section className="ep-arch-hero" aria-labelledby="stories-title">

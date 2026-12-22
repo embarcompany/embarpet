@@ -23,7 +23,7 @@ function Block({ block }: { block: PolicyBlock }) {
 }
 
 /** Página de leitura simples. Só existe em pt-BR enquanto o texto não for aprovado e traduzido. */
-export default function PrivacyPage() {
+export default function PrivacyPage({ isLp = false }: { isLp?: boolean }) {
   const { path } = useLocale();
   const [analysisOpen, setAnalysisOpen] = useState(false);
   useEffect(() => setPageMetadata({
@@ -35,7 +35,7 @@ export default function PrivacyPage() {
 
   return <>
     {/* Mesmo cabeçalho da home (menu, idioma e botão da análise), sem atalhos de seção. */}
-    <AdaptiveHeader logoSrc="/brand/embarpet_full_logo_word-white_support-cyan_tagline-cyan.svg" isLp={false} sections={[]} ctaLabel="Quero minha análise grátis" onCtaClick={() => setAnalysisOpen(true)} />
+    <AdaptiveHeader logoSrc="/brand/embarpet_full_logo_word-white_support-cyan_tagline-cyan.svg" isLp={isLp} sections={[]} ctaLabel="Quero minha análise grátis" onCtaClick={() => setAnalysisOpen(true)} />
     <main className="ep-privacy-page">
       <article className="ep-privacy">
         {PRIVACY_POLICY_APPROVED ? null : <p className="ep-privacy__draft" role="note">Rascunho em revisão jurídica. Este texto ainda não vale como política oficial.</p>}

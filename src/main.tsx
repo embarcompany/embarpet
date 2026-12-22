@@ -18,6 +18,10 @@ import "./design-system/site-header.css";
 import "./design-system/section-width.css";
 import "./design-system/type-scale.css";
 import { App } from "./app/App";
+import { installLpMode } from "./lib/lp-mode";
+
+// Anúncio com ?lp=1: links internos mantêm o modo e links para fora não abrem.
+installLpMode();
 import { captureAttribution } from "./lib/attribution";
 
 captureAttribution();

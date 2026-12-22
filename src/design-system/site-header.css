@@ -354,3 +354,9 @@ body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-language-
 /* Menu do celular aberto com a página presa (trava de rolagem): o topo fica preso no alto da tela
    junto com o menu, em vez de subir junto com a página (22/12/2026). */
 .ep-site-header.is-menu-open { position:fixed!important; top:0!important; right:0; left:0; }
+
+/* Modo anúncio sem saída (?lp=1, 22/12/2026): sem redes nem créditos no rodapé; links para fora
+   do site viram texto comum (o clique já é bloqueado em lp-mode.ts). */
+html[data-lp-mode] .ep-footer-socials,
+html[data-lp-mode] .ep-footer-credit { display:none!important; }
+html[data-lp-mode] a[href^="http"]:not([href*="embarpet.com.br"]) { cursor:default!important; text-decoration:none!important; }

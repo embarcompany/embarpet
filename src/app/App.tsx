@@ -39,17 +39,17 @@ export function App({ initialLocale = "pt-BR", initialPath = "/", initialSearch 
   const story = storySlug ? getStory(storySlug) : undefined;
   const page = destination ? <DestinationPage destination={destination} isLp={isLp} />
     : modality ? <ModalityPage modality={modality} isLp={isLp} />
-    : story ? <StoryPage story={story} />
-    : route === "/historias" ? <StoriesPage />
+    : story ? <StoryPage story={story} isLp={isLp} />
+    : route === "/historias" ? <StoriesPage isLp={isLp} />
     : route === "/pet-luxo" ? <PetLuxoPage isLp={isLp} />
     : (route === "/sobre" || route === "/quem-somos") ? <AboutPage isLp={isLp} />
     : route === "/viajar" ? <AnalysisPage />
     : route === "/obrigado" ? <ThankYouPage />
-    : route === "/privacidade" ? <PrivacyPage />
+    : route === "/privacidade" ? <PrivacyPage isLp={isLp} />
     : route === "/design-system/botoes" ? <ButtonsPage />
     : (route === "/" || route === "/analise") ? <EmbarpetHome isLp={isLp} />
     // Endereço que não existe (inclusive destino, modalidade ou história com nome errado): página 404.
-    : <NotFoundPage />;
+    : <NotFoundPage isLp={isLp} />;
   return (
     <LocaleProvider locale={locale}>
       <Suspense fallback={null}>{page}</Suspense>

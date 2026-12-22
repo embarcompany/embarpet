@@ -17,7 +17,7 @@ const copy: Record<ContentLocale, { eyebrow: string; title: string; text: string
   ja: { eyebrow: "エラー 404", title: "このページは見つかりませんでした", text: "アドレスが変更されたか、入力に誤りがある可能性があります。ペットの行き先を入力して、ここから始めましょう", cta: "無料診断を受ける", home: "トップページへ" },
 };
 
-export default function NotFoundPage() {
+export default function NotFoundPage({ isLp = false }: { isLp?: boolean }) {
   const { locale, path } = useLocale();
   const c = copy[contentLocale(locale)];
   const [analysisOpen, setAnalysisOpen] = useState(false);
@@ -37,7 +37,7 @@ export default function NotFoundPage() {
   const openAnalysis = () => { setAnalysisRoute({}); setAnalysisOpen(true); };
 
   return <>
-    <AdaptiveHeader logoSrc="/brand/embarpet_full_logo_word-white_support-cyan_tagline-cyan.svg" isLp={false} sections={[]} ctaLabel={c.cta} onCtaClick={openAnalysis} />
+    <AdaptiveHeader logoSrc="/brand/embarpet_full_logo_word-white_support-cyan_tagline-cyan.svg" isLp={isLp} sections={[]} ctaLabel={c.cta} onCtaClick={openAnalysis} />
     <main className="ep-not-found-page">
       <section className="ep-not-found" aria-labelledby="not-found-title">
         <span className="ep-not-found__code">{c.eyebrow}</span>

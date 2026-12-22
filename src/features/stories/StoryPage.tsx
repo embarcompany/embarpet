@@ -74,7 +74,7 @@ const orbitSpots: Array<{ top: string; left: string; size: number; delay: number
 const modalityLabel: Record<string, string> = { cabine: "Na cabine", porão: "No porão", despachado: "Despachado" };
 
 /** Página de uma história: topo com vídeo ou fotos e o cartão de embarque, mural dos momentos, depoimento, chamada final e outras histórias. */
-export function StoryPage({ story }: { story: Story }) {
+export function StoryPage({ story, isLp = false }: { story: Story; isLp?: boolean }) {
   const { path } = useLocale();
   const [analysisOpen, setAnalysisOpen] = useState(false);
   const reducedMotion = useReducedMotion();
@@ -124,7 +124,7 @@ export function StoryPage({ story }: { story: Story }) {
   const scrollToJourney = () => document.getElementById("story-journey")?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
 
   return <>
-    <AdaptiveHeader logoSrc="/brand/embarpet_full_logo_word-white_support-cyan_tagline-cyan.svg" isLp={false} sections={[]} ctaLabel="Quero minha análise grátis" onCtaClick={() => setAnalysisOpen(true)} />
+    <AdaptiveHeader logoSrc="/brand/embarpet_full_logo_word-white_support-cyan_tagline-cyan.svg" isLp={isLp} sections={[]} ctaLabel="Quero minha análise grátis" onCtaClick={() => setAnalysisOpen(true)} />
     <main className="ep-stories-page ep-story">
       {/* Topo: vídeo da viagem (mudo, em loop) ou fotos que se revezam, com o título à esquerda e o cartão de embarque à direita. */}
       <section className="ep-cp-hero"><div className="ep-cp-hero__frame">
