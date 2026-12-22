@@ -14,6 +14,7 @@ import { countryFlagSvg } from "../../lib/country-flag";
 import { AnalysisModal } from "../../components/ui/analysis-modal";
 import { AnalysisButton, InternalLink } from "../../components/ui/buttons";
 import { HeroVsl } from "./HeroVsl";
+import { GoogleReviewsSection } from "../destinations/sections/GoogleReviewsSection";
 import { PetLuxoSection } from "../../components/ui/pet-luxo-section";
 import { PreFooterCta } from "../../components/ui/pre-footer-cta";
 import { AuthorityProof } from "../../components/ui/authority-proof";
@@ -158,6 +159,9 @@ export default function EmbarpetHome({ isLp = false }: { isLp?: boolean }) {
     <section className="ep-home-press" id="midia"><div className="ep-container"><div className="ep-home-press__heading"><p className="ep-eyebrow">{c.press.eyebrow}</p><h2 className="ep-title-lg">{c.press.title}</h2><p className="ep-copy">{c.press.copy}</p></div><div className="ep-home-press__grid"><a href="https://revistapegn.globo.com/Mulheres-empreendedoras/fotos/2019/11/mulheres-empreendedoras-10-negocios-de-sucesso-liderados-por-mulheres.html" target="_blank" rel="noopener noreferrer"><b className="ep-media-logo ep-media-logo--pegn">PEGN <i>/ Globo</i></b><strong>{c.press.articles.pegn}</strong><span>{c.press.readArticle} <ArrowRight size={15} /></span></a><a href="https://catracalivre.com.br/viagem-livre/conheca-as-regras-para-viajar-de-aviao-com-animais-exoticos/" target="_blank" rel="noopener noreferrer"><b className="ep-media-logo ep-media-logo--catraca">Catraca Livre</b><strong>{c.press.articles.catraca}</strong><span>{c.press.readArticle} <ArrowRight size={15} /></span></a><a href="https://visitebrasilia.com.br/noticias/pet-nas-alturas-entenda-como-funcionam-os-tipos-de-embarque-e-qual-o-melhor-para-o-seu-animal-de-estimacao" target="_blank" rel="noopener noreferrer"><b className="ep-media-logo ep-media-logo--visite">Visite Brasília</b><strong>{c.press.articles.visite}</strong><span>{c.press.readArticle} <ArrowRight size={15} /></span></a></div></div></section>
 
     <section className="ep-home-service" id="servicos"><div className="ep-container ep-home-service__grid"><figure className="ep-home-ceo" aria-label={c.service.figureLabel}><div className="ep-home-ceo__glow" aria-hidden="true" /><img loading="lazy" decoding="async" className="ep-home-ceo__portrait" src="/embarpet-thamires-felix.webp" alt={c.service.portraitAlt} /><span className="ep-home-ceo__fade" aria-hidden="true" /><figcaption className="ep-home-service__identity"><strong>{c.service.name}</strong><span>{c.service.role}</span></figcaption></figure><div className="ep-home-service__content"><p className="ep-eyebrow">{c.service.eyebrow}</p><h2 className="ep-title-lg">{c.service.title}</h2><p className="ep-copy">{c.service.copy[0]}<strong>{c.service.copy[1]}</strong>{c.service.copy[2]}<strong>{c.service.copy[3]}</strong>{c.service.copy[4]}</p><InternalLink className="ep-ds-button--on-dark" href={path("/sobre")}>{c.service.cta}</InternalLink></div></div></section>
+
+    {/* Mesmo carrossel de avaliações das modalidades (Igor, 22/12/2026). */}
+    <GoogleReviewsSection onStartPlanning={() => openAnalysis()} />
 
     <SiteFaq eyebrow={c.faq.eyebrow} title={c.faq.title} copy={c.faq.copy} items={c.faq.items} ctaLabel={c.analysisCta} onCta={() => openAnalysis()} withSchema />
     <PreFooterCta onStart={() => openAnalysis()} />
