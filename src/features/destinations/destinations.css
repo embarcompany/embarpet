@@ -691,3 +691,21 @@ section.ep-us-support .ep-us-support__copy > .ep-ds-button { margin-top:28px !im
   section.ep-us-support .ep-us-support__benefits li + li { padding-left:0; border-left:0; border-top:1px solid var(--ep-line); }
   section.ep-us-support .ep-us-support__benefits li svg { grid-row:span 2; margin:2px 0 0; }
 }
+
+/* Página de destino genérica: bloco "países com regra mais rígida" (22/12/2026). */
+.ep-generic-rules { padding:clamp(60px,7vw,88px) 0; }
+.ep-generic-rules__heading { max-width:760px; margin:0 auto; text-align:center; }
+.ep-generic-rules__heading h2 { margin:12px 0 0; color:var(--ep-teal); font-size:clamp(32px,4vw,52px); letter-spacing:-.05em; line-height:1.02; text-wrap:balance; }
+.ep-generic-rules__heading h2 em { color:var(--ep-turq-deep); font-style:normal; }
+.ep-generic-rules__heading p:last-child { max-width:620px; margin:18px auto 0; color:var(--ep-muted); font-size:16px; line-height:1.55; text-wrap:pretty; }
+.ep-generic-rules__list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; max-width:1040px; margin:36px auto 0; padding:0; list-style:none; }
+.ep-generic-rules__list li { display:grid; align-content:start; gap:8px; padding:22px; border:1px solid var(--ep-line); border-radius:18px; background:var(--ep-paper); }
+.ep-generic-rules__list svg { color:var(--ep-turq-deep); }
+.ep-generic-rules__list b { color:var(--ep-teal); font-size:16px; font-weight:700; }
+.ep-generic-rules__list small { color:var(--ep-muted); font-size:14px; line-height:1.5; }
+.ep-generic-rules__cta { display:flex; justify-content:center; margin-top:30px; }
+@media (max-width:760px) {
+  .ep-generic-rules__list { grid-template-columns:1fr; gap:10px; margin-top:26px; }
+  .ep-generic-rules__list li { padding:18px; }
+  .ep-generic-rules__cta .ep-ds-button { width:100%; }
+}

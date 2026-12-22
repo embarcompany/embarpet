@@ -50,7 +50,7 @@ export function HeroPlannerSection({
     <div className="ep-container ep-us-hero__grid">
       <div className="ep-us-hero__copy">
         <div className="ep-us-proof" aria-label={hero.proofAria}><div className="ep-us-proof__seal"><strong>{ui.shippedCount}</strong><span>{ui.shippedLabel}</span><i aria-hidden="true" /><img src="/logo-google.svg" alt="Google" /><strong>{ui.ratingValue}</strong><span>{ui.ratingLabel}</span></div></div>
-        <h1>{destination.hero.titleLead}{ui.space}<em>{destination.hero.titleHighlight}</em><br />{hero.titleTail}</h1>
+        <h1>{destination.hero.titleLead}{ui.space}<em>{destination.hero.titleHighlight}</em><br />{destination.hero.titleTail ?? hero.titleTail}</h1>
         <p className="ep-us-hero__intro">{destination.hero.intro}{ui.space}<strong>{destination.hero.introHighlight}</strong></p>
       </div>
       <div className="ep-us-hero__planner-wrap">

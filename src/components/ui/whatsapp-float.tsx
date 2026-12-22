@@ -3,6 +3,8 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import type { PublicLead } from "../../lead-contract";
 import { trackConversionEvent } from "../../lib/analytics";
+import { getDestinationCountry } from "../../data/destination-countries";
+import { toCountry } from "../../features/destinations/generic-destination";
 import { analysisSentRecently, hasMayaConversation, markMayaNudged, mayaNudgedToday } from "../../lib/maya-memory";
 // O chat da Maya (fluxo, base de espécies, estilos) só é baixado quando alguém abre o chat.
 const WhatsAppChatModal = lazy(() => import("./whatsapp-chat-modal").then((module) => ({ default: module.WhatsAppChatModal })));
@@ -107,6 +109,9 @@ function nudgeTextForPage(destination?: string): string {
   if (hasMayaConversation()) return "Quer continuar de onde parou?";
   const path = window.location.pathname.replace(/\/+$/, "");
   if (/^\/(en|es|ja)(\/|$)/.test(path)) return DEFAULT_NUDGE;
+  // Página de destino genérica: o país vem da lista, com o artigo certo ("para a França").
+  const generic = path.startsWith("/destinos/") ? getDestinationCountry(path.slice("/destinos/".length)) : undefined;
+  if (generic) return `Vai levar seu pet ${toCountry(generic)}?`;
   if (path.startsWith("/destinos/") && destination) {
     const withArticle: Record<string, string> = { "Estados Unidos": "os Estados Unidos", "Itália": "a Itália", "Espanha": "a Espanha", "Argentina": "a Argentina", "Uruguai": "o Uruguai", "Paraguai": "o Paraguai" };
     return `Vai levar seu pet para ${withArticle[destination] ?? destination}?`;

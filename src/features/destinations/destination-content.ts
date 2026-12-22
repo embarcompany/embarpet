@@ -17,6 +17,8 @@ export type DestinationLandingContent = {
   hero: {
     titleLead: string;
     titleHighlight: string;
+    /** Só a página genérica troca o fim do título; as outras usam o texto padrão do idioma. */
+    titleTail?: string;
     intro: string;
     introHighlight: string;
   };

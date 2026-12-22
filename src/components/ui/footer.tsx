@@ -12,7 +12,7 @@ const footerCopy: Record<"pt-BR" | "en" | "es" | "ja", FooterCopy> = {
   "pt-BR": {
     note: "Transporte internacional de pets com planejamento individual, a partir de Guarulhos",
     groups: [
-      { title: "Serviços", links: [{ label: "Como funciona", href: "/#como-funciona" }, { label: "Destinos", href: "/destinos/estados-unidos" }, { label: "Modalidades", href: "/modalidades/viagem-na-cabine" }, { label: "PetLuxo", href: "/pet-luxo" }, { label: "Quero minha análise grátis", href: "/viajar", analysis: true }] },
+      { title: "Serviços", links: [{ label: "Como funciona", href: "/#como-funciona" }, { label: "Destinos", href: "/destinos" }, { label: "Modalidades", href: "/modalidades/viagem-na-cabine" }, { label: "PetLuxo", href: "/pet-luxo" }, { label: "Quero minha análise grátis", href: "/viajar", analysis: true }] },
       { title: "Institucional", links: [{ label: "Sobre Nós", href: "/sobre" }, { label: "Histórias", href: "/historias" }, { label: "Perguntas frequentes", href: "/#faq" }] },
     ],
     rights: "Todos os direitos reservados", socials: "Redes sociais da Embarpet", nav: "Rodapé", privacy: "Política de privacidade",

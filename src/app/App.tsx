@@ -15,8 +15,10 @@ const PetLuxoPage = lazy(() => import("../features/pet-luxo/PetLuxoPage"));
 const PrivacyPage = lazy(() => import("../features/privacy/PrivacyPage"));
 const StoriesPage = lazy(() => import("../features/stories/StoriesPage"));
 const StoryPage = lazy(() => import("../features/stories/StoryPage"));
+const GenericDestinationPage = lazy(() => import("../features/destinations/GenericDestinationPage"));
 const NotFoundPage = lazy(() => import("../features/not-found/NotFoundPage"));
 import { getStory } from "../features/stories/stories-data";
+import { getDestinationCountry } from "../data/destination-countries";
 import { getLocaleFromPath, locales, LocaleProvider, type Locale } from "../i18n/locale";
 import { WhatsAppFloat } from "../components/ui/whatsapp-float";
 import { CookieConsentBanner } from "../components/ui/cookie-consent";
@@ -33,11 +35,15 @@ export function App({ initialLocale = "pt-BR", initialPath = "/", initialSearch 
   const isLp = new URLSearchParams(search).get("lp") === "1";
   const destinationSlug = route.startsWith("/destinos/") ? route.slice("/destinos/".length).replace(/\/+$/, "") : null;
   const destination = destinationSlug ? getDestinationLanding(destinationSlug) : undefined;
+  // País sem página própria abre a página de destino genérica (só em português).
+  const genericCountry = destinationSlug && !destination && locale === "pt-BR" ? getDestinationCountry(destinationSlug) : undefined;
   const modalitySlug = (route.startsWith("/modalidades/") ? route.slice("/modalidades/".length).replace(/\/+$/, "") : null) as ModalitySlug | null;
   const modality = modalitySlug && modalityContent[modalitySlug] ? modalityContent[modalitySlug] : undefined;
   const storySlug = route.startsWith("/historias/") ? route.slice("/historias/".length) : null;
   const story = storySlug ? getStory(storySlug) : undefined;
   const page = destination ? <DestinationPage destination={destination} isLp={isLp} />
+    : genericCountry ? <GenericDestinationPage country={genericCountry} isLp={isLp} />
+    : route === "/destinos" && locale === "pt-BR" ? <GenericDestinationPage isLp={isLp} />
     : modality ? <ModalityPage modality={modality} isLp={isLp} />
     : story ? <StoryPage story={story} isLp={isLp} />
     : route === "/historias" ? <StoriesPage isLp={isLp} />
