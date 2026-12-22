@@ -17,6 +17,11 @@ O site mede intenção e avanço de funil, nunca dados pessoais. Nome, telefone,
 | `analysis_completed` | resumo preparado | quantidade de pets e período |
 | `modality_clicked` | CTA ou detalhe de modalidade | modalidade e ação |
 | `whatsapp_clicked` | início da conversa pela assistente flutuante | origem da CTA; existência de rota |
+| `resume_offered` | respostas guardadas do outro lado (pop-up ou Maya) foram mostradas | `from` e `to` (`modal` ou `chat`) |
+| `resume_continued` | a pessoa seguiu com essas respostas | `from`, `to`; troca de destino |
+| `resume_restarted` | a pessoa escolheu começar de novo | `from`, `to` |
+
+Os eventos de conclusão levam `resumed_from` quando a análise veio do outro lado.
 
 ## Como integrar GTM/GA4
 

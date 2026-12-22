@@ -150,7 +150,8 @@ export function WhatsAppFloat({
     if (routeFromUrl.origin || routeFromUrl.destination || routeFromUrl.period) {
       setActiveRoute((prev) => ({
         origin: prev.origin || routeFromUrl.origin,
-        destination: prev.destination || routeFromUrl.destination,
+        // "Internacional" é só o texto padrão: o país da página vale mais.
+        destination: context !== defaultLeadContext && prev.destination ? prev.destination : routeFromUrl.destination || prev.destination,
         period: prev.period || routeFromUrl.period,
       }));
     }

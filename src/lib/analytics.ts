@@ -1,4 +1,4 @@
-type ConversionEvent = "analysis_started" | "direction_selected" | "route_completed" | "pets_completed" | "analysis_completed" | "form_submitted" | "diagnostico_concluido" | "thank_you_view" | "lead_created" | "whatsapp_click_after_form" | "lead_continued_whatsapp" | "modality_clicked" | "whatsapp_clicked";
+type ConversionEvent = "analysis_started" | "direction_selected" | "route_completed" | "pets_completed" | "analysis_completed" | "form_submitted" | "diagnostico_concluido" | "thank_you_view" | "lead_created" | "whatsapp_click_after_form" | "lead_continued_whatsapp" | "modality_clicked" | "whatsapp_clicked" | "resume_offered" | "resume_continued" | "resume_restarted";
 type ConversionPayload = Record<string, string | number | boolean | undefined>;
 
 declare global {

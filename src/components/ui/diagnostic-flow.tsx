@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { markAnalysisSent } from "../../lib/maya-memory";
+import { clearTravelAnswers, loadFormDraft, markAnalysisSent, saveFormDraft } from "../../lib/maya-memory";
+import { loadTravelRecord, normalizeBreed, saveTravelRecord, type RecordPet, type TravelRecord } from "../../lib/travel-record";
 import {
   ArrowLeft,
   ArrowLeftRight,
@@ -66,8 +67,7 @@ type RouteData = {
   destinationCode?: string;
 };
 
-/** Rascunho do diagnóstico: fechar o modal ou trocar de app não apaga o que a pessoa já preencheu. */
-const DRAFT_KEY = "embarp:diagnostic-draft";
+/** Rascunho do diagnóstico: fechar o modal, trocar de app ou fechar a aba não apaga o que a pessoa já preencheu (7 dias). */
 type FlowDraft = {
   step: Step;
   direction?: Direction;
@@ -81,24 +81,72 @@ type FlowDraft = {
   phoneCountryCode: string;
   hasSpecificDate: boolean;
 };
-function readDraft(initialRoute?: Partial<RouteData>): FlowDraft | undefined {
-  if (typeof window === "undefined") return undefined;
-  try {
-    const draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? "null") as FlowDraft | null;
-    if (!draft) return undefined;
-    // Um CTA com outro destino começa uma análise nova.
-    if (initialRoute?.destination && initialRoute.destination !== draft.route.destination) return undefined;
-    return draft;
-  } catch {
-    return undefined;
-  }
+const petIsComplete = (pet: PetDetail) => Boolean(pet.breed && pet.weight);
+/** Primeira etapa que ainda falta responder. */
+function firstMissingStep({ direction, route, pets, routeFirst }: Pick<FlowDraft, "direction" | "route" | "pets"> & { routeFirst: boolean }): Step {
+  const routeDone = Boolean(route.origin && route.destination && route.period);
+  const petsDone = pets.length > 0 && pets.every((pet) => pet.kind !== "Outro" || pet.breed);
+  if (routeFirst && !direction) return 0;
+  if (routeFirst && !routeDone) return 2;
+  if (!petsDone) return 1;
+  if (!routeDone) return 2;
+  return pets.every(petIsComplete) ? 4 : 3;
 }
-function clearDraft() {
-  try {
-    sessionStorage.removeItem(DRAFT_KEY);
-  } catch {
-    // storage bloqueado: nada a limpar
-  }
+const countKinds = (pets: Pick<PetDetail, "kind">[]) =>
+  pets.reduce<Partial<Record<PetKind, number>>>((counts, { kind }) => ({ ...counts, [kind]: (counts[kind] ?? 0) + 1 }), {});
+
+/** Respostas dadas à Maya, no formato do pop-up (Igor, 22/12/2026). */
+function draftFromRecord(record: TravelRecord, routeFirst: boolean): FlowDraft {
+  const pets: PetDetail[] = record.pets.map(({ kind, breed, weight, name }) => ({ kind: kind === "Ave" ? "Exótico" : kind, breed: normalizeBreed(breed), weight, name }));
+  const route: RouteData = { origin: record.origin, destination: record.destination, originCode: record.originCode, destinationCode: record.destinationCode, period: normalizeTravelPeriod(record.period) };
+  const direction = directionFromRoute(route);
+  const knownPhoneCountry = phoneCountries.some((country) => country.code === record.contact.phoneCountryCode);
+  return {
+    step: firstMissingStep({ direction, route, pets, routeFirst }),
+    direction,
+    firstKind: pets[0]?.kind ?? "",
+    hasMultiplePets: pets.length > 1,
+    petCounts: pets.length > 1 ? countKinds(pets) : {},
+    otherPets: pets.filter((pet) => pet.kind === "Outro").map((pet) => pet.breed),
+    route,
+    pets,
+    contact: { name: record.contact.name, phone: knownPhoneCountry ? record.contact.phone : "" },
+    phoneCountryCode: knownPhoneCountry ? record.contact.phoneCountryCode : "BR",
+    hasSpecificDate: /^\d{4}-\d{2}-\d{2}$/.test(route.period),
+  };
+}
+/** Pets escolhidos até agora, mesmo antes de a etapa de detalhes criar a lista. */
+function petsFromDraft({ firstKind, hasMultiplePets, petCounts, otherPets, pets }: FlowDraft): RecordPet[] {
+  const chosen = hasMultiplePets ? petCounts : firstKind ? { [firstKind]: 1 } : {};
+  const kinds = Object.entries(chosen).flatMap(([kind, count]) => Array.from({ length: count ?? 0 }, () => kind as PetKind));
+  const counts = countKinds(pets);
+  const upToDate = kinds.length === pets.length && Object.entries(chosen).every(([kind, count]) => (counts[kind as PetKind] ?? 0) === count);
+  let otherIndex = 0;
+  return upToDate
+    ? pets.map((pet) => ({ ...pet, breed: pet.kind === "Outro" ? pet.breed || otherPets[otherIndex++]?.trim() || "" : pet.breed }))
+    : kinds.map((kind) => ({ kind, breed: kind === "Outro" ? (otherPets[otherIndex++] ?? "").trim() : "", weight: "" }));
+}
+
+function readDraft({ initialRoute, pageRoute, routeFirst, startAtPet }: { initialRoute?: Partial<RouteData>; pageRoute: RouteData; routeFirst: boolean; startAtPet: boolean }): { draft?: FlowDraft; from?: TravelRecord["source"] } {
+  if (typeof window === "undefined") return {};
+  const record = loadTravelRecord();
+  const from = record?.source === "chat" ? "chat" : "modal";
+  const saved = record && from === "chat" ? draftFromRecord(record, routeFirst) : loadFormDraft<FlowDraft>();
+  if (!saved?.route || !Array.isArray(saved.pets)) return {};
+  // Vale a resposta mais recente: um CTA ou formulário com outra rota troca a rota e mantém os pets e o contato.
+  const differs = (["origin", "destination"] as const).some((field) => {
+    if (!initialRoute?.[field]) return false;
+    const code = pageRoute[`${field}Code`];
+    return code ? code !== saved.route[`${field}Code`] : pageRoute[field] !== saved.route[field];
+  });
+  const newPeriod = initialRoute?.period ? pageRoute.period : "";
+  if (!differs && (!newPeriod || newPeriod === saved.route.period) && !(startAtPet && (saved.step === 0 || saved.step === 2))) return { draft: saved, from };
+  const route = { ...(differs ? pageRoute : saved.route), period: newPeriod || saved.route.period };
+  const direction = directionFromRoute(route);
+  const next = { ...saved, route, direction, hasSpecificDate: /^\d{4}-\d{2}-\d{2}$/.test(route.period) };
+  const missing = firstMissingStep({ ...next, routeFirst });
+  // Rota trocada pela página: a pessoa confere a rota antes de seguir.
+  return { draft: { ...next, step: routeFirst && differs && !startAtPet && missing !== 0 ? 2 : missing }, from };
 }
 
 const phoneCountries = [
@@ -150,6 +198,7 @@ const normalizedTravelPeriods: Record<string, string> = {
   "De 6 a 12 meses": LATER_PERIOD,
   "Ainda não sei": LATER_PERIOD,
   "Sem data definida": LATER_PERIOD,
+  "Apenas planejando": LATER_PERIOD,
 };
 
 const normalizeTravelPeriod = (period: string) => normalizedTravelPeriods[period] ?? period;
@@ -219,7 +268,6 @@ export function DiagnosticFlow({
   analyticsSource?: string;
 }) {
   const { path, text, locale } = useLocale();
-  const [draft] = useState(() => readDraft(initialRoute));
   const initialRouteData = (): RouteData => withBrazilCounterpart({
     origin: initialRoute?.origin ?? "",
     destination: initialRoute?.destination ?? "",
@@ -227,6 +275,7 @@ export function DiagnosticFlow({
     originCode: initialRoute?.originCode ?? resolveCountryCode(initialRoute?.origin ?? "", locale),
     destinationCode: initialRoute?.destinationCode ?? resolveCountryCode(initialRoute?.destination ?? "", locale),
   });
+  const [{ draft, from: resumedFrom }] = useState(() => readDraft({ initialRoute, pageRoute: initialRouteData(), routeFirst, startAtPet }));
   // O pop-up começa com uma pergunta só (sair ou vir para o Brasil, pedido do Igor em 15/12/2026);
   // se a página já trouxe o país, pula direto para a rota. O formulário da hero desktop preserva a ordem original.
   const firstStep = (): Step => (routeFirst && !startAtPet ? (directionFromRoute(initialRouteData()) ? 2 : 0) : 1);
@@ -251,7 +300,7 @@ export function DiagnosticFlow({
   const [otherSpeciesQuantity, setOtherSpeciesQuantity] = useState(1);
   const [route, setRoute] = useState<RouteData>(() => draft ? { ...draft.route, period: normalizeTravelPeriod(draft.route.period) } : initialRouteData());
   const [pets, setPets] = useState<PetDetail[]>(draft?.pets ?? []);
-  const [activePetDetail, setActivePetDetail] = useState(0);
+  const [activePetDetail, setActivePetDetail] = useState(() => (draft?.step === 3 ? Math.max(0, draft.pets.findIndex((pet) => !petIsComplete(pet))) : 0));
   // Erros aparecem no próprio campo (ou no título da pergunta) depois que a pessoa tenta seguir (pedido do Igor, 16/12/2026).
   const [showErrors, setShowErrors] = useState(false);
   const flagErrors = () => setShowErrors(true);
@@ -262,16 +311,40 @@ export function DiagnosticFlow({
   );
   const [phoneCountryOpen, setPhoneCountryOpen] = useState(false);
   const [hasSpecificDate, setHasSpecificDate] = useState(draft?.hasSpecificDate ?? false);
+  const lastSaved = useRef<string | null>(null);
+  const hasTrackedResume = useRef(false);
   useEffect(() => {
-    const touched = Boolean(direction || firstKind || pets.length || contact.name || contact.phone || route.period);
-    if (!touched) return;
     const next: FlowDraft = { step, direction, firstKind, hasMultiplePets, petCounts, otherPets, route, pets, contact, phoneCountryCode: phoneCountry.code, hasSpecificDate };
-    try {
-      sessionStorage.setItem(DRAFT_KEY, JSON.stringify(next));
-    } catch {
-      // storage bloqueado: segue sem rascunho
+    // Abrir e fechar sem responder não grava nada, nem por cima do que veio da Maya.
+    const serialized = JSON.stringify(next);
+    if (lastSaved.current === serialized) return;
+    const opening = lastSaved.current === null;
+    lastSaved.current = serialized;
+    if (opening && draft) return;
+    if (resumed && resumedFrom === "chat" && !hasTrackedResume.current) {
+      hasTrackedResume.current = true;
+      trackConversionEvent("resume_continued", { source: analyticsSource, from: "chat", to: "modal" });
     }
+    const page = initialRouteData();
+    const answered = Boolean(firstKind || pets.length || contact.name || contact.phone || route.period
+      || direction !== directionFromRoute(page) || route.origin !== page.origin || route.destination !== page.destination);
+    if (!answered) return;
+    saveFormDraft(next);
+    saveTravelRecord({
+      v: 1,
+      source: "modal",
+      origin: route.origin,
+      destination: route.destination,
+      originCode: route.originCode ?? resolveCountryCode(route.origin, locale),
+      destinationCode: route.destinationCode ?? resolveCountryCode(route.destination, locale),
+      period: route.period,
+      pets: petsFromDraft(next),
+      contact: { ...contact, email: "", phoneCountryCode: phoneCountry.code },
+    });
   }, [step, direction, firstKind, hasMultiplePets, petCounts, otherPets, route, pets, contact, phoneCountry, hasSpecificDate]);
+  useEffect(() => {
+    if (draft && resumedFrom === "chat") trackConversionEvent("resume_offered", { source: analyticsSource, from: "chat", to: "modal" });
+  }, []);
   const hasTrackedStart = useRef(false);
   useEffect(() => setShowErrors(false), [step, activePetDetail, isChoosingOtherSpecies]);
   // Prazo curto: com a altura fixa, o aviso pode ficar abaixo da dobra; rola até ele.
@@ -562,7 +635,9 @@ export function DiagnosticFlow({
     setPhoneCountry(dialFromOrigin(nextOrigin));
   };
   const restart = () => {
-    clearDraft();
+    if (resumedFrom === "chat") trackConversionEvent("resume_restarted", { source: analyticsSource, from: "chat", to: "modal" });
+    // Recomeçar apaga tudo, aqui e na conversa com a Maya.
+    clearTravelAnswers();
     setResumed(false);
     setStep(firstStep());
     setDirection(directionFromRoute(initialRouteData()));
@@ -598,7 +673,6 @@ export function DiagnosticFlow({
       website,
       consent: true,
     };
-    clearDraft();
     // Espera o registro por até 3 s. Falhou ou ainda não respondeu: a /obrigado não promete
     // retorno e põe o WhatsApp (com a mensagem completa) como caminho principal.
     const registration = await Promise.race([
@@ -635,6 +709,7 @@ export function DiagnosticFlow({
     });
     trackConversionEvent("analysis_completed", {
       source: analyticsSource,
+      resumed_from: resumed && resumedFrom === "chat" ? "chat" : undefined,
       pet_count: pets.length,
       travel_period: route.period,
     });

@@ -1,12 +1,15 @@
 // Memória da Maya no aparelho da pessoa (Igor, 22/12/2026).
 // - A chamada (balão) aparece no máximo uma vez por dia: ignorada ou fechada, volta só no dia seguinte.
 // - A conversa fica guardada por 7 dias, para continuar de onde parou em qualquer página.
-// - Ao enviar a análise (pela Maya ou pelo formulário), a conversa é apagada na hora e fica só a
+// - As respostas do pop-up da análise e da Maya ficam numa ficha só, também por 7 dias.
+// - Ao enviar a análise (pela Maya ou pelo formulário), conversa e ficha são apagadas na hora e fica só a
 //   marca "análise enviada", também por 7 dias.
 // Tudo fica só no navegador da pessoa (localStorage). A política de privacidade explica isso.
 
 const CONVERSATION_KEY = "embarp:maya:conversa";
 const SENT_KEY = "embarp:maya:enviada";
+const RECORD_KEY = "embarp:ficha";
+const FORM_DRAFT_KEY = "embarp:diagnostic-draft";
 const NUDGE_KEY = "embarp:maya:chamada";
 const KEEP_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -45,14 +48,27 @@ export function loadMayaConversation<T>(): T | null {
   return readStamped<T>(CONVERSATION_KEY)?.data ?? null;
 }
 
-export function saveMayaConversation<T>(data: T) {
+function writeStamped<T>(key: string, data: T) {
   try {
-    storage()?.setItem(CONVERSATION_KEY, JSON.stringify({ at: Date.now(), data }));
-  } catch { /* sem espaço ou aba anônima: a conversa só não fica guardada */ }
+    storage()?.setItem(key, JSON.stringify({ at: Date.now(), data }));
+  } catch { /* sem espaço ou aba anônima: as respostas só não ficam guardadas */ }
 }
 
-export function clearMayaConversation() {
-  try { storage()?.removeItem(CONVERSATION_KEY); } catch { /* nada a apagar */ }
+export const saveMayaConversation = <T>(data: T) => writeStamped(CONVERSATION_KEY, data);
+
+/** Ficha única da viagem, dividida entre o pop-up da análise e a Maya (ver travel-record.ts). */
+export const loadTravelRecordData = <T>(): T | null => readStamped<T>(RECORD_KEY)?.data ?? null;
+export const saveTravelRecordData = <T>(data: T) => writeStamped(RECORD_KEY, data);
+
+/** Rascunho do pop-up da análise: a etapa exata em que a pessoa parou. */
+export const loadFormDraft = <T>(): T | null => readStamped<T>(FORM_DRAFT_KEY)?.data ?? null;
+export const saveFormDraft = <T>(data: T) => writeStamped(FORM_DRAFT_KEY, data);
+
+/** "Começar de novo" e envio: apaga tudo, no pop-up e na conversa. */
+export function clearTravelAnswers() {
+  for (const key of [CONVERSATION_KEY, RECORD_KEY, FORM_DRAFT_KEY]) {
+    try { storage()?.removeItem(key); } catch { /* nada a apagar */ }
+  }
 }
 
 export function hasMayaConversation(): boolean {
@@ -61,7 +77,7 @@ export function hasMayaConversation(): boolean {
 
 /** Chamado logo antes de ir para a página de obrigado, pela Maya ou pelo formulário da análise. */
 export function markAnalysisSent() {
-  clearMayaConversation();
+  clearTravelAnswers();
   try { storage()?.setItem(SENT_KEY, JSON.stringify({ at: Date.now(), data: true })); } catch { /* sem storage */ }
 }
 

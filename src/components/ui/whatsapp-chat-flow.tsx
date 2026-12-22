@@ -18,7 +18,8 @@ import {
   RotateCcw,
 } from "../../design-system/embarpet-icons";
 import { submitLead, type PublicLead } from "../../lead-contract";
-import { analysisSentRecently, clearAnalysisSent, loadMayaConversation, markAnalysisSent, saveMayaConversation } from "../../lib/maya-memory";
+import { analysisSentRecently, clearAnalysisSent, clearTravelAnswers, loadMayaConversation, markAnalysisSent, saveMayaConversation } from "../../lib/maya-memory";
+import { countryCodeOf, countryNamePt, isBreedUndefined, loadTravelRecord, saveTravelRecord, summarizeRecord, type RecordPet, type RecordPetKind, type TravelRecord } from "../../lib/travel-record";
 import { LeadConsentText } from "./lead-consent-text";
 import { PRIVACY_POLICY_APPROVED } from "../../features/privacy/privacy-policy";
 import { useLocale } from "../../i18n/locale";
@@ -61,7 +62,30 @@ type MayaSnapshot = {
   multiCounts: { dogs: number; cats: number; rodents: number; birds: number; others: number };
   routeOrigin: string; routeDestination: string; travelPeriod: string; disqualificationText: string;
   tutorName: string; tutorPhone: string; tutorEmail: string; phoneCountryCode: string;
+  /** Rota e prazo que já vieram do pop-up da análise: a Maya não pergunta de novo. */
+  carried?: Carried | null;
 };
+
+type Carried = { origin: boolean; destination: boolean; period: boolean };
+type RouteStep = "origin" | "destination" | "period" | "contact";
+const NOTHING_CARRIED: Carried = { origin: false, destination: false, period: false };
+/** Próxima pergunta da rota que ainda falta, a partir de uma etapa. */
+function nextRouteStep(start: Exclude<RouteStep, "contact">, known: Carried): RouteStep {
+  if (start === "origin" && !known.origin) return "origin";
+  if (start !== "period" && !known.destination) return "destination";
+  return known.period ? "contact" : "period";
+}
+const routeQuestions: Record<RouteStep, string> = {
+  origin: "De qual **país** vocês vão sair?",
+  destination: "Para qual **país de destino** o seu pet vai viajar?",
+  period: "Para quando é a **previsão de embarque**?",
+  contact: "Falta só o último passo: **para quem enviamos a análise completa da viagem?**",
+};
+/** A pergunta fica sempre no último parágrafo: troca só ela quando a etapa seguinte já foi respondida. */
+function askNext(text: string, start: Exclude<RouteStep, "contact">, known: Carried): string {
+  const step = nextRouteStep(start, known);
+  return step === start ? text : `${text.slice(0, text.lastIndexOf("\n\n"))}\n\n${routeQuestions[step]}`;
+}
 
 type ChatStep = "greeting" | "pet_details" | "origin" | "destination" | "period" | "contact" | "complete" | "disqualified";
 
@@ -181,6 +205,59 @@ function buildPetQueue(counts: {
     }
   }
   return queue;
+}
+
+const isBrachyBreed = (breed: string) => /buld|bulldog|pug|shih|boxer|pekin|lhasa|persa|boston|cavalier|shar\s*pei|malt[eê]s|braqui|ex[oó]tico/i.test(breed);
+
+type MultiCounts = { dogs: number; cats: number; rodents: number; birds: number; others: number };
+
+function summarizeCounts(multiCounts: MultiCounts): string {
+  const parts: string[] = [];
+  if (multiCounts.dogs > 0) parts.push(`${multiCounts.dogs} ${multiCounts.dogs > 1 ? "cães" : "cão"}`);
+  if (multiCounts.cats > 0) parts.push(`${multiCounts.cats} ${multiCounts.cats > 1 ? "gatos" : "gato"}`);
+  if (multiCounts.rodents > 0) parts.push(`${multiCounts.rodents} ${multiCounts.rodents > 1 ? "roedores" : "roedor"}`);
+  if (multiCounts.birds > 0) parts.push(`${multiCounts.birds} ${multiCounts.birds > 1 ? "aves" : "ave"}`);
+  if (multiCounts.others > 0) parts.push(`${multiCounts.others} outro(s)`);
+  if (parts.length === 0) return "Múltiplos pets";
+  if (parts.length === 1) return parts[0];
+  if (parts.length === 2) return `${parts[0]} e ${parts[1]}`;
+  return `${parts.slice(0, -1).join(", ")} e ${parts[parts.length - 1]}`;
+}
+
+const recordKinds: Record<string, RecordPetKind> = { Cachorro: "Cachorro", Gato: "Gato", Roedor: "Roedor", Ave: "Ave", "Outro Pet": "Outro" };
+const chatSpecies: Record<RecordPetKind, string> = { Cachorro: "Cachorro", Gato: "Gato", Roedor: "Roedor", Ave: "Ave", "Exótico": "Outro Pet", Outro: "Outro Pet" };
+const defaultBreeds: Record<string, string> = { Ave: "Ave Doméstica", Roedor: "Roedor Doméstico" };
+
+/** Pets respondidos no pop-up, no formato da conversa. `ready` = não falta raça nem animal. */
+function petsFromRecord(pets: RecordPet[]) {
+  const items = pets.map((pet) => {
+    const species = chatSpecies[pet.kind];
+    const breed = isBreedUndefined(pet.breed) ? "Sem Raça Definida (SRD)" : pet.breed.trim() || defaultBreeds[species] || "";
+    return { species, breed };
+  });
+  const count = (species: string) => items.filter((item) => item.species === species).length;
+  const counts: MultiCounts = { dogs: count("Cachorro"), cats: count("Gato"), rodents: count("Roedor"), birds: count("Ave"), others: count("Outro Pet") };
+  const pool = [...items];
+  const entries: CollectedPetBreed[] = buildPetQueue(counts).map((pet) => {
+    // Com raça primeiro: as que faltam ficam no fim da fila de perguntas daquela espécie.
+    const withBreed = pool.findIndex((item) => item.species === pet.species && item.breed);
+    const [match] = pool.splice(withBreed >= 0 ? withBreed : pool.findIndex((item) => item.species === pet.species), 1);
+    return { ...pet, breed: match.breed, isSrd: isSrdTerm(match.breed), isBrachy: isBrachyBreed(match.breed) };
+  });
+  // Já respondidos primeiro: a conversa segue a fila e não pergunta de novo o que o pop-up já sabe.
+  entries.sort((a, b) => Number(!a.breed) - Number(!b.breed));
+  const queue: PetQueueItem[] = entries.map(({ id, species, label }) => ({ id, species, label }));
+  const missing = entries.findIndex((entry) => !entry.breed);
+  // A partir de 3 pets a conversa não pergunta a raça de cada um.
+  const ready = missing < 0 || items.length >= 3;
+  const known = entries.filter((entry) => entry.breed);
+  return {
+    counts, queue, ready,
+    nextIndex: Math.max(0, missing),
+    collected: ready ? known : entries.slice(0, missing),
+    summary: known.length ? known.map((entry) => `${entry.label}: ${entry.breed}`).join(", ") : summarizeCounts(counts),
+    single: items.length === 1 ? items[0] : undefined,
+  };
 }
 
 const popularOrigins = [
@@ -349,18 +426,7 @@ export function WhatsAppChatFlow({
     });
   };
 
-  const formatMultiSummary = () => {
-    const parts: string[] = [];
-    if (multiCounts.dogs > 0) parts.push(`${multiCounts.dogs} ${multiCounts.dogs > 1 ? "cães" : "cão"}`);
-    if (multiCounts.cats > 0) parts.push(`${multiCounts.cats} ${multiCounts.cats > 1 ? "gatos" : "gato"}`);
-    if (multiCounts.rodents > 0) parts.push(`${multiCounts.rodents} ${multiCounts.rodents > 1 ? "roedores" : "roedor"}`);
-    if (multiCounts.birds > 0) parts.push(`${multiCounts.birds} ${multiCounts.birds > 1 ? "aves" : "ave"}`);
-    if (multiCounts.others > 0) parts.push(`${multiCounts.others} outro(s)`);
-    if (parts.length === 0) return "Múltiplos pets";
-    if (parts.length === 1) return parts[0];
-    if (parts.length === 2) return `${parts[0]} e ${parts[1]}`;
-    return `${parts.slice(0, -1).join(", ")} e ${parts[parts.length - 1]}`;
-  };
+  const formatMultiSummary = () => summarizeCounts(multiCounts);
 
   // Currently Active Pet in the Queue
   const currentActivePet = isMultiPetFlow && multiPetQueue.length > 0 ? multiPetQueue[currentMultiPetIndex] : null;
@@ -405,6 +471,11 @@ export function WhatsAppChatFlow({
   const hasSentGreeting = useRef(false);
   const [hasStarted, setHasStarted] = useState(false);
   const [alreadySent, setAlreadySent] = useState(false);
+  // Respostas que vieram do pop-up da análise (Igor, 22/12/2026): primeiro a oferta de continuar,
+  // depois só as perguntas que faltam.
+  const [resumeOffer, setResumeOffer] = useState<{ record: TravelRecord; otherDestination?: { code: string; name: string } } | null>(null);
+  const [carried, setCarried] = useState<Carried | null>(null);
+  const known = carried ?? NOTHING_CARRIED;
   const { path } = useLocale();
 
   const scrollToBottom = () => {
@@ -463,7 +534,7 @@ export function WhatsAppChatFlow({
   // Inactivity Follow-Up Timer (2 minutes of idle in chat)
   useEffect(() => {
     if (inactivityTimerRef.current) clearTimeout(inactivityTimerRef.current);
-    if (isBotDelivering || currentStep === "complete" || currentStep === "disqualified" || hasSentInactivityFollowUp.current) {
+    if (isBotDelivering || resumeOffer || currentStep === "complete" || currentStep === "disqualified" || hasSentInactivityFollowUp.current) {
       return;
     }
 
@@ -513,7 +584,7 @@ export function WhatsAppChatFlow({
     return () => {
       if (inactivityTimerRef.current) clearTimeout(inactivityTimerRef.current);
     };
-  }, [messages, isBotDelivering, currentStep, onStatusChange]);
+  }, [messages, isBotDelivering, resumeOffer, currentStep, onStatusChange]);
 
   // Click Outside DDI Dropdown
   useEffect(() => {
@@ -738,17 +809,21 @@ export function WhatsAppChatFlow({
       setIsBreedSelected(false);
       setOtherPetName("");
     } else if (previous.step === "origin") {
-      setRouteDestination("");
+      if (!known.destination) setRouteDestination("");
       setIsCustomDestination(false);
       setCustomDestinationInput("");
     } else if (previous.step === "destination") {
-      setTravelPeriod("");
+      if (!known.period) setTravelPeriod("");
     }
   };
 
   const pushStep = (nextStep: ChatStep, currentMsgCount: number) => {
     setStepHistory((prev) => [...prev, { step: currentStep, msgCount: currentMsgCount }]);
     setCurrentStep(nextStep);
+    // Prazo já respondido no pop-up: os pets e a rota terminam aqui, sem passar pela etapa do prazo.
+    if (nextStep === "contact" && currentStep !== "period") {
+      trackConversionEvent("pets_completed", { source: analyticsSource, format: "whatsapp_chat", species: petSpecies, destination: routeDestination });
+    }
   };
 
   const deliverGreeting = () => deliverBotSequence([
@@ -766,11 +841,94 @@ export function WhatsAppChatFlow({
     deliverGreeting();
   };
 
+  /** "Continuar": põe na conversa o que veio do pop-up e pergunta só o que falta. */
+  const continueFromRecord = (record: TravelRecord, newDestination?: { code: string; name: string }) => {
+    trackConversionEvent("resume_continued", { source: analyticsSource, from: "modal", to: "chat", destination_changed: Boolean(newDestination) });
+    trackStart();
+    const destinationCode = newDestination?.code ?? record.destinationCode;
+    const origin = countryNamePt(record.originCode, record.origin);
+    const destination = newDestination?.name ?? countryNamePt(record.destinationCode, record.destination);
+    const nowKnown: Carried = { origin: Boolean(record.originCode), destination: Boolean(destinationCode), period: Boolean(record.period) };
+    setCarried(nowKnown);
+    setRouteOrigin(origin || "Brasil");
+    setRouteDestination(destination);
+    setTravelPeriod(record.period);
+    const country = phoneCountries.find((item) => item.code === record.contact.phoneCountryCode) ?? phoneCountries[0];
+    setPhoneCountry(country);
+    setTutorName(record.contact.name);
+    setTutorPhone(record.contact.phone ? formatPhoneNumber(record.contact.phone, country.code) : "");
+    setTutorEmail(record.contact.email);
+
+    let step: ChatStep = "greeting";
+    let question = "**Qual pet vai viajar com você?**";
+    if (record.pets.length > 0) {
+      const plan = petsFromRecord(record.pets);
+      if (plan.single) {
+        const { species, breed } = plan.single;
+        setPetSpecies(species);
+        setPetBreed(breed);
+        if (species === "Outro Pet") setOtherPetName(breed);
+        question = species === "Outro Pet" ? "**Qual é o seu pet?**" : `Qual é a **raça ${getPetGrammar(species)}**?`;
+      } else {
+        setIsMultiPetFlow(true);
+        setMultiCounts(plan.counts);
+        setMultiPetQueue(plan.queue);
+        setCurrentMultiPetIndex(plan.nextIndex);
+        setCollectedMultiBreeds(plan.collected);
+        setPetSpecies(summarizeCounts(plan.counts));
+        setPetBreed(plan.ready ? plan.summary : "");
+        const next = plan.queue[plan.nextIndex];
+        question = next.species === "Outro Pet" ? "**Qual é o seu outro pet?**" : `Qual é a **raça ${getPetGrammar(next.species, 1, Number(next.id.split("-")[1]))}**?`;
+      }
+      step = "pet_details";
+      if (plan.ready) {
+        const routeStep = nextRouteStep("origin", nowKnown);
+        step = routeStep;
+        question = routeStep === "contact" && record.contact.name && record.contact.phone
+          ? "Já tenho tudo aqui. **Confira o seu nome e o seu WhatsApp** e toque no botão para enviar."
+          : routeQuestions[routeStep];
+      }
+    }
+    setCurrentStep(step);
+    setHasStarted(true);
+    setResumeOffer(null);
+    setMessages((prev) => [
+      ...prev,
+      { id: `user-continue-${Date.now()}`, sender: "user", text: newDestination ? `Mudar para ${newDestination.name}` : "Continuar", time: getNowTime() },
+    ]);
+    deliverBotSequence([{ text: `Perfeito! ${question}`, fast: true }]);
+  };
+
+  const restartFromOffer = () => {
+    trackConversionEvent("resume_restarted", { source: analyticsSource, from: "modal", to: "chat" });
+    clearTravelAnswers();
+    setResumeOffer(null);
+    setMessages([]);
+    deliverGreeting();
+  };
+
   // Abertura: continua a conversa guardada no aparelho, avisa que a análise já foi enviada ou
   // começa do zero (Igor, 22/12/2026). O ref evita a saudação em dobro.
   useEffect(() => {
     if (hasSentGreeting.current) return;
     hasSentGreeting.current = true;
+    // Respondeu o pop-up por último: mostra o que já foi anotado e pergunta se quer continuar.
+    const record = loadTravelRecord();
+    if (record?.source === "modal") {
+      const pageCode = countryCodeOf(initialRoute.destination);
+      const otherDestination = pageCode && pageCode !== "BR" && record.originCode === "BR" && record.destinationCode && record.destinationCode !== pageCode
+        ? { code: pageCode, name: countryNamePt(pageCode, initialRoute.destination) }
+        : undefined;
+      const lines = summarizeRecord(record).map((line) => `**${line}**`).join("\n");
+      const question = otherDestination
+        ? `Você tinha escolhido **${countryNamePt(record.destinationCode, record.destination)}** e agora está vendo **${otherDestination.name}**. Para onde o seu pet vai?`
+        : "Quer continuar de onde parou?";
+      trackConversionEvent("resume_offered", { source: analyticsSource, from: "modal", to: "chat" });
+      setResumeOffer({ record, otherDestination });
+      setIsBotDelivering(false);
+      setMessages([{ id: "maya-resume", sender: "maya", text: `Que bom te ver aqui! Já anotei algumas informações da sua viagem:\n\n${lines}\n\n${question}`, time: getNowTime() }]);
+      return;
+    }
     const saved = loadMayaConversation<MayaSnapshot>();
     if (saved && saved.v === 1 && Array.isArray(saved.messages) && saved.messages.length > 0) {
       setMessages(saved.messages);
@@ -783,6 +941,7 @@ export function WhatsAppChatFlow({
       setRouteOrigin(saved.routeOrigin); setRouteDestination(saved.routeDestination); setTravelPeriod(saved.travelPeriod); setDisqualificationText(saved.disqualificationText ?? "");
       setTutorName(saved.tutorName); setTutorPhone(saved.tutorPhone); setTutorEmail(saved.tutorEmail);
       setPhoneCountry(phoneCountries.find((country) => country.code === saved.phoneCountryCode) ?? phoneCountries[0]);
+      setCarried(saved.carried ?? null);
       hasTrackedStart.current = saved.hasStarted;
       setIsBotDelivering(false);
       onStatusChange?.("online");
@@ -810,6 +969,26 @@ export function WhatsAppChatFlow({
     deliverGreeting();
   }, []);
 
+  /** O que já foi respondido na conversa, para o pop-up da análise continuar daqui. */
+  const recordFromChat = (): TravelRecord | null => {
+    const order: ChatStep[] = ["greeting", "pet_details", "origin", "destination", "period", "contact"];
+    const position = order.indexOf(currentStep);
+    const routeRefused = currentStep === "disqualified";
+    const answered = (step: Exclude<RouteStep, "contact">) => !routeRefused && (known[step] || position > order.indexOf(step));
+    const pets: RecordPet[] = !routeRefused && position < 1 ? [] : isMultiPetFlow
+      ? multiPetQueue.map((pet) => ({ kind: recordKinds[pet.species] ?? "Outro", breed: collectedMultiBreeds.find((item) => item.id === pet.id)?.breed ?? "", weight: "" }))
+      : [{ kind: recordKinds[petSpecies] ?? "Outro", breed: currentStep === "pet_details" ? "" : petBreed, weight: "" }];
+    const origin = answered("origin") ? routeOrigin : "";
+    const destination = answered("destination") ? routeDestination : "";
+    const period = answered("period") ? travelPeriod : "";
+    if (!pets.length && !origin && !destination && !period) return null;
+    return {
+      v: 1, source: "chat", origin, destination, period, pets,
+      originCode: countryCodeOf(origin), destinationCode: countryCodeOf(destination),
+      contact: { name: tutorName, phone: tutorPhone.replace(/\D/g, ""), email: tutorEmail, phoneCountryCode: phoneCountry.code },
+    };
+  };
+
   // Guarda a conversa a cada passo, por 7 dias. Enviada a análise, ela é apagada (markAnalysisSent).
   useEffect(() => {
     onRestartableChange?.(hasStarted && currentStep !== "complete");
@@ -822,9 +1001,12 @@ export function WhatsAppChatFlow({
       isMultiPetFlow, multiPetQueue, currentMultiPetIndex, collectedMultiBreeds, multiCounts,
       routeOrigin, routeDestination, travelPeriod, disqualificationText,
       tutorName, tutorPhone, tutorEmail, phoneCountryCode: phoneCountry.code,
+      carried,
     };
     saveMayaConversation(snapshot);
-  }, [messages, currentStep, stepHistory, hasStarted, alreadySent, petSpecies, petBreed, isBreedSelected, otherPetName, isMultiPetFlow, multiPetQueue, currentMultiPetIndex, collectedMultiBreeds, multiCounts, routeOrigin, routeDestination, travelPeriod, disqualificationText, tutorName, tutorPhone, tutorEmail, phoneCountry, onRestartableChange]);
+    const record = recordFromChat();
+    if (record) saveTravelRecord(record);
+  }, [messages, currentStep, stepHistory, hasStarted, alreadySent, petSpecies, petBreed, isBreedSelected, otherPetName, isMultiPetFlow, multiPetQueue, currentMultiPetIndex, collectedMultiBreeds, multiCounts, routeOrigin, routeDestination, travelPeriod, disqualificationText, tutorName, tutorPhone, tutorEmail, phoneCountry, carried, onRestartableChange]);
 
   // "Vamos começar" abre a primeira pergunta (pedido do Igor, 14/12/2026).
   const handleStartChat = () => {
@@ -879,20 +1061,20 @@ export function WhatsAppChatFlow({
       ]);
     } else if (species === "Ave") {
       setPetBreed("Ave Doméstica");
-      pushStep("origin", prevCount);
+      pushStep(nextRouteStep("origin", known), prevCount);
       deliverBotSequence([
         {
           thoughtText: "Consultando exigências sanitárias e anilhas para aves...",
-          text: `Perfeito! Registrei o planejamento para sua **ave**.\n\nDe qual **país** vocês vão sair?`,
+          text: askNext(`Perfeito! Registrei o planejamento para sua **ave**.\n\nDe qual **país** vocês vão sair?`, "origin", known),
         },
       ]);
     } else if (species === "Roedor") {
       setPetBreed("Roedor Doméstico");
-      pushStep("origin", prevCount);
+      pushStep(nextRouteStep("origin", known), prevCount);
       deliverBotSequence([
         {
           thoughtText: "Consultando diretrizes para pequenos mamíferos e roedores...",
-          text: `Perfeito! Registrei o planejamento para seu **roedor**.\n\nDe qual **país** vocês vão sair?`,
+          text: askNext(`Perfeito! Registrei o planejamento para seu **roedor**.\n\nDe qual **país** vocês vão sair?`, "origin", known),
         },
       ]);
     } else {
@@ -936,11 +1118,11 @@ export function WhatsAppChatFlow({
     // Regra: A partir de 3 pets, não solicita raça individual de cada pet!
     if (totalMultiPets >= 3) {
       setPetBreed(summary);
-      pushStep("origin", prevCount);
+      pushStep(nextRouteStep("origin", known), prevCount);
       deliverBotSequence([
         {
           thoughtText: `Dimensionando caixas IATA e logística sanitária para ${totalMultiPets} pets...`,
-          text: `Perfeito! Já registrei o planejamento para seus **${totalMultiPets} pets (${summary})**.\n\nDe qual **país** os pets vão sair?`,
+          text: askNext(`Perfeito! Já registrei o planejamento para seus **${totalMultiPets} pets (${summary})**.\n\nDe qual **país** os pets vão sair?`, "origin", known),
         },
       ]);
       return;
@@ -950,11 +1132,11 @@ export function WhatsAppChatFlow({
     const eligibleQueue = queue.filter((p) => p.species === "Cachorro" || p.species === "Gato" || p.species === "Outro Pet");
     if (eligibleQueue.length === 0) {
       setPetBreed(summary);
-      pushStep("origin", prevCount);
+      pushStep(nextRouteStep("origin", known), prevCount);
       deliverBotSequence([
         {
           thoughtText: "Mapeando logística sanitária...",
-          text: `Perfeito! Registrei o planejamento para seus pets (${summary}).\n\nDe qual **país** vocês vão sair?`,
+          text: askNext(`Perfeito! Registrei o planejamento para seus pets (${summary}).\n\nDe qual **país** vocês vão sair?`, "origin", known),
         },
       ]);
       return;
@@ -993,7 +1175,7 @@ export function WhatsAppChatFlow({
     }
 
     const time = getNowTime();
-    const isBrachy = /buld|bulldog|pug|shih|boxer|pekin|lhasa|persa|boston|cavalier|shar\s*pei|malt[eê]s|braqui|ex[oó]tico/i.test(resolvedBreed);
+    const isBrachy = isBrachyBreed(resolvedBreed);
 
     if (!isMultiPetFlow) {
       setPetBreed(resolvedBreed);
@@ -1006,7 +1188,7 @@ export function WhatsAppChatFlow({
 
       const nextMessages = [...messages, userMsg];
       setMessages(nextMessages);
-      pushStep("origin", prevCount);
+      pushStep(nextRouteStep("origin", known), prevCount);
 
       let dynamicInsight = "";
       if (isBrachy) {
@@ -1018,7 +1200,7 @@ export function WhatsAppChatFlow({
       deliverBotSequence([
         {
           thoughtText: isBrachy ? "Mapeando companhias com controle térmico..." : "Mapeando protocolos sanitários...",
-          text: `${dynamicInsight}\n\nDe qual **país** o pet vai sair?`,
+          text: askNext(`${dynamicInsight}\n\nDe qual **país** o pet vai sair?`, "origin", known),
         },
       ]);
     } else {
@@ -1065,7 +1247,7 @@ export function WhatsAppChatFlow({
       } else {
         const fullSummary = updatedCollected.map((p) => `${p.label}: ${p.breed}`).join(", ");
         setPetBreed(fullSummary);
-        pushStep("origin", prevCount);
+        pushStep(nextRouteStep("origin", known), prevCount);
 
         const hasBrachy = updatedCollected.some((p) => p.isBrachy);
         const thoughtText = hasBrachy
@@ -1079,7 +1261,7 @@ export function WhatsAppChatFlow({
         deliverBotSequence([
           {
             thoughtText,
-            text: `Perfeito! Registrei todos os pets:\n\n${petListBullet}\n\nDe qual **país** os pets vão sair?`,
+            text: askNext(`Perfeito! Registrei todos os pets:\n\n${petListBullet}\n\nDe qual **país** os pets vão sair?`, "origin", known),
           },
         ]);
       }
@@ -1104,22 +1286,24 @@ export function WhatsAppChatFlow({
 
     const nextMessages = [...messages, userMsg];
     setMessages(nextMessages);
-    pushStep("destination", prevCount);
-
     const isOriginBR = isBrazilCountry(resolvedOriginName);
+    // O destino que veio do pop-up só vale se a rota continuar entre o Brasil e outro país.
+    const nowKnown = { ...known, destination: known.destination && isOriginBR !== isBrazilCountry(routeDestination) };
+    if (carried) setCarried(nowKnown);
+    pushStep(nextRouteStep("destination", nowKnown), prevCount);
 
     if (isOriginBR) {
       deliverBotSequence([
         {
           thoughtText: "Mapeando procedimentos de saída e documentação para o exterior...",
-          text: `Origem confirmada no **Brasil** 🇧🇷.\n\nPara qual **país de destino** ${isMultiPetFlow ? "os pets vão viajar" : "o pet vai viajar"}?`,
+          text: askNext(`Origem confirmada no **Brasil** 🇧🇷.\n\nPara qual **país de destino** ${isMultiPetFlow ? "os pets vão viajar" : "o pet vai viajar"}?`, "destination", nowKnown),
         },
       ]);
     } else {
       deliverBotSequence([
         {
           thoughtText: "Mapeando protocolos de importação e entrada sanitária no Brasil...",
-          text: `Origem confirmada em **${resolvedOriginName}** ✈️\n\nComo a Embarpet é especializada exclusivamente em **rotas internacionais conectadas ao Brasil**, todo o suporte será para a viagem com desembarque seguro no **Brasil** 🇧🇷.\n\nPodemos confirmar o **Brasil** como país de destino?`,
+          text: askNext(`Origem confirmada em **${resolvedOriginName}** ✈️\n\nComo a Embarpet é especializada exclusivamente em **rotas internacionais conectadas ao Brasil**, todo o suporte será para a viagem com desembarque seguro no **Brasil** 🇧🇷.\n\nPodemos confirmar o **Brasil** como país de destino?`, "destination", nowKnown),
         },
       ]);
     }
@@ -1163,13 +1347,13 @@ export function WhatsAppChatFlow({
       return;
     }
 
-    pushStep("period", prevCount);
+    pushStep(nextRouteStep("period", known), prevCount);
 
     if (destIsBR) {
       deliverBotSequence([
         {
           thoughtText: "Consultando exigências sanitárias e autorização Vigiagro para entrada no Brasil...",
-          text: `Excelente! Cuidaremos de toda a assessoria da rota **${routeOrigin} ➔ Brasil**, incluindo validação de atestados no país de saída, microchip padrão ISO, sorologia se exigida e desembaraço aduaneiro no aeroporto de chegada 🛬.\n\nPara quando é a **previsão de embarque**?`,
+          text: askNext(`Excelente! Cuidaremos de toda a assessoria da rota **${routeOrigin} ➔ Brasil**, incluindo validação de atestados no país de saída, microchip padrão ISO, sorologia se exigida e desembaraço aduaneiro no aeroporto de chegada 🛬.\n\nPara quando é a **previsão de embarque**?`, "period", known),
         },
       ]);
       return;
@@ -1201,7 +1385,7 @@ export function WhatsAppChatFlow({
     deliverBotSequence([
       {
         thoughtText,
-        text: `${destinationInsight}\n\nPara quando é a **previsão de embarque**?`,
+        text: askNext(`${destinationInsight}\n\nPara quando é a **previsão de embarque**?`, "period", known),
       },
     ]);
   };
@@ -1294,6 +1478,7 @@ export function WhatsAppChatFlow({
         format: "whatsapp_chat",
         origin: routeOrigin,
         destination: routeDestination,
+        resumed_from: carried ? "modal" : undefined,
       });
       onComplete?.(lead);
     }
@@ -1409,11 +1594,34 @@ export function WhatsAppChatFlow({
                 </div>
 
                 {/* "Vamos começar" dentro da primeira mensagem da Maya, como botão de mensagem do WhatsApp. */}
-                {index === 0 && msg.sender === "maya" && currentStep === "greeting" && !hasStarted && !isBotDelivering && !alreadySent ? (
+                {index === 0 && msg.sender === "maya" && currentStep === "greeting" && !hasStarted && !isBotDelivering && !alreadySent && !resumeOffer ? (
                   <div className="ep-wa-start">
                     <button type="button" className="ep-wa-start__button" onClick={handleStartChat}>
                       <span>Vamos começar</span>
                       <ArrowRight size={16} aria-hidden="true" />
+                    </button>
+                    <p className="ep-wa-start__note">
+                      Ao continuar, você concorda com a{" "}
+                      {PRIVACY_POLICY_APPROVED ? <a href={path("/privacidade")} target="_blank" rel="noopener">Política de Privacidade</a> : "Política de Privacidade"}
+                    </p>
+                  </div>
+                ) : null}
+
+                {/* Respostas do pop-up: continuar, trocar o destino ou começar de novo. */}
+                {index === 0 && resumeOffer ? (
+                  <div className="ep-wa-start">
+                    <button type="button" className="ep-wa-start__button" onClick={() => continueFromRecord(resumeOffer.record)}>
+                      <span>{resumeOffer.otherDestination ? `Continuar com ${countryNamePt(resumeOffer.record.destinationCode, resumeOffer.record.destination)}` : "Continuar"}</span>
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </button>
+                    {resumeOffer.otherDestination ? (
+                      <button type="button" className="ep-wa-start__button ep-wa-start__button--soft" onClick={() => continueFromRecord(resumeOffer.record, resumeOffer.otherDestination)}>
+                        <span>Mudar para {resumeOffer.otherDestination.name}</span>
+                      </button>
+                    ) : null}
+                    <button type="button" className="ep-wa-start__button ep-wa-start__button--soft" onClick={restartFromOffer}>
+                      <RotateCcw size={14} aria-hidden="true" />
+                      <span>Começar de novo</span>
                     </button>
                     <p className="ep-wa-start__note">
                       Ao continuar, você concorda com a{" "}

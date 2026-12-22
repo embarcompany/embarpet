@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { lockScroll } from "../../lib/scroll-lock";
 import { RotateCcw, X } from "../../design-system/embarpet-icons";
-import { clearMayaConversation } from "../../lib/maya-memory";
+import { clearTravelAnswers } from "../../lib/maya-memory";
 import { useLocale } from "../../i18n/locale";
 import { WhatsAppChatFlow } from "./whatsapp-chat-flow";
 import "./whatsapp-chat.css";
@@ -63,7 +63,7 @@ export function WhatsAppChatModal({
   const [restartable, setRestartable] = useState(false);
   const [flowKey, setFlowKey] = useState(0);
   const restartConversation = () => {
-    clearMayaConversation();
+    clearTravelAnswers();
     setRestartable(false);
     setProgress(15);
     setFlowKey((key) => key + 1);
