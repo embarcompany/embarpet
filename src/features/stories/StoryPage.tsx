@@ -71,7 +71,7 @@ const orbitSpots: Array<{ top: string; left: string; size: number; delay: number
   { top: "84%", left: "66%", size: 66, delay: 1.5 },
 ];
 
-const modalityLabel: Record<string, string> = { cabine: "Na cabine", porão: "No porão", despachado: "Despachado" };
+const modalityLabel: Record<string, string> = { cabine: "Na cabine", carga: "Como carga", bagagem: "Bagagem acompanhada", "suporte-emocional": "Suporte emocional", petluxo: "PetLuxo, com a equipe Embarpet", porão: "No porão", despachado: "Despachado" };
 
 /** Página de uma história: topo com vídeo ou fotos e o cartão de embarque, mural dos momentos, depoimento, chamada final e outras histórias. */
 export function StoryPage({ story, isLp = false }: { story: Story; isLp?: boolean }) {

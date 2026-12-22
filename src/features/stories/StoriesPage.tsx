@@ -10,6 +10,7 @@ import { useLocale } from "../../i18n/locale";
 import { stories } from "./stories-data";
 import { StoryFolderCard } from "./StoryCard";
 import { StoryHeroMedia } from "./StoryHeroMedia";
+import { MODALITIES, StoriesEmpty, StoriesFilterBar, countryName, storyCountry, useStoryFilters } from "./StoriesFilter";
 import type { Story } from "./stories-types";
 
 /** Fotos da pasta em destaque: a do cartão (ou capa) e até duas fotos dos momentos, sem repetir. */
@@ -75,6 +76,14 @@ export default function StoriesPage({ isLp = false }: { isLp?: boolean }) {
   const active = pinned ?? heroStories[slide] ?? heroStories[0];
   const heroImages = pinned?.heroImages?.map((image) => image.src) ?? heroStories.map((story) => story.card?.image ?? story.cover);
   const heroPositions = pinned?.heroImages?.map((image) => image.position);
+  // Com filtro, a lista inclui também a história em destaque; sem filtro, fica como antes.
+  const { filters, update } = useStoryFilters();
+  const filtering = Boolean(filters.country || filters.modality);
+  const listed = filtering
+    ? stories.filter((story) => (!filters.country || storyCountry(story) === filters.country) && (!filters.modality || story.modality === filters.modality))
+    : others;
+  const filterLabel = [filters.country ? countryName(filters.country) : "", MODALITIES.find((item) => item.key === filters.modality)?.label ?? ""].filter(Boolean).join(", ");
+  const listTitle = !filtering ? "Mais embarques" : listed.length ? `${listed.length} ${listed.length === 1 ? "história" : "histórias"}: ${filterLabel}` : `Nenhuma história: ${filterLabel}`;
 
   return <>
     <AdaptiveHeader logoSrc="/brand/embarpet_full_logo_word-white_support-cyan_tagline-cyan.svg" isLp={isLp} sections={[]} ctaLabel="Quero minha análise grátis" onCtaClick={() => setAnalysisOpen(true)} />
@@ -92,8 +101,13 @@ export default function StoriesPage({ isLp = false }: { isLp?: boolean }) {
       </section>
 
       <section className="ep-stories-archive" aria-labelledby="stories-archive-title"><div className="ep-container">
-        <h2 id="stories-archive-title" className="ep-title-lg ep-stories-archive__title">Mais embarques</h2>
-        <ul className="ep-stories-grid ep-stories-grid--folders">{others.map((story) => <li key={story.slug}><StoryFolderCard story={story} /></li>)}</ul>
+        <div className="ep-stories-archive__head">
+          <h2 id="stories-archive-title" className="ep-title-lg ep-stories-archive__title" aria-live="polite">{listTitle}</h2>
+          <StoriesFilterBar stories={stories} filters={filters} onChange={update} />
+        </div>
+        {listed.length
+          ? <ul className="ep-stories-grid ep-stories-grid--folders">{listed.map((story) => <li key={story.slug}><StoryFolderCard story={story} /></li>)}</ul>
+          : <StoriesEmpty onStart={() => setAnalysisOpen(true)} onClear={() => update({ country: "", modality: "" })} />}
       </div></section>
 
       <PreFooterCta onStart={() => setAnalysisOpen(true)} />
