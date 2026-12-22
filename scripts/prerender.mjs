@@ -57,6 +57,11 @@ const template = await readFile(templatePath, "utf8");
 // Rotas só do cliente (/viajar, /obrigado…) não têm HTML próprio. Hidratar o HTML da home nelas
 // mostrava a home até o JS carregar; com #root vazio, o main.tsx monta a página com createRoot.
 await writeFile(resolve(dist, "app-shell.html"), template, "utf8");
+// Página de destino genérica por país (/destinos/<país>): casca vazia como a app-shell, mas já sai do
+// servidor fora do Google (noindex) e apontando para /destinos, a única versão indexada (22/12/2026).
+await writeFile(resolve(dist, "destino-pais.html"), template
+  .replace(/<meta name="robots" content="[^"]*"\s*\/>/, '<meta name="robots" content="noindex,follow" />')
+  .replace(/<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${siteUrl}/destinos" />`), "utf8");
 const ogLocales = { "pt-BR": "pt_BR", en: "en_US", es: "es_ES", ja: "ja_JP" };
 const translatedLocales = ["en", "es", "ja"];
 
