@@ -1,11 +1,11 @@
-import { clearCookie, ipKey, json, panelPassword, passwordMatches, sessionCookie } from "../_lib/painel-auth.js";
+import { clearCookie, closedReason, ipKey, json, panelPassword, passwordMatches, sessionCookie } from "../_lib/painel-auth.js";
 import { rpc } from "../_lib/supabase.js";
 
 const MAX_TRIES = 8;
 
 /** POST /api/painel/entrar { senha } · DELETE sai do painel. */
 export async function POST(request: Request) {
-  if (!panelPassword()) return json(503, { erro: "O painel ainda não tem senha configurada." });
+  if (!panelPassword()) return json(503, { erro: closedReason() });
   let senha: unknown;
   try {
     senha = ((await request.json()) as { senha?: unknown }).senha;
