@@ -1247,3 +1247,23 @@
 .ep-wa-start__note { margin:0; color:#667a7c; font-size:11px; line-height:1.4; text-align:center; }
 .ep-wa-start__note a { color:inherit; font-weight:600; text-decoration:underline; text-underline-offset:2px; }
 @media (prefers-reduced-motion:reduce) { .ep-wa-start__button { transition:none; } }
+
+/* "Começar de novo": apaga a conversa guardada no aparelho (Igor, 22/12/2026). */
+.ep-wa-header__restart {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--ep-paper);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.ep-wa-header__restart:hover { background: rgba(255, 255, 255, 0.22); }

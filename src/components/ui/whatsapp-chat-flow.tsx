@@ -18,6 +18,7 @@ import {
   RotateCcw,
 } from "../../design-system/embarpet-icons";
 import { submitLead, type PublicLead } from "../../lead-contract";
+import { analysisSentRecently, clearAnalysisSent, loadMayaConversation, markAnalysisSent, saveMayaConversation } from "../../lib/maya-memory";
 import { LeadConsentText } from "./lead-consent-text";
 import { PRIVACY_POLICY_APPROVED } from "../../features/privacy/privacy-policy";
 import { useLocale } from "../../i18n/locale";
@@ -47,6 +48,20 @@ export function WhatsAppIconSvg({ size = 18, color = "#25D366" }: { size?: numbe
     </svg>
   );
 }
+
+/** O que fica guardado no aparelho para continuar a conversa em outra página (Igor, 22/12/2026). */
+type MayaSnapshot = {
+  v: 1;
+  messages: Array<Omit<ChatMessage, "card">>;
+  currentStep: ChatStep;
+  stepHistory: Array<{ step: ChatStep; msgCount: number }>;
+  hasStarted: boolean;
+  petSpecies: string; petBreed: string; isBreedSelected: boolean; otherPetName: string;
+  isMultiPetFlow: boolean; multiPetQueue: PetQueueItem[]; currentMultiPetIndex: number; collectedMultiBreeds: CollectedPetBreed[];
+  multiCounts: { dogs: number; cats: number; rodents: number; birds: number; others: number };
+  routeOrigin: string; routeDestination: string; travelPeriod: string; disqualificationText: string;
+  tutorName: string; tutorPhone: string; tutorEmail: string; phoneCountryCode: string;
+};
 
 type ChatStep = "greeting" | "pet_details" | "origin" | "destination" | "period" | "contact" | "complete" | "disqualified";
 
@@ -279,6 +294,7 @@ export function WhatsAppChatFlow({
   onComplete,
   onStatusChange,
   onProgressChange,
+  onRestartableChange,
 }: {
   initialRoute?: {
     origin?: string;
@@ -289,6 +305,8 @@ export function WhatsAppChatFlow({
   onComplete?: (lead: PublicLead) => void;
   onStatusChange?: (status: "online" | "digitando..." | "anotando...") => void;
   onProgressChange?: (percent: number) => void;
+  /** Avisa o modal quando já existe conversa para mostrar o botão "Começar de novo". */
+  onRestartableChange?: (restartable: boolean) => void;
 }) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isTyping, setIsTyping] = useState(false);
@@ -386,6 +404,7 @@ export function WhatsAppChatFlow({
   const isEngagedRef = useRef(false);
   const hasSentGreeting = useRef(false);
   const [hasStarted, setHasStarted] = useState(false);
+  const [alreadySent, setAlreadySent] = useState(false);
   const { path } = useLocale();
 
   const scrollToBottom = () => {
@@ -732,17 +751,80 @@ export function WhatsAppChatFlow({
     setCurrentStep(nextStep);
   };
 
-  // Initial Greeting Sequence from Maya (Guarded to prevent duplication)
+  const deliverGreeting = () => deliverBotSequence([
+    {
+      text: "Olá! Sou a **Maya** da **Embarpet**. Vou te ajudar com o **diagnóstico e rota internacional** do seu pet.",
+      fast: true,
+    },
+  ]);
+
+  // Quem já enviou a análise nos últimos 7 dias vê o aviso, com a opção de começar outra.
+  const startNewAfterSent = () => {
+    clearAnalysisSent();
+    setAlreadySent(false);
+    setMessages([]);
+    deliverGreeting();
+  };
+
+  // Abertura: continua a conversa guardada no aparelho, avisa que a análise já foi enviada ou
+  // começa do zero (Igor, 22/12/2026). O ref evita a saudação em dobro.
   useEffect(() => {
     if (hasSentGreeting.current) return;
     hasSentGreeting.current = true;
-    deliverBotSequence([
-      {
-        text: "Olá! Sou a **Maya** da **Embarpet**. Vou te ajudar com o **diagnóstico e rota internacional** do seu pet.",
-        fast: true,
-      },
-    ]);
+    const saved = loadMayaConversation<MayaSnapshot>();
+    if (saved && saved.v === 1 && Array.isArray(saved.messages) && saved.messages.length > 0) {
+      setMessages(saved.messages);
+      setCurrentStep(saved.currentStep);
+      setStepHistory(saved.stepHistory ?? []);
+      setHasStarted(saved.hasStarted);
+      setPetSpecies(saved.petSpecies); setPetBreed(saved.petBreed); setIsBreedSelected(saved.isBreedSelected); setOtherPetName(saved.otherPetName);
+      setIsMultiPetFlow(saved.isMultiPetFlow); setMultiPetQueue(saved.multiPetQueue ?? []); setCurrentMultiPetIndex(saved.currentMultiPetIndex ?? 0); setCollectedMultiBreeds(saved.collectedMultiBreeds ?? []);
+      if (saved.multiCounts) setMultiCounts(saved.multiCounts);
+      setRouteOrigin(saved.routeOrigin); setRouteDestination(saved.routeDestination); setTravelPeriod(saved.travelPeriod); setDisqualificationText(saved.disqualificationText ?? "");
+      setTutorName(saved.tutorName); setTutorPhone(saved.tutorPhone); setTutorEmail(saved.tutorEmail);
+      setPhoneCountry(phoneCountries.find((country) => country.code === saved.phoneCountryCode) ?? phoneCountries[0]);
+      hasTrackedStart.current = saved.hasStarted;
+      setIsBotDelivering(false);
+      onStatusChange?.("online");
+      return;
+    }
+    if (analysisSentRecently()) {
+      setAlreadySent(true);
+      setIsBotDelivering(false);
+      setMessages([{
+        id: "maya-sent",
+        sender: "maya",
+        text: "Sua análise já foi enviada. A equipe da **Embarpet** vai te chamar no WhatsApp em horário comercial.",
+        time: getNowTime(),
+        card: (
+          <div className="ep-wa-followup-card">
+            <button type="button" className="ep-wa-followup-btn" onClick={startNewAfterSent}>
+              <RotateCcw size={13} />
+              <span>Começar uma nova análise</span>
+            </button>
+          </div>
+        ),
+      }]);
+      return;
+    }
+    deliverGreeting();
   }, []);
+
+  // Guarda a conversa a cada passo, por 7 dias. Enviada a análise, ela é apagada (markAnalysisSent).
+  useEffect(() => {
+    onRestartableChange?.(hasStarted && currentStep !== "complete");
+    if (!hasStarted || alreadySent || currentStep === "complete" || messages.length === 0) return;
+    const snapshot: MayaSnapshot = {
+      v: 1,
+      messages: messages.map(({ card: _card, ...rest }) => rest),
+      currentStep, stepHistory, hasStarted,
+      petSpecies, petBreed, isBreedSelected, otherPetName,
+      isMultiPetFlow, multiPetQueue, currentMultiPetIndex, collectedMultiBreeds, multiCounts,
+      routeOrigin, routeDestination, travelPeriod, disqualificationText,
+      tutorName, tutorPhone, tutorEmail, phoneCountryCode: phoneCountry.code,
+    };
+    saveMayaConversation(snapshot);
+  }, [messages, currentStep, stepHistory, hasStarted, alreadySent, petSpecies, petBreed, isBreedSelected, otherPetName, isMultiPetFlow, multiPetQueue, currentMultiPetIndex, collectedMultiBreeds, multiCounts, routeOrigin, routeDestination, travelPeriod, disqualificationText, tutorName, tutorPhone, tutorEmail, phoneCountry, onRestartableChange]);
 
   // "Vamos começar" abre a primeira pergunta (pedido do Igor, 14/12/2026).
   const handleStartChat = () => {
@@ -1229,6 +1311,7 @@ export function WhatsAppChatFlow({
     if (registration !== "ok") thankYouQuery.set("registro", registration);
     // Falhou: guarda o lead só nesta aba para a /obrigado tentar mais uma vez (nada vai para a URL).
     if (registration === "falhou") { try { window.sessionStorage.setItem("ep_lead_retry", JSON.stringify(lead)); } catch { /* sem storage: fica só o WhatsApp */ } }
+    markAnalysisSent();
     window.location.assign(`${path("/obrigado")}?${thankYouQuery.toString()}`);
     return;
 
@@ -1326,7 +1409,7 @@ export function WhatsAppChatFlow({
                 </div>
 
                 {/* "Vamos começar" dentro da primeira mensagem da Maya, como botão de mensagem do WhatsApp. */}
-                {index === 0 && msg.sender === "maya" && currentStep === "greeting" && !hasStarted && !isBotDelivering ? (
+                {index === 0 && msg.sender === "maya" && currentStep === "greeting" && !hasStarted && !isBotDelivering && !alreadySent ? (
                   <div className="ep-wa-start">
                     <button type="button" className="ep-wa-start__button" onClick={handleStartChat}>
                       <span>Vamos começar</span>

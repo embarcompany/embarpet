@@ -3,6 +3,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import type { PublicLead } from "../../lead-contract";
 import { trackConversionEvent } from "../../lib/analytics";
+import { analysisSentRecently, hasMayaConversation, markMayaNudged, mayaNudgedToday } from "../../lib/maya-memory";
 // O chat da Maya (fluxo, base de espécies, estilos) só é baixado quando alguém abre o chat.
 const WhatsAppChatModal = lazy(() => import("./whatsapp-chat-modal").then((module) => ({ default: module.WhatsAppChatModal })));
 
@@ -82,6 +83,7 @@ function getRouteFromLocation(): { origin?: string; destination?: string; period
       "reino-unido": "Reino Unido",
       "canada": "Canadá",
       "uruguai": "Uruguai",
+      "paraguai": "Paraguai",
       "argentina": "Argentina",
       "chile": "Chile",
       "japao": "Japão",
@@ -97,6 +99,27 @@ function getRouteFromLocation(): { origin?: string; destination?: string; period
   return { origin, destination, period };
 }
 
+const DEFAULT_NUDGE = "Vamos começar a analisar a sua viagem e a do seu pet?";
+
+/** Texto da chamada conforme a página (Igor, 22/12/2026). Só nas páginas em português. */
+function nudgeTextForPage(destination?: string): string {
+  if (typeof window === "undefined") return DEFAULT_NUDGE;
+  if (hasMayaConversation()) return "Quer continuar de onde parou?";
+  const path = window.location.pathname.replace(/\/+$/, "");
+  if (/^\/(en|es|ja)(\/|$)/.test(path)) return DEFAULT_NUDGE;
+  if (path.startsWith("/destinos/") && destination) {
+    const withArticle: Record<string, string> = { "Estados Unidos": "os Estados Unidos", "Itália": "a Itália", "Espanha": "a Espanha", "Argentina": "a Argentina", "Uruguai": "o Uruguai", "Paraguai": "o Paraguai" };
+    return `Vai levar seu pet para ${withArticle[destination] ?? destination}?`;
+  }
+  if (path === "/pet-luxo") return "Quer que um consultor acompanhe a viagem do seu pet?";
+  if (path === "/modalidades/viagem-na-cabine") return "Quer saber se o seu pet pode viajar na cabine?";
+  if (path === "/modalidades/bagagem-acompanhada") return "Quer saber se o seu pet pode ir no seu voo?";
+  if (path === "/modalidades/compartimento-de-cargas") return "Vamos ver como fica a viagem do seu pet no avião?";
+  if (path === "/modalidades/suporte-emocional") return "Quer entender como fica a viagem com suporte emocional?";
+  if (path.startsWith("/historias")) return "Vamos planejar a próxima história, a do seu pet?";
+  return DEFAULT_NUDGE;
+}
+
 export function WhatsAppFloat({
   context = defaultLeadContext,
   onStart,
@@ -109,6 +132,7 @@ export function WhatsAppFloat({
   const [chatModalOpen, setChatModalOpen] = useState(false);
   const [tucked, setTucked] = useState(false);
   const triggerWrapRef = useRef<HTMLSpanElement>(null);
+  const [nudgeText, setNudgeText] = useState(DEFAULT_NUDGE);
   const [activeRoute, setActiveRoute] = useState<{ origin?: string; destination?: string; period?: string }>({
     origin: context.origin,
     destination: context.destination,
@@ -125,6 +149,12 @@ export function WhatsAppFloat({
         period: prev.period || routeFromUrl.period,
       }));
     }
+
+    setNudgeText(nudgeTextForPage(routeFromUrl.destination));
+    // A chamada aparece no máximo uma vez por dia; quem já enviou a análise não é chamado de novo
+    // (Igor, 22/12/2026). Sem chamada, a foto da Maya já aparece no botão.
+    const quietToday = mayaNudgedToday() || analysisSentRecently();
+    if (quietToday) setPersonaRevealed(true);
 
     // 2. Efeito de balão digitando, disparado só ao passar a primeira dobra (nunca por timer).
     let messageTimer: ReturnType<typeof setTimeout> | undefined;
@@ -153,6 +183,7 @@ export function WhatsAppFloat({
     const startTypingSequence = () => {
       if (hasTriggered) return;
       hasTriggered = true;
+      markMayaNudged();
       setPersonaRevealed(true);
       setNudgePhase("typing");
       if (isPhone) {
@@ -197,7 +228,7 @@ export function WhatsAppFloat({
       startTypingSequence();
       window.removeEventListener("scroll", revealOnScroll);
     };
-    window.addEventListener("scroll", revealOnScroll, { passive: true });
+    if (!quietToday) window.addEventListener("scroll", revealOnScroll, { passive: true });
 
     // 3. Ouvir eventos globais de abertura do WhatsApp
     const handleGlobalOpen = (event: Event) => {
@@ -378,7 +409,7 @@ export function WhatsAppFloat({
               </div>
             ) : (
               <p className="ep-whatsapp-balloon__text">
-                Vamos começar a analisar a sua viagem e a do seu pet?
+                {nudgeText}
               </p>
             )}
             <span className="ep-whatsapp-balloon__tail" aria-hidden="true" />

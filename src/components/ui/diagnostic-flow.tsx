@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { markAnalysisSent } from "../../lib/maya-memory";
 import {
   ArrowLeft,
   ArrowLeftRight,
@@ -643,6 +644,8 @@ export function DiagnosticFlow({
     try {
       window.sessionStorage.setItem("ep_obrigado", JSON.stringify({ name: (lead.name ?? "").trim().split(/\s+/)[0] ?? "", pet: lead.petName ?? "" }));
     } catch { /* aba anônima sem storage: a página sai sem o nome */ }
+    // Análise enviada: a Maya para de chamar e mostra "Sua análise já foi enviada" (Igor, 22/12/2026).
+    markAnalysisSent();
     window.location.assign(`${path("/obrigado")}?${query.toString()}`);
   };
   // Ordem do pop-up: sentido (0) → rota (2) → quem viaja (1) → cada pet (3) → contato (4).

@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { lockScroll } from "../../lib/scroll-lock";
-import { X } from "../../design-system/embarpet-icons";
+import { RotateCcw, X } from "../../design-system/embarpet-icons";
+import { clearMayaConversation } from "../../lib/maya-memory";
 import { useLocale } from "../../i18n/locale";
 import { WhatsAppChatFlow } from "./whatsapp-chat-flow";
 import "./whatsapp-chat.css";
@@ -58,6 +59,15 @@ export function WhatsAppChatModal({
   const [headerStatus, setHeaderStatus] = useState<"Online" | "digitando..." | "anotando...">("Online");
   const [progress, setProgress] = useState(15);
   const [hasEverOpened, setHasEverOpened] = useState(open);
+  // "Começar de novo" apaga a conversa guardada e remonta a Maya do zero (Igor, 22/12/2026).
+  const [restartable, setRestartable] = useState(false);
+  const [flowKey, setFlowKey] = useState(0);
+  const restartConversation = () => {
+    clearMayaConversation();
+    setRestartable(false);
+    setProgress(15);
+    setFlowKey((key) => key + 1);
+  };
 
   useEffect(() => {
     if (open && !hasEverOpened) {
@@ -124,6 +134,12 @@ export function WhatsAppChatModal({
           </div>
 
           <div className="ep-wa-header__actions">
+            {restartable ? (
+              <button className="ep-wa-header__restart" type="button" onClick={restartConversation}>
+                <RotateCcw size={14} aria-hidden="true" />
+                <span>Começar de novo</span>
+              </button>
+            ) : null}
             <button
               className="ep-wa-header__btn"
               type="button"
@@ -151,6 +167,8 @@ export function WhatsAppChatModal({
 
         {/* Conversational Step Flow with AI Reasoning & Interactive Dock */}
         <WhatsAppChatFlow
+          key={flowKey}
+          onRestartableChange={setRestartable}
           initialRoute={initialRoute}
           analyticsSource={analyticsSource}
           onStatusChange={(status) => {
