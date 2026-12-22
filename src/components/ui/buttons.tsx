@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, type EpIcon } from "../../design-system/embarpet-icons";
+import { ArrowDown, ArrowLeft, ArrowRight, type EpIcon } from "../../design-system/embarpet-icons";
 import { cn } from "../../lib/utils";
 
 export type ButtonSize = "sm" | "md" | "lg";
@@ -34,11 +34,13 @@ export function AnalysisButton({ children, className, fullWidth, size = "md", de
     onFocus={(event) => { launchPlane(); props.onFocus?.(event); }}
   >
     <span>{children}</span>
+    <i key={`glow-${flightId}`} className={cn("ep-ds-button__glow", flying && "is-flying")} aria-hidden="true" />
     <img key={flightId} className={cn("ep-ds-button__plane", flying && "is-flying")} src="/embarpet-cta-plane-top.webp" alt="" aria-hidden="true" onAnimationEnd={() => setFlightId(0)} />
   </button>;
 }
 
-export function InternalLink({ children, className, fullWidth, size = "md", href, external = false, icon: Icon = ArrowRight, ...props }: SharedProps & AnchorHTMLAttributes<HTMLAnchorElement> & { href: string; external?: boolean; icon?: EpIcon }) {
+/* Link que rola a própria página (#secao) leva seta para baixo; os que abrem outra página, seta para o lado (Igor, 22/12/2026). */
+export function InternalLink({ children, className, fullWidth, size = "md", href, external = false, icon: Icon = /^#./.test(href) ? ArrowDown : ArrowRight, ...props }: SharedProps & AnchorHTMLAttributes<HTMLAnchorElement> & { href: string; external?: boolean; icon?: EpIcon }) {
   return <a className={cn("ep-ds-button ep-ds-button--internal", `ep-ds-button--${size}`, fullWidth && "ep-ds-button--full", className)} href={href} {...(external ? { target:"_blank", rel:"noopener noreferrer" } : {})} {...props}>
     <span>{children}</span><i className="ep-ds-button__arrow" aria-hidden="true"><Icon /></i>
   </a>;

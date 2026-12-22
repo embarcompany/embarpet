@@ -709,3 +709,8 @@ section.ep-us-support .ep-us-support__copy > .ep-ds-button { margin-top:28px !im
   .ep-generic-rules__list li { padding:18px; }
   .ep-generic-rules__cta .ep-ds-button { width:100%; }
 }
+
+/* Sem x Com a Embarpet (Igor, 22/12/2026): a dor pesa tanto quanto a solução; linhas mais baixas para caber em uma tela. */
+:is(.ep-destination-lp,.ep-modality-page) .ep-us-comparison__heading h2 { text-wrap:balance; }
+:is(.ep-destination-lp,.ep-modality-page) .ep-us-comparison__row:not(.ep-us-comparison__row--head) > span:nth-child(2) { font-weight:600; }
+@media (min-width:681px) { :is(.ep-destination-lp,.ep-modality-page) .ep-us-comparison__row > * { min-height:58px; padding-block:9px; } }

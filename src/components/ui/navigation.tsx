@@ -629,6 +629,7 @@ export function SiteHeader({
               }}
             >
               <span>{resolvedCta.label}</span>
+              <i className="ep-nav-cta__glow" aria-hidden="true" />
               <img loading="lazy" decoding="async" className="ep-nav-cta__plane" src="/embarpet-cta-plane-top.webp" alt="" aria-hidden="true" />
             </a>
           </div>

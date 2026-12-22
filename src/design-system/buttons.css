@@ -22,6 +22,8 @@
   --ep-button-height-lg:54px;
   --ep-button-font-md:13px;
   --ep-button-font-lg:15px;
+  /* Brilho em volta do avião: rastro longo atrás (esquerda), cheio no avião, curto na frente. */
+  --ep-plane-glow:linear-gradient(90deg,transparent 0,rgba(0,0,0,.3) 12%,rgba(0,0,0,.75) 22%,#000 32%,#000 68%,rgba(0,0,0,.6) 77%,transparent 92%);
 }
 @media (max-width:600px) { :root { --ep-button-height:48px; --ep-button-pad:20px; } }
 
@@ -45,10 +47,15 @@
 :is(.ep-home-final,.ep-on-dark) .ep-ds-button--analysis:hover,:is(.ep-home-final,.ep-on-dark) .ep-ds-button--analysis:focus-visible { border-color:var(--ep-turq-light); background:var(--ep-turq-light); color:var(--ep-teal); }
 :is(.ep-home-final,.ep-on-dark) :is(.ep-ds-button,.ep-ds-icon-button):focus-visible,.ep-ds-button--on-dark:focus-visible { box-shadow:var(--ep-button-focus-dark); }
 .ep-ds-button--analysis > span { transition:opacity .18s ease; }
-.ep-ds-button--analysis.is-flying > span { opacity:.22; }
+/* O avião leva um brilho da cor do próprio botão (background:inherit): a letra some macia perto dele
+   e volta devagar no rastro, sem apagar o texto inteiro (Igor, 22/12/2026). */
+.ep-ds-button__glow { --ep-glow-w:calc(min(var(--ep-button-plane-size),58%) * 2.1); position:absolute; z-index:2; top:-1px; bottom:-1px; left:0; width:var(--ep-glow-w); background:inherit; opacity:0; pointer-events:none; transform:translateX(-100%); -webkit-mask-image:var(--ep-plane-glow); mask-image:var(--ep-plane-glow); }
+.ep-ds-button__glow.is-flying { opacity:1; will-change:left,transform; animation:ep-ds-glow-cross 1s linear both; }
 .ep-ds-button__plane { position:absolute; z-index:2; top:50%; right:.72em; width:1.55em; height:auto; object-fit:contain; opacity:0; pointer-events:none; transform:translateY(-50%); transition:opacity .2s ease; }
 .ep-ds-button__plane.is-flying { right:auto; left:0; width:min(var(--ep-button-plane-size),58%); height:auto; opacity:0; will-change:left,opacity,transform; animation:ep-ds-plane-cross 1s linear both; }
 @keyframes ep-ds-plane-cross { 0% { left:0; opacity:0; transform:translate(-110%,-50%); } 6% { opacity:1; } 94% { opacity:1; } 100% { left:100%; opacity:0; transform:translate(10%,-50%); } }
+/* Mesmo centro do avião do começo ao fim: brilho 2,1x mais largo, centro em -0,6 e +0,6 avião. */
+@keyframes ep-ds-glow-cross { 0% { left:0; transform:translateX(-78.57%); } 100% { left:100%; transform:translateX(-21.43%); } }
 
 /* Botões que o Igor pediu para não mudar (16/12/2026): botão de análise do topo da home (celular),
    "Conversar com a Maya" e o planejador do topo dos destinos. Mantêm o desenho anterior, sem a escala nova. */
@@ -118,8 +125,7 @@
 
 @media (prefers-reduced-motion:reduce) {
   .ep-ds-button,.ep-ds-button__arrow,.ep-ds-button--interface > svg,.ep-ds-icon-button,.ep-ds-chip { transition:none; }
-  .ep-ds-button__plane { display:none; }
-  .ep-ds-button--analysis.is-flying > span { opacity:1; }
+  .ep-ds-button__plane,.ep-ds-button__glow { display:none; }
 }
 
 @media (max-width:600px) {

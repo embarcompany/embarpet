@@ -1,4 +1,5 @@
 import { useRef, useState, useEffect, type FormEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { ArrowRight } from "./embarpet-icons";
 import { Icon, type IconName } from "./icons";
 import { Button, Notice, SelectField, TextField } from "./primitives";
 import { trackConversionEvent } from "../lib/analytics";
@@ -141,6 +142,7 @@ export function ModalityRail({ items, onItemAction }: { items: Array<{ icon: Ico
                 <InternalLink
                   fullWidth
                   href={onItemAction ? "#planejar" : item.detailHref}
+                  icon={ArrowRight}
                   onClick={(event) => {
                     if (onItemAction) {
                       event.preventDefault();

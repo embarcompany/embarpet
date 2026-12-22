@@ -3,7 +3,7 @@ import { AdaptiveHeader } from "../../components/ui/navigation";
 import { SiteFooter } from "../../components/ui/footer";
 import { AnalysisButton } from "../../components/ui/buttons";
 import { AnalysisModal, type AnalysisRouteContext } from "../../components/ui/analysis-modal";
-import { ChevronDown, ChevronLeft, Plane, Star } from "../../design-system/embarpet-icons";
+import { ArrowDown, ChevronLeft, Plane, Star } from "../../design-system/embarpet-icons";
 import { CountryFlag } from "../../components/ui/country-flag";
 import { setPageMetadata } from "../../lib/seo";
 import { useLocale } from "../../i18n/locale";
@@ -136,7 +136,7 @@ export function StoryPage({ story, isLp = false }: { story: Story; isLp?: boolea
             <p className="ep-cp-hero__route">{story.origin}<Plane size={16} aria-hidden="true" />{story.destinationCity === story.destinationCountry ? story.destinationCity : `${story.destinationCity}, ${story.destinationCountry}`}</p>
             <div className="ep-cp-hero__actions ep-on-dark">
               <AnalysisButton size="lg" onClick={() => setAnalysisOpen(true)}>Quero minha análise grátis</AnalysisButton>
-              <button type="button" className="ep-cp-hero__more ep-ds-button ep-ds-button--internal ep-ds-button--on-dark ep-ds-button--lg" onClick={scrollToJourney}><span>Ver história</span><i className="ep-ds-button__arrow" aria-hidden="true"><ChevronDown /></i></button>
+              <button type="button" className="ep-cp-hero__more ep-ds-button ep-ds-button--internal ep-ds-button--on-dark ep-ds-button--lg" onClick={scrollToJourney}><span>Ver história</span><i className="ep-ds-button__arrow" aria-hidden="true"><ArrowDown /></i></button>
             </div>
             {/* Sem botão de som: o vídeo do topo roda sempre mudo (regra do Igor, 16/12). */}
           </div>

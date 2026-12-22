@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowDown, ClipboardCheck, Clock, FileText, ListChecks, MessageCircleQuestion, Package, Route, Settings2, ShieldCheck } from "../../design-system/embarpet-icons";
+import { ClipboardCheck, Clock, FileText, ListChecks, MessageCircleQuestion, Package, Route, Settings2, ShieldCheck } from "../../design-system/embarpet-icons";
 import { AdaptiveHeader } from "../../components/ui/navigation";
 import { SiteFooter } from "../../components/ui/footer";
 import { AnalysisButton, InternalLink } from "../../components/ui/buttons";
@@ -104,7 +104,7 @@ export function ModalityPage({ modality: baseModality, isLp = false }: { modalit
               <p className="ep-copy">{modality.intro}</p>
               <div className="ep-modality-hero__actions">
                 <AnalysisButton size="lg" onClick={() => startPlanning("hero")}>{copy.analysisCta}</AnalysisButton>
-                <InternalLink size="lg" href="#entenda" icon={ArrowDown}>{copy.understandCta}</InternalLink>
+                <InternalLink size="lg" href="#entenda">{copy.understandCta}</InternalLink>
               </div>
             </div>
           </div>
