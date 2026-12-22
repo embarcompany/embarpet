@@ -86,7 +86,7 @@ export default function StoriesPage({ isLp = false }: { isLp?: boolean }) {
   const listTitle = !filtering ? "Mais embarques" : listed.length ? `${listed.length} ${listed.length === 1 ? "história" : "histórias"}: ${filterLabel}` : `Nenhuma história: ${filterLabel}`;
 
   return <>
-    <AdaptiveHeader logoSrc="/brand/embarpet_full_logo_word-white_support-cyan_tagline-cyan.svg" isLp={isLp} sections={[]} ctaLabel="Quero minha análise grátis" onCtaClick={() => setAnalysisOpen(true)} />
+    <AdaptiveHeader logoSrc="/brand/embarpet-logo-horizontal-branco.svg" isLp={isLp} sections={[]} ctaLabel="Quero minha análise grátis" onCtaClick={() => setAnalysisOpen(true)} />
     <main className="ep-stories-page">
       {/* Topo igual ao da página de cada história: foto de fundo trocando a cada 5 s e a pasta da mesma história por cima. */}
       <section className="ep-arch-hero" aria-labelledby="stories-title">

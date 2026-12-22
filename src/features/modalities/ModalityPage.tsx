@@ -93,7 +93,7 @@ export function ModalityPage({ modality: baseModality, isLp = false }: { modalit
   ];
 
   return <>
-    <AdaptiveHeader logoSrc="/brand/embarpet_full_logo_word-white_support-cyan_tagline-cyan.svg" isLp={isLp} sections={pageNavigation} ctaLabel={copy.analysisCta} onCtaClick={() => startPlanning("header")} />
+    <AdaptiveHeader logoSrc="/brand/embarpet-logo-horizontal-branco.svg" isLp={isLp} sections={pageNavigation} ctaLabel={copy.analysisCta} onCtaClick={() => startPlanning("header")} />
     <main className={`ep-modality-page ep-modality-page--${modality.slug}`}>
       <section className="ep-modality-hero" id="planejar">
         <div className="ep-modality-hero__grid">

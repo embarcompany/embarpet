@@ -75,7 +75,7 @@ export function SiteFooter({ onAnalysisClick }: { onAnalysisClick?: () => void }
       <div className="ep-container">
         <div className="ep-footer-main">
           <div className="ep-footer-brand">
-            <img loading="lazy" decoding="async" src="/brand/embarpet_full_logo_original.svg" alt="Embarpet" width="150" height="38" />
+            <img loading="lazy" decoding="async" src="/brand/embarpet-logo-horizontal.svg" alt="Embarpet" width="150" height="38" />
             <p>{copy.note}</p>
             <div className="ep-footer-socials" aria-label={copy.socials}>
               {socials.map(({ label, href: url, iconSrc }) => <a key={label} href={url} target="_blank" rel="noreferrer" aria-label={label} title={label}><span style={{ "--ep-icon": `url(${iconSrc})` } as CSSProperties} /></a>)}

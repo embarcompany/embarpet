@@ -250,7 +250,7 @@ body:has(.ep-petluxo-page) .ep-site-header .ep-mobile-menu__cta-btn:focus-visibl
 
 /* Rodapé desta página: escuro, a submarca vai até o fim. */
 body:has(.ep-petluxo-page) .ep-site-footer { border-top:0; background:#0a0c0a; color:#d7c5a5; }
-body:has(.ep-petluxo-page) .ep-site-footer .ep-footer-brand img { content:url("/brand/embarpet_full_logo_word-white_support-cyan_tagline-cyan.svg"); }
+body:has(.ep-petluxo-page) .ep-site-footer .ep-footer-brand img { content:url("/brand/embarpet-logo-horizontal-branco.svg"); }
 body:has(.ep-petluxo-page) .ep-site-footer .ep-footer-brand p,
 body:has(.ep-petluxo-page) .ep-site-footer .ep-footer-bottom { color:#d7c5a5; }
 body:has(.ep-petluxo-page) .ep-site-footer .ep-footer-bottom { border-top-color:rgba(218,177,91,.2); }

@@ -428,8 +428,8 @@ export function SiteHeader({
           <div className="ep-site-nav__left">
             <a className="ep-site-logo" href={path("/")} title={nav.logoTitle}>
               <img className="ep-site-logo__light" src={logoSrc} alt="Embarpet" />
-              <img className="ep-site-logo__dark" src="/brand/embarpet_full_logo_word-gray_support-cyan_tagline-cyan.svg" alt="" aria-hidden="true" />
-              <img className="ep-site-logo__symbol" src="/brand/embarpet_isotipo_original.svg" alt="" aria-hidden="true" />
+              <img className="ep-site-logo__dark" src="/brand/embarpet-logo-horizontal.svg" alt="" aria-hidden="true" />
+              <img className="ep-site-logo__symbol" src="/brand/embarpet-simbolo.svg" alt="" aria-hidden="true" />
             </a>
 
             <div className="ep-site-nav__desktop">

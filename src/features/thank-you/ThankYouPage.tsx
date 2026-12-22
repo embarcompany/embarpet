@@ -134,7 +134,7 @@ export default function ThankYouPage() {
   const whatsappButton = <a className={`ep-thank-you-whatsapp${failed ? "" : " ep-thank-you-whatsapp--quiet"}`} href={whatsappUrl} target="_blank" rel="noopener noreferrer" onClick={continueToWhatsApp}><WhatsAppMark size={failed ? 26 : 22} color={failed ? "#ffffff" : "#25D366"} glyph={failed ? "#25D366" : "#ffffff"} /><span>{failed ? "Chamar no WhatsApp" : "Adiantar pelo WhatsApp"}</span><ArrowRight size={17} aria-hidden="true" /></a>;
 
   return <><main className="ep-thank-you-page">
-    <header className="ep-thank-you-page__header"><a href={path("/")} aria-label={text.backHome}><img src="/logo-embarpet-light.png" alt="Embarpet" /></a></header>
+    <header className="ep-thank-you-page__header"><a href={path("/")} aria-label={text.backHome}><img src="/brand/embarpet-logo-horizontal.svg" alt="Embarpet" /></a></header>
 
     <section className="ep-thank-you-hero">
       <div className="ep-thank-you-hero__copy">

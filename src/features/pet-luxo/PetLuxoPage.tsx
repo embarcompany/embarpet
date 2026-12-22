@@ -146,7 +146,7 @@ export default function PetLuxoPage({ isLp = false }: { isLp?: boolean }) {
   const processHeading = <div className="ep-pl-stack"><h2 className="ep-title-lg">{content.process.title}</h2><p className="ep-copy">{content.process.copy}</p></div>;
 
   return <>
-    <AdaptiveHeader logoSrc="/brand/embarpet_full_logo_word-white_support-cyan_tagline-cyan.svg" overlay isLp={isLp} sections={pageNavigation} ctaLabel={ui.cta} onCtaClick={() => startPlanning("header")} />
+    <AdaptiveHeader logoSrc="/brand/embarpet-logo-horizontal-branco.svg" overlay isLp={isLp} sections={pageNavigation} ctaLabel={ui.cta} onCtaClick={() => startPlanning("header")} />
     <main className="ep-petluxo-page">
       {/* Topo como convite: vídeo real ao fundo, cartão com moldura dourada no centro. */}
       <section className="ep-pl-invite" id="planejar" aria-labelledby="pl-invite-title">

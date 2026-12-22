@@ -124,7 +124,7 @@ export function StoryPage({ story, isLp = false }: { story: Story; isLp?: boolea
   const scrollToJourney = () => document.getElementById("story-journey")?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
 
   return <>
-    <AdaptiveHeader logoSrc="/brand/embarpet_full_logo_word-white_support-cyan_tagline-cyan.svg" isLp={isLp} sections={[]} ctaLabel="Quero minha análise grátis" onCtaClick={() => setAnalysisOpen(true)} />
+    <AdaptiveHeader logoSrc="/brand/embarpet-logo-horizontal-branco.svg" isLp={isLp} sections={[]} ctaLabel="Quero minha análise grátis" onCtaClick={() => setAnalysisOpen(true)} />
     <main className="ep-stories-page ep-story">
       {/* Topo: vídeo da viagem (mudo, em loop) ou fotos que se revezam, com o título à esquerda e o cartão de embarque à direita. */}
       <section className="ep-cp-hero"><div className="ep-cp-hero__frame">

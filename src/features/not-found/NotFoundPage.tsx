@@ -37,7 +37,7 @@ export default function NotFoundPage({ isLp = false }: { isLp?: boolean }) {
   const openAnalysis = () => { setAnalysisRoute({}); setAnalysisOpen(true); };
 
   return <>
-    <AdaptiveHeader logoSrc="/brand/embarpet_full_logo_word-white_support-cyan_tagline-cyan.svg" isLp={isLp} sections={[]} ctaLabel={c.cta} onCtaClick={openAnalysis} />
+    <AdaptiveHeader logoSrc="/brand/embarpet-logo-horizontal-branco.svg" isLp={isLp} sections={[]} ctaLabel={c.cta} onCtaClick={openAnalysis} />
     <main className="ep-not-found-page">
       <section className="ep-not-found" aria-labelledby="not-found-title">
         <span className="ep-not-found__code">{c.eyebrow}</span>
