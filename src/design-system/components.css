@@ -745,8 +745,17 @@ main[tabindex="-1"]:focus { outline:none; }
 .ep-footer-bottom { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 24px; padding:18px 0 22px; border-top:1px solid var(--ep-line); color:var(--ep-muted); font-size:13px; }
 /* No computador a linha legal fica no centro; o respiro igual dos dois lados livra o botão da Maya. */
 @media (min-width:621px) { .ep-footer-bottom { flex-direction:column; align-items:center; padding-inline:112px; text-align:center; } }
-.ep-footer-company { display:inline-flex; align-items:center; gap:12px; margin-bottom:8px; color:inherit; text-decoration:none; }
-.ep-footer-company img { display:block; width:120px; height:auto; }
+/* Selos do rodapé: grupo e associações, todos na mesma moldura (Igor, 23/12/2026). */
+.ep-footer-seals { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin:0 0 14px; padding:0; list-style:none; }
+.ep-footer-seals > li { display:flex; }
+.ep-site-footer .ep-footer-seals .ep-footer-seal { display:flex; box-sizing:border-box; min-width:132px; min-height:92px; flex-direction:column; align-items:center; justify-content:space-between; gap:10px; padding:12px 18px 14px; border:1px solid var(--ep-line); border-radius:14px; background:#fff; color:var(--ep-muted); font-size:12px; line-height:1.3; text-align:center; text-decoration:none; }
+.ep-footer-seal img { display:block; width:auto; height:42px; max-width:130px; margin-block:auto; object-fit:contain; }
+/* Celular: o grupo ocupa a linha de cima e as duas associações dividem a de baixo. */
+@media (max-width:620px) {
+  .ep-footer-seals { display:grid; width:100%; grid-template-columns:1fr 1fr; }
+  .ep-footer-seals > li:first-child { grid-column:1 / -1; }
+  .ep-footer-seals > li > a { flex:1; }
+}
 .ep-footer-credit a { color:var(--ep-teal); text-decoration:none; }
 .ep-footer-credit a:hover { text-decoration:underline; text-underline-offset:3px; }
 @media (max-width:900px) { .ep-footer-main { grid-template-columns:1fr; gap:36px; } }
