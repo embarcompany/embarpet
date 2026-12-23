@@ -690,7 +690,7 @@ export function DiagnosticFlow({
     // retorno e põe o WhatsApp (com a mensagem completa) como caminho principal.
     // Análise concluída só conta com o registro confirmado (Igor, 23/12/2026).
     const done = { source: analyticsSource, pet_count: pets.length, travel_period: route.period };
-    const registration = await registerLead(lead, [
+    const registration = await registerLead(lead, pets.length, [
       { event: "diagnostico_concluido", payload: done },
       { event: "lead_created", payload: done },
       { event: "analysis_completed", payload: { ...done, resumed_from: resumed && resumedFrom === "chat" ? "chat" : undefined } },

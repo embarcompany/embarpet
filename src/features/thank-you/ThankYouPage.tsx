@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { deliverToCentral } from "../../lib/central-leads";
 import { confirmPendingLead } from "../../lib/lead-registration";
 import { ArrowRight, CheckCheck, ShieldCheck, Star } from "../../design-system/embarpet-icons";
 import { trackConversionEvent } from "../../lib/analytics";
@@ -98,6 +99,7 @@ export default function ThankYouPage() {
   const personal = useMemo(personalFromSession, []);
   // Falhou: tenta mais uma vez. Demorou: confere. Em segundo plano; deu certo, a página vira a de sucesso.
   const [retried, setRetried] = useState(false);
+  useEffect(deliverToCentral, []);
   useEffect(() => {
     if (!initial.registrationFailed && !initial.registrationPending) return;
     void confirmPendingLead().then((confirmed) => { if (confirmed) setRetried(true); });

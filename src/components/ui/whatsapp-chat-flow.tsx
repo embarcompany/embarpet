@@ -1480,7 +1480,7 @@ export function WhatsAppChatFlow({
 
     // Igual ao pop-up de análise: espera o registro por até 3 s e termina na página de obrigado
     // (pedido do Igor, 16/12/2026). Sem nome nem telefone na URL; o primeiro nome vai só para esta aba.
-    const registration = await registerLead(lead, [{
+    const registration = await registerLead(lead, isMultiPetFlow ? Math.max(multiPetQueue.length, 1) : 1, [{
       event: "diagnostico_concluido",
       payload: {
         source: analyticsSource,

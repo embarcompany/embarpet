@@ -1,5 +1,6 @@
 import { submitLead, type PublicLead } from "../lead-contract";
 import { trackConversionEvent } from "./analytics";
+import { deliverToCentral, notifyCentral } from "./central-leads";
 
 /**
  * Análise concluída só conta com registro confirmado: o servidor devolveu o leadId
@@ -7,7 +8,7 @@ import { trackConversionEvent } from "./analytics";
  */
 export type Registration = "ok" | "falhou" | "pendente";
 type Conversion = { event: Parameters<typeof trackConversionEvent>[0]; payload: Parameters<typeof trackConversionEvent>[1] };
-type Handoff = { registration: Exclude<Registration, "ok">; lead: PublicLead; conversions: Conversion[] };
+type Handoff = { registration: Exclude<Registration, "ok">; lead: PublicLead; petCount: number; conversions: Conversion[] };
 
 export const LEAD_CONFIRMED_EVENT = "embarp:lead-confirmed";
 const HANDOFF_KEY = "ep_lead_retry";
@@ -24,15 +25,18 @@ async function submitConfirmed(lead: PublicLead) {
 }
 
 /** Envia e espera até 3 s. Só "ok" conta na hora; o resto vai para a /obrigado, só nesta aba (nunca na URL). */
-export async function registerLead(lead: PublicLead, conversions: Conversion[]): Promise<Registration> {
+export async function registerLead(lead: PublicLead, petCount: number, conversions: Conversion[]): Promise<Registration> {
   const registration = await Promise.race<Registration>([
     submitConfirmed(lead).then(() => "ok" as const, () => "falhou" as const),
     new Promise((resolve) => window.setTimeout(() => resolve("pendente"), WAIT_MS)),
   ]);
-  if (registration === "ok") track(conversions);
+  if (registration === "ok") {
+    track(conversions);
+    notifyCentral(lead, petCount);
+  }
   try {
     if (registration === "ok") window.sessionStorage.removeItem(HANDOFF_KEY);
-    else window.sessionStorage.setItem(HANDOFF_KEY, JSON.stringify({ registration, lead, conversions } satisfies Handoff));
+    else window.sessionStorage.setItem(HANDOFF_KEY, JSON.stringify({ registration, lead, petCount, conversions } satisfies Handoff));
   } catch { /* sem storage: fica só o WhatsApp */ }
   return registration;
 }
@@ -54,6 +58,8 @@ export function confirmPendingLead(): Promise<boolean> {
       await submitConfirmed(pending ? { ...handoff.lead, recheck: true } : handoff.lead);
     } catch { return false; }
     track(handoff.conversions);
+    notifyCentral(handoff.lead, handoff.petCount);
+    deliverToCentral();
     window.dispatchEvent(new Event(LEAD_CONFIRMED_EVENT));
     return true;
   })();
