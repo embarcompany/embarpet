@@ -12,6 +12,8 @@ import { readConsent } from "./consent";
  */
 type Delivery = { name: string; phone: string; draft: Record<string, string | number | undefined> };
 
+/** Desligado em 23/12/2026 a pedido do responsável pela Central, até alinhar a identificação dos fluxos. */
+const ENABLED: boolean = false;
 const KEY = "ep_central";
 const APPROVED_PATH = "/analise";
 const ADAPTER = 'script[src*="/leads/form-discovery.js"]';
@@ -64,7 +66,7 @@ function openedOnApprovedPath() {
 
 /** Só chamar com o registro confirmado (leadId). */
 export function notifyCentral(lead: PublicLead, petCount: number) {
-  if (readConsent()?.analytics !== true) return;
+  if (!ENABLED || readConsent()?.analytics !== true) return;
   const delivery = toDelivery(lead, petCount);
   if (openedOnApprovedPath() && document.querySelector(ADAPTER)) return dispatch(delivery);
   try { window.sessionStorage.setItem(KEY, JSON.stringify(delivery)); } catch { /* sem storage: fica só o CRM */ }
@@ -74,6 +76,7 @@ let waiting = false;
 
 /** Na /obrigado: espera o adaptador carregar, avisa uma vez e apaga os dados desta aba. */
 export function deliverToCentral() {
+  if (!ENABLED) { try { window.sessionStorage.removeItem(KEY); } catch { /* sem storage */ } return; }
   if (waiting) return;
   try { if (!window.sessionStorage.getItem(KEY)) return; } catch { return; }
   waiting = true;
