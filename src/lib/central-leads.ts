@@ -6,25 +6,33 @@ import { readConsent } from "./consent";
  * (www.embarpet.com.br/leads/form-discovery.js); o site só avisa, uma vez por registro confirmado.
  * - Vai só pelo evento do navegador, nunca pelo dataLayer: as respostas não chegam aos anúncios.
  * - Sem aceite de medição o GTM não carrega: nada é avisado nem guardado.
- * - O adaptador lê a lista de formulários aprovados uma vez, pelo endereço em que a página abriu.
- *   Aberto direto em /analise, avisa na hora. Nos outros casos (home, destinos, Maya, confirmação
- *   tardia), avisa na /obrigado, que precisa estar aprovada na Central.
+ * - Um ponto só de entrega, a /obrigado, para página, modal e Maya. Cada fluxo tem o seu seletor:
+ *   section.ep-diagnostic-flow[data-ep-flow="pagina"], ="modal" ou ="maya".
+ * - submission_id nasce no envio e é o mesmo no registro, na confirmação tardia e no aviso.
  */
-type Delivery = { name: string; phone: string; draft: Record<string, string | number | undefined> };
+export type LeadFlow = "pagina" | "modal" | "maya";
+/** O que a Central precisa além do lead. `id` é o mesmo do envio até a /obrigado. */
+export type Submission = { id: string; flow: LeadFlow; petCount: number };
+type Delivery = { flow: LeadFlow; name: string; phone: string; draft: Record<string, string | number | undefined> };
 
-/** Desligado em 23/12/2026 a pedido do responsável pela Central, até alinhar a identificação dos fluxos. */
-const ENABLED: boolean = false;
+/** Desligado em 23/12/2026 a pedido do responsável pela Central, até alinhar a identificação dos fluxos.
+ *  Para ligar: VITE_CENTRAL_LEADS=on, só depois de a Central aprovar os três seletores. */
+const ENABLED: boolean = import.meta.env.VITE_CENTRAL_LEADS === "on";
 const KEY = "ep_central";
-const APPROVED_PATH = "/analise";
 const ADAPTER = 'script[src*="/leads/form-discovery.js"]';
 const directions: Record<string, string> = { exportacao: "export", importacao: "import" };
 
-function toDelivery(lead: PublicLead, petCount: number): Delivery {
+function toDelivery(lead: PublicLead, { id, flow, petCount }: Submission): Delivery {
   const weight = Number(lead.size?.trim().replace(",", ".") || NaN);
   return {
+    flow,
     name: lead.name ?? "",
     phone: lead.phone ?? "",
     draft: {
+      submission_id: id,
+      form_flow: flow,
+      form_page: lead.page,
+      form_source: lead.source,
       travel_direction: lead.direction ? directions[lead.direction] : lead.origin === "Brasil" ? "export" : lead.destination === "Brasil" ? "import" : undefined,
       origin_country: lead.origin,
       destination_country: lead.destination,
@@ -40,9 +48,10 @@ function toDelivery(lead: PublicLead, petCount: number): Delivery {
 }
 
 /** O adaptador procura o contato em `section.ep-diagnostic-flow`: monta uma só para a leitura e tira em seguida. */
-function dispatch({ name, phone, draft }: Delivery) {
+function dispatch({ flow, name, phone, draft }: Delivery) {
   const section = document.createElement("section");
   section.className = "ep-diagnostic-flow";
+  section.dataset.epFlow = flow;
   section.hidden = true;
   for (const [autocomplete, value] of [["name", name], ["tel", phone]]) {
     const input = document.createElement("input");
@@ -58,18 +67,16 @@ function dispatch({ name, phone, draft }: Delivery) {
   }
 }
 
-const clean = (pathname: string) => pathname.replace(/\/+$/, "") || "/";
-function openedOnApprovedPath() {
+/** Formulário aberto direto em /analise ou /viajar é "pagina"; aberto por cima de outra página é "modal". */
+export function formFlow(): LeadFlow {
   const entry = performance.getEntriesByType("navigation")[0]?.name;
-  return Boolean(entry) && clean(new URL(entry).pathname) === APPROVED_PATH && clean(window.location.pathname) === APPROVED_PATH;
+  return entry && /^(\/(en|es|ja))?\/(analise|viajar)\/?$/.test(new URL(entry).pathname) ? "pagina" : "modal";
 }
 
-/** Só chamar com o registro confirmado (leadId). */
-export function notifyCentral(lead: PublicLead, petCount: number) {
+/** Só chamar com o registro confirmado (leadId). Guarda para a /obrigado avisar. */
+export function notifyCentral(lead: PublicLead, submission: Submission) {
   if (!ENABLED || readConsent()?.analytics !== true) return;
-  const delivery = toDelivery(lead, petCount);
-  if (openedOnApprovedPath() && document.querySelector(ADAPTER)) return dispatch(delivery);
-  try { window.sessionStorage.setItem(KEY, JSON.stringify(delivery)); } catch { /* sem storage: fica só o CRM */ }
+  try { window.sessionStorage.setItem(KEY, JSON.stringify(toDelivery(lead, submission))); } catch { /* sem storage: fica só o CRM */ }
 }
 
 let waiting = false;
@@ -80,6 +87,8 @@ export function deliverToCentral() {
   if (waiting) return;
   try { if (!window.sessionStorage.getItem(KEY)) return; } catch { return; }
   waiting = true;
+  // Medição já aceita: carrega agora, sem esperar o primeiro toque na página.
+  (window as Window & { __embarpLoadMarketing?: (choice: { analytics: boolean }) => void }).__embarpLoadMarketing?.({ analytics: true });
   const deliver = () => {
     window.clearInterval(poll);
     window.clearTimeout(expire);

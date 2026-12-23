@@ -28,6 +28,7 @@ import {
   type EpIcon,
 } from "../../design-system/embarpet-icons";
 import type { PublicLead } from "../../lead-contract";
+import { formFlow } from "../../lib/central-leads";
 import { registerLead } from "../../lib/lead-registration";
 import { LeadConsentText } from "./lead-consent-text";
 import { getAttribution } from "../../lib/attribution";
@@ -690,7 +691,7 @@ export function DiagnosticFlow({
     // retorno e põe o WhatsApp (com a mensagem completa) como caminho principal.
     // Análise concluída só conta com o registro confirmado (Igor, 23/12/2026).
     const done = { source: analyticsSource, pet_count: pets.length, travel_period: route.period };
-    const registration = await registerLead(lead, pets.length, [
+    const registration = await registerLead(lead, { flow: formFlow(), petCount: pets.length }, [
       { event: "diagnostico_concluido", payload: done },
       { event: "lead_created", payload: done },
       { event: "analysis_completed", payload: { ...done, resumed_from: resumed && resumedFrom === "chat" ? "chat" : undefined } },
