@@ -13,7 +13,11 @@ import { readConsent } from "./consent";
 export type LeadFlow = "pagina" | "modal" | "maya";
 /** O que a Central precisa além do lead. `id` é o mesmo do envio até a /obrigado. */
 export type Submission = { id: string; flow: LeadFlow; petCount: number };
-type Delivery = { flow: LeadFlow; name: string; phone: string; draft: Record<string, string | number | undefined> };
+type Delivery = {
+  name: string; email: string; phone: string;
+  detail: { form_flow: LeadFlow; submission_id: string; form_page: string; form_source: string };
+  draft: Record<string, string | number | undefined>;
+};
 
 /** Desligado em 23/12/2026 a pedido do responsável pela Central, até alinhar a identificação dos fluxos.
  *  Para ligar: VITE_CENTRAL_LEADS=on, só depois de a Central aprovar os três seletores. */
@@ -25,14 +29,11 @@ const directions: Record<string, string> = { exportacao: "export", importacao: "
 function toDelivery(lead: PublicLead, { id, flow, petCount }: Submission): Delivery {
   const weight = Number(lead.size?.trim().replace(",", ".") || NaN);
   return {
-    flow,
     name: lead.name ?? "",
+    email: lead.email ?? "",
     phone: lead.phone ?? "",
+    detail: { form_flow: flow, submission_id: id, form_page: lead.page, form_source: lead.source },
     draft: {
-      submission_id: id,
-      form_flow: flow,
-      form_page: lead.page,
-      form_source: lead.source,
       travel_direction: lead.direction ? directions[lead.direction] : lead.origin === "Brasil" ? "export" : lead.destination === "Brasil" ? "import" : undefined,
       origin_country: lead.origin,
       destination_country: lead.destination,
@@ -48,12 +49,13 @@ function toDelivery(lead: PublicLead, { id, flow, petCount }: Submission): Deliv
 }
 
 /** O adaptador procura o contato em `section.ep-diagnostic-flow`: monta uma só para a leitura e tira em seguida. */
-function dispatch({ flow, name, phone, draft }: Delivery) {
+function dispatch({ name, email, phone, detail, draft }: Delivery) {
   const section = document.createElement("section");
   section.className = "ep-diagnostic-flow";
-  section.dataset.epFlow = flow;
+  section.dataset.epFlow = detail.form_flow;
   section.hidden = true;
-  for (const [autocomplete, value] of [["name", name], ["tel", phone]]) {
+  for (const [autocomplete, value] of [["name", name], ["email", email], ["tel", phone]]) {
+    if (!value) continue;
     const input = document.createElement("input");
     input.setAttribute("autocomplete", autocomplete);
     input.value = value;
@@ -61,7 +63,7 @@ function dispatch({ flow, name, phone, draft }: Delivery) {
   }
   document.body.prepend(section);
   try {
-    window.dispatchEvent(new CustomEvent("embarp:conversion", { detail: { event: "analysis_completed", persisted: true, draft } }));
+    window.dispatchEvent(new CustomEvent("embarp:conversion", { detail: { event: "analysis_completed", persisted: true, ...detail, draft } }));
   } finally {
     section.remove();
   }
@@ -99,14 +101,17 @@ export function deliverToCentral() {
     } catch { /* dado inválido: fica só o CRM */ }
     waiting = false;
   };
+  let script: HTMLScriptElement | null = null;
+  let finished = 0;
   const poll = window.setInterval(() => {
-    const script = document.querySelector<HTMLScriptElement>(ADAPTER);
-    if (!script) return;
-    window.clearInterval(poll);
-    // Já carregou antes desta checagem: avisa logo. O tempo no fim cobre navegador sem essa medida.
-    if (performance.getEntriesByName(script.src).some((entry) => (entry as PerformanceResourceTiming).responseEnd > 0)) window.setTimeout(() => { if (waiting) deliver(); }, 200);
-    script.addEventListener("load", deliver, { once: true });
-    window.setTimeout(() => { if (waiting) deliver(); }, 3000);
+    if (!script) {
+      script = document.querySelector<HTMLScriptElement>(ADAPTER);
+      script?.addEventListener("load", deliver, { once: true });
+      // Não carregou: para aqui e mantém guardado, para a próxima abertura da /obrigado.
+      script?.addEventListener("error", () => { window.clearInterval(poll); window.clearTimeout(expire); waiting = false; }, { once: true });
+    }
+    // Pode ter carregado antes desta checagem: aí o "load" já passou.
+    if (script && performance.getEntriesByName(script.src).some((entry) => (entry as PerformanceResourceTiming).responseEnd > 0) && ++finished > 1 && waiting) deliver();
   }, 300);
   const expire = window.setTimeout(() => {
     window.clearInterval(poll);
