@@ -355,8 +355,26 @@ body:not(:has(.ep-petluxo-page)) .ep-site-header:not(.is-scrolled) .ep-language-
    junto com o menu, em vez de subir junto com a página (22/12/2026). */
 .ep-site-header.is-menu-open { position:fixed!important; top:0!important; right:0; left:0; }
 
-/* Modo anúncio sem saída (?lp=1, 22/12/2026): sem redes nem créditos no rodapé; links para fora
-   do site viram texto comum (o clique já é bloqueado em lp-mode.ts). */
+/* Modo anúncio sem saída (22 e 23/12/2026): topo só com logo e botão; rodapé só com o que é legal;
+   botão que só troca de página some (o cartão continua e abre a análise). Links para fora viram texto
+   comum. O clique é tratado em lp-mode.ts. */
+html[data-lp-mode] .ep-site-nav__desktop,
+html[data-lp-mode] .ep-nav-utilities,
+html[data-lp-mode] .ep-nav-mobile-toggle,
+html[data-lp-mode] .ep-site-nav__mobile-controls .ep-language-selector,
+html[data-lp-mode] .ep-footer-nav,
 html[data-lp-mode] .ep-footer-socials,
-html[data-lp-mode] .ep-footer-credit { display:none!important; }
+html[data-lp-mode] .ep-footer-credit,
+html[data-lp-mode] main a.ep-ds-button--internal:not([href^="#"]),
+html[data-lp-mode] main a.ep-story-back,
+html[data-lp-mode] main a.ep-cp-hero__back { display:none!important; }
+html[data-lp-mode] .ep-site-logo { cursor:default; }
+/* Imprensa: fica a prova (veículo e título), sai o convite "Ler matéria" e o efeito de clicável. */
+html[data-lp-mode] .ep-home-press__grid > a > span { display:none!important; }
+html[data-lp-mode] .ep-home-press__grid > a:hover { transform:none!important; }
+/* Sem a coluna de links, a marca acompanha a linha legal: centro no computador, esquerda no celular. */
+@media (min-width:621px) {
+  html[data-lp-mode] .ep-footer-main { grid-template-columns:1fr; justify-items:center; text-align:center; }
+  html[data-lp-mode] .ep-footer-brand img { margin-inline:auto; }
+}
 html[data-lp-mode] a[href^="http"]:not([href*="embarpet.com.br"]) { cursor:default!important; text-decoration:none!important; }

@@ -1,5 +1,6 @@
 import { env } from "./env.js";
 import { withFlag } from "./country-flags.js";
+import { isMetaAd } from "./lead-origin.js";
 
 /**
  * Envio do lead pro CRM smbot (API MZ WL Partners, https://mz-wlpartners.readme.io).
@@ -186,7 +187,7 @@ export function tagsFor(lead: CrmLead) {
   const attribution = (lead.attribution ?? {}) as Record<string, unknown>;
   const utmSource = plain(String(attribution.utm_source ?? ""));
   if (attribution.gclid || utmSource.includes("google")) tags.add(TAG.adsGoogle);
-  else if (attribution.fbclid || /\b(facebook|instagram|meta|fb|ig)\b/.test(utmSource) || attribution.utm_campaign) tags.add(TAG.campanha);
+  else if (isMetaAd(attribution) || attribution.utm_campaign) tags.add(TAG.campanha);
 
   const origin = plain(lead.origin);
   const destination = plain(lead.destination);

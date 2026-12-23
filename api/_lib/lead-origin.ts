@@ -89,6 +89,18 @@ export function referrerHost(value?: string) {
   }
 }
 
+/**
+ * Anúncio da Meta: código do Tintim ou origem da Meta com campanha. O fbclid sozinho não prova anúncio:
+ * a Meta também o põe em link de bio e de post (Igor, 23/12/2026). Mesma regra do <head> em index.html.
+ */
+export function isMetaAd(attribution: Record<string, unknown>) {
+  const value = (key: string) => String(attribution[key] ?? "").trim().toLowerCase();
+  if (value("tintim_fbid")) return true;
+  return /^(fb|ig|msg|an|th|facebook|instagram|messenger|threads|audience_network|meta)([_ -]?ads?)?$/.test(value("utm_source"))
+    && !/^(bio|link_?in_?bio|social|organic|org[aâ]nico|post|direct|dm)$/.test(value("utm_medium"))
+    && Boolean(value("utm_campaign"));
+}
+
 /** Canal em uma palavra que a equipe entende. */
 export function channelFor(attribution: Record<string, string | undefined>, referrer?: string) {
   const source = (attribution.utm_source ?? "").toLowerCase();
@@ -96,8 +108,9 @@ export function channelFor(attribution: Record<string, string | undefined>, refe
   const ref = referrer ?? "";
   if (attribution.gclid || attribution.gbraid || attribution.wbraid || (/google/.test(source) && /cpc|paid|ads/.test(medium)))
     return "Google Ads";
-  if (attribution.fbclid || /\b(facebook|instagram|meta|fb|ig)\b/.test(source)) {
-    return /cpc|paid|ads/.test(medium) || attribution.utm_campaign || attribution.fbclid ? "Meta Ads" : "Instagram/Facebook orgânico";
+  if (isMetaAd(attribution)) return "Meta Ads";
+  if (attribution.fbclid || /\b(facebook|instagram|meta|fb|ig|threads)\b/.test(source)) {
+    return /cpc|paid|ads/.test(medium) ? "Meta Ads" : "Instagram/Facebook orgânico";
   }
   if (attribution.ttclid || /tiktok/.test(source)) return "TikTok";
   if (source) return `Campanha: ${attribution.utm_source}`;

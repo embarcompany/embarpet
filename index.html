@@ -3,6 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Modo anúncio (Igor, 23/12/2026): reconhece quem vem de anúncio do Google ou da Meta antes de a página
+         aparecer, para o menu completo não piscar. Vale enquanto a aba estiver aberta. ?lp=1 liga à mão, ?lp=0 desliga.
+         fbclid sozinho não conta: a Meta também o põe em link de bio e de post. Regras dos links: src/lib/lp-mode.ts. -->
+    <script>
+      (function () {
+        var KEY = "embarp:ad-mode", query = new URLSearchParams(location.search);
+        var get = function (name) { return (query.get(name) || "").trim().toLowerCase(); };
+        var source = get("utm_source"), medium = get("utm_medium"), mode = "";
+        var google = get("gclid") || get("gbraid") || get("wbraid") || (/google|adwords/.test(source) && /cpc|ppc|paid|ads|display|pmax/.test(medium));
+        var meta = /^(fb|ig|msg|an|th|facebook|instagram|messenger|threads|audience_network|meta)([_ -]?ads?)?$/.test(source)
+          && !/^(bio|link_?in_?bio|social|organic|org[aâ]nico|post|direct|dm)$/.test(medium)
+          && (get("utm_campaign") || get("tintim_fbid"));
+        if (get("tintim_fbid")) meta = true;
+        try { mode = sessionStorage.getItem(KEY) || ""; } catch (error) { /* storage bloqueado: vale só nesta página */ }
+        if (get("lp") === "0") mode = "";
+        else if (google) mode = "google";
+        else if (meta) mode = "meta";
+        else if (get("lp") === "1") mode = mode || "manual";
+        try { mode ? sessionStorage.setItem(KEY, mode) : sessionStorage.removeItem(KEY); } catch (error) { /* idem */ }
+        // Depois do formulário a página de obrigado fica como é.
+        if (mode && !/\/obrigado\/?$/.test(location.pathname)) document.documentElement.setAttribute("data-lp-mode", mode);
+      })();
+    </script>
     <title>Transporte Internacional de Pets | Embarpet</title>
     <meta name="description" content="Planeje o transporte internacional do seu pet com análise de rota, documentação e possibilidades de embarque." />
     <meta name="robots" content="index,follow" />

@@ -25,6 +25,7 @@ import {
   X,
   type EpIcon,
 } from "../../design-system/embarpet-icons";
+import { OPEN_ANALYSIS_EVENT } from "../../lib/lp-mode";
 import { cn } from "../../lib/utils";
 import { AnalysisButton } from "./buttons";
 import { contentLocale, languageOptions, localizePath, publishedLocales, useLocale, type ContentLocale } from "../../i18n/locale";
@@ -794,6 +795,12 @@ export function AdaptiveHeader({ logoSrc, isLp, sections, ctaLabel, onCtaClick, 
   overlay?: boolean;
   activeLabel?: string;
 }) {
+  // Modo anúncio: cartão que levaria a outra página abre a análise desta (lp-mode.ts).
+  useEffect(() => {
+    const open = () => onCtaClick();
+    window.addEventListener(OPEN_ANALYSIS_EVENT, open);
+    return () => window.removeEventListener(OPEN_ANALYSIS_EVENT, open);
+  }, [onCtaClick]);
   return isLp
     ? <SiteHeader logoSrc={logoSrc} overlay={overlay} items={sections} cta={{ label: ctaLabel, href: "#planejar" }} showMobileJourney={false} mobileCtaLabel={ctaLabel} onCtaClick={onCtaClick} />
     : <SiteHeader logoSrc={logoSrc} overlay={overlay} activeLabel={activeLabel} cta={{ label: ctaLabel, href: "#planejar" }} mobileCtaLabel={ctaLabel} onCtaClick={onCtaClick} />;

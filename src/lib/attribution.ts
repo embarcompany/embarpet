@@ -4,7 +4,7 @@
  * Nada aqui é dado pessoal; os cookies _fbp/_fbc são lidos só no envio.
  */
 const STORAGE_KEY = "embarp:attribution";
-const PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "gbraid", "wbraid", "fbclid", "ttclid"];
+const PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "gbraid", "wbraid", "fbclid", "ttclid", "tintim_fbid"];
 
 function read(): Record<string, string> {
   try {

@@ -1,41 +1,70 @@
-// Modo anúncio sem saída (Igor, 22/12/2026). Quem chega por anúncio com ?lp=1 fica no site:
-// - todo link interno leva o ?lp=1 junto (o topo enxuto continua em todas as páginas);
-// - link para fora do site não abre (redes, imprensa, Instagram das histórias, Grupo Embarcompany);
-// - o rodapé esconde redes e créditos (regras em site-header.css, com html[data-lp-mode]).
-// WhatsApp direto já não existe antes do formulário; a página de obrigado fica como é.
+// Modo anúncio sem saída (Igor, 22 e 23/12/2026). Quem reconhece o anúncio é o script do <head> em
+// index.html, que põe html[data-lp-mode]. Aqui fica a trava única dos links, para não depender de lembrar
+// de cada botão do site. O que some da tela (menu, idioma, rodapé, botões de navegar) está em site-header.css.
+//
+// - âncora da própria página, telefone e e-mail: funcionam;
+// - Política de privacidade: abre em outra aba, já em modo anúncio, para não perder o formulário;
+// - logo: não faz nada;
+// - qualquer outra página do site (cartões de história e de modalidade): abre a análise;
+// - link para fora: não abre.
+export const OPEN_ANALYSIS_EVENT = "embarp:open-analysis";
 
-export const isLpSearch = (search: string) => new URLSearchParams(search).get("lp") === "1";
+type Rule = "allow" | "privacy" | "analysis" | "block";
 
-function withLp(anchor: HTMLAnchorElement) {
-  const raw = anchor.getAttribute("href");
-  if (!raw || raw.startsWith("#") || raw.startsWith("mailto:") || raw.startsWith("tel:")) return;
-  const url = new URL(anchor.href, window.location.href);
-  if (url.origin !== window.location.origin || url.searchParams.get("lp") === "1") return;
-  url.searchParams.set("lp", "1");
-  anchor.setAttribute("href", `${url.pathname}${url.search}${url.hash}`);
-}
+const clean = (pathname: string) => pathname.replace(/^\/(en|es|ja)(?=\/|$)/, "").replace(/\/+$/, "") || "/";
+/** O pop-up da home troca o endereço para /analise: é a mesma página. */
+const samePage = (a: string, b: string) => (clean(a) === "/analise" ? "/" : clean(a)) === (clean(b) === "/analise" ? "/" : clean(b));
 
-function isExternal(anchor: HTMLAnchorElement) {
+export function lpRule(anchor: HTMLAnchorElement, here: Location = window.location): Rule {
   const raw = anchor.getAttribute("href") ?? "";
-  if (!/^https?:\/\//i.test(raw)) return false;
-  return new URL(raw).origin !== window.location.origin;
+  if (/^(#|mailto:|tel:)/i.test(raw)) return "allow";
+  if (anchor.closest(".ep-site-logo")) return "block";
+  const url = new URL(anchor.href, here.href);
+  if (url.origin !== here.origin) return "block";
+  if (clean(url.pathname) === "/privacidade") return "privacy";
+  if (url.hash && samePage(url.pathname, here.pathname)) return "allow";
+  if (anchor.classList.contains("ep-not-found__home")) return "allow";
+  // /viajar é só o formulário: "alterar rota" precisa voltar para a home, que também está no modo anúncio.
+  if (clean(here.pathname) === "/viajar" && clean(url.pathname) === "/") return "allow";
+  return "analysis";
 }
 
 export function installLpMode() {
-  if (typeof window === "undefined" || !isLpSearch(window.location.search)) return;
-  // A página de obrigado vem depois do formulário: o botão do WhatsApp dela continua valendo.
-  if (/\/obrigado\/?$/.test(window.location.pathname)) return;
-  document.documentElement.dataset.lpMode = "1";
+  if (typeof window === "undefined" || !document.documentElement.hasAttribute("data-lp-mode")) return;
   const anchorOf = (event: Event) => (event.target instanceof Element ? event.target.closest("a[href]") : null) as HTMLAnchorElement | null;
-  // Antes do clique (mouse, toque ou teclado) o link interno já ganha o ?lp=1, inclusive para abrir em nova aba.
-  const prepare = (event: Event) => { const anchor = anchorOf(event); if (anchor && !isExternal(anchor)) withLp(anchor); };
-  document.addEventListener("pointerdown", prepare, true);
-  document.addEventListener("focusin", prepare, true);
-  document.addEventListener("click", (event) => {
+
+  // Link para fora: barrado antes de tudo, com qualquer botão do mouse ou tecla.
+  const blockOutside = (event: Event) => {
+    const anchor = anchorOf(event);
+    if (anchor && lpRule(anchor) === "block") { event.preventDefault(); event.stopPropagation(); }
+  };
+  document.addEventListener("click", blockOutside, true);
+  document.addEventListener("auxclick", blockOutside, true);
+
+  // Link de dentro: só depois da própria página, porque alguns já abrem a análise com o destino preenchido.
+  const guard = (event: Event) => {
+    const anchor = anchorOf(event);
+    if (!anchor || event.defaultPrevented) return;
+    const rule = lpRule(anchor);
+    if (rule === "allow" || rule === "block") return;
+    event.preventDefault();
+    if (rule === "analysis") window.dispatchEvent(new Event(OPEN_ANALYSIS_EVENT));
+    else {
+      const url = new URL(anchor.href);
+      url.searchParams.set("lp", "1");
+      window.open(url.href, "_blank", "noopener");
+    }
+  };
+  window.addEventListener("click", guard);
+  window.addEventListener("auxclick", (event) => { if (event.button === 1) guard(event); });
+
+  // "Abrir em nova aba" pelo botão direito não passa pelo clique: a aba nova já nasce em modo anúncio.
+  document.addEventListener("contextmenu", (event) => {
     const anchor = anchorOf(event);
     if (!anchor) return;
-    if (isExternal(anchor)) { event.preventDefault(); event.stopPropagation(); return; }
-    withLp(anchor);
+    const url = new URL(anchor.href, window.location.href);
+    if (url.origin !== window.location.origin || (anchor.getAttribute("href") ?? "").startsWith("#")) return;
+    url.searchParams.set("lp", "1");
+    anchor.setAttribute("href", `${url.pathname}${url.search}${url.hash}`);
   }, true);
-  document.addEventListener("auxclick", (event) => { const anchor = anchorOf(event); if (anchor && isExternal(anchor)) event.preventDefault(); }, true);
 }
