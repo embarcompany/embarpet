@@ -1,5 +1,5 @@
 // Modo anúncio sem saída (Igor, 22 e 23/12/2026). Quem reconhece o anúncio é o script do <head> em
-// index.html, que põe html[data-lp-mode]. Aqui fica a trava única dos links, para não depender de lembrar
+// index.html, que põe html[data-lp-mode] só nas páginas de destinos (ou com ?lp=1 no endereço). Aqui fica a trava única dos links, para não depender de lembrar
 // de cada botão do site. O que some da tela (menu, idioma, rodapé, botões de navegar) está em site-header.css.
 //
 // - âncora da própria página, telefone e e-mail: funcionam;

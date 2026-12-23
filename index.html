@@ -22,8 +22,11 @@
         else if (meta) mode = "meta";
         else if (get("lp") === "1") mode = mode || "manual";
         try { mode ? sessionStorage.setItem(KEY, mode) : sessionStorage.removeItem(KEY); } catch (error) { /* idem */ }
+        // Só as páginas de destinos viram funil (Igor, 23/12/2026); as outras seguem com o menu completo.
+        // ?lp=1 no endereço liga à mão em qualquer página (é assim que a Política abre a partir do funil).
         // Depois do formulário a página de obrigado fica como é.
-        if (mode && !/\/obrigado\/?$/.test(location.pathname)) document.documentElement.setAttribute("data-lp-mode", mode);
+        var funnel = /^\/((en|es|ja)\/)?destinos(\/|$)/.test(location.pathname) || get("lp") === "1";
+        if (mode && funnel && !/\/obrigado\/?$/.test(location.pathname)) document.documentElement.setAttribute("data-lp-mode", mode);
       })();
     </script>
     <title>Transporte Internacional de Pets | Embarpet</title>
