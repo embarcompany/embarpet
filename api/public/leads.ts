@@ -126,7 +126,7 @@ export async function POST(request: Request) {
     const previous = await findRecentByPhone(phone, minutesAgo(DUPLICATE_WINDOW_HOURS * 60));
     if (previous) {
       const { consent_text: _ct, ...changes } = row;
-      await updateLeadWithOrigin(previous.id, { ...changes, resubmissions: previous.resubmissions + 1 }, originRow);
+      await updateLeadWithOrigin(previous.id, { ...changes, resubmissions: previous.resubmissions + (body.recheck === true ? 0 : 1) }, originRow);
       return json(200, { leadId: previous.id });
     }
 

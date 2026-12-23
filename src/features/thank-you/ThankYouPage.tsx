@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { submitLead, type PublicLead } from "../../lead-contract";
+import { confirmPendingLead } from "../../lib/lead-registration";
 import { ArrowRight, CheckCheck, ShieldCheck, Star } from "../../design-system/embarpet-icons";
 import { trackConversionEvent } from "../../lib/analytics";
 import { setPageMetadata } from "../../lib/seo";
@@ -92,28 +92,16 @@ function NextSteps({ failed }: { failed: boolean }) {
   </section>;
 }
 
-/** Lead guardado só nesta aba quando o envio falha, para uma nova tentativa na /obrigado. */
-const RETRY_KEY = "ep_lead_retry";
-function takeRetryLead(): PublicLead | null {
-  try {
-    const raw = window.sessionStorage.getItem(RETRY_KEY);
-    window.sessionStorage.removeItem(RETRY_KEY);
-    return raw ? JSON.parse(raw) as PublicLead : null;
-  } catch { return null; }
-}
-
 export default function ThankYouPage() {
   const { text, path, locale } = useLocale();
   const initial = useMemo(contextFromLocation, []);
   const personal = useMemo(personalFromSession, []);
-  // Envio falhou: tenta mais uma vez, em segundo plano. Deu certo, a página vira a de sucesso.
+  // Falhou: tenta mais uma vez. Demorou: confere. Em segundo plano; deu certo, a página vira a de sucesso.
   const [retried, setRetried] = useState(false);
   useEffect(() => {
-    if (!initial.registrationFailed) return;
-    const lead = takeRetryLead();
-    if (!lead) return;
-    submitLead(lead).then(() => setRetried(true), () => undefined);
-  }, [initial.registrationFailed, initial.source]);
+    if (!initial.registrationFailed && !initial.registrationPending) return;
+    void confirmPendingLead().then((confirmed) => { if (confirmed) setRetried(true); });
+  }, [initial.registrationFailed, initial.registrationPending]);
   const context = useMemo(() => (retried ? { ...initial, registrationFailed: false, registrationPending: false } : initial), [initial, retried]);
   const destination = cleanDestination(context.destination);
   const whatsappMessage = useMemo(() => toWhatsappMessage(context, personal), [context, personal]);

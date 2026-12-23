@@ -25,6 +25,8 @@ export type PublicLead = {
   attribution?: Record<string, string>;
   /** Campo isca: fica escondido na tela; se vier preenchido, foi robô. */
   website?: string;
+  /** A /obrigado conferindo um envio que demorou: não conta como reenvio da pessoa. */
+  recheck?: boolean;
   consent: boolean;
 };
 

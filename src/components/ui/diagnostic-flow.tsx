@@ -27,7 +27,8 @@ import {
   UserRound,
   type EpIcon,
 } from "../../design-system/embarpet-icons";
-import { submitLead, type PublicLead } from "../../lead-contract";
+import type { PublicLead } from "../../lead-contract";
+import { registerLead } from "../../lib/lead-registration";
 import { LeadConsentText } from "./lead-consent-text";
 import { getAttribution } from "../../lib/attribution";
 import { PRIVACY_POLICY_APPROVED } from "../../features/privacy/privacy-policy";
@@ -687,9 +688,12 @@ export function DiagnosticFlow({
     };
     // Espera o registro por até 3 s. Falhou ou ainda não respondeu: a /obrigado não promete
     // retorno e põe o WhatsApp (com a mensagem completa) como caminho principal.
-    const registration = await Promise.race([
-      submitLead(lead).then(() => "ok" as const, () => "falhou" as const),
-      new Promise<"pendente">((resolve) => window.setTimeout(() => resolve("pendente"), 3000)),
+    // Análise concluída só conta com o registro confirmado (Igor, 23/12/2026).
+    const done = { source: analyticsSource, pet_count: pets.length, travel_period: route.period };
+    const registration = await registerLead(lead, [
+      { event: "diagnostico_concluido", payload: done },
+      { event: "lead_created", payload: done },
+      { event: "analysis_completed", payload: { ...done, resumed_from: resumed && resumedFrom === "chat" ? "chat" : undefined } },
     ]);
     // Sem nome nem telefone na URL: só dados da viagem.
     const query = new URLSearchParams({
@@ -702,29 +706,7 @@ export function DiagnosticFlow({
     if (lead.breed) query.set("raca", lead.breed);
     if (lead.size) query.set("peso", lead.size);
     if (registration !== "ok") query.set("registro", registration);
-    // Falhou: guarda o lead só nesta aba para a /obrigado tentar mais uma vez (nada vai para a URL).
-    if (registration === "falhou") { try { window.sessionStorage.setItem("ep_lead_retry", JSON.stringify(lead)); } catch { /* sem storage: fica só o WhatsApp */ } }
-    trackConversionEvent("form_submitted", {
-      source: analyticsSource,
-      pet_count: pets.length,
-      travel_period: route.period,
-    });
-    trackConversionEvent("diagnostico_concluido", {
-      source: analyticsSource,
-      pet_count: pets.length,
-      travel_period: route.period,
-    });
-    trackConversionEvent("lead_created", {
-      source: analyticsSource,
-      pet_count: pets.length,
-      travel_period: route.period,
-    });
-    trackConversionEvent("analysis_completed", {
-      source: analyticsSource,
-      resumed_from: resumed && resumedFrom === "chat" ? "chat" : undefined,
-      pet_count: pets.length,
-      travel_period: route.period,
-    });
+    trackConversionEvent("form_submitted", done);
     onComplete?.(lead);
     // Primeiro nome e nome do pet personalizam a /obrigado. Ficam só nesta aba (sessionStorage),
     // nunca na URL, que vai para o histórico e para as ferramentas de medição.

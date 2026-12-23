@@ -17,7 +17,8 @@ import {
   Check,
   RotateCcw,
 } from "../../design-system/embarpet-icons";
-import { submitLead, type PublicLead } from "../../lead-contract";
+import type { PublicLead } from "../../lead-contract";
+import { registerLead } from "../../lib/lead-registration";
 import { analysisSentRecently, clearAnalysisSent, clearTravelAnswers, loadMayaConversation, markAnalysisSent, saveMayaConversation } from "../../lib/maya-memory";
 import { countryCodeOf, countryNamePt, isBreedUndefined, loadTravelRecord, saveTravelRecord, summarizeRecord, type RecordPet, type RecordPetKind, type TravelRecord } from "../../lib/travel-record";
 import { LeadConsentText } from "./lead-consent-text";
@@ -1479,20 +1480,17 @@ export function WhatsAppChatFlow({
 
     // Igual ao pop-up de análise: espera o registro por até 3 s e termina na página de obrigado
     // (pedido do Igor, 16/12/2026). Sem nome nem telefone na URL; o primeiro nome vai só para esta aba.
-    const registration = await Promise.race([
-      submitLead(lead).then(() => "ok" as const, () => "falhou" as const),
-      new Promise<"pendente">((resolve) => window.setTimeout(() => resolve("pendente"), 3000)),
-    ]);
-    if (registration === "ok") {
-      trackConversionEvent("diagnostico_concluido", {
+    const registration = await registerLead(lead, [{
+      event: "diagnostico_concluido",
+      payload: {
         source: analyticsSource,
         format: "whatsapp_chat",
         origin: routeOrigin,
         destination: routeDestination,
         resumed_from: carried ? "modal" : undefined,
-      });
-      onComplete?.(lead);
-    }
+      },
+    }]);
+    if (registration === "ok") onComplete?.(lead);
     try {
       window.sessionStorage.setItem("ep_obrigado", JSON.stringify({ name: tutorName.trim().split(/\s+/)[0] ?? "", pet: "" }));
     } catch { /* aba anônima sem storage: a página sai sem o nome */ }
@@ -1505,8 +1503,6 @@ export function WhatsAppChatFlow({
     });
     if (petBreed.trim()) thankYouQuery.set("raca", petBreed.trim());
     if (registration !== "ok") thankYouQuery.set("registro", registration);
-    // Falhou: guarda o lead só nesta aba para a /obrigado tentar mais uma vez (nada vai para a URL).
-    if (registration === "falhou") { try { window.sessionStorage.setItem("ep_lead_retry", JSON.stringify(lead)); } catch { /* sem storage: fica só o WhatsApp */ } }
     markAnalysisSent();
     window.location.assign(`${path("/obrigado")}?${thankYouQuery.toString()}`);
     return;

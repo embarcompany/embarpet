@@ -1,4 +1,5 @@
 import { channelFor, referrerHost } from "../../api/_lib/lead-origin";
+import { LEAD_CONFIRMED_EVENT } from "./lead-registration";
 import { CONSENT_SAVED_EVENT, readConsent } from "./consent";
 import { pageParts } from "./panel-parts";
 
@@ -32,6 +33,8 @@ let visit: Visit | null = null;
 let page = "/";
 let queue: PanelEvent[] = [];
 let sectionObserver: IntersectionObserver | undefined;
+/** A /obrigado confirmou agora um registro que tinha falhado ou demorado. */
+let confirmedHere = false;
 let lastPlace: { name: string; at: number } | undefined;
 // Etapa em que a pessoa está agora. Fica só na memória; vira registro apenas se houver aceite.
 const current = new Map<PanelFlow, { origin: Origin; steps: Set<PanelStep> }>();
@@ -153,14 +156,16 @@ function onClick(event: MouseEvent) {
   });
 }
 
-/** /obrigado: confirma o envio só se a análise foi aberta nesta visita e o registro não falhou. */
+/** /obrigado: confirma o envio só se a análise foi aberta nesta visita e o registro foi confirmado. */
 function recordSent() {
   if (!visit || !isThankYou()) return;
   const query = new URLSearchParams(window.location.search);
   const flow: PanelFlow = query.get("source") === "whatsapp_floating_widget" ? "maya" : "form";
   const origin = visit.flows[flow];
   if (!origin || visit.sent?.includes(flow)) return;
-  const failed = query.get("registro") === "falhou";
+  const registration = confirmedHere ? null : query.get("registro");
+  if (registration === "pendente") return;
+  const failed = registration === "falhou";
   if (!failed) visit.sent = [...(visit.sent ?? []), flow];
   recordStep(flow, failed ? "failed" : "sent", origin);
 }
@@ -195,6 +200,7 @@ export function installPanel() {
     if (name === "resume_continued") panelStep("return", "continued");
     if (name === "resume_restarted") panelStep("return", "restarted");
   });
+  window.addEventListener(LEAD_CONFIRMED_EVENT, () => { confirmedHere = true; recordSent(); });
   window.addEventListener(CONSENT_SAVED_EVENT, () => (readConsent()?.analytics ? start() : stop()));
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush(); });
   window.addEventListener("pagehide", flush);
