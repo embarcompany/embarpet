@@ -93,7 +93,6 @@
 @media (max-width:760px) {
   .ep-ty-authority { grid-template-columns:1fr; gap:24px; width:calc(100% - 40px); }
 }
-.ep-ty-authority__visual--logos img[alt="IPATA"] { height:42px; } /* o desenho do IPATA ocupa pouco do próprio quadro */
 
 /* ===== Padrão da página de obrigado (Igor, 16/12/2026: mesmo padrão do pop-up) =====
    Título 46 (celular 32) · título de seção 28 (celular 24) · texto 16 · apoio e rótulos 14 · selos 13

@@ -98,8 +98,8 @@ export function SiteFooter({ onAnalysisClick }: { onAnalysisClick?: () => void }
                 <img loading="lazy" decoding="async" src="/brand/embarcompany-logo.png" alt="Embarcompany" width="120" height="42" />
               </a>
             </li>
-            <li className="ep-footer-seal"><span>{copy.member}</span><img loading="lazy" decoding="async" src="/brand/ipata-selo.svg" alt="IPATA" width="92" height="42" /></li>
-            <li className="ep-footer-seal"><span>{copy.member}</span><img loading="lazy" decoding="async" src="/logo-iata.svg" alt="IATA" width="69" height="42" /></li>
+            <li className="ep-footer-seal"><span>{copy.member}</span><img loading="lazy" decoding="async" src="/logo-ipata.png" alt="IPATA" width="51" height="26" /></li>
+            <li className="ep-footer-seal"><span>{copy.member}</span><img loading="lazy" decoding="async" src="/brand/iata-cor.svg" alt="IATA" width="43" height="26" /></li>
           </ul>
           <span>© {new Date().getFullYear()} Embarpet · CNPJ 29.922.919/0001-14 · {copy.rights}{showPrivacy ? <> · <a className="ep-footer-legal-link" href={path("/privacidade")}>{copy.privacy}</a></> : null} · <button type="button" className="ep-footer-cookies" onClick={openConsentPreferences}>Cookies</button></span>
           <span className="ep-footer-credit">Criado por <a href="https://igormarin.io" target="_blank" rel="noopener noreferrer">Igor Marin Santos</a> · Mensuração por <a href="https://montuan.com.br" target="_blank" rel="noopener noreferrer">Fernando Montuan</a></span>
